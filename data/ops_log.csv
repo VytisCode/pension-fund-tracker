@@ -847,3 +847,11 @@ ts,src,ev,dd,n,msg
 2026-11-28T13:47,idx.MSCI_WORLD,new,2026-11-27,1,
 2026-11-28T13:47,idx.SP500,new,2026-11-27,1,
 2026-11-28T13:47,bx.macro,fail,,,network: lv_rows nepavyko: <urlopen error timed out> (išėjimo kodas 0)
+2026-11-30T11:35,estr,new,2026-11-27,1,
+2026-11-30T11:35,nav.GOINDEX,new,2026-11-27,8,
+2026-11-30T11:35,nav.SEB,new,2026-11-27,8,
+2026-11-30T11:35,nav.SWEDBANK,new,2026-11-27,8,
+2026-11-30T11:35,p3.GOINDEX,new,2026-11-27,2,
+2026-11-30T11:35,p3.SEB,new,2026-11-27,4,
+2026-11-30T11:35,p3.SWEDBANK,new,2026-11-27,6,
+2026-11-30T11:35,bx.macro,ok,,,vėl veikia
