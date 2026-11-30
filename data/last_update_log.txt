@@ -1,9 +1,4 @@
-nta iki 2026-11-25
-SWEDBANK: jau atnaujinta iki 2026-11-25
-LUMINOR: kitas bandymas vėliau (tarpas 75 min.)
-GOINDEX: gauta 8 eil., nauja/pakeista 8; viskas iki 2026-11-25
-
-Vilnius: 2026-11-26 14:15, laukiama diena: 2026-11-25
+ diena: 2026-11-25
   ! Artea pensija 2003-2009: netinkama data 2026-11-10 – praleista
   ! Artea pensija 2003-2009: netinkama data 2026-11-11 – praleista
   ! Artea pensija 2003-2009: netinkama data 2026-11-12 – praleista
@@ -255,4 +250,9 @@ III pakopa – Vilnius: 2026-11-30 14:46, laukiama diena: 2026-11-27
 SEB: jau atnaujinta iki 2026-11-27
 SWEDBANK: jau atnaujinta iki 2026-11-27
 LUMINOR: gauta 5 eil., nauja/pakeista 5; viskas iki 2026-11-27
+
+Vilnius: 2026-11-30 15:16, laukiama diena: 2026-11-27
+ARTEA: jau atnaujinta iki 2026-11-27
+ALLIANZ: gauta 32 eil., nauja/pakeista 0; dar trūksta: 8 fondų
+GOINDEX: jau atnaujinta iki 2026-11-27
 
