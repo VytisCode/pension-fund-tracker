@@ -31,7 +31,7 @@ addStrings({
   cMetrics: (a, ra, z, rz, v, rv) => `<b>${a}</b> earned the most (${ra}), <b>${z}</b> the least (${rz}); <b>${v}</b> was the least volatile (${rv}).`,
   cCal: (y, a, ra, z, rz) => `In ${y} the best was <b>${a}</b> (${ra}), the weakest <b>${z}</b> (${rz}).`,
   cFee: (y, lo, hi, d) => `Over ${y} years savings in the lowest-fee (${lo}) and highest-fee (${hi}) funds differ by <b>${d}</b>.`,
-  pnav: ['Return tables (heatmap)', 'Leaders & laggards', 'Fund chart', 'Risk & drawdowns', 'Returns by year & month', 'Market insights'],
+  pnav: ['Return tables (heatmap)', 'Leaders & laggards', 'Return line charts', 'Risk & drawdowns', 'Returns by year & month', 'Market insights'],
   hMetrics: 'Performance metrics', hCal: 'Calendar-year returns', hRoll: 'Rolling returns (to the latest date)',
   hQP: 'Rank by period (this group; 1 = best)', hHm: 'Monthly returns heat map –',
   thRank: '#', thFund: 'Manager', thPeriodRet: 'Return, period', thVol: 'Volatility p.a., period', thMdd: 'Max drawdown, period',
@@ -118,7 +118,7 @@ addStrings({
   cMetrics: (a, ra, z, rz, v, rv) => `Daugiausia uždirbo <b>${a}</b> (${ra}), mažiausiai – <b>${z}</b> (${rz}); mažiausiai svyravo <b>${v}</b> (${rv}).`,
   cCal: (y, a, ra, z, rz) => `${y} m. geriausias – <b>${a}</b> (${ra}), silpniausias – <b>${z}</b> (${rz}).`,
   cFee: (y, lo, hi, d) => `Per ${y} ${y >= 10 ? 'metų' : 'metus'} mažiausio (${lo}) ir didžiausio (${hi}) mokesčio fonduose sukauptos sumos skiriasi <b>${d}</b>.`,
-  pnav: ['Grąžų lentelės (heatmap)', 'Lyderiai ir atsilikėliai', 'Fondų grafikas', 'Rizika ir kritimai (drawdown)', 'Grąža pagal metus ir mėnesius', 'Rinkos įžvalgos'],
+  pnav: ['Grąžų lentelės (heatmap)', 'Lyderiai ir atsilikėliai', 'Linijinės grąžų diagramos', 'Rizika ir kritimai (drawdown)', 'Grąža pagal metus ir mėnesius', 'Rinkos įžvalgos'],
   hMetrics: 'Rezultatų rodikliai', hCal: 'Kalendorinių metų grąža', hRoll: 'Slenkanti grąža (iki paskutinės dienos)',
   hQP: 'Vieta pagal laikotarpį (ši grupė; 1 = geriausia)', hHm: 'Mėnesių grąžos šilumos žemėlapis –',
   thRank: '#', thFund: 'Valdytojas', thPeriodRet: 'Grąža laikotarpyje', thVol: 'Svyravimas per metus, laikotarpyje', thMdd: 'Didžiausias kritimas, laikotarpyje',
@@ -1200,19 +1200,19 @@ function renderFunds() {
   });
   lastParts = parts;
   const rngs = parts.map(x => x.rng);
-  $('chartCard').hidden = ALL; $('allNote').hidden = !ALL; $('allNote').textContent = T().allNote;
+  $('chartCard').hidden = ALL; $('allNote').hidden = true; fgRender(ALL, parts);
   if (ALL) { $('cov').hidden = false; renderCoverage(gs, true); } else { drawChart(); renderCoverage(gs, false); }
 
   setCap('tMetrics', ALL ? spanText(periodText(), rngs) + '. ' + T().capMetrics2 : T().capMetrics(`${iso(rngs[0].anchor)}`, iso(rngs[0].end)));
   const cell = (v, fmt, best) => v === null ? '<td class="na">–</td>' : `<td class="${v === best ? 'best' : ''}">${fmt(v)}</td>`;
-  const nm = s => `<td class="name"><span class="sw" style="background:${colorOf(s.f.provider)}"></span>${labelOf(s.f.provider)}${ALL ? ` <span class="na">${groupLabel(s.g)}</span>` : ''}</td>`;
-  const tr = (first, inner) => `<tr${ALL && first ? ' class="gstart"' : ''}>${inner}</tr>`;
-  const body = fn => parts.map(pt => pt.all.map((s, i) => tr(i === 0, fn(s, pt, i))).join('')).join('');
+  const nm = s => `<td class="name"><span class="sw" style="background:${colorOf(s.f.provider)}"></span>${labelOf(s.f.provider)}</td>`;   // grupė – antraštės eilutėje (gh)
+  const tr = (first, inner) => `<tr${ALL && first ? ' class="gstart"' : ''}>${inner}</tr>`, gh = g => ALL ? gHead(g) : '';
+  const body = fn => parts.map(pt => gh(pt.g) + pt.all.map((s, i) => tr(i === 0, fn(s, pt, i))).join('')).join('');
   $('tMetrics').innerHTML = `<thead><tr><th>${T().thRank}</th><th style="text-align:left">${T().thFund}</th><th>${T().thPeriodRet}</th>${th(T().thVol, 'vol')}${th(T().thMdd, 'mdd')}<th>${T().thInception}</th>${th(T().thCagr, 'cagr')}<th>${T().thVolAll}</th><th>${T().thMddAll}</th></tr></thead><tbody>`
     + parts.map(pt => {
       const rk = rankOf(pt.all.map(s => ({ key: s.f.provider, v: s.ret })));
       const bestOf = (key, dir) => { const vs = pt.all.map(s => s[key]).filter(v => v !== null); return vs.length ? (dir > 0 ? Math.max(...vs) : Math.min(...vs)) : null; };
-      return pt.all.map((s, i) => tr(i === 0, `<td class="n">${rk.map.get(s.f.provider) || ''}</td>${nm(s)}${cell(s.ret, v => pct(v), bestOf('ret', 1))}${cell(s.vol, v => num(v, 2) + pctSfx(), bestOf('vol', -1))}${cell(s.mdd, v => num(v, 2) + pctSfx(), bestOf('mdd', 1))}<td>${iso(s.inception)}</td>${cell(s.cagr, v => pct(v), bestOf('cagr', 1))}${cell(s.volAll, v => num(v, 2) + pctSfx(), bestOf('volAll', -1))}${cell(s.mddAll, v => num(v, 2) + pctSfx(), bestOf('mddAll', 1))}`)).join('')
+      return gh(pt.g) + pt.all.map((s, i) => tr(i === 0, `<td class="n">${rk.map.get(s.f.provider) || ''}</td>${nm(s)}${cell(s.ret, v => pct(v), bestOf('ret', 1))}${cell(s.vol, v => num(v, 2) + pctSfx(), bestOf('vol', -1))}${cell(s.mdd, v => num(v, 2) + pctSfx(), bestOf('mdd', 1))}<td>${iso(s.inception)}</td>${cell(s.cagr, v => pct(v), bestOf('cagr', 1))}${cell(s.volAll, v => num(v, 2) + pctSfx(), bestOf('volAll', -1))}${cell(s.mddAll, v => num(v, 2) + pctSfx(), bestOf('mddAll', 1))}`)).join('')
         + idxOf(pt).map(f => { const s = idxStats(f, pt.rng, grpStart(pt.g)); return `<tr class="idxrow"><td class="n"></td>${idxName(f)}${cell(s.ret, v => pct(v), null)}${cell(s.vol, v => num(v, 2) + pctSfx(), null)}${cell(s.mdd, v => num(v, 2) + pctSfx(), null)}<td>${iso(s.inception)}</td>${cell(s.cagr, v => pct(v), null)}${cell(s.volAll, v => num(v, 2) + pctSfx(), null)}${cell(s.mddAll, v => num(v, 2) + pctSfx(), null)}</tr>`; }).join('');
     }).join('') + '</tbody>';
   pillQ($('tMetrics'), [2, 4, 6, 8]);   // grąža, kritimas, metinė grąža, kritimas nuo pradžios (svyravimas nespalvinamas – „mažiau“ ne visada „geriau“)
@@ -1231,7 +1231,7 @@ function renderFunds() {
   const lastYear = new Date(endAll * DAY).getUTCFullYear();
   setCap('tCal', T().capCal(years[0], lastYear, ALL ? [...new Set(rngs.map(r => iso(r.end)))].join(' / ') : iso(rngs[0].end)));
   $('tCal').innerHTML = `<thead><tr><th style="text-align:left">${T().thFund}</th>${years.map(y => `<th>${y === lastYear ? T().ytd : y}</th>`).join('')}</tr></thead><tbody>`
-    + calP.map(({ pt, cal }) => cal.map((x, i) => tr(i === 0, `${nm(x.s)}${years.map(y => { const c = x.c[y]; if (!c) return '<td class="na">–</td>'; const best = Math.max(...cal.map(z => z.c[y] ? z.c[y].ret : -1e9)); return `<td class="${c.ret === best ? 'best' : ''}">${pct(c.ret, 1)}${c.partial ? '*' : ''}</td>`; }).join('')}`)).join('')
+    + calP.map(({ pt, cal }) => gh(pt.g) + cal.map((x, i) => tr(i === 0, `${nm(x.s)}${years.map(y => { const c = x.c[y]; if (!c) return '<td class="na">–</td>'; const best = Math.max(...cal.map(z => z.c[y] ? z.c[y].ret : -1e9)); return `<td class="${c.ret === best ? 'best' : ''}">${pct(c.ret, 1)}${c.partial ? '*' : ''}</td>`; }).join('')}`)).join('')
       + idxOf(pt).map(f => { const c = calendarReturns(idxSince(f, grpStart(pt.g)), pt.rng.end); return `<tr class="idxrow">${idxName(f)}${years.map(y => c[y] ? `<td>${pct(c[y].ret, 1)}</td>` : '<td class="na">–</td>').join('')}</tr>`; }).join('')).join('') + '</tbody>';
 
   XS.cal = { years, lastYear, calP, ALL };
@@ -1243,7 +1243,7 @@ function renderFunds() {
     + parts.map(pt => {
       const rol = pt.all.map(s => ({ s, r: rolling(s.f, groupEnd(pt.g).end) }));
       const rb = k => { const vs = rol.map(x => x.r[k]).filter(v => v !== null && v !== undefined); return vs.length ? Math.max(...vs) : null; };
-      return rol.map((x, i) => tr(i === 0, `${nm(x.s)}${keys.map(k => cell(x.r[k[0]] ?? null, v => pct(v, 1), rb(k[0]))).join('')}${x.r.r1 ? `<td>${pct(x.r.r1.avg, 1)}</td><td>${pct(x.r.r1.min, 1)}</td><td>${pct(x.r.r1.max, 1)}</td><td>${num(x.r.r1.pos, 2)}${pctSfx()}</td>` : '<td class="na">–</td>'.repeat(4)}`)).join('');
+      return gh(pt.g) + rol.map((x, i) => tr(i === 0, `${nm(x.s)}${keys.map(k => cell(x.r[k[0]] ?? null, v => pct(v, 1), rb(k[0]))).join('')}${x.r.r1 ? `<td>${pct(x.r.r1.avg, 1)}</td><td>${pct(x.r.r1.min, 1)}</td><td>${pct(x.r.r1.max, 1)}</td><td>${num(x.r.r1.pos, 2)}${pctSfx()}</td>` : '<td class="na">–</td>'.repeat(4)}`)).join('');
     }).join('') + '</tbody>';
 
   XS.roll = { parts, ALL };
@@ -1254,6 +1254,36 @@ function renderFunds() {
   markGroup();
   fitSticky();
 }
+/* Lentelėse, kai rodomi visi fondai – grupės (III pakopoje kategorijos) antraštės eilutė (savininkas 2026-12-01: „fondus išskaidyti pagal kategorijas“) */
+const gHead = g => `<tr class="gsep"><td colspan="40">${groupLabel(g)}</td></tr>`;
+/* „Linijinės grąžų diagramos“ (savininkas 2026-12-01: „Fondų grafikas“ ir „Grupių / Kategorijų grafikai“ – vienas skirtukas): viena grupė – didelis grafikas
+   su visais įrankiais; „Visos grupės greta“ (= grupė „Visi fondai“) – kiekvienos grupės mažas grafikas tuo pačiu laikotarpiu ir su tais pačiais valdytojais. */
+let FG = [];
+const FGT = { lt: [['Viena grupė (išsamiai)', 'Visos grupės greta'], ['Viena kategorija (išsamiai)', 'Visos kategorijos greta']], en: [['One group (in detail)', 'All groups side by side'], ['One category (in detail)', 'All categories side by side']],
+  lv: [['Viena grupa (detalizēti)', 'Visas grupas blakus'], ['Viena kategorija (detalizēti)', 'Visas kategorijas blakus']], et: [['Üks grupp (üksikasjalikult)', 'Kõik grupid kõrvuti'], ['Üks kategooria (üksikasjalikult)', 'Kõik kategooriad kõrvuti']] };
+function fgRender(ALL, parts) {
+  const sg = $('fgSeg'), grid = $('fGrid'); if (!sg || !grid) return;
+  if (!ALL) P.g1 = P.group;
+  const W = (FGT[ulang] || FGT.en)[IS3 && (!PX || PX.c === 'LT') ? 1 : 0];
+  sg.innerHTML = `<button type="button" data-v="1" aria-pressed="${!ALL}">${W[0]}</button><button type="button" data-v="all" aria-pressed="${ALL}">${W[1]}</button>`;
+  sg.onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    const v = b.dataset.v === 'all' ? 'all' : (byId(P.g1) ? P.g1 : DATA.groups[DATA.groups.length - 1].id); if (v === P.group) return;
+    P.group = v; $('group').value = v; resetZoom(); saveState(); syncChips(); renderFunds(); };
+  grid.hidden = !ALL; FG = [];
+  if (!ALL) { grid.innerHTML = ''; return; }
+  grid.innerHTML = parts.map((pt, i) => `<section class="card fgc"><div class="group-h" data-noeb="1" style="margin-top:0">${groupLabel(pt.g)}</div><div class="meta" id="fgm${i}"></div><div class="chart" id="fgc${i}"></div><div class="finals" id="fgf${i}"></div></section>`).join('');
+  REAL = !!P.real;
+  try {
+    FG = parts.map((pt, i) => { const fs = pt.g.funds.filter(f => P.provs.has(f.provider) && !isStale(f, pt.rng.overallLast));
+      const series = buildSeries(fs, pt.rng.anchor, pt.rng.end), late = (series.hidden || []).map(h => `${labelOf(h.provider)} (${iso(h.start)})`);
+      $('fgm' + i).textContent = `${periodText()}: ${iso(pt.rng.anchor)} → ${iso(pt.rng.end)}${P.real ? ' · ' + T().realOn : ''}${late.length ? ' ' + T().notShown(late.join(', ')) : ''}`;
+      $('fgf' + i).innerHTML = series.map(r => ({ r, v: r.points.length ? r.points[r.points.length - 1][1] : null })).filter(o => o.v != null).sort((x, y) => y.v - x.v)   // galutinės reikšmės visada matomos
+        .map(o => `<span><i style="background:${colorOf(o.r.provider)}"></i>${labelOf(o.r.provider)} <b>${pct(o.v, 2)}</b></span>`).join('');
+      return { el: $('fgc' + i), series, a: pt.rng.anchor, e: pt.rng.end }; });
+  } finally { REAL = false; }
+  fgPaint();
+}
+function fgPaint() { FG.forEach(c => { if (c.el.isConnected && c.series.length) drawLineChart(c.el, c.series, c.a, c.e, { height: Math.max(240, Math.min(360, Math.round((c.el.clientWidth || 520) * 0.5))), unit: ' %', axisUnit: '%' }); }); }
 /* grąžos ir rizikos žemėlapis: savi laikotarpio, amžiaus grupių ir tiekėjų pasirinkimai; spalva – tiekėjas */
 const RM = { per: null, groups: null, provs: null };
 /* Rizikos ir „Metai ir mėnesiai“ skirtukų kortelės – tik pasirinktai grupei (lyginama grupės viduje), virš įrankių; suskleidžiamos kaip ir kitos */
@@ -1393,7 +1423,7 @@ function renderMonthsTable(parts, ALL, nm, tr) {
       const rows = pt.all.map(s => { const mr = monthlyReturns(s.f, end)[Y] || {}, c = calendarReturns(s.f, end)[Y]; return { s, mr, y: c && !c.partial ? c.ret : null }; });
       const best = m => { const vs = rows.map(r => r.mr[m]).filter(v => v != null); return vs.length ? Math.max(...vs) : null; };
       const by = (() => { const vs = rows.map(r => r.y).filter(v => v != null); return vs.length ? Math.max(...vs) : null; })();
-      return rows.map((r, i) => tr(i === 0, `${nm(r.s)}${ms.map(m => m > lastM ? '<td class="na"></td>' : r.mr[m] == null ? '<td class="na">–</td>' : `<td class="${r.mr[m] === best(m) ? 'best' : ''}"${heat(r.mr[m])}>${pct(r.mr[m], 1)}</td>`).join('')}${r.y == null ? '<td class="na">–</td>' : `<td class="${r.y === by ? 'best' : ''}"><b>${pct(r.y, 1)}</b></td>`}`)).join('');
+      return (ALL ? gHead(pt.g) : '') + rows.map((r, i) => tr(i === 0, `${nm(r.s)}${ms.map(m => m > lastM ? '<td class="na"></td>' : r.mr[m] == null ? '<td class="na">–</td>' : `<td class="${r.mr[m] === best(m) ? 'best' : ''}"${heat(r.mr[m])}>${pct(r.mr[m], 1)}</td>`).join('')}${r.y == null ? '<td class="na">–</td>' : `<td class="${r.y === by ? 'best' : ''}"><b>${pct(r.y, 1)}</b></td>`}`)).join('');
     }).join('') + '</tbody>';
 }
 function heatColor(v) {
@@ -2002,7 +2032,7 @@ function labelControls() {
   $('btnAdv').innerHTML = T().advBtn;
   { const bm = $('btnMore'), card = $('chartCard'); bm.textContent = lang === 'lt' ? '⚙ Daugiau nustatymų' : '⚙ More settings';   // retai naudojami nustatymai suskleisti (savininkas 2026-10-16: „per daug painus“)
     bm.onclick = () => { const on = !card.classList.contains('more'); card.classList.toggle('more', on); bm.setAttribute('aria-pressed', on); }; }
-  addSubnav(['hMarket', 'hSum', 'hFund', 'hRisk', 'hYM', 'insTitle'].map((id, i) => ({ id, label: T().pnav[i] })).filter(x => x.id === 'hMarket' ? MKT : x.id !== 'insTitle' || (PX ? PX.pl === 'II' : !IS3)).concat(document.getElementById('bmSec') && !IS3 && (!PX || (PX.c === 'LT' && PX.pl === 'II')) ? [{ id: 'bmTitle', label: lang === 'lt' ? 'Fondas prieš indeksą' : 'Fund vs benchmark' }] : []));   // + Indekso sekimas (site/bm.js)   // vidinė navigacija (auditas #43)
+  addSubnav(['hMarket', 'hSum', 'hFund', 'hRisk', 'hYM', 'insTitle'].map((id, i) => ({ id, label: T().pnav[i] })).filter(x => x.id === 'hMarket' ? MKT : x.id !== 'insTitle' && x.id !== 'hSum').concat(document.getElementById('bmSec') && !IS3 && (!PX || (PX.c === 'LT' && PX.pl === 'II')) ? [{ id: 'bmTitle', label: lang === 'lt' ? 'Fondas prieš indeksą' : 'Fund vs benchmark' }] : []));   // + Indekso sekimas (site/bm.js)   // vidinė navigacija (auditas #43)
   syncSumWin(); syncView();
 }
 function syncAll() {
@@ -2026,6 +2056,8 @@ function syncAll() {
   $('printMeta').textContent = `${T().siteTitle} · ${groupName(P.group)} · ${periodText()} · ${T().updated} ${DATA.generated}`;
   renderSummary(); renderMarket(); renderFunds(); fitSticky();
 }
+// „Lyderiai ir atsilikėliai“ ir „Rinkos įžvalgos“ iš Rezultatų išimti (savininkas 2026-12-01: nenaudojami) – visose pakopose ir šalyse
+['hSum', 'insTitle'].forEach(id => { const sm = $(id) && $(id).closest('section'); if (sm) { sm.removeAttribute('data-tab'); sm.hidden = true; } });
 buildControls(); syncChips();
 if (IS3) {   // III pakopa: Sharpe matricos (grupės × valdytojai) nėra – Sharpe yra „Papildomuose rodikliuose“; „Visa rinka“ – valdytojų vaizdu (žr. žemiau)
   [$('hRisk'), $('c_riskMap'), $('riskMap') && $('riskMap').closest('.card')].forEach(e => { if (e) e.hidden = true; });
@@ -2109,7 +2141,7 @@ renderHeader(PX ? PX.page : IS3 ? 'performance3' : 'performance', () => { labelC
 labelControls();
 $('from').value = P.from; $('to').value = P.to;
 syncAll();
-let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { chartState && drawChart(); renderRiskMap(); renderBars(lastParts); RDD && RDD.paint(); fitSticky(); }, 120); });
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { chartState && drawChart(); fgPaint(); renderRiskMap(); renderBars(lastParts); RDD && RDD.paint(); fitSticky(); }, 120); });
 
 /* paaiškinimai naujiems rodikliams */
 /* LV/EE kopijose infliacija – tos šalies Eurostat SVKI (build_baltic_perf: cpi[šalis]), ne Lietuvos (savininkas 2026-11-11) */

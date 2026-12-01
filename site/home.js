@@ -214,7 +214,7 @@ function hgRender() {
       tbl: { head: [t.ldMgr, t.hgTh.ret], rows: [[t.kEuF, pct(E.pe)], ...(E.inf ? [[t.kEuI, pct(E.inf.v)]] : []), ...(E.es != null ? [[t.kEuR, pct(E.es)]] : []), ...c.byW.map(m => [mLab(m.id), pct(m.wk)])] } })); }
   // 2. lyderis – juostos
   out.push(hgCard({ k: 'lead', sz: 't', ic: 'trophy', ey: t.hgEy.ld, per: P, q: t.hgQ.lead, big: mLab(L.id), sub: `${pct(L.ytd)} · ${t.hgS.lead(LC.length)}`, info: `${t.hgI.lead} ${retSrc}.`,
-    vis: hgBars(c.byY.map(m => [mLab(m.id), mCol(m.id), m.ytd, pct(m.ytd)])), href: 'performance.html#tab=sum', tbl: { head: [t.ldMgr, t.hgTh.ret], rows: c.byY.map(m => [mLab(m.id), pct(m.ytd)]) } }));
+    vis: hgBars(c.byY.map(m => [mLab(m.id), mCol(m.id), m.ytd, pct(m.ytd)])), href: 'performance.html#tab=market', tbl: { head: [t.ldMgr, t.hgTh.ret], rows: c.byY.map(m => [mLab(m.id), pct(m.ytd)]) } }));
   // 3. turtas – žiedas
   const by = {}; DATA.groups.flatMap(x => x.funds).filter(f => f.assets && f.assetsDate >= c.end - 10).forEach(f => { const k = CTRY ? MOF[f.provider] : f.provider; by[k] = (by[k] || 0) + f.assets; });
   const byS = Object.entries(by).sort((a, b) => b[1] - a[1]);
