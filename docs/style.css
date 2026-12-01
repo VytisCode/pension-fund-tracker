@@ -1382,6 +1382,8 @@ table.myt.yrs td.l { width: 18%; } table.myt.yrs { font-size: 12.5px; } table.my
 tr.gsep td { text-align: left !important; font-weight: 700; font-size: 12.5px; background: var(--surface, #f4f1ec); border-top: 2px solid var(--axis); padding: 7px 10px 5px; position: static; }
 tr.gsep:first-child td { border-top: 0; }
 tr.gsep + tr.gstart td { border-top: 0; }
-.fgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 14px; margin: 0 0 14px; }
+.fgrid { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 0 0 14px; }
+.fgb { display: grid; grid-template-columns: minmax(280px, 400px) 1fr; gap: 18px; align-items: start; }
+@media (max-width: 860px) { .fgb { grid-template-columns: 1fr; } }
+.fgt td.name { white-space: normal; }
 .fgrid .card { margin: 0; }
-.fgrid .card.wide { grid-column: 1 / -1; }

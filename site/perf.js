@@ -1273,20 +1273,20 @@ function fgRender(ALL) {   // vaizdas (P.fgv) nepriklauso nuo grupės pasirinkim
   grid.hidden = !GR; FG = [];
   if (!GR) { grid.innerHTML = ''; return; }
   const parts = DATA.groups.map(g => ({ g, rng: rangeFor(g, true) }));
-  grid.innerHTML = parts.map((pt, i) => `<section class="card fgc" id="fgs${i}"><div class="group-h" data-noeb="1" style="margin-top:0">${groupLabel(pt.g)}</div><div class="meta" id="fgm${i}"></div><div class="chart" id="fgc${i}"></div><div class="finals" id="fgf${i}"></div></section>`).join('');
+  grid.innerHTML = parts.map((pt, i) => `<section class="card fgc" id="fgs${i}"><div class="group-h" data-noeb="1" style="margin-top:0">${groupLabel(pt.g)}</div><div class="meta" id="fgm${i}"></div><div class="fgb"><div class="scroll"><table class="metrics fgt" id="fgt${i}"></table></div><div class="chart" id="fgc${i}"></div></div></section>`).join('');
   REAL = !!P.real;
   try {
     FG = parts.map((pt, i) => { const fs = pt.g.funds.filter(f => P.provs.has(f.provider) && !isStale(f, pt.rng.overallLast));
       const series = buildSeries(fs, pt.rng.anchor, pt.rng.end), late = (series.hidden || []).map(h => `${labelOf(h.provider)} (${iso(h.start)})`);
       $('fgm' + i).textContent = `${periodText()}: ${iso(pt.rng.anchor)} → ${iso(pt.rng.end)}${P.real ? ' · ' + T().realOn : ''}${late.length ? ' ' + T().notShown(late.join(', ')) : ''}`;
-      $('fgf' + i).innerHTML = series.map(r => ({ r, v: r.points.length ? r.points[r.points.length - 1][1] : null })).filter(o => o.v != null).sort((x, y) => y.v - x.v)   // galutinės reikšmės visada matomos
-        .map(o => `<span><i style="background:${colorOf(o.r.provider)}"></i>${labelOf(o.r.provider)} <b>${pct(o.v, 2)}</b></span>`).join('');
-      $('fgs' + i).classList.toggle('wide', series.length > 9);   // daug fondų (III pakopos akcijų) – per visą plotį ir aukštesnis, kad linijos išsiskirtų
-      return { el: $('fgc' + i), series, a: pt.rng.anchor, e: pt.rng.end }; });
+      const rk = series.map(r => ({ r, v: r.points.length ? r.points[r.points.length - 1][1] : null })).filter(o => o.v != null).sort((x, y) => y.v - x.v);   // reitingas – kaip grafiko galutinės reikšmės
+      $('fgt' + i).innerHTML = `<thead><tr><th>${T().thRank}</th><th style="text-align:left">${T().thFund}</th><th>${T().ret}</th></tr></thead><tbody>`
+        + rk.map((o, k) => `<tr><td class="n">${k + 1}</td><td class="name"><span class="sw" style="background:${colorOf(o.r.provider)}"></span>${labelOf(o.r.provider)}</td><td class="${k === 0 ? 'best ' : ''}${o.v >= 0 ? 'pos' : 'neg'}">${pct(o.v, 2)}</td></tr>`).join('') + '</tbody>';
+            return { el: $('fgc' + i), series, a: pt.rng.anchor, e: pt.rng.end }; });
   } finally { REAL = false; }
   fgPaint();
 }
-function fgPaint() { FG.forEach(c => { if (c.el.isConnected && c.series.length) drawLineChart(c.el, c.series, c.a, c.e, { height: c.series.length > 9 ? Math.max(320, Math.min(520, Math.round((c.el.clientWidth || 900) * 0.42))) : Math.max(240, Math.min(360, Math.round((c.el.clientWidth || 520) * 0.5))), unit: ' %', axisUnit: '%' }); }); }
+function fgPaint() { FG.forEach(c => { if (c.el.isConnected && c.series.length) drawLineChart(c.el, c.series, c.a, c.e, { height: c.series.length > 9 ? Math.max(340, Math.min(480, Math.round((c.el.clientWidth || 900) * 0.5))) : Math.max(260, Math.min(380, Math.round((c.el.clientWidth || 700) * 0.45))), unit: ' %', axisUnit: '%' }); }); }
 /* grąžos ir rizikos žemėlapis: savi laikotarpio, amžiaus grupių ir tiekėjų pasirinkimai; spalva – tiekėjas */
 const RM = { per: null, groups: null, provs: null };
 /* Rizikos ir „Metai ir mėnesiai“ skirtukų kortelės – tik pasirinktai grupei (lyginama grupės viduje), virš įrankių; suskleidžiamos kaip ir kitos */
