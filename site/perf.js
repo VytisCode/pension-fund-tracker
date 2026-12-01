@@ -1469,7 +1469,7 @@ async function exportXlsx() {
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(info), 'Info');
     const sheets = [['Summary', 'tSum'], ['Return', 'tRet'], ['Relative to peers', 'tRelM'], ['Rank', 'tRank'], ['Annualized', 'tAnnM'], ['Overall ranking', 'tOv'], ['Metrics', 'tMetrics'], ['Calendar years', 'tCal'], ['Rolling', 'tRoll'], ['Rank by period', 'tQP'], ['Monthly heat map', 'tHm']];
     if (P.adv) sheets.push(['Advanced', 'tAdv']);
-    sheets.forEach(([name, id]) => XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(tableToAoa(id)), name));
+    sheets.filter(([, id]) => !(id === 'tOv' && document.getElementById('fcHost'))).forEach(([name, id]) => XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(tableToAoa(id)), name));   // III pakopa: vietoj bendro reitingo – mokesčio skaičiuoklė (feecalc.js)
     XLSX.writeFile(wb, `pension-funds-${iso(Math.max(...DATA.groups.map(x => groupEnd(x).end)))}.xlsx`);
   } catch (e) { alert(T().xlsxFail); }
   btn.disabled = false; btn.textContent = T().xlsx;
@@ -1850,6 +1850,15 @@ function buildControls() {
   $('from').addEventListener('change', e => { P.from = e.target.value; normalizeDates('from'); $('from').value = P.from; $('to').value = P.to; P.period = 'custom'; resetZoom(); saveState(); syncAll(); });
   $('to').addEventListener('change', e => { P.to = e.target.value; normalizeDates('to'); $('from').value = P.from; $('to').value = P.to; P.period = 'custom'; resetZoom(); saveState(); syncAll(); });
   $('group').addEventListener('change', e => { P.group = e.target.value; resetZoom(); saveState(); syncChips(); renderFunds(); });
+  /* „N metų nuo datos“ (savininkas 2026-12-01): pasirinkus trukmę, pabaiga = pradžia + N metų (ne vėliau nei paskutinė diena); keičiant pradžią trukmė išlaikoma */
+  const SPT = { lt: ['Trukmė nuo pradžios', '–', n => `${n} m.`], en: ['Length from start', '–', n => `${n} yr`], lv: ['Ilgums no sākuma', '–', n => `${n} g.`], et: ['Kestus algusest', '–', n => `${n} a`] }, spT = SPT[ulang] || SPT[lang] || SPT.en, sp = $('spanN');
+  if (sp) { $('lblSpan').textContent = spT[0]; sp.innerHTML = [['', spT[1]], ...[1, 2, 3, 5, 10].map(n => [n, spT[2](n)])].map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+    const applySpan = () => { const n = +sp.value; if (!n) return; const last = groupEnd(DATA.groups[0]).end;
+      if (!P.from) P.from = iso(shiftMonths(last, 12 * n));
+      P.to = iso(Math.min(last, shiftMonths(dayOf(P.from), -12 * n))); normalizeDates('from'); $('from').value = P.from; $('to').value = P.to; P.period = 'custom'; resetZoom(); saveState(); syncAll(); };
+    sp.addEventListener('change', applySpan); $('from').addEventListener('change', () => { if (+sp.value) applySpan(); }); $('to').addEventListener('change', () => { sp.value = ''; });
+    $('periods').addEventListener('click', e => { if (e.target.closest('button') && e.target.closest('button').dataset.id !== 'custom') sp.value = ''; }); }
+
   $('hmProv').addEventListener('change', e => { P.hmProv = e.target.value; saveState(); renderHeatmap(byId(P.group === 'all' ? P.hmGroup : P.group), P.group === 'all'); });
   $('hmGroup').addEventListener('change', e => { P.hmGroup = e.target.value; saveState(); renderHeatmap(byId(P.hmGroup), true); });
   PERIOD_IDS.forEach(per => { const b = document.createElement('button'); b.type = 'button'; b.dataset.p = per;

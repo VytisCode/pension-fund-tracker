@@ -23,7 +23,8 @@
   <div class="bar sticky" id="periodbar">
     <div class="seg" id="periods" role="group"></div>
     <div class="dates"><label class="field"><span id="lblFrom"></span><input type="date" id="from"></label>
-    <label class="field"><span id="lblTo"></span><input type="date" id="to"></label></div>
+    <label class="field"><span id="lblTo"></span><input type="date" id="to"></label>
+    <label class="field" title=""><span id="lblSpan"></span><select id="spanN"></select></label></div>
     <label class="field" id="groupField"><span id="lblGroup"></span><select id="group"></select></label>
   </div>
 
@@ -155,5 +156,6 @@ if (typeof PLX !== 'undefined' && PLX.c !== 'LT') { MGRS = [...new Set(DATA.prov
 <script src="insights.js"></script>
 <script>if (typeof window.PL3 !== 'undefined' || (typeof PLX !== 'undefined' && (PLX.c !== 'LT' || PLX.pl !== 'II'))) document.getElementById('bmSec').remove();   // indekso sekimas – tik LT II pakopa (SEB)</script>
 <script src="bm.js"></script>
+<script src="feecalc.js"></script>
 </body>
 </html>

@@ -18,7 +18,7 @@ const I18N = {
     srcK: { p3: 'Pillar III', pf: 'LB portfolio reports', lbr: 'LB results report', fee2: 'LB fees (II)', fee3: 'LB fees (III)', idx: 'Indices', estr: '€STR', cpi: 'Inflation (CPI)' },
     freshOk: 'Up to date', noNew: 'no new data', noData: 'Not enough data for this period.',
     chartLabel: 'Return over the selected period', born: 'Born', turto: 'Payout',
-    periods: { '1d': '1 day', '1w': '1 wk', '1m': '1 mo', '3m': '3 mo', '6m': '6 mo', ytd: 'YTD', '1y': '1 yr', '3y': '3 yr', '5y': '5 yr', max: 'All history', custom: 'Custom' },
+    periods: { '1d': '1 day', '1w': '1 wk', '1m': '1 mo', '3m': '3 mo', '6m': '6 mo', ytd: 'YTD', '1y': '1 yr', '3y': '3 yr', '5y': '5 yr', '10y': '10 yr', max: 'All history', custom: 'Custom' },
   },
   lt: {
     refresh: 'Atnaujinti duomenis', refreshTip: 'Atidaro duomenų atnaujinimą GitHub’e. Paspausk „Run workflow“, tada žalią „Run workflow“ mygtuką. Svetainė atsinaujins maždaug po 5 minučių (paleisti gali tik savininkas).',
@@ -32,7 +32,7 @@ const I18N = {
     srcK: { p3: 'III pakopa', pf: 'LB portfelių ataskaitos', lbr: 'LB rezultatų ataskaita', fee2: 'LB mokesčiai (II)', fee3: 'LB mokesčiai (III)', idx: 'Indeksai', estr: '€STR', cpi: 'Infliacija (VKI)' },
     freshOk: 'Duomenys naujausi', noNew: 'nėra naujų duomenų', noData: 'Šiam laikotarpiui duomenų nepakanka.',
     chartLabel: 'Grąžos kitimas pasirinktu laikotarpiu', born: 'Gimę', turto: 'Turto išsaugojimo',
-    periods: { '1d': '1 d.', '1w': '1 sav.', '1m': '1 mėn.', '3m': '3 mėn.', '6m': '6 mėn.', ytd: 'Šie metai', '1y': '1 metai', '3y': '3 metai', '5y': '5 metai', max: 'Visa istorija', custom: 'Pasirinktas' },
+    periods: { '1d': '1 d.', '1w': '1 sav.', '1m': '1 mėn.', '3m': '3 mėn.', '6m': '6 mėn.', ytd: 'Šie metai', '1y': '1 metai', '3y': '3 metai', '5y': '5 metai', '10y': '10 metų', max: 'Visa istorija', custom: 'Pasirinktas' },
   },
 };
 function addStrings(en, lt) { Object.assign(I18N.en, en); Object.assign(I18N.lt, lt); }
@@ -935,6 +935,7 @@ function anchorFor(per, end, funds) {
     case '1y': return shiftMonths(end, 12);
     case '3y': return shiftMonths(end, 36);
     case '5y': return shiftMonths(end, 60);
+    case '10y': return shiftMonths(end, 120);                // savininkas 2026-12-01
     case 'ytd': return Math.round(Date.UTC(e.getUTCFullYear() - 1, 11, 31) / DAY);
     default: return Math.max(...funds.map(f => f.d[0]));       // bendra pradžia
   }
@@ -1198,7 +1199,7 @@ function seriesOf(f, anchor, end) {
 
 
 /* ---------- bendra laikotarpių logika (rezultatų ir apžvalgos puslapiai) ---------- */
-const PRESET_IDS = ['1d', '1w', '1m', '3m', '6m', 'ytd', 'Q', '1y', 'Y', '3y', '5y', 'max'];   // Q ir Y – išskleidžiami sąrašai (ketvirtis „q:2026-3“, metai „y:2025“)
+const PRESET_IDS = ['1d', '1w', '1m', '3m', '6m', 'ytd', 'Q', '1y', 'Y', '3y', '5y', '10y', 'max'];   // Q ir Y – išskleidžiami sąrašai (ketvirtis „q:2026-3“, metai „y:2025“)
 const isCalPeriod = id => /^q:\d{4}-[1-4]$/.test(id) || /^y:\d{4}$/.test(id);
 const periodLabel = id => { let m; if ((m = /^q:(\d{4})-([1-4])$/.exec(id))) return `Q${m[2]} ${m[1]}`; if ((m = /^y:(\d{4})$/.exec(id))) return m[1]; return T().periods[id]; };
 const maxAnchorOf = funds => {                  // „Visa istorija“: nuo ankstyviausio fondo; pradėję ≤31 d. vėliau laikomi pradėjusiais kartu
@@ -2302,7 +2303,7 @@ addStrings3({
   freshLate: n => `${n} darba dien${n === 1 ? 'a' : 'as'} aiz jaunākajiem datiem – šī pārvaldītāja ienesīgums var trūkt vai būt vecāks`,
   allFresh: n => `visi ${n} pārvaldītāji aktuāli`, srcBy: d => `nākamie līdz ${d}`, srcNext: d => `Jauni dati gaidāmi līdz ${d} (aptuveni)`,
   notShown: l => `Grafikā nav parādīti (sākuši darbu vēlāk par perioda sākumu): ${l}. Izvēlieties īsāku periodu, lai tos redzētu.`,
-  periods: { '1d': '1 d.', '1w': '1 ned.', '1m': '1 mēn.', '3m': '3 mēn.', '6m': '6 mēn.', ytd: 'Šogad', '1y': '1 gads', '3y': '3 gadi', '5y': '5 gadi', max: 'Visa vēsture', custom: 'Izvēlēts' },
+  periods: { '1d': '1 d.', '1w': '1 ned.', '1m': '1 mēn.', '3m': '3 mēn.', '6m': '6 mēn.', ytd: 'Šogad', '1y': '1 gads', '3y': '3 gadi', '5y': '5 gadi', '10y': '10 gadi', max: 'Visa vēsture', custom: 'Izvēlēts' },
   qPlace: 'Ceturksnis', yPlace: 'Gads', rdMode: 'Skats', rdBars: 'Stabiņi', rdLine: 'Līnija', rdGran: { m: 'Mēneši', q: 'Ceturkšņi', y: 'Gadi' },
   rdStart: 'No', rdIncep: 'Fonda sākums', rdDate: 'Izvēlēts datums', rdFund: 'Fonds', rdAllDd: 'Visi fondi – tikai kritums', rdUp: 'Lielākais kāpums', rdDn: 'Lielākais kritums',
   rdCum: 'Kopējais ienesīgums', rdDdLine: 'Kritums no maksimuma', rdQ: (y, q) => `${y} ${q}. cet.`,
@@ -2336,7 +2337,7 @@ addStrings3({
   freshLate: n => `${n} tööpäev${n === 1 ? '' : 'a'} uusimatest andmetest maas – selle fondivalitseja tootlus võib puududa või olla vanem`,
   allFresh: n => `kõik ${n} fondivalitsejat ajakohased`, srcBy: d => `järgmised hiljemalt ${d}`, srcNext: d => `Uusi andmeid oodatakse hiljemalt ${d} (ligikaudu)`,
   notShown: l => `Graafikul ei näidata (alustasid hiljem kui perioodi algus): ${l}. Nende nägemiseks vali lühem periood.`,
-  periods: { '1d': '1 p', '1w': '1 näd', '1m': '1 kuu', '3m': '3 kuud', '6m': '6 kuud', ytd: 'Tänavu', '1y': '1 aasta', '3y': '3 aastat', '5y': '5 aastat', max: 'Kogu ajalugu', custom: 'Valitud' },
+  periods: { '1d': '1 p', '1w': '1 näd', '1m': '1 kuu', '3m': '3 kuud', '6m': '6 kuud', ytd: 'Tänavu', '1y': '1 aasta', '3y': '3 aastat', '5y': '5 aastat', '10y': '10 aastat', max: 'Kogu ajalugu', custom: 'Valitud' },
   qPlace: 'Kvartal', yPlace: 'Aasta', rdMode: 'Vaade', rdBars: 'Tulbad', rdLine: 'Joon', rdGran: { m: 'Kuud', q: 'Kvartalid', y: 'Aastad' },
   rdStart: 'Alates', rdIncep: 'Fondi algus', rdDate: 'Valitud kuupäev', rdFund: 'Fond', rdAllDd: 'Kõik fondid – ainult langus', rdUp: 'Suurim tõus', rdDn: 'Suurim langus',
   rdCum: 'Kogutootlus', rdDdLine: 'Langus tipust', rdQ: (y, q) => `${y} ${q}. kv`,
@@ -2669,7 +2670,7 @@ function heroPng(sec) {                      // herojus → PNG: kopija su įter
   const W = Math.ceil(sec.getBoundingClientRect().width), H = Math.ceil(sec.getBoundingClientRect().height), cl = sec.cloneNode(true);
   const src = [sec, ...sec.querySelectorAll('*')], dst = [cl, ...cl.querySelectorAll('*')];
   src.forEach((s, i) => { const cs = getComputedStyle(s), d = dst[i]; let txt = ''; for (const p of cs) txt += `${p}:${cs.getPropertyValue(p)};`; d.setAttribute('style', txt + 'animation:none;transition:none;'); });
-  cl.querySelectorAll('.hbtools, .wdseg, .wdyr').forEach(x => x.remove()); cl.style.margin = '0';
+  cl.querySelectorAll('.hbtools, .wdseg, .wdyr, .hbnopng').forEach(x => x.remove()); cl.style.margin = '0';
   const wrap = document.createElement('div'); wrap.appendChild(cl); return htmlPng(wrap, W, H);
 }
 /* Didieji kortelių skaičiai „atskaičiuoja“, kai kortelė pasirodo ekrane (tik skaičiaus dalis; tekstas – nekinta) */
