@@ -167,7 +167,7 @@ jobs:
       - name: Which once-a-day sources are due?
         id: due
         if: always()
-        run: python tools/daily_due.py bx.lv_rep bx.vsaa bx.vsaa_m bx.lv_lb bx.ee_rep bx.hicp bx.macro seimas
+        run: python tools/daily_due.py bx.lv_rep bx.vsaa bx.vsaa_m bx.lv_lb bx.ee_rep bx.hicp bx.macro bx.oecd seimas
 
       - name: Latvian and Estonian fund reports
         if: always()
@@ -186,6 +186,7 @@ jobs:
           if due bx.ee_rep; then python -u tools/run_src.py bx.ee_rep tools/fetch_ee_reports.py; fi
           if due bx.hicp; then python -u tools/run_src.py bx.hicp tools/fetch_hicp.py; fi
           if due bx.macro; then python -u tools/run_src.py bx.macro tools/fetch_baltic_macro.py; fi
+          if due bx.oecd; then python -u tools/run_src.py bx.oecd tools/fetch_oecd.py; fi   # OECD pensijų statistika (metinė) -> data/oecd_pensions.csv
 
       # Naujienos apie pensijas (LT, LV, EE): Google News ir leidinių RSS -> data/news.csv (tik papildoma)
       - name: Pension news

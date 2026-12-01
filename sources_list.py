@@ -128,6 +128,10 @@ SOURCES = [
     dict(id="bx_hicp", c="X", st="bx.hicp", lt="Baltijos šalys: infliacija (SVKI) realiai grąžai", en="Baltics: inflation (HICP) for real returns",
          url="https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_midx/default/table", src_lt="Eurostat", src_en="Eurostat", pages=["baltic"], mode="auto", f_lt="kas mėnesį", f_en="monthly",
          how_lt="Renkama automatiškai iš Eurostat.", how_en="Collected automatically from Eurostat."),
+    dict(id="bx_oecd", c="X", st="bx.oecd", lt="Pasaulio šalys: OECD pensijų statistika (Šalių palyginimas › Pasaulyje)", en="World: OECD pension statistics (Country comparison › In the world)",
+         url="https://data-explorer.oecd.org/", src_lt="OECD Data Explorer (CC BY 4.0)", src_en="OECD Data Explorer (CC BY 4.0)", pages=["baltic"], mode="auto", f_lt="kartą per metus (OECD skelbia ~lapkritį)", f_en="yearly (OECD publishes ~November)",
+         how_lt="Renkama automatiškai (tools/fetch_oecd.py). Jei naujų metų nėra iki sausio – parašykite Claude: „OECD duomenys nesirenka – patikrink fetch_oecd.py“.",
+         how_en="Collected automatically (tools/fetch_oecd.py). If the new year is missing by January, ask Claude to check fetch_oecd.py."),
     dict(id="bx_macro", c="X", st="bx.macro", lt="Latvija ir Estija: atlyginimai ir pensijos (Kelias į pensiją)", en="Latvia and Estonia: wages and pensions (Road to retirement)",
          url="https://data.stat.gov.lv/", src_lt="LV ir EE statistikos tarnybos", src_en="LV and EE statistics offices", pages=["baltic"], mode="auto", f_lt="kas ketvirtį", f_en="quarterly",
          how_lt="Renkama automatiškai (PxWeb).", how_en="Collected automatically (PxWeb)."),
@@ -232,6 +236,9 @@ def _bx(k):
         y, m = map(int, _last_row(D / "hicp.csv", "month").split("-"))
         y2, m2 = (y, m + 2) if m <= 10 else (y + 1, m - 10)
         return dn(date(y, m, 1)), dn(date(y2, m2, 25)), "m"
+    if k == "bx_oecd":                                    # metiniai duomenys: metai Y skelbiami Y+1 lapkritį–gruodį
+        y = max(int(r["year"]) for r in csv.DictReader(open(D / "oecd_pensions.csv", encoding="utf-8")) if r["assets_gdp"] and r["area"] == "LTU")
+        return dn(date(y, 12, 31)), dn(date(y + 2, 1, 31)), "y"
     if k == "bx_macro":
         def per(t):                                       # 2026-06, 2026-Q2, 2026 -> laikotarpio pradžia
             if "Q" in t:
