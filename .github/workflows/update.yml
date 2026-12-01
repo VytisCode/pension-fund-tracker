@@ -186,7 +186,7 @@ jobs:
           if due bx.ee_rep; then python -u tools/run_src.py bx.ee_rep tools/fetch_ee_reports.py; fi
           if due bx.hicp; then python -u tools/run_src.py bx.hicp tools/fetch_hicp.py; fi
           if due bx.macro; then python -u tools/run_src.py bx.macro tools/fetch_baltic_macro.py; fi
-          if due bx.oecd; then python -u tools/run_src.py bx.oecd tools/fetch_oecd.py; fi   # OECD pensijų statistika (metinė) -> data/oecd_pensions.csv
+          if due bx.oecd || [ ! -f data/oecd_pensions.csv ]; then python -u tools/run_src.py bx.oecd tools/fetch_oecd.py; fi   # OECD pensijų statistika (metinė) -> data/oecd_pensions.csv
 
       # Naujienos apie pensijas (LT, LV, EE): Google News ir leidinių RSS -> data/news.csv (tik papildoma)
       - name: Pension news
@@ -283,6 +283,7 @@ jobs:
           if [ -f data/isin_names.csv ]; then git add data/isin_names.csv; fi
           if [ -f data/security_terms.csv ]; then git add data/security_terms.csv; fi
           if [ -f data/indexes.csv ]; then git add data/indexes.csv; fi
+          if [ -f data/oecd_pensions.csv ]; then git add data/oecd_pensions.csv; fi
           git add imports/journey/cpi.csv imports/journey/pensions.csv imports/journey/wages.csv
           git add imports/lb_results imports/lb_portfolios imports/lb_fees data/portfolios.csv data/fees.csv
           if [ -n "$(ls -A imports/lb_archive 2>/dev/null)" ]; then git add imports/lb_archive; fi
