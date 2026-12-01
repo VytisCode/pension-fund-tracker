@@ -1287,6 +1287,7 @@ table.myt.yrs td.l { width: 18%; } table.myt.yrs { font-size: 12.5px; } table.my
 [data-design="v2"] .wddot::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; }   /* didesnis užvedimo plotas */
 [data-design="v2"] .wddot[data-tip]:hover::after, [data-design="v2"] .wddot[data-tip]:focus::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 12.5px; font-weight: 600; padding: 5px 9px; border-radius: 8px; background: #fff; color: #2c3e33; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); z-index: 20; pointer-events: none; }
 [data-design="v2"] .wddot.tr[data-tip]:hover::after, [data-design="v2"] .wddot.tr[data-tip]:focus::after { left: auto; right: -6px; transform: none; } [data-design="v2"] .wddot.tl[data-tip]:hover::after, [data-design="v2"] .wddot.tl[data-tip]:focus::after { left: -6px; transform: none; }
+[data-design="v2"] .wddot.tr em { left: auto; right: -6px; transform: none; } [data-design="v2"] .wddot.tl em { left: -6px; transform: none; }   /* kraštiniai užrašai neišeina už kortelės */
 [data-design="v2"] .wddot:hover, [data-design="v2"] .wddot:focus { z-index: 10; outline: none; background: #fff; }
 [data-design="v2"] .wddot.b:hover, [data-design="v2"] .wddot.b:focus { background: var(--c); } [data-design="v2"] .wddot:hover em { visibility: hidden; }
 [data-design="v2"] .wddot.b:not(.me) em { bottom: auto; top: 22px; } [data-design="v2"] .wddot.b.lo2 em { top: 46px; }

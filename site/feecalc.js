@@ -8,17 +8,21 @@
    – istorinė fondo grąža jau yra PO dabartinio (seno) mokesčio, todėl bendroji grąža = ((1 + R_gryn)^(1/12) − 1 + senas / 12 + 1)^12 − 1;
      tada „seno mokesčio“ scenarijus tiksliai atkartoja istorinę grynąją grąžą (mokestis neatimamas du kartus).
    Excel – įrodymų failas: mėlyni pradiniai duomenys, visa kita – formulės (lapai „Skaičiuoklė“, „Mėnesiai“, „Metai“, „Istorija“). */
-const FC_CFG = [                       // naujas mokestis (neu) – tik savininkui patvirtinus; null = laukelis tuščias
+const FC_II = typeof IS3 !== 'undefined' && !IS3 && !PX;   // II pakopa (savininkas 2026-12-01: ta pati skaičiuoklė ir II pakopoje)
+const FC_CFG = FC_II   // II: kiekvienos gimimo metų grupės SEB fondas; laikotarpis – iki 65 m. (grupės vidurys), turto išsaugojimo – 5 m.
+  ? (typeof DATA !== 'undefined' ? DATA.groups : []).flatMap(g => g.funds.filter(f => /^seb/i.test(labelOf(f.provider))).map(f => { const m = /(\d{4})\D(\d{4})/.exec(g.id);
+      return { k: g.id, n: f.name, lab: m ? `${m[1]}–${m[2]}` : (typeof groupLabel === 'function' ? groupLabel(g) : g.id), rhp: m ? Math.max(1, Math.round((+m[1] + +m[2]) / 2) + 65 - new Date().getFullYear()) : 5, ret: !!m, neu: null }; })).sort((a, b) => (b.ret - a.ret) || a.k.localeCompare(b.k))
+  : [  // naujas mokestis (neu) – tik savininkui patvirtinus; null = laukelis tuščias
   { k: '18+', n: 'SEB pensija 18+', rhp: 15, neu: null },
   { k: '50+', n: 'SEB pensija 50+', rhp: 11, neu: null }];
-const FC_ON = typeof IS3 !== 'undefined' && IS3 && !PX;
+const FC_ON = typeof IS3 !== 'undefined' && !PX && (IS3 || FC_CFG.length > 0);
 const FCT = {
   lt: { ey: 'SEB · III pakopa · mokesčio pokytis', title: (n, a, b) => `Kiek sukauptų ${n} klientas su ${b} mokesčiu, palyginti su ${a}?`,
     kNew: f => `Sukaupta (${f} mokestis)`, kOld: f => `Sukaupta (${f} mokestis)`, kDiff: 'Papildoma nauda', kDiffNeg: 'Skirtumas', paid: 'Įmokėta iš viso',
     chart: 'Sukaupta suma', xAx: 'Kaupimo metai', lNew: f => `${f} valdymo mokestis`, lOld: f => `${f} valdymo mokestis`,
     ctl: 'Keiskite kaupimo parametrus', c: 'Pradinė mėnesio įmoka, €', g: 'Metinis atlyginimo (įmokos) augimas, %', r: 'Metinė bendroji grąža (prieš mokestį), %', n: 'Kaupimo laikotarpis, metai',
     fo: 'Dabartinis mokestis, %', fn: 'Naujas mokestis, %', rsrc: 'Grąža:', own: 'Įrašyta', y: n => `${n} m.`, inc: 'Nuo įsteigimo', per: 'Viršuje pasirinktas laikotarpis',
-    nsrc: 'Laikotarpis:', kid: n => `KID rekomenduojamas (${n} m.)`, noNew: 'Įrašykite naują mokestį – kol jis nepatvirtintas, rezultato nerodome.',
+    nsrc: 'Laikotarpis:', kid: n => `KID rekomenduojamas (${n} m.)`, ret: n => `Iki 65 m. amžiaus (${n} m.)`, hz: n => `Pavyzdys (${n} m.)`, noNew: 'Įrašykite naują mokestį – kol jis nepatvirtintas, rezultato nerodome.',
     hist: (lab, a, b, net, gr, fo) => `Fondo grąža ${lab} (${a}–${b}): ${net} per metus po mokesčio; + dabartinis ${fo} mokestis → ${gr} bendroji grąža.`,
     say: (n, d, s) => `Per ${n} m. skirtumas – ${d}. ${s}`, sumPar: (c, g, r, n) => `Prielaidos: ${c} € per mėnesį, įmoka auga ${g} per metus, bendroji grąža ${r} per metus, ${n} m.`,
     disc: 'Iliustracija, ne pažadas: būsima grąža nežinoma ir gali būti mažesnė ar neigiama. Skaičiai – nominalūs (be infliacijos), be mokesčių lengvatų ir įmokų mokesčių.',
@@ -30,7 +34,7 @@ const FCT = {
     chart: 'Accumulated amount', xAx: 'Years of saving', lNew: f => `${f} management fee`, lOld: f => `${f} management fee`,
     ctl: 'Change the saving parameters', c: 'Starting monthly contribution, €', g: 'Annual salary (contribution) growth, %', r: 'Annual gross return (before fee), %', n: 'Saving period, years',
     fo: 'Current fee, %', fn: 'New fee, %', rsrc: 'Return:', own: 'Entered', y: n => `${n} yr`, inc: 'Since inception', per: 'Period selected above',
-    nsrc: 'Period:', kid: n => `KID recommended (${n} yr)`, noNew: 'Enter the new fee – no result is shown until it is set.',
+    nsrc: 'Period:', kid: n => `KID recommended (${n} yr)`, ret: n => `Until age 65 (${n} yr)`, hz: n => `Example (${n} yr)`, noNew: 'Enter the new fee – no result is shown until it is set.',
     hist: (lab, a, b, net, gr, fo) => `Fund return ${lab} (${a}–${b}): ${net} a year after fee; + current ${fo} fee → ${gr} gross return.`,
     say: (n, d, s) => `Over ${n} years the difference is ${d}. ${s}`, sumPar: (c, g, r, n) => `Assumptions: €${c} a month, contribution grows ${g} a year, gross return ${r} a year, ${n} yr.`,
     disc: 'Illustration, not a promise: future returns are unknown and may be lower or negative. Nominal figures (no inflation), no tax relief or contribution fees.',
@@ -44,7 +48,7 @@ FCT.et = { ...FCT.en, ey: 'SEB · III sammas · tasu muutus', kDiff: 'Lisakasu',
   c: 'Esialgne kuumakse, €', g: 'Aastane palga (makse) kasv, %', r: 'Aastane brutotootlus (enne tasu), %', n: 'Kogumisperiood, aastat', fo: 'Praegune tasu, %', fn: 'Uus tasu, %',
   kNew: f => `Kogutud (${f} tasu)`, kOld: f => `Kogutud (${f} tasu)`, paid: 'Kokku sisse makstud', lNew: f => `${f} valitsemistasu`, lOld: f => `${f} valitsemistasu`, inc: 'Algusest', y: n => `${n} a` };
 const fcT = () => FCT[ulang] || FCT[lang] || FCT.en;
-const FC = { k: '18+', C: 100, g: 5, rs: '5', R: 7, N: null, fo: {}, fn: {}, tip: null };
+const FC = { k: FC_CFG.length ? (FC_CFG.find(c => c.k === '1996-2002') || FC_CFG[0]).k : '18+', C: 100, g: 5, rs: '5', R: 7, N: null, fo: {}, fn: {}, tip: null };
 const fcFund = k => { for (const g of DATA.groups) for (const f of g.funds) if (f.name === FC_CFG.find(c => c.k === k).n) return { f, g }; return null; };
 const fcFeeNow = k => { const x = fcFund(k); return x && typeof FEES !== 'undefined' ? FEES[`${x.f.provider}|${x.g.id}`] ?? null : null; };
 const fcP = (x, d = 2) => x == null || !isFinite(x) ? '–' : num(x, d) + pctSfx();
@@ -106,7 +110,7 @@ function fcRender() {
   const seg = (n, opts, cur) => `<div class="seg wdseg fcseg" role="group" data-fc="${n}">${opts.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${hEsc(l)}</button>`).join('')}</div>`;
   const ctl = (id, lab, v, mn, mx, st, extra = '', inf = '') => `<div class="fcctl"><label for="fc_${id}">${hEsc(lab)}${inf ? ` <button type="button" class="fcib" data-fci="${id}" aria-expanded="false" title="${hbT('src')}">i</button>` : ''}</label>${inf ? `<p class="fcnote fcinf" id="fci_${id}" hidden>${hEsc(inf)}</p>` : ''}<div class="fcrow"><input type="range" id="fcr_${id}" data-fcv="${id}" min="${mn}" max="${mx}" step="${st}" value="${v ?? ''}" aria-label="${hEsc(lab)}"><input type="text" id="fc_${id}" data-fcv="${id}" value="${fcIn(v)}" inputmode="decimal" autocomplete="off"></div>${extra}</div>`;
   host.innerHTML = `<section class="wdhero hbig fc" id="hb_fc">
-    <div class="wdtop"><span class="ey">${hEsc(t.ey).toUpperCase()}</span>${seg('k', FC_CFG.map(c => [c.k, c.n]), FC.k)}<span class="hbtools"><button type="button" class="btn ico" data-hbt="cp" title="${hbT('cp')}" aria-label="${hbT('cp')}">⧉</button><button type="button" class="btn ico" data-hbt="png" title="PNG" aria-label="PNG">⤓</button><button type="button" class="btn ico" data-hbt="xl" title="Excel" aria-label="Excel">X</button><button type="button" class="btn ico" data-hbt="i" title="${hbT('src')}" aria-label="${hbT('src')}">i</button></span></div>
+    <div class="wdtop"><span class="ey">${hEsc(FC_II ? t.ey.replace(/III/, 'II') : t.ey).toUpperCase()}</span>${seg('k', FC_CFG.map(c => [c.k, c.lab || c.n]), FC.k)}<span class="hbtools"><button type="button" class="btn ico" data-hbt="cp" title="${hbT('cp')}" aria-label="${hbT('cp')}">⧉</button><button type="button" class="btn ico" data-hbt="png" title="PNG" aria-label="PNG">⤓</button><button type="button" class="btn ico" data-hbt="xl" title="Excel" aria-label="Excel">X</button><button type="button" class="btn ico" data-hbt="i" title="${hbT('src')}" aria-label="${hbT('src')}">i</button></span></div>
     <h2 class="wdq hbq" id="fcTitle"></h2>
     <div class="fckpi" id="fcKpi"></div>
     <p class="wdsay" id="fcSay" hidden></p>
@@ -116,7 +120,7 @@ function fcRender() {
     <div class="fcgrid">
       <div>${ctl('C', t.c, FC.C, 10, 1000, 10)}${ctl('g', t.g, FC.g, 0, 10, 0.5)}${ctl('fo', t.fo, s.fo, 0, 2, 0.01)}</div>
       <div>${ctl('R', t.r, +(s.R * 100).toFixed(2), -2, 12, 0.01, `<div class="fcsrc"><span>${hEsc(t.rsrc)}</span>${seg('rs', rsOpts, FC.rs)}</div><p class="fcnote" id="fcHist"></p>`, t.rInfo)}
-        ${ctl('N', t.n, s.N, 1, 50, 1, `<div class="fcsrc"><span>${hEsc(t.nsrc)}</span>${seg('n', [['kid', t.kid(cfg.rhp)]], FC.N == null ? 'kid' : '')}</div>`)}${ctl('fn', t.fn, s.fn, 0, 2, 0.01)}</div>
+        ${ctl('N', t.n, s.N, 1, 50, 1, `<div class="fcsrc"><span>${hEsc(t.nsrc)}</span>${seg('n', [['kid', (FC_II ? (cfg.ret ? t.ret : t.hz) : t.kid)(cfg.rhp)]], FC.N == null ? 'kid' : '')}</div>`)}${ctl('fn', t.fn, s.fn, 0, 2, 0.01)}</div>
     </div></div>
     <p class="fcdisc">${hEsc(t.disc)}</p>
     <p class="hbinfo" hidden>${hEsc(t.info)}</p></section>`;
@@ -166,7 +170,7 @@ async function fcXl() {
     [t.c, { v: FC.C, z: '#,##0.00', s: 'in' }, L ? 'Mokama kiekvieno mėnesio pradžioje' : 'Paid at the start of each month'],
     [t.g, pc(FC.g / 100), L ? 'Įmoka padidėja kartą per metus' : 'Contribution rises once a year'],
     [t.n, { v: s.N, z: '0', s: 'in' }, L ? `1–${MAXM / 12} m.` : `1–${MAXM / 12} yr`],
-    [t.fo, pc(fo), L ? 'Lietuvos banko III pakopos mokesčių lentelė' : 'Bank of Lithuania pillar III fee table'],
+    [t.fo, pc(fo), L ? `Lietuvos banko ${FC_II ? 'II' : 'III'} pakopos mokesčių lentelė` : `Bank of Lithuania pillar ${FC_II ? 'II' : 'III'} fee table`],
     [t.fn, pc(fn), s.fn == null ? (L ? 'NEPATVIRTINTA – įrašykite naują mokestį' : 'NOT CONFIRMED – enter the new fee') : (L ? 'SEB pranešimas' : 'SEB announcement')],
     [L ? 'Istorinė grynoji grąža per metus (po mokesčio)' : 'Historical net return a year (after fee)', s.h ? { f: `'${IS}'!B9`, v: s.h.net, z: '0.00%', s: 'calc' } : '–', s.h ? (L ? 'Iš lapo „Istorija“' : 'From the History sheet') : (L ? 'Grąža įrašyta ranka' : 'Return entered manually')],
     [t.r, s.h ? { f: '((1+B11)^(1/12)-1+B9/12+1)^12-1', v: s.R, z: '0.00%', s: 'calc' } : pc(s.R), s.h ? (L ? 'Istorinė grąža + dabartinis mokestis (mėnesio lygiu)' : 'Historical return + current fee (monthly level)') : ''],

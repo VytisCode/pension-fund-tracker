@@ -2702,6 +2702,20 @@ function heroPng(sec) {                      // herojus → PNG: kopija su įter
   const go = () => { scan(); mo.observe(document.body, { childList: true, subtree: true }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
+/* ---------- Skaičių laukai priima kablelį (savininkas 2026-12-01, kaip mokesčio skaičiuoklėje): dešimtainis input[type=number] → tekstinis laukas
+   su skaitmenų klaviatūra; ekrane rodoma „0,25“, o puslapio kodas .value gauna „0.25“ (tarpai, kablelis, ilgas minusas – sutvarkomi). ---------- */
+(() => {
+  const D = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value'), loc = () => typeof ulang === 'undefined' || ulang !== 'en';
+  const fix = el => { if (el.dataset.dec) return; el.dataset.dec = '1'; const v = D.get.call(el); el.type = 'text'; el.inputMode = 'decimal'; el.autocomplete = 'off';
+    if (!el.style.width) el.style.width = '6em';
+    Object.defineProperty(el, 'value', { configurable: true, get() { return D.get.call(this).replace(/[\s ]/g, '').replace(',', '.').replace('−', '-'); },
+      set(x) { D.set.call(this, loc() ? String(x ?? '').replace('.', ',') : String(x ?? '')); } });
+    el.value = v; };
+  const scan = () => document.querySelectorAll('input[type="number"]').forEach(el => { const st = el.getAttribute('step'); if (st && /[.,]/.test(st) || st === 'any') fix(el); });
+  const mo = new MutationObserver(() => { clearTimeout(scan.t); scan.t = setTimeout(scan, 50); });
+  const go = () => { scan(); mo.observe(document.body, { childList: true, subtree: true }); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
 
 /* ---------- Excel failų kūrimas be išorinių bibliotekų (savininko užduotis 2026-10-16) ----------
    Mažas .xlsx rašytuvas: keli lapai, formulės (Excel jas perskaičiuoja atidarius), skaičių formatai, spalvos, stulpelių
