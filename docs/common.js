@@ -1,4 +1,4 @@
-var TR3V = {"lv": "9163d5d2", "et": "0d486cb1"};
+var TR3V = {"lv": "10e11c21", "et": "5686faf8"};
 /* Bendras kodas visiems puslapiams: kalba, tema, antraštė, pagalbinės funkcijos, linijinė diagrama. */
 const DAY = 86400000;
 const hEsc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -2410,7 +2410,7 @@ const CATALOG = [
   ['pf', 'portfolios', 'Didžiausi ketvirčio', 't', 1, 'Didžiausi ketvirčio pokyčiai', 'Ką valdytojai pirko ir pardavė per ketvirtį.', 'Biggest quarterly changes', 'What managers bought and sold in the quarter.', 'pirkimai pardavimai pokyčiai'],
   ['pf', 'portfolios', 'Alternatyvios', 't', 1, 'Alternatyvios investicijos', 'Privatus kapitalas, nekilnojamasis turtas ir kitos alternatyvos pagal fondą.', 'Alternative investments', 'Private equity, real estate and other alternatives by fund.', 'privatus kapitalas nt alternatyvos'],
   ['pf', 'aum', '', 'g', 1, 'Fondų turtas (AUM)', 'Kiek turto valdo kiekvienas valdytojas ir fondas, rinkos dalys ir pokyčiai.', 'Fund assets (AUM)', 'Assets per manager and fund, market shares and changes.', 'turtas aum rinkos dalis'],
-  ['pf', 'aum', 'Kas keitė turtą', 'g', 1, 'Kas keitė turtą', 'Turto pokytis išskaidytas: grąža, įmokos, išmokos.', 'What changed assets', 'Asset change split into return, contributions and payouts.', 'srautai įmokos'],
+  ['pf', 'aum', 'Kas keitė turtą', 'g', 1, 'Kas keitė turtą', 'Turto pokytis išskaidytas: grąža, reformos išmokos ir kitas pokytis.', 'What changed assets', 'Asset change split into return, reform payouts and other change.', 'srautai įmokos'],
   ['pf', 'aum', 'Išmokėjimai', 't', 1, 'Pensijų reformos išmokėjimai', 'Kiek ir kada išmokėta pagal reformą kiekvienam fondui.', 'Pension reform payouts', 'How much was paid out under the reform and when, per fund.', 'reforma išmokos'],
   ['rep', 'reports', 'Grąža nuo 2019', 't', 1, 'Grąža nuo 2019 m.', 'Kiekvienų metų ir laikotarpio grąža ataskaitų formatu.', 'Returns since 2019', 'Each year’s and period return in report format.', 'metai ataskaita'],
   ['rep', 'reports', 'Mėnesių grąža', 't', 1, 'Mėnesių grąža', 'Šių metų kiekvieno mėnesio grąža visiems fondams.', 'Monthly returns', 'This year’s monthly returns for all funds.', 'mėnesiai'],
