@@ -36,13 +36,25 @@
   "ok": "2026-12-01"
  },
  "estr": {
-  "ok": "2026-12-01"
+  "err": "2026-12-01",
+  "kind": "network",
+  "msg": "HTTPError: HTTP Error 503: Service Temporarily Unavailable",
+  "ok": "2026-12-01",
+  "since": "2026-12-01"
  },
  "idx.EURUSD": {
-  "ok": "2026-12-01"
+  "err": "2026-12-01",
+  "kind": "network",
+  "msg": "HTTPError: HTTP Error 503: Service Temporarily Unavailable",
+  "ok": "2026-12-01",
+  "since": "2026-12-01"
  },
  "idx.EUR_GOV7Y": {
-  "ok": "2026-12-01"
+  "err": "2026-12-01",
+  "kind": "network",
+  "msg": "HTTPError: HTTP Error 503: Service Temporarily Unavailable",
+  "ok": "2026-12-01",
+  "since": "2026-12-01"
  },
  "idx.MSCI_ACWI": {
   "ok": "2026-12-01"
@@ -51,7 +63,11 @@
   "ok": "2026-12-01"
  },
  "idx.SP500": {
-  "ok": "2026-12-01"
+  "err": "2026-12-01",
+  "kind": "other",
+  "msg": "RuntimeError: nėra ECB EUR/USD kurso",
+  "ok": "2026-12-01",
+  "since": "2026-12-01"
  },
  "idx.SP500_PR": {
   "detail": "CNBC",
