@@ -47,6 +47,7 @@ const fcFund = k => { for (const g of DATA.groups) for (const f of g.funds) if (
 const fcFeeNow = k => { const x = fcFund(k); return x && typeof FEES !== 'undefined' ? FEES[`${x.f.provider}|${x.g.id}`] ?? null : null; };
 const fcP = (x, d = 2) => x == null || !isFinite(x) ? '–' : num(x, d) + pctSfx();
 const fcEur = x => x == null || !isFinite(x) ? '–' : (lang === 'lt' || ulang === 'lv' || ulang === 'et' ? num(Math.round(x), 0) + ' €' : '€' + num(Math.round(x), 0));
+const fcIn = v => v == null || v === '' ? '' : (lang === 'en' ? String(v) : String(v).replace('.', ','));   // laukeliuose – kablelis
 const fcD = d => iso(d).replace(/-/g, '.');
 
 /* istorinė grynoji grąža per metus: { net, i0, i1, d0, d1 } arba null */
@@ -101,7 +102,7 @@ function fcRender() {
   const host = document.getElementById('fcHost'); if (!host) return; const t = fcT(), s = fcState(), cfg = s.cfg;
   const rsOpts = [['own', t.own], ...['1', '3', '5', '10'].filter(y => fcHist(FC.k, y)).map(y => [y, t.y(y)]), ['inc', t.inc], ...(fcHist(FC.k, 'per') ? [['per', t.per]] : [])];
   const seg = (n, opts, cur) => `<div class="seg wdseg fcseg" role="group" data-fc="${n}">${opts.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${hEsc(l)}</button>`).join('')}</div>`;
-  const ctl = (id, lab, v, mn, mx, st, extra = '') => `<div class="fcctl"><label for="fc_${id}">${hEsc(lab)}</label><div class="fcrow"><input type="range" id="fcr_${id}" data-fcv="${id}" min="${mn}" max="${mx}" step="${st}" value="${v ?? ''}" aria-label="${hEsc(lab)}"><input type="number" id="fc_${id}" data-fcv="${id}" step="any" value="${v ?? ''}" inputmode="decimal"></div>${extra}</div>`;
+  const ctl = (id, lab, v, mn, mx, st, extra = '') => `<div class="fcctl"><label for="fc_${id}">${hEsc(lab)}</label><div class="fcrow"><input type="range" id="fcr_${id}" data-fcv="${id}" min="${mn}" max="${mx}" step="${st}" value="${v ?? ''}" aria-label="${hEsc(lab)}"><input type="text" id="fc_${id}" data-fcv="${id}" value="${fcIn(v)}" inputmode="decimal" autocomplete="off"></div>${extra}</div>`;
   host.innerHTML = `<section class="wdhero hbig fc" id="hb_fc">
     <div class="wdtop"><span class="ey">${hEsc(t.ey).toUpperCase()}</span>${seg('k', FC_CFG.map(c => [c.k, c.n]), FC.k)}<span class="hbtools"><button type="button" class="btn ico" data-hbt="cp" title="${hbT('cp')}" aria-label="${hbT('cp')}">⧉</button><button type="button" class="btn ico" data-hbt="png" title="PNG" aria-label="PNG">⤓</button><button type="button" class="btn ico" data-hbt="xl" title="Excel" aria-label="Excel">X</button><button type="button" class="btn ico" data-hbt="i" title="${hbT('src')}" aria-label="${hbT('src')}">i</button></span></div>
     <h2 class="wdq hbq" id="fcTitle"></h2>
@@ -135,7 +136,7 @@ function fcDyn() {
   $f('fcLeg').innerHTML = `<span><i class="fcb"></i>${hEsc(t.lNew(fnT))}</span><span><i class="fca"></i>${hEsc(t.lOld(fcP(s.fo)))}</span>`;
   host.querySelectorAll('[data-fc="rs"] button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === FC.rs));
   host.querySelectorAll('[data-fc="n"] button').forEach(b => b.setAttribute('aria-pressed', FC.N == null));
-  const act = document.activeElement, sync = (id, v) => host.querySelectorAll(`[data-fcv="${id}"]`).forEach(el => { if (el !== act) el.value = v; });
+  const act = document.activeElement, sync = (id, v) => host.querySelectorAll(`[data-fcv="${id}"]`).forEach(el => { if (el !== act) el.value = el.type === 'range' ? v : fcIn(v); });
   sync('R', +(s.R * 100).toFixed(2)); sync('N', N);
   const sv = $f('fcSvg'); sv.innerHTML = s.run ? fcChart(sv, s) : ''; if (s.run) fcHover(sv, s);
 }
@@ -204,8 +205,9 @@ window.fcXl = fcXl;
   const host = document.createElement('div'); host.id = 'fcHost'; ov.after(host); ov.hidden = true;
   host.addEventListener('click', e => { const b = e.target.closest('[data-fc] button'); if (!b) return; const n = b.parentNode.dataset.fc, k = b.dataset.k;
     if (n === 'k') { FC.k = k; FC.N = null; fcRender(); return; } if (n === 'rs') FC.rs = k; else if (n === 'n') FC.N = null; fcDyn(); });
-  host.addEventListener('input', e => { const el = e.target.closest('[data-fcv]'); if (!el) return; const id = el.dataset.fcv, v = el.value === '' ? null : +el.value;
-    const tw = host.querySelector(`[data-fcv="${id}"]:not(#${el.id})`); if (tw) tw.value = el.value;
+  host.addEventListener('input', e => { const el = e.target.closest('[data-fcv]'); if (!el) return; const id = el.dataset.fcv, raw = el.value.replace(/\s/g, '').replace(',', '.').replace('−', '-'), v = raw === '' ? null : +raw;
+    if (v != null && !isFinite(v)) return;   // kablelis arba taškas (savininkas 2026-12-01)
+    const tw = host.querySelector(`[data-fcv="${id}"]:not(#${el.id})`); if (tw) tw.value = tw.type === 'range' ? (v ?? '') : fcIn(v);
     if (id === 'C' && v != null) FC.C = v; else if (id === 'g' && v != null) FC.g = v; else if (id === 'R' && v != null) { FC.R = v; FC.rs = 'own'; } else if (id === 'N' && v != null) FC.N = Math.max(1, Math.min(60, Math.round(v)));
     else if (id === 'fo') FC.fo[FC.k] = v; else if (id === 'fn') FC.fn[FC.k] = v;
     fcDyn(); });
