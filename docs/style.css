@@ -1368,3 +1368,13 @@ table.myt.yrs td.l { width: 18%; } table.myt.yrs { font-size: 12.5px; } table.my
 @media (max-width: 760px) { [data-design="v2"] .fc .fcgrid { grid-template-columns: 1fr; } [data-design="v2"] .fc .fckpi > div { padding: 4px 8px; } [data-design="v2"] .fc .fckpi span { font-size: 11.5px; } }
 [data-design="v2"] .fc .fcib { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin-left: 4px; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .6); background: transparent; color: #fff; font: italic 700 11px/1 Georgia, serif; cursor: pointer; vertical-align: 1px; }
 [data-design="v2"] .fc .fcib[aria-expanded="true"] { background: #fff; color: #2c3e33; } [data-design="v2"] .fc .fcinf { margin: 2px 0 8px; padding: 8px 10px; border-radius: 10px; background: rgba(0, 0, 0, .2); opacity: .95; }
+/* Didžiosios kortelės – kompaktiškesnės (savininkas 2026-12-01: „užima per didelę puslapio dalį, nesimato, kas eina po to“) */
+[data-design="v2"] .hbig { padding: 14px 18px 12px; margin: 4px 0 14px; }
+[data-design="v2"] .hbig .wdq { font-size: 17px; margin: 8px 0 0; max-width: 75ch; }
+[data-design="v2"] .hbig .wdbig b { font-size: clamp(40px, 6vw, 60px); }
+[data-design="v2"] .hbig .wdbig > span { font-size: clamp(20px, 3vw, 28px); }
+[data-design="v2"] .hbig .wdsay { font-size: 13px; margin-top: 2px; opacity: .85; }
+[data-design="v2"] .hbig .wdstrip { margin-top: 16px; height: 44px; }
+[data-design="v2"] .hbig .hbstats { margin-top: 8px; gap: 8px; } [data-design="v2"] .hbig .hbstats > div { padding: 6px 10px; border-radius: 10px; }
+[data-design="v2"] .hbig .hbstats span { font-size: 11.5px; } [data-design="v2"] .hbig .hbstats b { font-size: 16px; }
+[data-design="v2"] .hbig .hbstack { margin-top: 12px; }
