@@ -63,6 +63,23 @@ addStrings3({
   hgCp: 'Kopeeri vastus tekstina', hgInfo: 'Mida näidatakse ja kust andmed pärinevad', hgOpen: 'Laienda: üksikasjad ja seaded', hgClose: 'Ahenda',
 });
 
+const HGH = {
+  lt: { t: (a, b, pe, d, inf) => `Nuo ${a} iki ${b} II pakopos fondai dalyvių eurui vidutiniškai uždirbo ${pe}${d == null ? '' : ` – ${d.v} p. p. ${d.up ? 'daugiau' : 'mažiau'} nei infliacija (${inf})`}`,
+    real: r => `po infliacijos ${r}`, avg: 'Vidurkis', inf: 'Infliacija', es: '€STR indėlis',
+    say: (a, av, b, bv, n) => `Kiekvienas taškas – valdytojo visų gyvenimo ciklo fondų grąža, svertinė turtu (${n} valdytojai): nuo ${a} ${av} iki ${b} ${bv}. Užveskite pelę ant taško.`,
+    info: 'Grąža – iš valdytojų skelbiamų vieneto verčių (jau po mokesčių), svertinė fondų turtu (didesnis fondas sveria daugiau); infliacija – VKI (LT – Valstybės duomenų agentūra, LV/EE – Eurostat SVKI), €STR – ECB. Tas pats skaičius ir Excel – kortelėje „Kiek uždirbo vidutinis dalyvio euras?“ žemiau.' },
+  en: { t: (a, b, pe, d, inf) => `From ${a} to ${b}, pillar II funds earned ${pe} on the average participant’s euro${d == null ? '' : ` – ${d.v} pp ${d.up ? 'more' : 'less'} than inflation (${inf})`}`,
+    real: r => `after inflation ${r}`, avg: 'Average', inf: 'Inflation', es: '€STR deposit',
+    say: (a, av, b, bv, n) => `Each dot is a manager’s asset-weighted return over all its life-cycle funds (${n} managers): from ${a} ${av} to ${b} ${bv}. Hover over a dot.`,
+    info: 'Returns from the managers’ published unit values (net of fees), weighted by fund assets; inflation – CPI (LT – State Data Agency, LV/EE – Eurostat HICP), €STR – ECB. Same figure and Excel – card “What did the average participant’s euro earn?” below.' },
+  lv: { t: (a, b, pe, d, inf) => `No ${a} līdz ${b} II līmeņa fondi uz dalībnieka eiro vidēji nopelnīja ${pe}${d == null ? '' : ` – par ${d.v} p. p. ${d.up ? 'vairāk' : 'mazāk'} nekā inflācija (${inf})`}`,
+    per: { d: 'Diena', w: 'Nedēļa', mtd: 'Mēnesis', qtd: 'Ceturksnis', ytd: 'Gads' }, pl: 'II līmenis', real: r => `pēc inflācijas ${r}`, avg: 'Vidēji', inf: 'Inflācija', es: '€STR depozīts',
+    say: (a, av, b, bv, n) => `Katrs punkts – pārvaldītāja visu fondu ienesīgums, svērts ar aktīviem (${n} pārvaldītāji): no ${a} ${av} līdz ${b} ${bv}. Novietojiet peli uz punkta.`,
+    info: 'Ienesīgums – no pārvaldītāju publicētajām daļas vērtībām (pēc komisijām), svērts ar fondu aktīviem; inflācija – Eurostat SPCI, €STR – ECB. Tas pats skaitlis un Excel – kartītē zemāk.' },
+  et: { t: (a, b, pe, d, inf) => `${a}–${b} teenisid II samba fondid osaleja euro kohta keskmiselt ${pe}${d == null ? '' : ` – ${d.v} pp ${d.up ? 'rohkem' : 'vähem'} kui inflatsioon (${inf})`}`,
+    per: { d: 'Päev', w: 'Nädal', mtd: 'Kuu', qtd: 'Kvartal', ytd: 'Aasta' }, pl: 'II sammas', real: r => `pärast inflatsiooni ${r}`, avg: 'Keskmine', inf: 'Inflatsioon', es: '€STR hoius',
+    say: (a, av, b, bv, n) => `Iga punkt – fondivalitseja kõigi fondide varaga kaalutud tootlus (${n} valitsejat): ${a} ${av} kuni ${b} ${bv}. Liigutage hiir punktile.`,
+    info: 'Tootlus – fondivalitsejate avaldatud osakuväärtustest (pärast tasusid), kaalutud fondide varaga; inflatsioon – Eurostat THI, €STR – EKP. Sama arv ja Excel – kaardil allpool.' } };
 const HG_SRC = { LV: 'manapensija.lv', EE: 'pensionikeskus.ee' };   // dalyvių šaltinis šalies kopijoje (ne Lietuvos bankas – savininkas pastebėjo 2026-11-11)
 if (typeof CTRY_COPY !== 'undefined') addStrings({   // LV/EE: grupės – rizikos (akcijų dalies) grupės; ketvirčio duomenys – ne Lietuvos banko
   hgS: { ...I18N.en.hgS, avg: (l, w) => `Leader ${l}, last ${w}. Simple average of all funds.`, lead: n => `Managers by average return across ${n} fund groups`,
@@ -236,6 +253,7 @@ function hgRender() {
   setTimeout(hgAumSl, 0);
   const keep = [...g.querySelectorAll(':scope > .hgx')];   // esamos kortelės (Lyderiai, naujienos…) – perpiešiant nepamesti
   g.innerHTML = out.join('');
+  try { hgHero(t, c); } catch (x) { console.warn(x); }
   { const tx = document.querySelector('.sechero.has-kpi .shtx');   // nuotraukos juosta – tik šalis, pakopa ir duomenų data; skaičiai – kortelėse (be pasisveikinimo – savininkas)
     if (tx) { let hi = tx.querySelector('.hgreet'); if (!hi) { hi = document.createElement('div'); hi.className = 'hgreet'; tx.prepend(hi); }
       hi.innerHTML = `<span>${t.hgHiS(t.hC[PCTRY] || t.hC.LT, iso(c.end))}</span>`; } }
@@ -271,4 +289,21 @@ if (HG_ON) {
   const my = document.getElementById('myC'); td.insertBefore(g, my);
   const _render = render; render = function () { _render(); hgRender(); };   // eslint-disable-line no-func-assign
   render();
+}
+
+/* ---------- Didžioji kortelė viršuje (savininkas 2026-12-01: „daugiau dizaino ir grožio“, kaip OECD kortelė): vidutinio dalyvio euro grąža,
+   kiekvieno valdytojo svertinė grąža, infliacija ir €STR vienoje taškų juostoje; teiginys su atsakymu; laikotarpis – tas pats kaip puslapio */
+function hgHero(t, c) {
+  const g = document.getElementById('hg'); if (!g) return;
+  const H = HGH[ulang] || HGH[lang] || HGH.en, E = euroCmp(t, c); if (E.pe == null) return;
+  const ms = c.byW.filter(m => m.wk != null).sort((a, b) => a.wk - b.wk), a = iso(c.anchor), b = iso(c.end);
+  const d = E.inf ? { v: num(Math.abs(E.pe - E.inf.v), 2), up: E.pe >= E.inf.v } : null, real = E.inf ? ((1 + E.pe / 100) / (1 + E.inf.v / 100) - 1) * 100 : null;
+  const pts = ms.map(m => ({ v: m.wk, col: mCol(m.id), cls: 'b', lab: `${mLab(m.id)} ${pct(m.wk)}`, tip: `${mLab(m.id)}: ${pct(m.wk)}` }));
+  pts.push({ v: E.pe, col: '#ffffff', cls: 'me', lab: `${H.avg} ${pct(E.pe)}`, tip: `${H.avg}: ${pct(E.pe)}` });
+  const marks = []; if (E.inf) marks.push([E.inf.v, `${H.inf} ${pct(E.inf.v)}`, '#ffc09f']); if (E.es != null) marks.push([E.es, `€STR ${pct(E.es)}`, '#d5dee4']);
+  const T0 = H.t(a, b, pct(E.pe), d, E.inf ? pct(E.inf.v) : '');
+  heroMount(g, { id: 'home', ey: `${t.hC[PCTRY] || t.hC.LT} · ${H.pl || t.hPl} · ${(H.per || t.per)[PER]}`, title: T0, big: E.pe, dec: 2, sgn: 1, unit: '%', badge: real != null ? H.real(pct(real)) : '',
+    say: ms.length > 1 ? H.say(mLab(ms[ms.length - 1].id), pct(ms[ms.length - 1].wk), mLab(ms[0].id), pct(ms[0].wk), ms.length) : '',
+    strip: { pts, marks, fmt: v => pct(v).replace(/^\+/, ''), zero: true },
+    info: H.info, xl: async () => { const tb = document.getElementById('hgT_avg'); if (tb) await tableBook(tb); } }, 'before');
 }

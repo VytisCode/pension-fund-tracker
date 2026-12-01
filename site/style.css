@@ -1305,3 +1305,34 @@ table.myt.yrs td.l { width: 18%; } table.myt.yrs { font-size: 12.5px; } table.my
 @keyframes wdbar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { [data-design="v2"] .wddot, [data-design="v2"] .wdg .hgbars .t i { animation: none; } }
 @media (max-width: 640px) { [data-design="v2"] .wdhero { padding: 16px 14px 14px; } [data-design="v2"] .wddot.b:not(.me) em { display: none; } }
+/* Didžioji „herojaus“ kortelė visiems puslapiams (common.js heroBig, 2026-12-01): Pradžia, Rinkos faktai, Baltijos šalių palyginimas */
+[data-design="v2"] .hbig[data-tone="sea"] { background: radial-gradient(120% 140% at 100% 0%, rgba(120, 200, 255, .30), transparent 55%), linear-gradient(135deg, #1f3347 0%, #24496a 55%, #3c6a7e 100%); }
+[data-design="v2"] .hbig[data-tone="sea"]::after { background-image: url(img/ic/building-bank.svg); }
+[data-design="v2"] .hbig[data-tone="dusk"] { background: radial-gradient(120% 140% at 100% 0%, rgba(255, 170, 120, .38), transparent 55%), linear-gradient(135deg, #3a2a33 0%, #5a3b3a 50%, #7a5a3a 100%); }
+[data-design="v2"] .hbig[data-tone="dusk"]::after { background-image: url(img/ic/data-pie.svg); }
+[data-design="v2"] .hbig:not([data-tone])::after { background-image: url(img/ic/arrow-trending.svg); }
+[data-design="v2"] .hbtools { display: inline-flex; gap: 4px; } [data-design="v2"] .hbtools .btn { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .25); color: #fff; width: 28px; height: 28px; padding: 0; justify-content: center; }
+[data-design="v2"] .hbtools .btn:hover { background: rgba(255, 255, 255, .28); }
+[data-design="v2"] .hbq { max-width: 60ch; font-size: clamp(17px, 2.1vw, 21px); line-height: 1.35; }
+[data-design="v2"] .hbinfo { margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; opacity: .85; max-width: 90ch; }
+[data-design="v2"] .hbzero { position: absolute; bottom: -8px; height: 18px; border-left: 2px solid rgba(255, 255, 255, .75); }
+[data-design="v2"] .wddot.f { width: 9px; height: 9px; margin-left: -4.5px; bottom: -5.5px; background: var(--c, rgba(255, 255, 255, .45)); opacity: .85; border: 1px solid rgba(255, 255, 255, .55); }
+[data-design="v2"] .wddot.f:hover, [data-design="v2"] .wddot.f:focus { opacity: 1; background: var(--c); transform: scale(1.5); }
+[data-design="v2"] .hbstack { display: flex; height: 58px; margin: 22px 0 4px; border-radius: 14px; background: rgba(255, 255, 255, .08); }
+[data-design="v2"] .hbstack i:first-child { border-radius: 14px 0 0 14px; } [data-design="v2"] .hbstack i:last-child { border-radius: 0 14px 14px 0; }
+[data-design="v2"] .hbstack i { position: relative; flex: 0 0 var(--w); background: var(--c); border-right: 2px solid rgba(0, 0, 0, .18); animation: hbgrow .9s ease-out both; transform-origin: left; outline: none; }
+[data-design="v2"] .hbstack i:last-child { border-right: 0; } [data-design="v2"] .hbstack i:hover, [data-design="v2"] .hbstack i:focus { filter: brightness(1.15); }
+[data-design="v2"] .hbstack em { position: absolute; inset: 8px 10px; font-style: normal; font-size: 12px; font-weight: 600; line-height: 1.25; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .45); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+[data-design="v2"] .hbstack em b { display: block; font-size: 15px; font-weight: 800; }
+[data-design="v2"] .hbstack i[data-tip]:hover::after, [data-design="v2"] .hbstack i[data-tip]:focus::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 12.5px; font-weight: 600; padding: 5px 9px; border-radius: 8px; background: #fff; color: #2c3e33; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); z-index: 20; pointer-events: none; }
+[data-design="v2"] .hbstats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 18px; }
+[data-design="v2"] .hbstats > div { padding: 10px 14px; border-radius: 14px; background: rgba(255, 255, 255, .10); border: 1px solid rgba(255, 255, 255, .18); }
+[data-design="v2"] .hbstats span { display: block; font-size: 12px; opacity: .8; } [data-design="v2"] .hbstats b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.02em; margin-top: 2px; font-variant-numeric: tabular-nums; }
+/* visų kortelių juostos „išauga“, kai kortelė nupiešiama */
+[data-design="v2"] .hgc .hgbars .t i { animation: wdbar .8s ease-out both; transform-origin: left; }
+@keyframes hbgrow { from { transform: scaleX(0); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { [data-design="v2"] .hbstack i, [data-design="v2"] .hgc .hgbars .t i { animation: none; } }
+@media (max-width: 640px) { [data-design="v2"] .hbstack em { font-size: 10.5px; inset: 6px; } [data-design="v2"] .hbstack em b { font-size: 12px; } [data-design="v2"] .hbstats b { font-size: 18px; } }
+[data-design="v2"] .hbmk { border-left-style: dotted; height: 64px; bottom: -8px; } [data-design="v2"] .hbmk em { top: -16px; left: 4px; font-weight: 700; }
+[data-design="v2"] .hbig .wddot.b:not(.me) em { font-size: 11.5px; }
+[data-design="v2"] .hbig .wdbig > span { margin-left: 2px; }

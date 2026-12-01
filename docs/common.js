@@ -2606,6 +2606,90 @@ document.addEventListener('click', async e => {
   if (a === 'png') { const box = card.querySelector('.hgv'); try { savePng(await chartPng(box), box); } catch (x) {} }
 });
 
+/* ---------- Didžioji „herojaus“ kortelė (savininkas 2026-12-01: kaip OECD „Kiek pensijai sukaupta…“ – vienas didelis skaičius, teiginys su atsakymu,
+   taškų juosta su patarimais, valdikliai kortelėje; ⧉ / PNG / Excel / (i) kaip kitose kortelėse). Naudoja .wdhero stilius (style.css).
+   o: { id, ey, segs: [[vardas, [[k, tekstas]], dabartinis]], title, big (skaičius), dec, sgn, unit, badge, say, strip: { pts: [{ v, col, cls: 'b'|'me'|'f', lab, tip }], med: [v, tekstas], fmt, zero },
+        stack: [[tekstas, spalva, reikšmė, užrašas]], stats: [[tekstas, reikšmė]], sl: { min, max, v, lab, aria }, info, xl: funkcijos vardas, on: (vardas, k) => {} } */
+const HB = {};
+const HBT = { cp: { lt: 'Kopijuoti teiginį', en: 'Copy statement', lv: 'Kopēt apgalvojumu', et: 'Kopeeri väide' }, src: { lt: 'Šaltinis ir skaičiavimas', en: 'Source and method', lv: 'Avots un aprēķins', et: 'Allikas ja arvutus' } };
+const hbT = k => HBT[k][ulang] || HBT[k].en;
+function heroBig(o) {
+  HB[o.id] = o; o.title = String(o.title).replace(/ (%|p\. ?p\.|pp|mlrd|mln|bn|mljrd|milj|mld|€)/g, '\u00a0$1'); const s = o.strip, st = o.stack;
+  let strip = '';
+  if (s && s.pts.length) {
+    const vs = s.pts.map(p => p.v).concat(s.med ? [s.med[0]] : [], (s.marks || []).map(m => m[0])), lo0 = Math.min(...vs), hi0 = Math.max(...vs), pad = (hi0 - lo0) * .04 || 1;
+    const lo = s.zero && lo0 >= 0 ? 0 : lo0 - pad, hi = hi0 + pad, X = v => (v - lo) / (hi - lo) * 100;
+    const lv = [], lvl = {}; s.pts.filter(p => p.cls === 'b' && p.lab).sort((a, b) => a.v - b.v).forEach(p => { const x = X(p.v), w = (p.lab.length * 6.6 + 22) / Math.max(300, Math.min(innerWidth, 1700) - (innerWidth > 900 ? 330 : 60)) * 100; let i = 0; while (lv[i] != null && x - lv[i] < w) i++; lv[i] = x; lvl[p.v + '|' + p.lab] = i; });
+    const nl = lv.length;
+    const dots = s.pts.slice().sort((a, b) => a.v - b.v).map(p => { const x = X(p.v), lab = /\b(b|me)\b/.test(p.cls || '') && p.lab, L = lvl[p.v + '|' + p.lab];
+      return `<span class="wddot ${p.cls || ''}${x > 80 ? ' tr' : x < 15 ? ' tl' : ''}" style="left:${x.toFixed(2)}%;${p.col ? `--c:${p.col}` : ''}" data-tip="${hEsc(p.tip || '')}" tabindex="0">${lab ? `<em${L != null ? ` style="top:${22 + L * 22}px"` : ''}>${hEsc(p.lab)}</em>` : ''}</span>`; }).join('');
+    const marks = (s.marks || []).map(([v, l, c]) => `<span class="wdmed hbmk" style="left:${X(v).toFixed(2)}%;${c ? `border-color:${c}` : ''}"><em${c ? ` style="color:${c}"` : ''}>${hEsc(l)}</em></span>`).join('');
+    strip = `<div class="wdstrip" role="img" aria-label="${hEsc(o.title)}">${dots}${marks}${s.med ? `<span class="wdmed" style="left:${X(s.med[0]).toFixed(2)}%"><em>${hEsc(s.med[1])}</em></span>` : ''}${lo < 0 && hi > 0 ? `<span class="hbzero" style="left:${X(0).toFixed(2)}%"></span>` : ''}</div>
+      <div class="wdax" style="margin-top:${40 + Math.max(0, nl - 1) * 22}px"><span>${hEsc(s.fmt(lo))}</span><span>${hEsc(s.fmt(hi))}</span></div>`;
+  }
+  if (st && st.length) { const tot = st.reduce((a, r) => a + r[2], 0) || 1;
+    strip += `<div class="hbstack" role="img" aria-label="${hEsc(o.title)}">${st.map(([l, c, v, tx], i) => `<i style="--w:${(v / tot * 100).toFixed(3)}%;--c:${c};animation-delay:${i * 60}ms" data-tip="${hEsc(`${l}: ${tx}`)}" tabindex="0">${v / tot > .07 ? `<em>${hEsc(l)}<b>${hEsc(tx)}</b></em>` : ''}</i>`).join('')}</div>`; }
+  const segs = (o.segs || []).map(([n, opts, cur]) => `<div class="seg wdseg" role="group" data-hb="${o.id}" data-n="${n}">${opts.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${hEsc(l)}</button>`).join('')}</div>`).join('');
+  const bigS = o.big == null ? '–' : hbFmt(o.big, o.dec, o.sgn);
+  return `<section class="wdhero hbig" id="hb_${o.id}"${o.tone ? ` data-tone="${o.tone}"` : ''}>
+    <div class="wdtop"><span class="ey">${hEsc(o.ey).toUpperCase()}</span>${segs}<span class="hbtools"><button type="button" class="btn ico" data-hbt="cp" title="${hbT('cp')}" aria-label="${hbT('cp')}">⧉</button><button type="button" class="btn ico" data-hbt="png" title="PNG" aria-label="PNG">⤓</button>${o.xl ? `<button type="button" class="btn ico" data-hbt="xl" title="Excel" aria-label="Excel">X</button>` : ''}<button type="button" class="btn ico" data-hbt="i" title="${hbT('src')}" aria-label="${hbT('src')}" aria-expanded="false">i</button></span></div>
+    <h2 class="wdq hbq">${hEsc(o.title)}</h2>
+    <div class="wdbig"><b data-to="${o.big == null ? '' : o.big}" data-dec="${o.dec ?? 2}" data-sgn="${o.sgn ? 1 : ''}">${bigS}</b><span>${hEsc(o.unit || '')}</span>${o.badge ? `<i class="wdrank">${hEsc(o.badge)}</i>` : ''}</div>
+    ${o.say ? `<p class="wdsay">${hEsc(o.say)}</p>` : ''}
+    ${strip}
+    ${o.stats && o.stats.length ? `<div class="hbstats">${o.stats.map(([l, v]) => `<div><span>${hEsc(l)}</span><b>${hEsc(v)}</b></div>`).join('')}</div>` : ''}
+    ${o.sl && o.sl.max > o.sl.min ? `<label class="wdyr">${hEsc(o.sl.aria || '')} <input type="range" min="${o.sl.min}" max="${o.sl.max}" step="1" value="${o.sl.v}" data-hbsl="${o.id}"><b>${hEsc(o.sl.lab(o.sl.v))}</b></label>` : ''}
+    <p class="hbinfo" hidden>${hEsc(o.info || '')}</p>
+  </section>`;
+}
+const hbFmt = (v, dec = 2, sgn) => (v < 0 ? '−' : sgn && v > 0 ? '+' : '') + num(Math.abs(v), dec);
+function heroCount(el) {                     // didysis skaičius „atskaičiuoja“ (be judesio, jei naršyklė to prašo)
+  const b = el && el.querySelector('.wdbig b[data-to]'), to = b && b.dataset.to !== '' ? +b.dataset.to : null; if (to == null || !isFinite(to)) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const dec = +b.dataset.dec, sg = !!b.dataset.sgn, t0 = performance.now(), D = 900;
+  const f = now => { const p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 3); b.textContent = hbFmt(to * e, dec, sg); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f);
+}
+function heroMount(host, o, where = 'prepend', anim = true) {   // įdėti / pakeisti herojų; skaičius atskaičiuoja tik pirmą kartą
+  if (!host) return; let el = document.getElementById('hb_' + o.id); const first = !el, w = document.createElement('div'); w.innerHTML = heroBig(o); const n = w.firstElementChild;
+  if (el) el.replaceWith(n); else if (where === 'before') host.before(n); else if (where === 'after') host.after(n); else host.prepend(n);
+  if (first && anim) heroCount(n);
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('.hbig .wdseg button'); if (b) { const g = b.parentNode, o = HB[g.dataset.hb]; if (o && o.on) o.on(g.dataset.n, b.dataset.k); return; }
+  const t = e.target.closest('.hbig [data-hbt]'); if (!t) return; const sec = t.closest('.hbig'), o = HB[sec.id.slice(3)], a = t.dataset.hbt;
+  if (a === 'i') { const p = sec.querySelector('.hbinfo'); p.hidden = !p.hidden; t.setAttribute('aria-expanded', !p.hidden); return; }
+  if (a === 'cp') { const txt = [o.title, o.say, o.info].filter(Boolean).join(' ') + ' ' + location.href;
+    try { await navigator.clipboard.writeText(txt); t.textContent = '✓'; setTimeout(() => { t.textContent = '⧉'; }, 1500); } catch (x) { prompt('', txt); } return; }
+  if (a === 'xl') { t.disabled = true; try { const fn = typeof o.xl === 'function' ? o.xl : window[o.xl]; if (fn) await fn(); } catch (x) { console.warn(x); } finally { t.disabled = false; } return; }
+  if (a === 'png') { try { const bl = await heroPng(sec), l = document.createElement('a'); l.href = URL.createObjectURL(bl); l.download = (o.title.replace(/[^\p{L}\p{N}]+/gu, '_').slice(0, 60) || 'kortele') + '.png'; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 2000); } catch (x) { console.warn(x); } }
+});
+document.addEventListener('input', e => { const r = e.target.closest('input[data-hbsl]'); if (!r) return; const o = HB[r.dataset.hbsl]; if (!o || !o.sl) return;
+  r.nextElementSibling.textContent = o.sl.lab(+r.value); clearTimeout(o._t); o._t = setTimeout(() => { o.sl.on(+r.value); const n = document.querySelector(`input[data-hbsl="${o.id}"]`); if (n) n.focus(); }, 80); });
+function heroPng(sec) {                      // herojus → PNG: kopija su įterptais apskaičiuotais stiliais (be įrankių)
+  const W = Math.ceil(sec.getBoundingClientRect().width), H = Math.ceil(sec.getBoundingClientRect().height), cl = sec.cloneNode(true);
+  const src = [sec, ...sec.querySelectorAll('*')], dst = [cl, ...cl.querySelectorAll('*')];
+  src.forEach((s, i) => { const cs = getComputedStyle(s), d = dst[i]; let txt = ''; for (const p of cs) txt += `${p}:${cs.getPropertyValue(p)};`; d.setAttribute('style', txt + 'animation:none;transition:none;'); });
+  cl.querySelectorAll('.hbtools, .wdseg, .wdyr').forEach(x => x.remove()); cl.style.margin = '0';
+  const wrap = document.createElement('div'); wrap.appendChild(cl); return htmlPng(wrap, W, H);
+}
+/* Didieji kortelių skaičiai „atskaičiuoja“, kai kortelė pasirodo ekrane (tik skaičiaus dalis; tekstas – nekinta) */
+(() => {
+  if (!('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  const re = /^([^\d−+-]*)([−+-]?)(\d{1,3}(?:[   ]\d{3})*|\d+)([.,]\d+)?(.*)$/s;
+  const run = el => { if (el.children.length || /\d{4}-\d\d|\d\s*[–-]\s*\d/.test(el.textContent)) return; const m = re.exec(el.textContent); if (!m) return;
+    const [, pre, sg, ip, fp = '', post] = m, sep = (ip.match(/[   ]/) || [''])[0], dch = fp ? fp[0] : '', dec = fp ? fp.length - 1 : 0;
+    const to = +(ip.replace(/[   ]/g, '') + (fp ? '.' + fp.slice(1) : '')); if (!isFinite(to) || to === 0) return;
+    const fmt = v => { const s = v.toFixed(dec), [a, b] = s.split('.'); return pre + sg + a.replace(/\B(?=(\d{3})+(?!\d))/g, sep || '') + (b ? dch + b : '') + post; };
+    const final = el.textContent, t0 = performance.now(), D = 800; let last = null;
+    const f = now => { if (last != null && el.textContent !== last) return; const p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 3); last = p < 1 ? fmt(to * e) : final; el.textContent = last; if (p < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f); };
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { io.unobserve(x.target); run(x.target); } }), { threshold: .4 });
+  const scan = () => document.querySelectorAll('.hgc .hgb:not([data-cu]), .kpi b:not([data-cu])').forEach(el => { el.dataset.cu = '1'; io.observe(el); });
+  const mo = new MutationObserver(() => { clearTimeout(scan.t); scan.t = setTimeout(scan, 120); });
+  const go = () => { scan(); mo.observe(document.body, { childList: true, subtree: true }); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+
 /* ---------- Excel failų kūrimas be išorinių bibliotekų (savininko užduotis 2026-10-16) ----------
    Mažas .xlsx rašytuvas: keli lapai, formulės (Excel jas perskaičiuoja atidarius), skaičių formatai, spalvos, stulpelių
    plotis, užšaldytos eilutės, nuorodos. Veikia ir be interneto. Tas pats failas įterpiamas į common.js (build_site.py).

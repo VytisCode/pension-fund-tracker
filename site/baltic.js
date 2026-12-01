@@ -231,6 +231,7 @@ function xCards(act) {
 }
 function renderX() {
   const t = T(), act = BX.filter(f => !f.closed);
+  try { bxHero(act); } catch (x) { console.warn(x); }
   $('xT').textContent = t.bx.xT; $('xL').textContent = t.bx.xL;
   $('kp').innerHTML = ['LT', 'LV', 'EE'].map(c => countryCard(c, act)).join('');
   xCards(act);
@@ -245,6 +246,44 @@ function renderX() {
 }
 ['rkSeg', 'ldSeg'].forEach(id => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; RKH = b.dataset.h; renderOv(); renderX(); }));
 $('eeSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; EEK = b.dataset.k; renderOv(); });
+
+/* ---------- Didžioji kortelė „Baltijos rinka“ viršuje (savininkas 2026-12-01: kaip OECD kortelė – didelis skaičius, taškų juosta, patarimai):
+   kiekvienas tos pačios rizikos grupės fondas – taškas šalies spalva, dideli taškai – šalių medianos (lyginama tik panašios rizikos grupėje) ---------- */
+const BXH = { c: 'LT', r: 'r4' }, BXC = { LT: '#4bb31b', LV: '#c8323c', EE: '#2b8de0' }, BXF = { LT: '🇱🇹', LV: '🇱🇻', EE: '🇪🇪' };
+const BXHT = {
+  lt: { g: { LT: 'Lietuvos', LV: 'Latvijos', EE: 'Estijos' }, r: { r1: 'mažos rizikos', r2: 'vidutinės rizikos', r3: 'didesnės rizikos', r4: 'didelės rizikos' },
+    t: (hz, c, r, v, k, n) => `${hz}: ${c} ${r} pensijų fondų grąžos mediana – ${v}, ${k} vieta tarp ${n} Baltijos šalių`, b: (k, n) => `${k} vieta iš ${n}`,
+    say: (n, rg) => `Kiekvienas taškas – fondas (II ir III pakopa, ${n} fondų), dideli taškai – šalių medianos. Grupė: ${rg}. Užveskite pelę ant taško.`, miss: c => `* ${c}: šioje rizikos grupėje fondų su tokio ilgio istorija nėra.`, med: 'mediana', ey: 'Baltijos šalys · panaši rizika',
+    info: 'Lyginama tik tos pačios rizikos grupės fondai: grupė – pagal 3 metų metinį vieneto vertės svyravimą, visiems fondams skaičiuojama vienodai. Grąža – iš vieneto verčių (jau po mokesčių); 3, 5 ir 10 m. – metinė. Šaltiniai: Lietuva – valdytojų vieneto vertės, Latvija – manapensija.lv, Estija – pensionikeskus.ee. Excel – lentelė „Panaši rizika skirtingose šalyse“.' },
+  en: { g: { LT: 'Lithuania’s', LV: 'Latvia’s', EE: 'Estonia’s' }, r: { r1: 'low-risk', r2: 'moderate-risk', r3: 'higher-risk', r4: 'high-risk' },
+    t: (hz, c, r, v, k, n) => `${hz}: the median return of ${c} ${r} pension funds is ${v} – rank ${k} of ${n} Baltic countries`, b: (k, n) => `rank ${k} of ${n}`,
+    say: (n, rg) => `Each dot is a fund (pillars II and III, ${n} funds), large dots are country medians. Group: ${rg}. Hover over a dot.`, miss: c => `* ${c}: no funds with a long enough history in this risk group.`, med: 'median', ey: 'Baltic countries · similar risk',
+    info: 'Only funds of the same risk group are compared: the group is set by 3-year annual unit-value volatility, computed the same way for all funds. Returns from unit values (net of fees); 3, 5 and 10 years – annualised. Sources: Lithuania – managers’ unit values, Latvia – manapensija.lv, Estonia – pensionikeskus.ee. Excel – table “Similar risk across countries”.' },
+  lv: { g: { LT: 'Lietuvas', LV: 'Latvijas', EE: 'Igaunijas' }, r: { r1: 'zema riska', r2: 'vidēja riska', r3: 'paaugstināta riska', r4: 'augsta riska' },
+    t: (hz, c, r, v, k, n) => `${hz}: ${c} ${r} pensiju fondu ienesīguma mediāna – ${v}, ${k}. vieta starp ${n} Baltijas valstīm`, b: (k, n) => `${k}. vieta no ${n}`,
+    say: (n, rg) => `Katrs punkts – fonds (II un III līmenis, ${n} fondi), lielie punkti – valstu mediānas. Grupa: ${rg}. Novietojiet peli uz punkta.`, miss: c => `* ${c}: šajā riska grupā nav fondu ar pietiekami garu vēsturi.`, med: 'mediāna', ey: 'Baltijas valstis · līdzīgs risks',
+    info: 'Salīdzināti tikai vienas riska grupas fondi: grupa – pēc 3 gadu daļas vērtības svārstīguma, visiem fondiem aprēķināts vienādi. Ienesīgums – no daļas vērtībām (pēc komisijām); 3, 5 un 10 g. – gada. Avoti: Lietuva – pārvaldītāju daļas vērtības, Latvija – manapensija.lv, Igaunija – pensionikeskus.ee.' },
+  et: { g: { LT: 'Leedu', LV: 'Läti', EE: 'Eesti' }, r: { r1: 'madala riskiga', r2: 'keskmise riskiga', r3: 'kõrgema riskiga', r4: 'kõrge riskiga' },
+    t: (hz, c, r, v, k, n) => `${hz}: ${c} ${r} pensionifondide tootluse mediaan – ${v}, ${k}. koht ${n} Balti riigi seas`, b: (k, n) => `${k}. koht ${n}-st`,
+    say: (n, rg) => `Iga punkt – fond (II ja III sammas, ${n} fondi), suured punktid – riikide mediaanid. Grupp: ${rg}. Liigutage hiir punktile.`, miss: c => `* ${c}: selles riskigrupis pole piisavalt pika ajalooga fonde.`, med: 'mediaan', ey: 'Balti riigid · sarnane risk',
+    info: 'Võrreldakse ainult sama riskigrupi fonde: grupp – 3 aasta osakuväärtuse volatiilsuse järgi, kõigile fondidele arvutatud ühtmoodi. Tootlus – osakuväärtustest (pärast tasusid); 3, 5 ja 10 a – aastane. Allikad: Leedu – fondivalitsejate osakuväärtused, Läti – manapensija.lv, Eesti – pensionikeskus.ee.' } };
+function bxHero(act) {
+  const host = $('bsT'); if (!host) return;
+  const t = T(), H = BXHT[ulang] || BXHT[lang] || BXHT.en, C = ['LT', 'LV', 'EE'], r = BXH.r;
+  const fs = act.filter(f => f.risk === r).map(f => ({ f, v: ret(f, RKH) })).filter(x => x.v != null);
+  const md = C.map(c => { const v = fs.filter(x => x.f.c === c).map(x => x.v); return v.length ? { c, v: median(v), n: v.length } : null; }).filter(Boolean).sort((a, b) => b.v - a.v);
+  if (!md.length) return;
+  if (!md.some(x => x.c === BXH.c)) BXH.c = md[0].c;
+  const me = md.find(x => x.c === BXH.c), k = md.indexOf(me) + 1, miss = C.filter(c => !md.some(x => x.c === c));
+  const pts = fs.map(x => ({ v: x.v, col: BXC[x.f.c], cls: 'f', tip: `${BXF[x.f.c]} ${x.f.n} (${x.f.pl}): ${fmtP(x.v)}` }))
+    .concat(md.map(x => ({ v: x.v, col: BXC[x.c], cls: x.c === BXH.c ? 'b me' : 'b', lab: `${BXF[x.c]} ${H.med} ${fmtP(x.v)}`, tip: `${BXF[x.c]} ${t.c[x.c]}: ${H.med} ${fmtP(x.v)} · ${t.nF ? t.nF(x.n) : x.n}` })));
+  heroMount(host, { id: 'bx', tone: 'sea', ey: `${H.ey} · ${t.hz[RKH]}`, title: H.t(t.hz[RKH], H.g[BXH.c], H.r[r], fmtP(me.v), k, md.length), big: me.v, dec: 2, unit: '%', badge: md.length > 1 ? H.b(k, md.length) : '',
+    say: H.say(fs.length, t.rg[r]) + (miss.length ? ' ' + miss.map(c => H.miss(t.c[c])).join(' ') : ''),
+    strip: { pts, fmt: v => fmtP(v), zero: false },
+    segs: [['c', C.map(c => [c, `${BXF[c]} ${t.c[c]}${miss.includes(c) ? '*' : ''}`]), BXH.c], ['r', ['r1', 'r2', 'r3', 'r4'].map(x => [x, t.rgS[x]]), r], ['h', ['ytd', 'y1', 'y3', 'y5', 'y10'].map(h => [h, t.hz[h]]), RKH]],
+    on: (n, v) => { if (n === 'h') { RKH = v; renderOv(); renderX(); return; } if (n === 'c' && miss.includes(v)) return; BXH[n] = v; bxHero(act); },
+    info: H.info, xl: async () => { const tb = $('rkTbl'); if (tb) await tableBook(tb); } }, 'before');
+}
 
 /* ---------- Pasirinkti palyginimui fondai – atskirai kiekvienai šaliai ir šalių palyginimui ---------- */
 let SELM = {};

@@ -729,6 +729,41 @@ function renderKeyTable() {
   const kp = document.getElementById('qfKpis'), items = [[t.kPart(pl), mInt(T0.part), vals[1] ? dv('part', T0.part, vals[1].part) + ' · ' + t.dq(d) : t.dq(d)], [t.kNav(pl), mMn(T0.nav), vals[1] ? dv('nav', T0.nav, vals[1].nav) : ''],
     T0.ytd != null ? [t.kYtd, pct(T0.ytd), t.dq(d)] : null, T0.gain != null ? [t.kGain, mMn(Math.abs(T0.gain)).replace(/^/, T0.gain < 0 ? '−' : '+'), t.qn(d)] : null];
   kp.innerHTML = items.filter(Boolean).map(([k, v, s]) => `<div class="kpi"><span>${k}</span><b>${v}</b>${s ? `<small>${s}</small>` : ''}</div>`).join('');
+  try { qfHero(pl, d, vals); } catch (x) { console.warn(x); }
+}
+
+/* Didžioji kortelė Ketvirčio faktų viršuje (savininkas 2026-12-01: „daugiau dizaino ir grožio“): pakopos turtas, valdytojų dalys juostoje,
+   pagrindiniai ketvirčio skaičiai ir ketvirčio slankiklis (istorija nuo 2015 m.). Teiginys – tik tai, ką rodo duomenys (be priežasčių). */
+const QFH = {
+  lt: { pl: pl => `${pl} pakopos`, t: (d, pl, v, ch) => `${d} ${pl} pensijų fondų grynieji aktyvai – ${v}${ch ? `, ${ch.v} ${ch.up ? 'daugiau' : 'mažiau'} nei prieš metus` : ''}`,
+    u: 'mlrd. €', um: 'mln. €', yoy: c => `${c} per metus`, q: 'Ketvirtis', sh: (m, v) => `Didžiausias valdytojas – ${m} (${v} turto). Užveskite pelę ant juostos dalies.`,
+    part: 'Dalyviai', ytd: 'Svertinė grąža nuo metų pradžios', qr: 'Svertinė ketvirčio grąža', per: 'Turto vienam dalyviui', ey: 'Ketvirčio faktai', src: 'Lietuvos bankas, pensijų fondų veiklos rezultatai',
+    info: s => `Šaltinis: ${s} (ketvirčio pabaigos duomenys). Grąžos – fondų grąžos, svertinės fondų turtu ketvirčio pabaigoje. Dalis – valdytojo fondų grynieji aktyvai nuo visos pakopos. Excel – visi skaičiavimai su formulėmis.` },
+  en: { pl: pl => `pillar ${pl}`, t: (d, pl, v, ch) => `On ${d}, ${pl} pension funds held net assets of ${v}${ch ? `, ${ch.v} ${ch.up ? 'more' : 'less'} than a year earlier` : ''}`,
+    u: 'bn €', um: 'm €', yoy: c => `${c} over the year`, q: 'Quarter', sh: (m, v) => `Largest manager – ${m} (${v} of assets). Hover over a segment.`,
+    part: 'Participants', ytd: 'Weighted return since year start', qr: 'Weighted quarterly return', per: 'Assets per participant', ey: 'Quarter facts', src: 'Bank of Lithuania, pension fund results',
+    info: s => `Source: ${s} (quarter-end data). Returns are fund returns weighted by fund assets at quarter end. Share – the manager’s funds’ net assets in the whole pillar. Excel – all calculations as formulas.` },
+  lv: { pl: pl => `${pl} līmeņa`, t: (d, pl, v, ch) => `${d} ${pl} pensiju plānu neto aktīvi – ${v}${ch ? `, par ${ch.v} ${ch.up ? 'vairāk' : 'mazāk'} nekā pirms gada` : ''}`,
+    u: 'mljrd. €', um: 'milj. €', yoy: c => `${c} gada laikā`, q: 'Ceturksnis', sh: (m, v) => `Lielākais pārvaldītājs – ${m} (${v} aktīvu). Novietojiet peli uz joslas daļas.`,
+    part: 'Dalībnieki', ytd: 'Svērtais ienesīgums kopš gada sākuma', qr: 'Svērtais ceturkšņa ienesīgums', per: 'Aktīvi uz dalībnieku', ey: 'Ceturkšņa fakti', src: 'Lietuvas Banka, pensiju fondu darbības rezultāti',
+    info: s => `Avots: ${s} (ceturkšņa beigu dati). Ienesīgums – fondu ienesīgums, svērts ar aktīviem ceturkšņa beigās. Daļa – pārvaldītāja fondu neto aktīvi no visa līmeņa. Excel – visi aprēķini ar formulām.` },
+  et: { pl: pl => `${pl} samba`, t: (d, pl, v, ch) => `${d} oli ${pl} pensionifondide puhasvara ${v}${ch ? `, ${ch.v} ${ch.up ? 'rohkem' : 'vähem'} kui aasta varem` : ''}`,
+    u: 'mld €', um: 'mln €', yoy: c => `${c} aastaga`, q: 'Kvartal', sh: (m, v) => `Suurim fondivalitseja – ${m} (${v} varast). Liigutage hiir riba osale.`,
+    part: 'Osalejad', ytd: 'Kaalutud tootlus aasta algusest', qr: 'Kaalutud kvartali tootlus', per: 'Vara osaleja kohta', ey: 'Kvartali faktid', src: 'Leedu Pank, pensionifondide tulemused',
+    info: s => `Allikas: ${s} (kvartali lõpu andmed). Tootlus – fondide tootlus, kaalutud varaga kvartali lõpus. Osa – fondivalitseja fondide puhasvara kogu sambast. Excel – kõik arvutused valemitena.` } };
+function qfHero(pl, d, vals) {
+  const kp = document.getElementById('qfKpis'), V = vals[0]; if (!kp || !V || !V.nav) return;
+  const t = T(), H = QFH[ulang] || QFH[lang] || QFH.en, ds = MKT[pl].dates, di = dIdx(pl, d), Y = vals[2];
+  const ch = Y && Y.nav ? { v: pctPlain(Math.abs(V.nav / Y.nav - 1) * 100), up: V.nav >= Y.nav, s: pct((V.nav / Y.nav - 1) * 100) } : null;
+  const bn = V.nav >= 1000, unit = bn ? H.u : H.um, big = bn ? V.nav / 1000 : V.nav, vS = `${num(big, bn ? 2 : 1)} ${unit}`;
+  const bm = byMgr(pl, di), st = Object.entries(bm).filter(([, x]) => x.nav > 0).sort((a, b) => b[1].nav - a[1].nav).map(([m, x]) => [m, mkColor(m), x.nav, pctPlain(x.nav / V.nav * 100)]);
+  const srcC = typeof CTRY !== 'undefined' && CTRY ? ({ LV: 'manapensija.lv', EE: 'pensionikeskus.ee' }[CTRY_COPY] || H.src) : H.src;
+  const stats = [[H.part, mInt(V.part)], V.ytd != null && [H.ytd, pct(V.ytd)], V.qret != null && [H.qr, pct(V.qret)], V.gain != null && [t.kGain, `${V.gain < 0 ? '−' : '+'}${Math.abs(V.gain) >= 1000 ? `${num(Math.abs(V.gain) / 1000, 2)} ${H.u}` : `${num(Math.abs(V.gain), 1)} ${H.um}`}`], V.per != null && [H.per, `${mInt(V.per)} €`]].filter(Boolean);
+  heroMount(kp, { id: 'qf', tone: 'dusk', ey: `${H.ey} · ${H.pl(pl)} · ${t.dq(d)}`, title: H.t(['lt', 'en'].includes(ulang) && t.dLong ? t.dLong(d) : d, H.pl(pl), vS, ch), big, dec: bn ? 2 : 1, unit, badge: ch ? H.yoy(ch.s) : '',
+    say: st.length ? H.sh(st[0][0], st[0][3]) : '', stack: st.map(([m, c, v, p]) => [m, c, v, p]), stats,
+    sl: { min: 0, max: ds.length - 1, v: di, lab: i => t.dq(ds[i]), aria: H.q, on: i => { MS.d = ds[i]; mkSave(); mkRender(); } },
+    info: H.info(srcC), xl: () => { const b = document.getElementById('qfXl'); if (b) b.click(); } }, 'before');
+  kp.hidden = true;   // tie patys skaičiai – didžiojoje kortelėje
 }
 
 /* ---------- rinka laike ---------- */
