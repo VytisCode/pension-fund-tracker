@@ -3,7 +3,8 @@
 Savininkas 2026-12-01: „Šalių palyginime“ palyginti Lietuvą, Latviją ir Estiją su Europa ir pasauliu pagal OECD duomenis
 (tie patys skaičiai, iš kurių sudaromi OECD „Pensions Outlook“ ir „Pension Markets in Focus“ leidiniai). Šaltinis – OECD
 Data Explorer SDMX API (be rakto, licencija CC BY 4.0). Duomenys metiniai (OECD naujus metus skelbia ~lapkritį), todėl
-update.yml tikrina kartą per dieną (daily_due bx.oecd), o failas tik papildomas: nauji metai ar tušti laukai.
+update.yml tikrina kartą per dieną (daily_due bx.oecd), o failas papildomas: nauji metai ar tušti laukai; paskutinių 2 metų
+reikšmės, kurias OECD pataiso, atnaujinamos ir registruojamos data/oecd_revisions.csv (savininkas 2026-12-01).
 
 Stulpeliai (viena eilutė – šalis ir metai):
   assets_gdp  – lėšos, skirtos pensijai (visos kaupiamosios pensijos: fondai, draudimo sutartys ir kt.), % BVP (DF_PA 1000)
@@ -95,6 +96,13 @@ def build():
     return out
 
 
+def _diff(a, b):
+    try:
+        return abs(float(a) - float(b)) > 1e-9
+    except ValueError:
+        return a != b
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / "oecd_pensions.csv"
@@ -107,6 +115,8 @@ def main():
     if len(new) < 500:
         raise SystemExit(f"klaida: OECD grąžino per mažai eilučių ({len(new)}) – failas nekeičiamas")
     today, add, fill = date.today().isoformat(), 0, 0
+    last = max(int(k[1]) for k in new)
+    revs = []
     for k, r in new.items():
         if k not in old:
             old[k] = {**r, "first_seen": today}; add += 1
@@ -114,12 +124,23 @@ def main():
             for f in FIELDS[2:-1]:
                 if not old[k].get(f) and r[f] != "":
                     old[k][f] = r[f]; fill += 1
+                elif int(k[1]) >= last - 1 and r[f] != "" and old[k].get(f) and _diff(old[k][f], r[f]):
+                    # savininkas 2026-12-01: OECD pataiso naujausius metus – paskutinių 2 metų reikšmės atnaujinamos, kiekvienas pakeitimas -> oecd_revisions.csv
+                    revs.append([today, k[0], k[1], f, old[k][f], r[f]]); old[k][f] = r[f]
+    if revs:
+        rp = OUT / "oecd_revisions.csv"
+        new_file = not rp.exists()
+        with open(rp, "a", encoding="utf-8", newline="") as f:
+            w = csv.writer(f)
+            if new_file:
+                w.writerow(["date", "area", "year", "field", "old", "new"])
+            w.writerows(revs)
     with open(path, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
         for k in sorted(old):
             w.writerow({f: old[k].get(f, "") for f in FIELDS})
-    print(f"OECD: {len(old)} eilučių, naujų {add}, papildytų laukų {fill}; naujausi metai {max(k[1] for k in old)}")
+    print(f"OECD: {len(old)} eilučių, naujų {add}, papildytų laukų {fill}, OECD pataisytų {len(revs)}; naujausi metai {max(k[1] for k in old)}")
 
 
 if __name__ == "__main__":

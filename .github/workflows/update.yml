@@ -283,7 +283,7 @@ jobs:
           if [ -f data/isin_names.csv ]; then git add data/isin_names.csv; fi
           if [ -f data/security_terms.csv ]; then git add data/security_terms.csv; fi
           if [ -f data/indexes.csv ]; then git add data/indexes.csv; fi
-          if [ -f data/oecd_pensions.csv ]; then git add data/oecd_pensions.csv; fi
+          if [ -f data/oecd_pensions.csv ]; then git add data/oecd_pensions.csv; fi; if [ -f data/oecd_revisions.csv ]; then git add data/oecd_revisions.csv; fi
           git add imports/journey/cpi.csv imports/journey/pensions.csv imports/journey/wages.csv
           git add imports/lb_results imports/lb_portfolios imports/lb_fees data/portfolios.csv data/fees.csv
           if [ -n "$(ls -A imports/lb_archive 2>/dev/null)" ]; then git add imports/lb_archive; fi
