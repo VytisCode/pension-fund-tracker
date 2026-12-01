@@ -49,6 +49,8 @@ const fcFund = k => { for (const g of DATA.groups) for (const f of g.funds) if (
 const fcFeeNow = k => { const x = fcFund(k); return x && typeof FEES !== 'undefined' ? FEES[`${x.f.provider}|${x.g.id}`] ?? null : null; };
 const fcP = (x, d = 2) => x == null || !isFinite(x) ? '–' : num(x, d) + pctSfx();
 const fcEur = x => x == null || !isFinite(x) ? '–' : (lang === 'lt' || ulang === 'lv' || ulang === 'et' ? num(Math.round(x), 0) + ' €' : '€' + num(Math.round(x), 0));
+const fcSel = v => { if (v == null || v === '') return ''; const k = Math.round(+v * 100); return k >= 0 && k <= 100 && k % 5 === 0 ? (k / 100).toFixed(2) : ''; };   // naujo mokesčio sąrašas 0,00–1,00 % kas 0,05 (savininkas 2026-12-01)
+const fcVal = (el, v) => el.tagName === 'SELECT' ? fcSel(v) : el.type === 'range' ? (v ?? '') : fcIn(v);
 const fcIn = v => v == null || v === '' ? '' : (lang === 'en' ? String(v) : String(v).replace('.', ','));   // laukeliuose – kablelis
 const fcD = d => iso(d).replace(/-/g, '.');
 
@@ -116,7 +118,7 @@ function fcRender() {
     <div class="fcgrid">
       <div>${ctl('C', t.c, FC.C, 10, 1000, 10)}${ctl('g', t.g, FC.g, 0, 10, 0.5)}${ctl('fo', t.fo, s.fo, 0, 2, 0.01)}</div>
       <div>${ctl('R', t.r, +(s.R * 100).toFixed(2), -2, 12, 0.01, `<div class="fcsrc"><span>${hEsc(t.rsrc)}</span>${seg('rs', rsOpts, FC.rs)}</div><p class="fcnote" id="fcHist"></p>`, t.rInfo)}
-        ${ctl('N', t.n, s.N, 1, 50, 1, `<div class="fcsrc"><span>${hEsc(t.nsrc)}</span>${seg('n', [['kid', t.kid(cfg.rhp)]], FC.N == null ? 'kid' : '')}</div>`)}${ctl('fn', t.fn, s.fn, 0, 2, 0.01)}</div>
+        ${ctl('N', t.n, s.N, 1, 50, 1, `<div class="fcsrc"><span>${hEsc(t.nsrc)}</span>${seg('n', [['kid', t.kid(cfg.rhp)]], FC.N == null ? 'kid' : '')}</div>`)}${ctl('fn', t.fn, s.fn, 0, 2, 0.01, `<select class="fcsel" data-fcv="fn" id="fcs_fn" aria-label="${hEsc(t.fn)}"><option value="">${lang === 'lt' ? 'Pasirinkti…' : 'Choose…'}</option>${Array.from({ length: 21 }, (_, i) => (i * 0.05).toFixed(2)).map(x => `<option value="${x}"${fcSel(s.fn) === x ? ' selected' : ''}>${fcIn(x)} %</option>`).join('')}</select>`)}</div>
     </div></div>
     <p class="fcdisc">${hEsc(t.disc)}</p>
     <p class="hbinfo" hidden>${hEsc(t.info)}</p></section>`;
@@ -138,7 +140,7 @@ function fcDyn() {
   $f('fcLeg').innerHTML = `<span><i class="fcb"></i>${hEsc(t.lNew(fnT))}</span><span><i class="fca"></i>${hEsc(t.lOld(fcP(s.fo)))}</span>`;
   host.querySelectorAll('[data-fc="rs"] button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === FC.rs));
   host.querySelectorAll('[data-fc="n"] button').forEach(b => b.setAttribute('aria-pressed', FC.N == null));
-  const act = document.activeElement, sync = (id, v) => host.querySelectorAll(`[data-fcv="${id}"]`).forEach(el => { if (el !== act) el.value = el.type === 'range' ? v : fcIn(v); });
+  const act = document.activeElement, sync = (id, v) => host.querySelectorAll(`[data-fcv="${id}"]`).forEach(el => { if (el !== act) el.value = fcVal(el, v); });
   sync('R', +(s.R * 100).toFixed(2)); sync('N', N);
   const sv = $f('fcSvg'); sv.innerHTML = s.run ? fcChart(sv, s) : ''; if (s.run) fcHover(sv, s);
 }
@@ -208,12 +210,13 @@ window.fcXl = fcXl;
   host.addEventListener('click', e => { const ib = e.target.closest('[data-fci]'); if (ib) { e.preventDefault(); const p = document.getElementById('fci_' + ib.dataset.fci); p.hidden = !p.hidden; ib.setAttribute('aria-expanded', !p.hidden); return; }
     const b = e.target.closest('[data-fc] button'); if (!b) return; const n = b.parentNode.dataset.fc, k = b.dataset.k;
     if (n === 'k') { FC.k = k; FC.N = null; fcRender(); return; } if (n === 'rs') FC.rs = k; else if (n === 'n') FC.N = null; fcDyn(); });
-  host.addEventListener('input', e => { const el = e.target.closest('[data-fcv]'); if (!el) return; const id = el.dataset.fcv, raw = el.value.replace(/\s/g, '').replace(',', '.').replace('−', '-'), v = raw === '' ? null : +raw;
+  const fcOn = e => { const el = e.target.closest('[data-fcv]'); if (!el) return; const id = el.dataset.fcv, raw = el.value.replace(/\s/g, '').replace(',', '.').replace('−', '-'), v = raw === '' ? null : +raw;
     if (v != null && !isFinite(v)) return;   // kablelis arba taškas (savininkas 2026-12-01)
-    const tw = host.querySelector(`[data-fcv="${id}"]:not(#${el.id})`); if (tw) tw.value = tw.type === 'range' ? (v ?? '') : fcIn(v);
+    host.querySelectorAll(`[data-fcv="${id}"]:not(#${el.id})`).forEach(tw => { tw.value = fcVal(tw, v); });
     if (id === 'C' && v != null) FC.C = v; else if (id === 'g' && v != null) FC.g = v; else if (id === 'R' && v != null) { FC.R = v; FC.rs = 'own'; } else if (id === 'N' && v != null) FC.N = Math.max(1, Math.min(60, Math.round(v)));
     else if (id === 'fo') FC.fo[FC.k] = v; else if (id === 'fn') FC.fn[FC.k] = v;
-    fcDyn(); });
+    fcDyn(); };
+  host.addEventListener('input', fcOn);
   const pb = document.getElementById('periodbar'); if (pb) ['click', 'change'].forEach(ev => pb.addEventListener(ev, () => setTimeout(fcRender, 80)));   // „Viršuje pasirinktas laikotarpis“
   let rw = 0; addEventListener('resize', () => { clearTimeout(rw); rw = setTimeout(fcDyn, 150); });
   fcRender();

@@ -1387,3 +1387,4 @@ tr.gsep + tr.gstart td { border-top: 0; }
 @media (max-width: 860px) { .fgb { grid-template-columns: 1fr; } }
 .fgt td.name { white-space: normal; }
 .fgrid .card { margin: 0; }
+.fcsel { margin-top: 6px; width: 100%; max-width: 220px; }
