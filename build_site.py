@@ -473,6 +473,19 @@ def build_baltic(ver: dict) -> None:
             ctry_mgr_data(payload.get("funds") or [], perf, fl)
         except Exception as e:
             print("ctry_mgr_data: nepavyko:", e)
+    # „Baltija ir pasaulis“ (OECD pensijų statistika): atskiri failai, įkeliami tik atidarius skirtuką (baltic.js renderWd)
+    try:
+        import oecd
+        od = oecd.build()
+        if od:
+            oj = "const OECDD=" + json.dumps(od, ensure_ascii=False, separators=(",", ":")) + ";\n"
+            (DOCS / "data_oecd.js").write_text(oj, encoding="utf-8")
+            shutil.copyfile(SITE / "oecd.js", DOCS / "oecd.js")
+            payload["oev"] = hashlib.md5(oj.encode()).hexdigest()[:8]
+            payload["ojv"] = hashlib.md5((DOCS / "oecd.js").read_bytes()).hexdigest()[:8]
+            print(f"docs/data_oecd.js: {len(oj) / 1024:.0f} KB, šalių: {len(od['c'])}")
+    except Exception as e:
+        print("oecd: nepavyko:", e)
     data_js = "const BALTIC=" + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n"
     (DOCS / "data_baltic.js").write_text(data_js, encoding="utf-8")
     for n in ("baltic.html", "baltic.js", "bxjr.js"):

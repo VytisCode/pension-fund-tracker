@@ -124,7 +124,7 @@ const rgHtml = f => f.risk ? `<span class="rg ${f.risk}" title="${hEsc(T().rg[f.
    vaizdas. Šalių palyginime – tik panašios rizikos fondai, laisvas palyginimas ir reformos. ---------- */
 addStrings({ bx: {
   modes: { X: 'Compare countries' }, modesS: { X: 'Compare' },
-  tabs: { fl: 'Asset change', ov: 'Overview', cr: 'Results', rs: 'Risk', yr: 'Years', cmp: 'Fund comparison', top: 'Largest investments', jr: 'Road to retirement', rk: 'Similar risk', hm: 'Yearly returns', rf: 'Reforms', bs: 'Baltic market' },
+  tabs: { fl: 'Asset change', ov: 'Overview', cr: 'Results', rs: 'Risk', yr: 'Years', cmp: 'Fund comparison', top: 'Largest investments', jr: 'Road to retirement', rk: 'Similar risk', hm: 'Yearly returns', rf: 'Reforms', wd: 'Baltics and the world', bs: 'Baltic market' },
   ovT: c => `${c}: overview`, ovL: { LT: 'Lithuanian pillar II and III funds in the same views as Latvian and Estonian ones. More about Lithuania – on the Results and Market facts pages.', LV: 'Latvian pillar II and III pension plans (manapensija.lv). Funds are compared within Latvian groups by equity share.', EE: 'Estonian pillar II and III pension funds (pensionikeskus.ee). Estonia has no official groups, so funds are compared within risk groups.' },
   ldT: p => `Leaders of each group, ${p}`, ldN: 'Median return of the group and its best and weakest fund. 3, 5 and 10-year returns are annual.',
   ldH: ['Group', 'Funds', 'Median', 'Best', 'Weakest'],
@@ -139,7 +139,7 @@ addStrings({ bx: {
   topLt: 'Full portfolios of Lithuanian funds – on the <a href="portfolios.html">Portfolios and assets</a> page.',
   cmTop: 'Largest investments of the selected funds', closed: 'closed', fClosed: 'Show closed funds', mt: 'How it is calculated (methodology)' } }, { bx: {
   modes: { X: 'Šalių palyginimas' }, modesS: { X: 'Palyginimas' },
-  tabs: { fl: 'Turto pokytis', ov: 'Apžvalga', cr: 'Rezultatai', rs: 'Rizika', yr: 'Metai', cmp: 'Fondų palyginimas', top: 'Didžiausios investicijos', jr: 'Kelias į pensiją', rk: 'Panaši rizika', hm: 'Metų grąžos', rf: 'Reformos', bs: 'Baltijos rinka' },
+  tabs: { fl: 'Turto pokytis', ov: 'Apžvalga', cr: 'Rezultatai', rs: 'Rizika', yr: 'Metai', cmp: 'Fondų palyginimas', top: 'Didžiausios investicijos', jr: 'Kelias į pensiją', rk: 'Panaši rizika', hm: 'Metų grąžos', rf: 'Reformos', wd: 'Baltija ir pasaulis', bs: 'Baltijos rinka' },
   ovT: c => `${c}: apžvalga`, ovL: { LT: 'Lietuvos II ir III pakopos fondai tais pačiais vaizdais kaip Latvijos ir Estijos. Daugiau apie Lietuvą – puslapiuose „Rezultatai“ ir „Rinkos faktai“.', LV: 'Latvijos II ir III pakopos pensijų plānai (manapensija.lv). Fondai lyginami Latvijos grupėse pagal akcijų dalį.', EE: 'Estijos II ir III pakopos pensijų fondai (pensionikeskus.ee). Estijoje oficialių grupių nėra, todėl fondai lyginami rizikos grupėse.' },
   ldT: p => `Grupių lyderiai, ${p}`, ldN: 'Grupės grąžos mediana, geriausias ir silpniausias fondas. 3, 5 ir 10 metų grąžos – metinės.',
   ldH: ['Grupė', 'Fondų', 'Mediana', 'Geriausias', 'Silpniausias'],
@@ -153,9 +153,9 @@ addStrings({ bx: {
   topT: c => `${c}: didžiausios investicijos`, topL: { LV: 'Kiekvieno Latvijos II pakopos plāno 10 didžiausių investicijų iš valdytojų ketvirčio ataskaitų (manapensija.lv).', EE: 'Kiekvieno Estijos fondo 10 didžiausių investicijų iš mėnesio investicijų ataskaitų (pensionikeskus.ee).' },
   topLt: 'Visi Lietuvos fondų portfeliai – puslapyje <a href="portfolios.html">Portfeliai ir turtas</a>.',
   cmTop: 'Pasirinktų fondų didžiausios investicijos', closed: 'uždarytas', fClosed: 'Rodyti uždarytus fondus', mt: 'Kaip skaičiuota (metodika)' } });
-const TABS = { c: ['ov', 'cr', 'rs', 'mg', 'fl', 'top', 'jr'], X: ['bs', 'rk', 'hm', 'cmp', 'rf'] };   // kiti šalies skirtukai – baltic_*.html (common.js bxTabs)
-const TMAP = { fl: 'bs', jr: 'rk', ov: 'rk', cr: 'rk', rs: 'rk', mg: 'bs', top: 'cmp', rk: 'cr', hm: 'cr', cmp: 'ov', rf: 'ov', bs: 'mg' };   // perjungus režimą – artimiausias skirtukas
-const TID = { fl: 'flT', ov: 'ovT', cr: 'crT', rs: 'rsT', mg: 'mgT', top: 'topT', jr: 'jrT', rk: 'xT', hm: 'hmT', cmp: 'cmT', rf: 'rfT', bs: 'bsT' };
+const TABS = { c: ['ov', 'cr', 'rs', 'mg', 'fl', 'top', 'jr'], X: ['bs', 'rk', 'hm', 'cmp', 'rf', 'wd'] };   // kiti šalies skirtukai – baltic_*.html (common.js bxTabs)
+const TMAP = { fl: 'bs', jr: 'rk', ov: 'rk', cr: 'rk', rs: 'rk', mg: 'bs', top: 'cmp', rk: 'cr', hm: 'cr', cmp: 'ov', rf: 'ov', wd: 'ov', bs: 'mg' };   // perjungus režimą – artimiausias skirtukas
+const TID = { fl: 'flT', ov: 'ovT', cr: 'crT', rs: 'rsT', mg: 'mgT', top: 'topT', jr: 'jrT', rk: 'xT', hm: 'hmT', cmp: 'cmT', rf: 'rfT', wd: 'wdT', bs: 'bsT' };
 const modeTabs = () => CR.c === 'X' ? TABS.X : TABS.c.filter(k => k !== 'jr' || CR.pl === 'II');   // kelias į pensiją – tik II pakopa
 
 /* ---------- Apžvalga (šalis) ir „Panaši rizika“ (šalių palyginimas) ---------- */
@@ -1149,7 +1149,7 @@ function render() {
   BXM.c = CR.c; BXM.pl = CR.pl;
   document.title = `${CR.c === 'X' ? t.bx.modes.X : `${t.c[CR.c]} · ${t.pl(CR.pl)}`} · ${t.navBaltic} · ${t.siteTitle}`;
   $('xlBtn').textContent = t.xl;
-  if (CR.c === 'X') { renderX(); renderBs(); renderHm(); renderCmp(); renderRf(); } else { renderOv(); renderCr(); renderMg(); renderMt(); renderMs(); renderMv(); renderSw(); renderTop(); if (TAB_CUR === 'fl' || typeof BXFLOW !== 'undefined') renderFl(); if (CR.pl === 'II') renderJr(); }
+  if (CR.c === 'X') { renderX(); renderBs(); renderHm(); renderCmp(); renderRf(); if (TAB_CUR === 'wd' || typeof OECDD !== 'undefined') renderWd(); } else { renderOv(); renderCr(); renderMg(); renderMt(); renderMs(); renderMv(); renderSw(); renderTop(); if (TAB_CUR === 'fl' || typeof BXFLOW !== 'undefined') renderFl(); if (CR.pl === 'II') renderJr(); }
   $('mtT').textContent = t.bx.mt; $('mtB').innerHTML = MT[lang];
   $('foot').textContent = t.srcLine;
   const ks = modeTabs();
@@ -1171,6 +1171,15 @@ function fromHash() {                                   // #c=LV&pl=III&tab=rs (
   return k === 'fd' || bq ? 'cr' : k;
 }
 renderHeader('baltic', render);
-{ const k = fromHash(); render(); if (k && modeTabs().includes(k)) showTab(k, false); if (TAB_CUR === 'fl') renderFl(); }
+/* „Baltija ir pasaulis“ (OECD): duomenys ir kodas įkeliami tik atidarius skirtuką (site/oecd.js, docs/data_oecd.js) */
+function renderWd() {
+  if (typeof wdRender === 'function' && typeof OECDD !== 'undefined') return wdRender();
+  if (!BALTIC.oev || renderWd.p) return; renderWd.p = 1;
+  const el = $('wdBody'); if (el) el.textContent = { lt: 'Įkeliama…', en: 'Loading…', lv: 'Ielādē…', et: 'Laadimine…' }[ulang] || 'Loading…';
+  const add = (src, cb) => { const s = document.createElement('script'); s.src = src; s.onload = cb; document.head.appendChild(s); };
+  add(`data_oecd.js?v=${BALTIC.oev}`, () => add(`oecd.js?v=${BALTIC.ojv}`, () => { if (typeof wdRender === 'function') wdRender(); }));
+}
+addEventListener('hashchange', () => { if (TAB_CUR === 'wd') renderWd(); });
+{ const k = fromHash(); render(); if (k && modeTabs().includes(k)) showTab(k, false); if (TAB_CUR === 'fl') renderFl(); if (TAB_CUR === 'wd') renderWd(); }
 addEventListener('hashchange', () => { const k = fromHash(); render(); if (k && modeTabs().includes(k)) showTab(k, true); });
-addEventListener('resize', () => { clearTimeout(render.r); render.r = setTimeout(() => { if (CR.c === 'X') { renderCmp(); renderRf(); } else { renderOv(); if (TAB_CUR === 'mg') renderMs(); if (TAB_CUR === 'fl') renderFl(); if (CR.pl === 'II' && TAB_CUR === 'jr') renderJr(); } }, 200); });
+addEventListener('resize', () => { clearTimeout(render.r); render.r = setTimeout(() => { if (CR.c === 'X') { renderCmp(); renderRf(); if (TAB_CUR === 'wd') renderWd(); } else { renderOv(); if (TAB_CUR === 'mg') renderMs(); if (TAB_CUR === 'fl') renderFl(); if (CR.pl === 'II' && TAB_CUR === 'jr') renderJr(); } }, 200); });

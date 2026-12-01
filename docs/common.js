@@ -445,7 +445,7 @@ const TX = { lv: { 'Whole market': 'Viss tirgus', 'Leaders & moves': 'Līderi un
     'Monthly returns': 'Mēnešu ienesīgums', 'Performance KPI': 'Rezultātu KPI', 'Half-year tables': 'Pusgada tabulas', 'KID scenarios': 'PID scenāriji', 'My pension': 'Mana pensija', Future: 'Nākotne',
     Comparisons: 'Salīdzinājumi', Calculation: 'Aprēķins', 'Fee impact': 'Komisiju ietekme', 'Which fund?': 'Kuru fondu izvēlēties?', Sources: 'Avoti', 'II pillar': 'II līmenis', 'III pillar': 'III līmenis',
     Overview: 'Pārskats', 'All funds': 'Visi fondi', 'Risk map & drawdown': 'Riska karte un kritums', Managers: 'Pārvaldītāji', 'Asset change': 'Aktīvu izmaiņa', 'Largest investments': 'Lielākie ieguldījumi',
-    'Road to retirement': 'Ceļš uz pensiju', 'Run-up and drawdown': 'Kāpums un kritums', 'Similar risk': 'Līdzīgs risks', 'Calendar-year returns': 'Kalendāro gadu ienesīgums', Reforms: 'Reformas', 'Baltic market': 'Baltijas tirgus' },
+    'Road to retirement': 'Ceļš uz pensiju', 'Run-up and drawdown': 'Kāpums un kritums', 'Similar risk': 'Līdzīgs risks', 'Calendar-year returns': 'Kalendāro gadu ienesīgums', Reforms: 'Reformas', 'Baltics and the world': 'Baltija un pasaule', 'Baltic market': 'Baltijas tirgus' },
   et: { 'Whole market': 'Kogu turg', 'Leaders & moves': 'Liidrid ja muutused', 'Fund comparison': 'Fondide võrdlus', Risk: 'Risk', 'Years & months': 'Aastad ja kuud',
     'Group charts': 'Gruppide graafikud', 'Market insights': 'Turu tähelepanekud', 'Benchmark tracking': 'Indeksi järgimine', 'Category charts': 'Kategooriate graafikud', 'All funds – key figures': 'Kõik fondid – näitajad', 'Pension news': 'Pensioniuudised',
     'Month facts': 'Kuu faktid', 'Gains in euros': 'Tulu eurodes', 'Facts for the public': 'Faktid avalikkusele', 'Pillars II and III': 'II ja III sammas', 'Quarter overview': 'Kvartali ülevaade',
@@ -454,7 +454,7 @@ const TX = { lv: { 'Whole market': 'Viss tirgus', 'Leaders & moves': 'Līderi un
     'Monthly returns': 'Kuutootlused', 'Performance KPI': 'Tulemuste KPI', 'Half-year tables': 'Poolaasta tabelid', 'KID scenarios': 'PID stsenaariumid', 'My pension': 'Minu pension', Future: 'Tulevik',
     Comparisons: 'Võrdlused', Calculation: 'Arvutus', 'Fee impact': 'Tasude mõju', 'Which fund?': 'Millist fondi valida?', Sources: 'Allikad', 'II pillar': 'II sammas', 'III pillar': 'III sammas',
     Overview: 'Ülevaade', 'All funds': 'Kõik fondid', 'Risk map & drawdown': 'Riskikaart ja langus', Managers: 'Fondivalitsejad', 'Asset change': 'Varade muutus', 'Largest investments': 'Suurimad investeeringud',
-    'Road to retirement': 'Tee pensionini', 'Run-up and drawdown': 'Tõus ja langus', 'Similar risk': 'Sarnane risk', 'Calendar-year returns': 'Kalendriaastate tootlus', Reforms: 'Reformid', 'Baltic market': 'Balti turg' } };
+    'Road to retirement': 'Tee pensionini', 'Run-up and drawdown': 'Tõus ja langus', 'Similar risk': 'Sarnane risk', 'Calendar-year returns': 'Kalendriaastate tootlus', Reforms: 'Reformid', 'Baltics and the world': 'Baltikum ja maailm', 'Baltic market': 'Balti turg' } };
 const tx = s => (TX[ulang] && TX[ulang][s]) || s;
 function txNav() { if (TX[ulang]) document.querySelectorAll('#snav a, #snav .seg a').forEach(a => { const v = TX[ulang][a.textContent.trim()]; if (v) a.textContent = v; }); }
 function addSubnav(items) {
@@ -518,7 +518,7 @@ const BXM = { c: 'LT', pl: 'II' };
 const bxPage = (c, pl) => `baltic_${c.toLowerCase()}${pl === 'III' ? '3' : ''}`;
 function bxTabs(c, pl) {
   const b = (k, lt, en) => ['baltic', k, lt, en, `c=${c}&pl=${pl}`];
-  if (c === 'X') return [b('bs', 'Baltijos rinka', 'Baltic market'), b('rk', 'Panaši rizika', 'Similar risk'), b('hm', 'Metų grąžos', 'Yearly returns'), b('cmp', 'Fondų palyginimas', 'Fund comparison'), b('rf', 'Reformos', 'Reforms')];
+  if (c === 'X') return [b('bs', 'Baltijos rinka', 'Baltic market'), b('rk', 'Panaši rizika', 'Similar risk'), b('hm', 'Metų grąžos', 'Yearly returns'), b('cmp', 'Fondų palyginimas', 'Fund comparison'), b('rf', 'Reformos', 'Reforms'), b('wd', 'Baltija ir pasaulis', 'Baltics and the world')];
   const pp = bxPage(c, pl), lt2 = c === 'LT' && pl === 'II';
   if (c === 'LT') return [b('ov', 'Apžvalga', 'Overview'), [pp, 'market', 'Visa rinka', 'Whole market'], b('cr', 'Visi fondai', 'All funds'), [pp, 'sum', 'Lyderiai ir judesiai', 'Leaders & moves'], [pp, 'fund', 'Fondų palyginimas', 'Fund comparison'],
     b('rs', 'Rizika', 'Risk'), [pp, 'ym', 'Metai ir mėnesiai', 'Years & months'], ...(lt2 ? [[pp, 'bm', 'Indekso sekimas', 'Benchmark tracking']] : []), [pp, 'risk', lt2 ? 'Rizikos žemėlapis ir kritimas' : 'Kilimas ir kritimas', lt2 ? 'Risk map & drawdown' : 'Run-up and drawdown'],
@@ -542,7 +542,7 @@ function bxBar() {                        // šalies ir pakopos juosta (nuorodos
   let el = document.getElementById('bxm');
   if (!el) { el = document.createElement('div'); el.id = 'bxm'; el.className = 'bxm'; nav.insertBefore(el, nav.querySelector('.pnav')); }
   const L = lang === 'lt', CN = { LT: L ? 'Lietuva' : 'Lithuania', LV: L ? 'Latvija' : 'Latvia', EE: L ? 'Estija' : 'Estonia' };
-  const href = (c, pl) => { const G = bxTabs(c, pl), cur = TAB_CUR, e = G.find(x => x[1] === cur) || G.find(x => x[1] === ({ rk: 'cr', hm: 'ym', cmp: 'fund', rf: 'ov', fund: 'cmp', ym: 'hm', sum: 'rk' })[cur]) || G[0];
+  const href = (c, pl) => { const G = bxTabs(c, pl), cur = TAB_CUR, e = G.find(x => x[1] === cur) || G.find(x => x[1] === ({ rk: 'cr', hm: 'ym', cmp: 'fund', rf: 'ov', wd: 'ov', fund: 'cmp', ym: 'hm', sum: 'rk' })[cur]) || G[0];
     return `${e[0]}.html#tab=${e[1]}${e[0] === 'baltic' ? `&c=${c}&pl=${pl}` : ''}`; };
   void CN; if (typeof ctryRender === 'function') ctryRender(document.body.dataset.page);   // šalis – antraštės jungiklyje (2026-11-10)
   el.innerHTML = (BXM.c === 'X' ? '' : `<div class="seg" role="group">${['II', 'III'].map(p => `<a href="${href(BXM.c, p)}" aria-pressed="${BXM.pl === p}">${p} ${L ? 'pakopa' : 'pillar'}</a>`).join('')}</div>`);
