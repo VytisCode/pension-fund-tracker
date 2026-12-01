@@ -24,7 +24,7 @@
     <div class="seg" id="periods" role="group"></div>
     <div class="dates"><label class="field"><span id="lblFrom"></span><input type="date" id="from"></label>
     <label class="field"><span id="lblTo"></span><input type="date" id="to"></label>
-    <label class="field" title=""><span id="lblSpan"></span><select id="spanN"></select></label></div>
+    <label class="field"><span id="lblSpan"></span><select id="spanN"></select></label></div>
     <label class="field" id="groupField"><span id="lblGroup"></span><select id="group"></select></label>
   </div>
 
@@ -137,13 +137,13 @@
   <footer id="foot"></footer>
 </div>
 <div id="pop" role="tooltip"></div>
-<script src="data.js?v=e6ff9e51"></script>
+<script src="data.js?v=416416d7"></script>
 <script src="data_idx.js?v=ffcde2e3"></script>
 <script src="data_fee.js?v=0e639ac4"></script>
 <script src="data_cpi.js?v=16203d6d"></script>
 <script src="events.js?v=37e94529"></script>
-<script src="common.js?v=fff8fc61"></script>
-<script>var PLX = {"c": "LT", "pl": "II", "page": "baltic_lt"};</script><script src="perf.js?v=743ac05e"></script>
+<script src="common.js?v=dccdaab2"></script>
+<script>var PLX = {"c": "LT", "pl": "II", "page": "baltic_lt"};</script><script src="perf.js?v=be8b027e"></script>
 <script>/* Rinkos įžvalgoms reikalingi bendri pavadinimai (Kelio į pensiją puslapyje jie – journey.js) */
 var JDATA = { generated: DATA.generated }, MGRS = ['SEB', 'SWEDBANK', 'ARTEA', 'LUMINOR', 'ALLIANZ', 'GOINDEX'], MLABEL = { ALLIANZ: 'Allianz', ARTEA: 'Artea', GOINDEX: 'Goindex', LUMINOR: 'Luminor', SEB: 'SEB', SWEDBANK: 'Swedbank' };
 var LAST = Math.max(...DATA.groups.flatMap(g => g.funds.map(f => f.d[f.d.length - 1]))), yearOf = d => new Date(d * DAY).getUTCFullYear(), dots = d => iso(d).replace(/-/g, '.');

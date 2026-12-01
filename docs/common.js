@@ -912,6 +912,18 @@ function lastOnOrBefore(f, day) {          // paskutinės reikšmės indeksas ik
   while (lo <= hi) { const mid = (lo + hi) >> 1; if (f.d[mid] <= day) { ans = mid; lo = mid + 1; } else hi = mid - 1; }
   return ans;
 }
+/* „Trukmė iki pabaigos“ (savininkas 2026-12-01, visi puslapiai su Nuo/Iki datomis): N metų atgal nuo pasirinktos pabaigos */
+const SPAN_T = { lt: ['Trukmė iki pabaigos', '–', n => `${n} m.`], en: ['Length to end date', '–', n => `${n} yr`], lv: ['Ilgums līdz beigām', '–', n => `${n} g.`], et: ['Kestus lõpuni', '–', n => `${n} a`] };
+const spanT = () => SPAN_T[ulang] || SPAN_T[lang] || SPAN_T.en;
+const spanOpts = () => [['', spanT()[1]], ...[1, 2, 3, 5, 10, 15, 20].map(n => [n, spanT()[2](n)])].map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+/* Prie Nuo/Iki poros prideda trukmės sąrašą: pradžia = (Iki arba paskutinė diena) − N metų; po to paleidžia „change“ ant Iki (puslapis perskaito abi datas) */
+function spanAttach(fromEl, toEl, last) {
+  if (!fromEl || !toEl || toEl.dataset.span) return; toEl.dataset.span = '1';
+  const l = document.createElement('label'); l.className = 'field spanf'; l.innerHTML = `<span>${spanT()[0]}</span> <select>${spanOpts()}</select>`;
+  (toEl.closest('label') || toEl).after(l); const sel = l.querySelector('select');
+  sel.addEventListener('change', () => { const n = +sel.value; if (!n) return; const end = toEl.value ? Math.min(last, dayOf(toEl.value)) : last;
+    toEl.value = iso(end); fromEl.value = iso(shiftMonths(end, 12 * n)); fromEl.dispatchEvent(new Event('change', { bubbles: true })); toEl.dispatchEvent(new Event('change', { bubbles: true })); });
+}
 function shiftMonths(day, months) {
   const dt = new Date(day * DAY); dt.setUTCMonth(dt.getUTCMonth() - months);
   return Math.round(dt.getTime() / DAY);

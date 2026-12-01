@@ -229,6 +229,7 @@ function drawAum() {
   $('aQ').onchange = e => { if (!e.target.value) return; const [a, b] = e.target.value.split(':').map(Number); ST.ar = 'custom'; ST.af = a; ST.at = b; save(); $('aR').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', false)); $('aF').value = iso(a); $('aT').value = iso(b); drawAum(); };
   const dIn = v => v ? Math.round(Date.parse(v) / DAY) : 0;
   ['aF', 'aT'].forEach(id => $(id).onchange = () => { const a = dIn($('aF').value), b = dIn($('aT').value); if (!a || !b || b <= a) return; ST.ar = 'custom'; ST.af = a; ST.at = b; save(); $('aQ').value = ''; $('aR').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', false)); drawAum(); });
+  if (typeof spanAttach === 'function') spanAttach($('aF'), $('aT'), (() => { const e = (aumData() || {}).ends || []; return e.length ? Math.max(...e) : Math.round(Date.now() / DAY); })());   // „Trukmė iki pabaigos“
   $('aR').onclick = e => { const b = e.target.closest('button'); if (!b) return; ST.ar = b.dataset.k; $('aQ').value = ''; $('aF').value = $('aT').value = ''; save(); $('aR').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawAum(); };
 }
 

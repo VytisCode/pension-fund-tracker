@@ -218,7 +218,7 @@ function renderChart() {
     if (ST.mode === 'sel') { const d = document.querySelector('.fpick'); if (d) d.open = true; }
   });
   const dch = () => { ST.from = bar.querySelector('#chFrom').value; ST.to = bar.querySelector('#chTo').value; ST.per = ST.from || ST.to ? 'custom' : '1y'; save(); renderChart(); };
-  bar.querySelector('#chFrom').addEventListener('change', dch); bar.querySelector('#chTo').addEventListener('change', dch);
+  bar.querySelector('#chFrom').addEventListener('change', dch); bar.querySelector('#chTo').addEventListener('change', dch); if (typeof spanAttach === 'function') spanAttach(bar.querySelector('#chFrom'), bar.querySelector('#chTo'), Math.max(...AUM.funds.map(f => f.d[f.d.length - 1])));   // „Trukmė iki pabaigos“
   const fp = bar.querySelector('.fpick');
   if (fp) fp.addEventListener('change', () => { ST.sel = [...fp.querySelectorAll('input:checked')].map(i => i.value); save(); renderChart(); const d = document.querySelector('.fpick'); if (d) d.open = true; });
 
