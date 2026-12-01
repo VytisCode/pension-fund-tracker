@@ -1358,10 +1358,12 @@ table.myt.yrs td.l { width: 18%; } table.myt.yrs { font-size: 12.5px; } table.my
 [data-design="v2"] .fc .fcctl { margin: 0 0 14px; } [data-design="v2"] .fc .fcctl label { display: block; font-size: 13px; opacity: .9; margin-bottom: 4px; }
 [data-design="v2"] .fc .fcrow { display: flex; align-items: center; gap: 12px; }
 [data-design="v2"] .fc .fcrow input[type="range"] { flex: 1; accent-color: #ffffff; min-width: 0; }
-[data-design="v2"] .fc .fcrow input[type="number"] { width: 92px; padding: 6px 8px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .25); background: rgba(0, 0, 0, .25); color: #fff; font: inherit; font-weight: 700; text-align: right; }
+[data-design="v2"] .fc .fcrow input[type="number"], [data-design="v2"] .fc .fcrow input[type="text"] { width: 92px; padding: 6px 8px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .25); background: rgba(0, 0, 0, .25); color: #fff; font: inherit; font-weight: 700; text-align: right; }
 [data-design="v2"] .fc .fcsrc { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 6px; font-size: 12.5px; }
 [data-design="v2"] .fc .fcsrc .seg button { font-size: 12px; padding: 3px 9px; }
 [data-design="v2"] .fc .fcnote { font-size: 12px; opacity: .8; margin: 6px 0 0; }
 [data-design="v2"] .fc .fcdisc { font-size: 12px; opacity: .75; margin: 10px 0 0; font-style: italic; }
 [data-design="v2"] .fc .hbinfo { font-size: 12.5px; line-height: 1.5; opacity: .9; }
 @media (max-width: 760px) { [data-design="v2"] .fc .fcgrid { grid-template-columns: 1fr; } [data-design="v2"] .fc .fckpi > div { padding: 4px 8px; } [data-design="v2"] .fc .fckpi span { font-size: 11.5px; } }
+[data-design="v2"] .fc .fcib { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin-left: 4px; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .6); background: transparent; color: #fff; font: italic 700 11px/1 Georgia, serif; cursor: pointer; vertical-align: 1px; }
+[data-design="v2"] .fc .fcib[aria-expanded="true"] { background: #fff; color: #2c3e33; } [data-design="v2"] .fc .fcinf { margin: 2px 0 8px; padding: 8px 10px; border-radius: 10px; background: rgba(0, 0, 0, .2); opacity: .95; }
