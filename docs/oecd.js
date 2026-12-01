@@ -163,7 +163,7 @@ const WX = () => WDX[ulang] || WDX[lang] || WDX.en;
 const W = () => WDS[ulang] || WDS[lang] || WDS.en;
 const WD_REP = [['OECD Pensions Outlook 2026', 'https://www.oecd.org/en/publications/oecd-pensions-outlook-2026_a51aa775-en.html'], ['Pension Markets in Focus 2025', 'https://www.oecd.org/en/publications/pension-markets-in-focus-2025_b095d0a0-en.html'],
   ['Pensions at a Glance 2025', 'https://www.oecd.org/en/publications/2025/11/pensions-at-a-glance-2025_76510fe4.html'], ['OECD Data Explorer', 'https://data-explorer.oecd.org/']];
-const BAL = ['LT', 'LV', 'EE'], BCOL = { LT: 'var(--s6)', LV: 'var(--s4)', EE: 'var(--s1)' };
+const BAL = ['LT', 'LV', 'EE'], BCOL = { LT: '#4bb31b', LV: '#c8323c', EE: '#2b8de0' };   // savininkas 2026-12-01: LT – SEB žalia, LV – raudona, EE – mėlyna
 const wdOther = 'color-mix(in srgb, var(--text-3) 42%, transparent)';
 let wdDN = null;
 const wdName = k => { try { wdDN = wdDN && wdDN.l === ulang ? wdDN : { l: ulang, f: new Intl.DisplayNames([ulang], { type: 'region' }) }; return wdDN.f.of(k) || k; } catch (e) { return k; } };
@@ -226,12 +226,11 @@ function wdLine(y0, y1) {                               // Baltijos šalių ir g
   ends.forEach(({ r, y }) => { const p = r.pts[r.pts.length - 1]; s += `<text x="${X(p[0]) + 5}" y="${y + 4}" fill="${r.col}" font-size="11" font-weight="${r.k === WD.c ? 700 : 500}">${wdNum(p[1])} % ${r.k === 'med' ? '' : hEsc(wdName(r.k))}</text>`; });
   return s + '</svg>' + `<div class="sel">${ser.map(r => `<span class="chip"><span style="display:inline-block;width:10px;height:3px;background:${r.col};margin-right:6px;vertical-align:middle"></span>${hEsc(r.lab)}</span>`).join('')}</div>`;
 }
-function wdNrr() {                                      // dviguba juosta: privaloma + savanoriška (šviesesnė dalis)
-  const t = W(), ks = [...new Set([...wdGroup(WD.g), ...BAL])].filter(k => OECDD.c[k] && OECDD.c[k].nrr).sort((a, b) => OECDD.c[b].nrr[1] - OECDD.c[a].nrr[1]);
-  const mx = Math.max(...ks.map(k => OECDD.c[k].nrr[1]), 1);
+function wdNrr() {                                      // dviguba juosta: privaloma + savanoriška (šviesesnė dalis); jungiklis – tik privaloma
+  const t = W(), mo = WD.nm === 'm', ks = [...new Set([...wdGroup(WD.g), ...BAL])].filter(k => OECDD.c[k] && OECDD.c[k].nrr).sort((a, b) => OECDD.c[b].nrr[mo ? 0 : 1] - OECDD.c[a].nrr[mo ? 0 : 1]);
+  const mx = Math.max(...ks.map(k => OECDD.c[k].nrr[mo ? 0 : 1]), 1);
   return `<div class="hgbars lg wdnrr">${ks.map(k => { const [m, v] = OECDD.c[k].nrr, col = BAL.includes(k) ? BCOL[k] : wdOther;
-    return `<div class="r${k === WD.c ? ' top' : ''}" data-x="${v}"><span class="n">${wdFlag(k)} ${hEsc(wdName(k))}</span><span class="t"><i style="width:${m / mx * 100}%;background:${col}"></i><i style="width:${(v - m) / mx * 100}%;background:${col};opacity:.4"></i></span><b>${wdNum(m)}${v > m ? ` → ${wdNum(v)}` : ''} %</b></div>`; }).join('')}</div>
-    <div class="sel"><span class="chip">▮ ${hEsc(t.s.nrrM)}</span><span class="chip" style="opacity:.6">▮ ${hEsc(t.s.nrrV)}</span></div>`;
+    return `<div class="r${k === WD.c ? ' top' : ''}" data-x="${mo ? m : v}"><span class="n">${wdFlag(k)} ${hEsc(wdName(k))}</span><span class="t"><i style="width:${m / mx * 100}%;background:${col}"></i>${mo ? '' : `<i style="width:${(v - m) / mx * 100}%;background:${col};opacity:.4"></i>`}</span><b>${wdNum(m)}${!mo && v > m ? ` → ${wdNum(v)}` : ''} %</b></div>`; }).join('')}</div>`;
 }
 const wdSg = (v, p = 1) => v == null ? '–' : `${v >= 0 ? '+' : '−'}${num(Math.abs(v), p)}`;
 function wdMiss(have) {                                 // Baltijos šalys be duomenų: eilutė su žvaigždute + paaiškinimas po grafiku
@@ -247,6 +246,38 @@ function wdChRows(s, y1) {                              // [[šalis, pokytis per
   const y0 = y1 - 10;
   return [...new Set([...wdGroup(WD.g), ...BAL])].map(k => { const a = wdAt(k, s, y1, 1), b = wdAt(k, s, y0, 1); return a && b ? [k, a[0] - b[0], a[1]] : null; }).filter(Boolean);
 }
+/* (i) skiltyje – iš kur tiksliai paimta: OECD rinkinys, rodiklių kodai, skaičiavimas ir nuoroda į pradinius duomenis (savininkas 2026-12-01) */
+const WD_API = 'https://sdmx.oecd.org/public/rest/data/';
+const WD_Q = { a: ['OECD.DAF.CM,DSD_FP@DF_PA,1.0', '.A.1000.PT_B1GQ._T._T._T', 'DF_PA', 'MEASURE 1000, UNIT_MEASURE PT_B1GQ'],
+  eq: ['OECD.DAF.CM,DSD_FP@DF_WI,1.0', '.A.1000+1245+1270+1272+1274+1276+1277+1278+1215+1210.USD._T._T._T', 'DF_WI', 'MEASURE 1000, 1245, 1276, 1215, 1274, 1210, 1272; 1270, 1277, 1278 (USD)'],
+  ic: ['OECD.DAF.CM,DSD_FP@DF_OC,1.0', '.A.4410.PT_AS._T._T._T', 'DF_OC', 'MEASURE 4410, UNIT_MEASURE PT_AS'],
+  br: ['OECD.DAF.CM,DSD_FP@DF_BC,1.0', '.A.3100+4000.XDC._T._T._T', 'DF_BC', 'MEASURE 3100 (įmokos), 4000 (išmokos), XDC'],
+  nrr: ['OECD.ELS.SPD,DSD_PAG@DF_PRR,1.0', '.A.NPRR100..M._Z.M+MV', 'DF_PRR', 'MEASURE NPRR100, SEX M, OPTIONALITY M / MV'] };
+const WD_KM = { a: 'a', gr: 'a', grR: 'a', gap: 'a', peak: 'a', near: 'a', eq: 'eq', mix: 'eq', eqch: 'eq', ic: 'ic', icch: 'ic', nrr: 'nrr', nrrV: 'nrr', br: 'br' };
+const WD_SRCS = {
+  lt: { h: 'Iš kur tiksliai paimta', ds: 'OECD rinkinys', code: 'Rodikliai', calc: 'Skaičiavimas', dl: 'Atsisiųsti pradinius OECD duomenis (CSV)',
+    how: 'Kaip patikrinti: CSV atsidaro Excel; šalis – REF_AREA (LTU, LVA, EST), metai – TIME_PERIOD, reikšmė – OBS_VALUE. Kortelės mygtukas X – tie patys skaičiai Excel faile.',
+    c: { a: 'OECD reikšmė be pakeitimų.', eq: 'akcijos = (1245 + 1276) ÷ 1000; obligacijos = (1215 + 1274) ÷ 1000; pinigai = (1210 + 1272) ÷ 1000; šalis praleidžiama, jei investicinių fondų (1270) išskaidyta < 90 %.', ic: 'OECD reikšmė be pakeitimų.', br: 'išmokos (4000) ÷ įmokos (3100) × 100, tos pačios šalies valiuta, tie patys metai.', nrr: 'OECD reikšmė be pakeitimų (vidutinį atlyginimą gaunantis vyras).' },
+    ch: 'Pokytis = reikšmė pabaigos metais − reikšmė prieš 10 metų; mediana – vidurinė grupės šalių reikšmė.' },
+  en: { h: 'Exactly where it comes from', ds: 'OECD dataset', code: 'Codes', calc: 'Calculation', dl: 'Download the source OECD data (CSV)',
+    how: 'How to check: the CSV opens in Excel; country – REF_AREA (LTU, LVA, EST), year – TIME_PERIOD, value – OBS_VALUE. The card’s X button gives the same numbers in Excel.',
+    c: { a: 'OECD value unchanged.', eq: 'equities = (1245 + 1276) ÷ 1000; bonds = (1215 + 1274) ÷ 1000; cash = (1210 + 1272) ÷ 1000; a country is skipped if less than 90 % of investment funds (1270) are broken down.', ic: 'OECD value unchanged.', br: 'benefits (4000) ÷ contributions (3100) × 100, same currency, same year.', nrr: 'OECD value unchanged (man on average earnings).' },
+    ch: 'Change = value in the end year − value 10 years earlier; median – middle value of the group.' },
+  lv: { h: 'No kurienes tieši ņemts', ds: 'OECD datu kopa', code: 'Kodi', calc: 'Aprēķins', dl: 'Lejupielādēt OECD sākotnējos datus (CSV)',
+    how: 'Kā pārbaudīt: CSV atveras Excel; valsts – REF_AREA (LTU, LVA, EST), gads – TIME_PERIOD, vērtība – OBS_VALUE. Kartītes poga X – tie paši skaitļi Excel.',
+    c: { a: 'OECD vērtība bez izmaiņām.', eq: 'akcijas = (1245 + 1276) ÷ 1000; obligācijas = (1215 + 1274) ÷ 1000; nauda = (1210 + 1272) ÷ 1000; valsts izlaista, ja ieguldījumu fondi (1270) sadalīti < 90 %.', ic: 'OECD vērtība bez izmaiņām.', br: 'izmaksas (4000) ÷ iemaksas (3100) × 100.', nrr: 'OECD vērtība bez izmaiņām.' },
+    ch: 'Izmaiņa = vērtība beigu gadā − vērtība pirms 10 gadiem; mediāna – grupas vidējā vērtība.' },
+  et: { h: 'Kust täpselt võetud', ds: 'OECD andmestik', code: 'Koodid', calc: 'Arvutus', dl: 'Laadi alla OECD algandmed (CSV)',
+    how: 'Kuidas kontrollida: CSV avaneb Excelis; riik – REF_AREA (LTU, LVA, EST), aasta – TIME_PERIOD, väärtus – OBS_VALUE. Kaardi nupp X annab samad arvud Excelis.',
+    c: { a: 'OECD väärtus muutmata.', eq: 'aktsiad = (1245 + 1276) ÷ 1000; võlakirjad = (1215 + 1274) ÷ 1000; raha = (1210 + 1272) ÷ 1000; riik jäetakse välja, kui investeerimisfondidest (1270) on jaotatud < 90 %.', ic: 'OECD väärtus muutmata.', br: 'väljamaksed (4000) ÷ sissemaksed (3100) × 100.', nrr: 'OECD väärtus muutmata.' },
+    ch: 'Muutus = väärtus lõpuaastal − väärtus 10 aastat varem; mediaan – grupi keskmine väärtus.' } };
+function wdSrc(ck) {
+  const k = WD_KM[String(ck).replace(/^wd/, '')], q = WD_Q[k]; if (!q) return '';
+  const s = WD_SRCS[ulang] || WD_SRCS[lang] || WD_SRCS.en, u = `${WD_API}${q[0]}/${q[1]}?startPeriod=2001&dimensionAtObservation=AllDimensions&format=csvfile`;
+  const isCh = /ch$|^wdgr|^wdgap/.test(ck);
+  return `<span class="wdsrc"><b>${hEsc(s.h)}</b><br>${hEsc(s.ds)}: <code>${hEsc(q[0])}</code> (OECD Data Explorer, CC BY 4.0)<br>${hEsc(s.code)}: <code>${hEsc(q[3])}</code><br>${hEsc(s.calc)}: ${hEsc(s.c[k])}${isCh ? ' ' + hEsc(s.ch) : ''}<br><a href="${u}" target="_blank" rel="noopener">⤓ ${hEsc(s.dl)}</a><br><small>${hEsc(s.how)}</small></span>`;
+}
+const wdCard = o => ecCard({ ...o, info: (o.info || '') + wdSrc(o.k) });
 function wdCards() {
   const t = W(), x = WX(), y = WD.y, c = WD.c, cn = wdName(c), out = [], ey = `OECD · ${t.g[WD.g]}`, gk = wdGroup(WD.g), inG = k => k === c || gk.includes(k);
   const ga = x.gA[WD.g], gm = x.gM[WD.g], yc = WD.yc || (WD.yc = {});
@@ -256,7 +287,7 @@ function wdCards() {
     if (!ys.length) return; let yy = ys.includes(yc[k]) ? yc[k] : ys[ys.length - 1]; const o = build(yy); if (!o) return;
     const sl = ys.length > 1 ? { n: ys.length, v: ys.indexOf(yy), lab: i => String(ys[i]), aria: x.sl,
       on: i => { yc[k] = ys[i]; const n = build(ys[i]); if (!n) return; ecUpd('wd' + k, n); document.querySelectorAll(`.hgc[data-k="wd${k}"] .hgh .ey`).forEach(e => { e.textContent = `${ey} · ${ys[i]}`; }); } } : null;
-    out.push(ecCard({ k: 'wd' + k, sz: 'w', ic, ey: `${ey} · ${yy}`, q: hEsc(q), info: hEsc(info), xu: '%', sl, ...o, ...extra }));
+    out.push(wdCard({ k: 'wd' + k, sz: 'w', ic, ey: `${ey} · ${yy}`, q: hEsc(q), info: hEsc(info), xu: '%', sl, ...o, ...extra }));
   };
   // vieta / reikšmė tarp šalių pasirinktais metais
   const rankB = (s, asc, rankBig) => yy => { const rows = wdRows(s, yy, WD.g); if (!rows.length) return null;
@@ -273,20 +304,20 @@ function wdCards() {
 
   mk('a', 'building-bank', x.a(cn, ga), t.info.a, rankB('a', false, true), wdYears('a'));
   const y1 = wdLastYear('a'), y0 = y1 - 10, ch = k => { const a = wdAt(k, 'a', y1, 1), b = wdAt(k, 'a', y0, 1); return a && b ? a[0] - b[0] : null; }, d = ch(c);
-  out.push(ecCard({ k: 'wdgr', sz: 'w', ic: 'arrow-trending', ey: `${ey} · ${y0}–${y1}`, q: hEsc(x.gr(cn)), big: d == null ? '–' : `${wdSg(d)} ${t.u.pp}`, cls: d > 0 ? 'up' : '',
+  out.push(wdCard({ k: 'wdgr', sz: 'w', ic: 'arrow-trending', ey: `${ey} · ${y0}–${y1}`, q: hEsc(x.gr(cn)), big: d == null ? '–' : `${wdSg(d)} ${t.u.pp}`, cls: d > 0 ? 'up' : '',
     sub: hEsc([t.s.gr(y0, y1), ...BAL.filter(k => k !== c).map(k => ch(k) == null ? '' : `${wdName(k)} ${wdSg(ch(k))} ${t.u.pp}`)].filter(Boolean).join(' · ')), info: hEsc(t.info.gr),
     vis: wdLine(Math.max(OECDD.y[0], y0), y1) + ecBars(BAL.filter(k => ch(k) != null).map(k => [`${wdFlag(k)} ${wdName(k)}`, BCOL[k], Math.abs(ch(k)), `${wdSg(ch(k))} ${t.u.pp}`, k === c, ch(k)])) }));
   mk('grR', 'trophy', x.grR(cn, ga), x.info.grR, chB('a', false, true, 1), wdYears('a').filter(v => v - 10 >= OECDD.y[0]));
   // atotrūkis nuo grupės medianos kiekvienais metais
   const gys = OECDD.y.filter(v => v >= 2005 && v <= y1), gap = gys.map(v => { const me = wdAt(c, 'a', v), md = wdMed(gk.map(k => (wdAt(k, 'a', v) || [])[0])); return me && md != null ? [v, me[0] - md, me[0], md] : null; }).filter(Boolean);
   if (gap.length) { const L = gap[gap.length - 1];
-    out.push(ecCard({ k: 'wdgap', sz: 'w', ic: 'scales', ey: `${ey} · ${gap[0][0]}–${L[0]}`, q: hEsc(x.gap(cn, gm)), big: `${wdSg(L[1])} ${t.u.pp}`, cls: L[1] > 0 ? 'up' : 'down', xu: t.u.pp,
+    out.push(wdCard({ k: 'wdgap', sz: 'w', ic: 'scales', ey: `${ey} · ${gap[0][0]}–${L[0]}`, q: hEsc(x.gap(cn, gm)), big: `${wdSg(L[1])} ${t.u.pp}`, cls: L[1] > 0 ? 'up' : 'down', xu: t.u.pp,
       sub: hEsc(x.gapS(`${cn} ${L[0]}`, `${wdNum(L[2])} %`, t.g[WD.g], `${wdNum(L[3])} %`)), info: hEsc(x.info.gap),
       vis: `<div class="wdscroll">${ecBars(gap.slice().reverse().map(([v, g2]) => [String(v), g2 >= 0 ? BCOL[c] : 'var(--neg, #b5452f)', g2, `${wdSg(g2)} ${t.u.pp}`, v === L[0], g2]))}</div>` })); }
   // ar dabar rekordas
   const pk = k => { const s = OECDD.c[k] && OECDD.c[k].a; if (!s) return null; let mx = -1, my = 0; s.forEach((v, i) => { if (v != null && v > mx) { mx = v; my = OECDD.y[i]; } }); const cur = wdAt(k, 'a', y1, 1); return cur ? { cur: cur[0], cy: cur[1], mx, my } : null; };
   const me2 = pk(c), gN = gk.filter(k => wdAt(k, 'a', y1)), rec = gN.filter(k => { const p = pk(k); return p && p.cy === y1 && p.cur >= p.mx - 1e-9; });
-  if (me2) out.push(ecCard({ k: 'wdpeak', sz: 'w', ic: 'target-arrow', ey: `${ey} · 2001–${y1}`, q: hEsc(x.peak(cn)), xu: '%', info: hEsc(x.info.peak),
+  if (me2) out.push(wdCard({ k: 'wdpeak', sz: 'w', ic: 'target-arrow', ey: `${ey} · 2001–${y1}`, q: hEsc(x.peak(cn)), xu: '%', info: hEsc(x.info.peak),
     big: me2.cur >= me2.mx - 1e-9 ? `${x.yes} – ${wdNum(me2.cur)} %` : `${x.no}: ${wdSg(me2.cur - me2.mx)} ${t.u.pp}`, cls: me2.cur >= me2.mx - 1e-9 ? 'up' : 'down',
     sub: hEsc(x.recS(t.g[WD.g], y1, rec.length, gN.length)),
     vis: ecBars(BAL.map(k => [k, pk(k)]).filter(r => r[1]).map(([k, p]) => [`${wdFlag(k)} ${wdName(k)} ${p.cy}`, BCOL[k], p.cur, p.cur >= p.mx - 1e-9 ? `${wdNum(p.cur)} % · ${x.rec}` : `${wdNum(p.cur)} % · ${x.rec} ${wdNum(p.mx)} % (${p.my})`, k === c, p.cur])) }));
@@ -310,11 +341,11 @@ function wdCards() {
   mk('icch', 'arrow-trending-down', x.icch(cn), x.info.icch, chB('ic', true, false, 2), wdYears('ic').filter(v => wdChRows('ic', v).length));
   // pakeitimo norma (OECD skelbia tik naujausią leidimą)
   const nk = [...new Set([...gk, ...BAL])].filter(k => OECDD.c[k] && OECDD.c[k].nrr), me = OECDD.c[c] && OECDD.c[c].nrr;
-  if (nk.length) out.push(ecCard({ k: 'wdnrr', sz: 'w', ic: 'people', ey: `${ey} · ${me ? me[2] : ''}`, q: hEsc(x.nrr(cn)), big: me ? `${wdNum(me[1])} %` : '–',
+  if (nk.length) out.push(wdCard({ k: 'wdnrr', sz: 'w', ic: 'people', ey: `${ey} · ${me ? me[2] : ''}`, q: hEsc(x.nrr(cn)), big: me ? `${wdNum(me[WD.nm === 'm' ? 0 : 1])} %` : '–',
     sub: hEsc([me ? `${cn}: ${t.s.nrrM} ${wdNum(me[0])} %, ${t.s.nrrV} ${wdNum(me[1])} %` : t.nd(cn), OECDD.eu_nrr && WD.g !== 'world' ? `ES-27: ${wdNum(OECDD.eu_nrr[0])} % / ${wdNum(OECDD.eu_nrr[1])} %` : ''].filter(Boolean).join(' · ')), xu: '%',
-    info: hEsc(t.info.nrr + x.noSl), vis: `<div class="wdscroll">${wdNrr()}</div>` }));
+    info: hEsc(t.info.nrr + x.noSl), vis: `<div class="wdscroll">${wdNrr()}</div>`, ctl: wdSeg('nm', [['mv', `▮▯ ${t.s.nrrV}`], ['m', `▮ ${t.s.nrrM}`]], WD.nm || 'mv') }));
   if (nk.length) { const rows = nk.map(k => [k, OECDD.c[k].nrr[1] - OECDD.c[k].nrr[0]]).sort((a, b) => b[1] - a[1]), mv = rows.find(r => r[0] === c);
-    out.push(ecCard({ k: 'wdnrrV', sz: 'w', ic: 'savings', ey: `${ey} · ${me ? me[2] : ''}`, q: hEsc(x.nrrV(cn)), big: mv ? `${wdSg(mv[1])} ${t.u.pp}` : '–', xu: t.u.pp, info: hEsc(x.info.nrrV + x.noSl),
+    out.push(wdCard({ k: 'wdnrrV', sz: 'w', ic: 'savings', ey: `${ey} · ${me ? me[2] : ''}`, q: hEsc(x.nrrV(cn)), big: mv ? `${wdSg(mv[1])} ${t.u.pp}` : '–', xu: t.u.pp, info: hEsc(x.info.nrrV + x.noSl),
       sub: hEsc([me ? `${cn}: ${wdNum(me[0])} % → ${wdNum(me[1])} %` : t.nd(cn), `${t.med} ${wdSg(wdMed(rows.filter(r => inG(r[0])).map(r => r[1])))} ${t.u.pp}`].join(' · ')),
       vis: `<div class="wdscroll">${ecBars(rows.map(([k, v]) => [`${wdFlag(k)} ${wdName(k)}`, BAL.includes(k) ? BCOL[k] : wdOther, v, `${wdSg(v)} ${t.u.pp}`, k === c, v]))}</div>` })); }
   mk('br', 'arrow-swap', x.br(cn), t.info.br, rankB('br', false, false), wdYears('br'));
