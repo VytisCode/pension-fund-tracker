@@ -2631,7 +2631,7 @@ function heroBig(o) {
   let strip = '';
   if (s && s.pts.length) {
     const vs = s.pts.map(p => p.v).concat(s.med ? [s.med[0]] : [], (s.marks || []).map(m => m[0])), lo0 = Math.min(...vs), hi0 = Math.max(...vs), pad = (hi0 - lo0) * .04 || 1;
-    const lo = s.zero && lo0 >= 0 ? 0 : lo0 - pad, hi = hi0 + pad, X = v => (v - lo) / (hi - lo) * 100;
+    const lo = s.zero && lo0 >= 0 ? 0 : lo0 - pad, hi = s.max != null ? Math.max(hi0, Math.min(hi0 + pad, s.max)) : hi0 + pad, X = v => (v - lo) / (hi - lo) * 100;
     const lv = [], lvl = {}; s.pts.filter(p => p.cls === 'b' && p.lab).sort((a, b) => a.v - b.v).forEach(p => { const x = X(p.v), w = (p.lab.length * 6.6 + 22) / Math.max(300, Math.min(innerWidth, 1700) - (innerWidth > 900 ? 330 : 60)) * 100; let i = 0; while (lv[i] != null && x - lv[i] < w) i++; lv[i] = x; lvl[p.v + '|' + p.lab] = i; });
     const nl = lv.length;
     const dots = s.pts.slice().sort((a, b) => a.v - b.v).map(p => { const x = X(p.v), lab = /\b(b|me)\b/.test(p.cls || '') && p.lab, L = lvl[p.v + '|' + p.lab];

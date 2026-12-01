@@ -731,13 +731,71 @@ async function au3Xl() {   // įrodymų failas: mėnesių pabaigų turtas (mėly
   XL.sheet(wb, L ? 'II ir III' : 'II and III', rows, { cols: [14, 16, 16, 14, 14] });
   await XL.save(wb, `II_III_${x.m.replace(/[^\p{L}\p{N}]+/gu, '_')}_${iso(Math.floor(Date.now() / DAY))}.xlsx`);
 }
+/* ---------- Didžioji kortelė „Turtas“ viršuje (savininkas 2026-12-01: analitiniai puslapiai kaip OECD kortelė – teiginys su atsakymu, didelis skaičius,
+   valdytojų dalių juosta, mėnesių pabaigų slankiklis). Turtas – valdytojų skelbiami fondų grynieji aktyvai (kaip grafike); tik datos, kai yra visų valdytojų duomenys.
+   Teiginyje – tik turto dydis ir pokytis (be priežasčių: įmokų / išmokų duomenų Lietuvoje nėra). Excel – įrodymų failas (mėlyni duomenys → formulės). ---------- */
+const AUH = { pl: 'II', i: null }, AUHT = {
+  lt: { ey: 'Turtas', pl: p => `${p} pakopa`, t: (d, p, v, ch, d0) => `${d} Lietuvos ${p} pakopos pensijų fonduose – ${v}${ch ? `; nuo ${d0} turtas pakito ${ch}` : ''}`, fr: d => `Pokytis nuo ${d}`,
+    st: ['Pokytis per 12 mėn.', 'Nuo metų pradžios', 'Didžiausia dalis', 'Valdytojų'], sl: 'Mėnesio pabaiga',
+    say: 'Juosta – valdytojų dalys pagal grynuosius aktyvus. Turto pokytis apima ir investicijų grąžą, ir pinigų srautus (įmokas, išmokas, perėjimus) – jų atskirai Lietuvoje neskelbiama.',
+    info: 'Šaltinis: valdytojų kasdien skelbiami fondų grynieji aktyvai (iki kasdienių duomenų – Lietuvos banko ketvirčių pabaigų sumos); neapdoroti duomenys – „Įrankiai“ › „Duomenys“. Rodomos tik dienos, kai turime visų valdytojų duomenis. Pokytis – turto skirtumas tarp dviejų datų; jis neparodo, kiek lėmė grąža, o kiek įmokos, išmokos ar fondų keitimas. Excel – visi skaičiai formulėmis iš mėlynų pradinių duomenų.' },
+  en: { ey: 'Assets', pl: p => `pillar ${p}`, t: (d, p, v, ch, d0) => `${d}: Lithuanian pillar ${p} pension funds hold ${v}${ch ? `; assets changed ${ch} since ${d0}` : ''}`, fr: d => `Change since ${d}`,
+    st: ['Change over 12 months', 'Year to date', 'Largest share', 'Managers'], sl: 'Month end',
+    say: 'The bar shows managers’ shares of net assets. The change in assets includes both investment returns and money flows (contributions, payouts, switches) – these are not published separately in Lithuania.',
+    info: 'Source: net fund assets published daily by managers (before daily data – Bank of Lithuania quarter-end totals); raw data – “Tools” › “Data”. Only days with data from all managers are shown. Change – difference in assets between two dates; it does not show how much came from returns versus contributions, payouts or switches. Excel – every number is a formula from blue inputs.' },
+  lv: { ey: 'Aktīvi', pl: p => `${p} līmenis`, t: (d, p, v, ch, d0) => `${d} Lietuvas ${p} līmeņa pensiju fondos – ${v}${ch ? `; kopš ${d0} aktīvi mainījās par ${ch}` : ''}`, fr: d => `Izmaiņa kopš ${d}`,
+    st: ['Izmaiņa 12 mēnešos', 'Kopš gada sākuma', 'Lielākā daļa', 'Pārvaldītāji'], sl: 'Mēneša beigas',
+    say: 'Josla – pārvaldītāju daļas pēc neto aktīviem. Aktīvu izmaiņa ietver gan ienesīgumu, gan naudas plūsmas (iemaksas, izmaksas, pārejas) – Lietuvā tās atsevišķi netiek publicētas.',
+    info: 'Avots: pārvaldītāju katru dienu publicētie fondu neto aktīvi (pirms tam – Lietuvas Bankas ceturkšņu beigu summas). Rādītas tikai dienas ar visu pārvaldītāju datiem. Izmaiņa neparāda, cik nāk no ienesīguma un cik no iemaksām, izmaksām vai pārejām. Excel – visi skaitļi ar formulām.' },
+  et: { ey: 'Varad', pl: p => `${p} sammas`, t: (d, p, v, ch, d0) => `${d}: Leedu ${p} samba pensionifondides on ${v}${ch ? `; alates ${d0} muutusid varad ${ch}` : ''}`, fr: d => `Muutus alates ${d}`,
+    st: ['Muutus 12 kuuga', 'Aasta algusest', 'Suurim osa', 'Fondivalitsejaid'], sl: 'Kuu lõpp',
+    say: 'Riba – fondivalitsejate osad puhasvara järgi. Varade muutus sisaldab nii tootlust kui ka rahavoogusid (sissemaksed, väljamaksed, vahetused) – Leedus neid eraldi ei avaldata.',
+    info: 'Allikas: fondivalitsejate iga päev avaldatud fondide puhasvara (enne seda – Leedu Panga kvartali lõpu summad). Näidatakse ainult päevi, mil on kõigi fondivalitsejate andmed. Muutus ei näita, kui palju tuli tootlusest ja kui palju sissemaksetest, väljamaksetest või vahetustest. Excel – kõik arvud valemitega.' } };
+let AUHX = null;
+function auHero(last) {
+  const host = document.getElementById('kpis'); if (!host) return;
+  const H = AUHT[ulang] || AUHT[lang] || AUHT.en, M = Object.keys(MLABEL), pl = AUH.pl;
+  const at = (m, day) => AUM.funds.filter(f => f.pl === pl && (!m || f.p === m)).reduce((s, f) => { const i = lastOnOrBefore(f, day); return s + (i >= 0 && day - f.d[i] <= 10 ? f.a[i] : 0); }, 0);
+  const ms = M.filter(m => AUM.funds.some(f => f.pl === pl && f.p === m)); if (!ms.length) return;
+  const full = day => ms.every(m => { const fs = AUM.funds.filter(f => f.pl === pl && f.p === m); return Math.min(...fs.map(f => f.d[0])) > day || at(m, day) > 0; });
+  const stops = [last];
+  for (let k = 1; k <= 180; k++) { const t = new Date(last * DAY), e = Math.round(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() - k + 1, 0) / DAY); if (e < last && at(null, e) > 0 && full(e)) stops.unshift(e); }
+  const i = AUH.i == null || AUH.i >= stops.length ? stops.length - 1 : AUH.i, d = stops[i];
+  const rows = ms.map(m => ({ m, v: at(m, d) })).filter(x => x.v > 0).sort((a, b) => b.v - a.v), tot = rows.reduce((s, x) => s + x.v, 0); if (!tot) return;
+  const D0 = new Date(d * DAY), dy = Math.round(Date.UTC(D0.getUTCFullYear() - 1, D0.getUTCMonth(), D0.getUTCDate()) / DAY), y0 = Math.round(Date.UTC(D0.getUTCFullYear() - 1, 11, 31) / DAY);
+  const near = x => { const c = stops.filter(z => z <= x && z >= x - 100); return c.length ? c[c.length - 1] : null; }, b1 = near(dy), b0 = near(y0), v1 = b1 && at(null, b1), v0 = b0 && at(null, b0), mn = v => kpMoney(Math.abs(v) * 1e6), sg = v => (v >= 0 ? '+' : '−') + mn(v);
+  const chT = (a, b) => b ? `${pct((a / b - 1) * 100)} (${sg(a - b)})` : '–', top = rows[0], sh = x => `${num(x.v / tot * 100, 1)} %`;
+  AUHX = { pl, d, rows, dy: v1 ? b1 : null, v1, y0: v0 ? b0 : null, v0 };
+  const bn = tot >= 1000;
+  heroMount(host, { id: 'au', tone: 'dusk', ey: `${H.ey} · ${H.pl(pl)} · ${iso(d)}`, title: H.t(iso(d), pl, mn(tot), v1 ? pct((tot / v1 - 1) * 100) : '', b1 && iso(b1)), big: bn ? tot / 1000 : tot, dec: bn ? 2 : 1, unit: bn ? T().kpBn : T().kpMn,
+    badge: `${MLABEL[top.m]}: ${sh(top)}`, say: H.say,
+    stack: rows.map(x => [MLABEL[x.m], colorOf(x.m), x.v, sh(x)]),
+    stats: [[b1 ? H.fr(iso(b1)) : H.st[0], chT(tot, v1)], [H.st[1], chT(tot, v0)], [H.st[2], `${MLABEL[top.m]} ${sh(top)}`], [H.st[3], String(rows.length)]],
+    segs: [['pl', [['II', H.pl('II')], ['III', H.pl('III')]], pl]], on: (n, v) => { AUH.pl = v; AUH.i = null; auHero(last); },
+    sl: { min: 0, max: stops.length - 1, v: i, aria: H.sl, lab: k => iso(stops[k]), on: k => { AUH.i = k; auHero(last); } },
+    info: H.info, xl: auHeroXl }, 'before');
+}
+async function auHeroXl() {   // įrodymų failas: valdytojų grynieji aktyvai (mėlyni) → suma, dalys ir pokyčiai (formulės)
+  const x = AUHX; if (!x) return; const L = lang === 'lt', H = AUHT[ulang] || AUHT[lang] || AUHT.en, wb = XL.book(), z = '#,##0.00', r0 = 5, r1 = r0 + x.rows.length - 1, rt = r1 + 1;
+  const tot = x.rows.reduce((s, y) => s + y.v, 0);
+  const rows = [[{ v: H.t(iso(x.d), x.pl, kpMoney(tot * 1e6), ''), s: 'title' }], [{ v: H.info, s: 'note' }], [],
+    [{ v: L ? 'Valdytojas' : 'Manager', s: 'hdr' }, { v: `${L ? 'Grynieji aktyvai' : 'Net assets'} ${iso(x.d)}, mln. €`, s: 'hdr' }, { v: L ? 'Dalis' : 'Share', s: 'hdr' }, { v: L ? 'Skirtumas, mln. €' : 'Difference, € m', s: 'hdr' }]];
+  x.rows.forEach((y, k) => { const r = r0 + k; rows.push([{ v: MLABEL[y.m] }, { t: 'n', v: y.v, z, s: 'in' }, { t: 'n', f: `B${r}/B$${rt}`, v: y.v / tot, z: '0.0%', s: 'calc' }]); });
+  rows.push([{ v: L ? 'Iš viso' : 'Total', s: 'b' }, { t: 'n', f: `SUM(B${r0}:B${r1})`, v: tot, z, s: 'calc' }, { t: 'n', f: `SUM(C${r0}:C${r1})`, v: 1, z: '0.0%', s: 'calc' }], []);
+  let r = rt + 2; const cmp = (lab, d, v) => { if (!d) return; rows.push([{ v: `${lab}: ${L ? 'turtas' : 'assets'} ${iso(d)}, mln. €` }, { t: 'n', v, z, s: 'in' }, { t: 'n', f: `B${rt}/B${r}-1`, v: tot / v - 1, z: '0.0%', s: 'calc' }, { t: 'n', f: `B${rt}-B${r}`, v: tot - v, z, s: 'calc' }]); r++; };
+  cmp(x.dy ? H.fr(iso(x.dy)) : H.st[0], x.dy, x.v1); cmp(H.st[1], x.y0, x.v0);
+  rows.push([], [{ v: L ? 'Mėlyni skaičiai – valdytojų skelbiami fondų grynieji aktyvai (sumuoti pagal valdytoją); juodi – Excel formulės.' : 'Blue numbers – net fund assets published by managers (summed by manager); black – Excel formulas.', s: 'note' }], [{ v: location.href, l: location.href, s: 'link' }]);
+  XL.sheet(wb, L ? 'Turtas' : 'Assets', rows, { cols: [34, 22, 12, 16] });
+  await XL.save(wb, `Turtas_${x.pl}_${iso(x.d)}.xlsx`);
+}
 function renderAllParts() {
   const last = Math.max(...AUM.funds.map(f => f.d[f.d.length - 1])), y0 = Math.round(Date.UTC(new Date(last * DAY).getUTCFullYear() - 1, 11, 31) / DAY);
   const tot = (pl, day) => AUM.funds.filter(f => f.pl === pl).reduce((s, f) => { const i = lastOnOrBefore(f, day); return s + (i >= 0 && day - f.d[i] <= 10 ? f.a[i] : 0); }, 0);
   const t2 = tot('II', last), t2y = tot('II', y0), t3 = tot('III', last), yr = new Date(last * DAY).getUTCFullYear();
   const pay = AUM.payouts.filter(p => p.q.startsWith(String(yr))).reduce((s, p) => s + p.flow, 0);
   AU_ARGS = [last, y0, yr];
-  if (!aumCards(last, y0, yr)) kpiRow([[T().kpII, kpMoney(t2 * 1e6), iso(last)], t3 ? [T().kpIII, kpMoney(t3 * 1e6), iso(last)] : null,
+  const okC = aumCards(last, y0, yr); try { auHero(last); if (document.getElementById('hb_au')) { const c0 = document.querySelector('#kpis [data-k="au0"]'); if (c0) c0.remove(); } } catch (e) { console.warn(e); }   // „Kiek turto…“ kortelė – tie patys skaičiai kaip didžiojoje
+  if (!okC) kpiRow([[T().kpII, kpMoney(t2 * 1e6), iso(last)], t3 ? [T().kpIII, kpMoney(t3 * 1e6), iso(last)] : null,
     t2y ? [T().kpYtd, kpMoney(Math.abs(t2 - t2y) * 1e6).replace(/^/, t2 >= t2y ? '+' : '−'), pct((t2 / t2y - 1) * 100)] : null,
     pay ? [T().kpPay(yr), kpMoney(Math.abs(pay) * 1e6).replace(/^/, '−')] : null]);
   document.getElementById('sub').textContent = `${T().navAum} · ${T().updated} ${AUM.generated}`;

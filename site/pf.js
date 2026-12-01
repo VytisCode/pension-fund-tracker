@@ -1354,6 +1354,63 @@ function altCards(pl, q0, q1) {
   } catch (e) { console.warn(e); el.innerHTML = ''; }
 }
 const pfcT = k => PFC[k][ulang] || PFC[k].en;
+/* ---------- Didžioji kortelė „Ketvirčio apžvalga“ viršuje (savininkas 2026-12-01: analitiniai puslapiai kaip OECD kortelė).
+   Kiekvienas pakopos fondas – mažas taškas valdytojo spalva, valdytojų svertiniai vidurkiai – dideli taškai, rinkos svertinis vidurkis – didelis skaičius.
+   Dalys – tos pačios kaip lentelėje „Kas pasikeitė“ (lookThrough, svoriai – fondų turtas ketvirčio pabaigoje). Ketvirtis – slankiklis; Excel – įrodymų failas. ---------- */
+const PFH = { k: 'eq' }, PFHT = {
+  lt: { ey: 'Portfeliai', pl: p => `${p} pakopa`, k: { eq: 'Akcijos', bd: 'Obligacijos', alt: 'Alternatyvios', cash: 'Pinigai' }, kt: { eq: 'akcijoms', bd: 'obligacijoms', alt: 'alternatyvioms investicijoms', cash: 'pinigams ir pinigų rinkos priemonėms' },
+    t: (q, p, k, v, m, mv) => `${q} Lietuvos ${p} pakopos pensijų fondai ${k} skyrė vidutiniškai ${v} turto; daugiausia – ${m} (${mv})`, b: 'rinkos svertinis vidurkis', avg: 'vidurkis',
+    st: ['Prieš ketvirtį', 'Pokytis', 'Daugiausia', 'Mažiausiai', 'Fondų'], sl: 'Ketvirtis',
+    say: n => `Maži taškai – fondai (${n}), dideli – valdytojų vidurkiai (svertiniai pagal fondų turtą). Užveskite pelę ant taško.`,
+    info: 'Šaltinis: Lietuvos banko skelbiamos pensijų fondų investicijų ataskaitos (ketvirčio pabaiga); neapdoroti duomenys – „Įrankiai“ › „Duomenys“. Dalis – pozicijų vertė ÷ fondo investicijų suma; investiciniai fondai priskiriami pagal jų tipą (kaip lentelėje „Kas pasikeitė“). Valdytojo ir rinkos vidurkiai – svertiniai pagal fondų turtą ketvirčio pabaigoje. Excel – kiekvieno fondo turtas ir dalis (mėlyni) → svertiniai vidurkiai formulėmis.' },
+  en: { ey: 'Portfolios', pl: p => `pillar ${p}`, k: { eq: 'Equities', bd: 'Bonds', alt: 'Alternatives', cash: 'Cash' }, kt: { eq: 'equities', bd: 'bonds', alt: 'alternative investments', cash: 'cash and money market' },
+    t: (q, p, k, v, m, mv) => `${q}: Lithuanian pillar ${p} pension funds held on average ${v} of assets in ${k}; the most – ${m} (${mv})`, b: 'asset-weighted market average', avg: 'average',
+    st: ['Quarter before', 'Change', 'Highest', 'Lowest', 'Funds'], sl: 'Quarter',
+    say: n => `Small dots are funds (${n}), large dots are managers’ averages (weighted by fund assets). Hover over a dot.`,
+    info: 'Source: Bank of Lithuania pension fund investment reports (quarter end); raw data – “Tools” › “Data”. Share = value of holdings ÷ fund investments; investment funds are classified by their type (as in the “What changed” table). Manager and market averages are weighted by fund assets at quarter end. Excel – each fund’s assets and share (blue) → weighted averages as formulas.' } };
+PFHT.lv = { ...PFHT.en, ey: 'Portfeļi', pl: p => `${p} līmenis`, k: { eq: 'Akcijas', bd: 'Obligācijas', alt: 'Alternatīvie', cash: 'Nauda' }, kt: { eq: 'akcijās', bd: 'obligācijās', alt: 'alternatīvajos ieguldījumos', cash: 'naudā un naudas tirgū' },
+  t: (q, p, k, v, m, mv) => `${q}: Lietuvas ${p} līmeņa pensiju fondi vidēji ${v} aktīvu turēja ${k}; visvairāk – ${m} (${mv})`, b: 'tirgus svērtais vidējais', avg: 'vidējais', st: ['Ceturksni iepriekš', 'Izmaiņa', 'Visvairāk', 'Vismazāk', 'Fondi'], sl: 'Ceturksnis',
+  say: n => `Mazie punkti – fondi (${n}), lielie – pārvaldītāju vidējie (svērti pēc aktīviem). Novietojiet peli uz punkta.` };
+PFHT.et = { ...PFHT.en, ey: 'Portfellid', pl: p => `${p} sammas`, k: { eq: 'Aktsiad', bd: 'Võlakirjad', alt: 'Alternatiivsed', cash: 'Raha' }, kt: { eq: 'aktsiates', bd: 'võlakirjades', alt: 'alternatiivsetes investeeringutes', cash: 'rahas ja rahaturul' },
+  t: (q, p, k, v, m, mv) => `${q}: Leedu ${p} samba pensionifondid hoidsid keskmiselt ${v} varadest ${k}; enim – ${m} (${mv})`, b: 'turu kaalutud keskmine', avg: 'keskmine', st: ['Kvartal varem', 'Muutus', 'Enim', 'Vähim', 'Fonde'], sl: 'Kvartal',
+  say: n => `Väikesed punktid – fondid (${n}), suured – fondivalitsejate keskmised (kaalutud varade järgi). Liigutage hiir punktile.` };
+let PFHX = null;
+function pfMkt(k, qi) {   // rinkos svertinis vidurkis ir fondai
+  const fs = FUNDS.filter(f => f.pl === OV.pl && f.q[qi] && f.tot[qi]).map(f => ({ f, w: f.tot[qi], v: lookThrough(f, qi).b[k] || 0 }));
+  const W = fs.reduce((a, x) => a + x.w, 0); return { fs, avg: W ? fs.reduce((a, x) => a + x.v * x.w, 0) / W : null };
+}
+function pfHero(q1) {
+  const host = document.getElementById('pfcOv'); if (!host) return;
+  const H = PFHT[ulang] || PFHT[lang] || PFHT.en, k = PFH.k, pc = v => v == null ? '–' : `${num(v, 1)} %`;
+  const { fs, avg } = pfMkt(k, q1); if (avg == null || fs.length < 2) { const o = document.getElementById('hb_pf'); if (o) o.remove(); return; }
+  const prev = q1 > 0 ? pfMkt(k, q1 - 1).avg : null;
+  const ms = MGRS.map(m => ({ m, x: mgrMix(m, q1) })).filter(y => y.x && y.x[k] != null).map(y => ({ m: y.m, v: y.x[k] })).sort((a, b) => b.v - a.v);
+  const hi = ms[0], lo = ms[ms.length - 1];
+  const pts = fs.map(x => ({ v: x.v, col: colorOf(x.f.p), cls: 'f', tip: `${fundNameP(x.f)}: ${pc(x.v)}` }))
+    .concat(ms.map(y => ({ v: y.v, col: colorOf(y.m), cls: y === hi ? 'b me' : 'b', lab: `${y.m} ${pc(y.v)}`, tip: `${y.m} (${H.avg}): ${pc(y.v)}` })));
+  PFHX = { q1, k, pl: OV.pl, fs, ms };
+  const qs = Q.map((_, i) => i).filter(i => FUNDS.some(f => f.pl === OV.pl && f.q[i]));
+  heroMount(host, { id: 'pf', tone: 'dusk', ey: `${H.ey} · ${H.pl(OV.pl)} · ${qLabel(q1)}`, title: H.t(qLabel(q1), OV.pl, H.kt[k], pc(avg), hi.m, pc(hi.v)), big: avg, dec: 1, unit: '%', badge: H.b,
+    say: H.say(fs.length), strip: { pts, med: [avg, `${H.avg} ${pc(avg)}`], fmt: v => pc(v), zero: true, max: 100 },
+    stats: [[`${H.st[0]} (${qLabel(q1 - 1)})`, pc(prev)], [H.st[1], prev == null ? '–' : pfPP(avg - prev)], [H.st[2], `${hi.m} ${pc(hi.v)}`], [H.st[3], `${lo.m} ${pc(lo.v)}`], [H.st[4], String(fs.length)]],
+    segs: [['k', Object.entries(H.k), k], ['pl', [['II', H.pl('II')], ['III', H.pl('III')]], OV.pl]],
+    on: (n, v) => { if (n === 'k') { PFH.k = v; pfHero(OV.q); } else { OV.pl = v; OV.sel = null; try { ovSave(); } catch (e) {} renderOverview(); } },
+    sl: qs.length > 1 ? { min: 0, max: qs.length - 1, v: Math.max(0, qs.indexOf(q1)), aria: H.sl, lab: i => qLabel(qs[i]), on: i => { OV.q = qs[i]; renderOverview(); } } : null,
+    info: H.info, xl: pfHeroXl }, 'before');
+}
+async function pfHeroXl() {   // įrodymų failas: fondo turtas ir dalis (mėlyni) → valdytojų ir rinkos svertiniai vidurkiai (SUMPRODUCT / SUMIF formulės)
+  const x = PFHX; if (!x) return; const L = lang === 'lt', H = PFHT[ulang] || PFHT[lang] || PFHT.en, wb = XL.book(), r0 = 5, r1 = r0 + x.fs.length - 1;
+  const rows = [[{ v: `${H.k[x.k]} · ${H.pl(x.pl)} · ${qLabel(x.q1)}`, s: 'title' }], [{ v: H.info, s: 'note' }], [],
+    [{ v: L ? 'Fondas' : 'Fund', s: 'hdr' }, { v: L ? 'Valdytojas' : 'Manager', s: 'hdr' }, { v: L ? 'Investicijos, €' : 'Investments, €', s: 'hdr' }, { v: `${H.k[x.k]}, %`, s: 'hdr' }]];
+  x.fs.forEach(y => rows.push([{ v: fundNameP(y.f) }, { v: y.f.p }, { t: 'n', v: y.w, z: '#,##0', s: 'in' }, { t: 'n', v: y.v, z: '0.00', s: 'in' }]));
+  const W = x.fs.reduce((a, y) => a + y.w, 0), A = x.fs.reduce((a, y) => a + y.v * y.w, 0) / W;
+  rows.push([], [{ v: L ? 'Rinkos svertinis vidurkis, %' : 'Asset-weighted market average, %', s: 'b' }, { v: '' }, { t: 'n', f: `SUM(C${r0}:C${r1})`, v: W, z: '#,##0', s: 'calc' }, { t: 'n', f: `SUMPRODUCT(C${r0}:C${r1},D${r0}:D${r1})/SUM(C${r0}:C${r1})`, v: A, z: '0.00', s: 'calc' }], []);
+  x.ms.forEach(m => rows.push([{ v: `${m.m} – ${H.avg}, %` }, { v: m.m }, { t: 'n', f: `SUMIF(B${r0}:B${r1},B${rows.length + 1},C${r0}:C${r1})`, z: '#,##0', s: 'calc' },
+    { t: 'n', f: `SUMPRODUCT((B${r0}:B${r1}=B${rows.length + 1})*C${r0}:C${r1}*D${r0}:D${r1})/SUMIF(B${r0}:B${r1},B${rows.length + 1},C${r0}:C${r1})`, v: m.v, z: '0.00', s: 'calc' }]));
+  rows.push([], [{ v: L ? 'Mėlyni skaičiai – iš Lietuvos banko investicijų ataskaitų (fondo investicijų suma ir dalis); juodi – Excel formulės.' : 'Blue numbers – from Bank of Lithuania investment reports (fund investments and share); black – Excel formulas.', s: 'note' }], [{ v: location.href, l: location.href, s: 'link' }]);
+  XL.sheet(wb, L ? 'Portfelis' : 'Portfolio', rows, { cols: [44, 12, 16, 14] });
+  await XL.save(wb, `Portfeliai_${x.pl}_${H.k[x.k]}_${Q[x.q1]}.xlsx`);
+}
 function pfCards(q1) {
   const el = document.getElementById('pfcOv'); if (!el) return;
   try {
@@ -1402,7 +1459,7 @@ function renderOverview() {
   document.getElementById('ovOutN').textContent = o.outNote;
   document.getElementById('ovOut').querySelectorAll('.ovg').forEach(b => b.onclick = () => { const x = outs[+b.dataset.i]; OV.sel = FUNDS.filter(f => f.pl === OV.pl && ogOf(f) === x.g && f.q[q1]).map(f => f.c); ovSave(); renderCompare(); openPane('ovCmpH'); });
   document.getElementById('ovOut').querySelectorAll('.ovo').forEach(b => b.onclick = () => { const x = outs[+b.dataset.i]; ST.fund = x.f.c; ST.fq = x.f.q[q1] ? q1 : x.f.last; ST.pos = null; ST.ft = 'all'; save(); renderFund(); openPane('fcTitle'); });
-  renderCompare(); pfCards(q1);
+  renderCompare(); pfCards(q1); try { pfHero(q1); } catch (e) { console.warn(e); }
 }
 function renderCompare() {
   const o = OT(), q1 = OV.q, live = FUNDS.filter(f => f.pl === OV.pl && f.q[q1]);

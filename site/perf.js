@@ -2101,6 +2101,9 @@ if (IS3) {                                              // „Visa rinka“: val
   }
   if (!PX || PX.c === 'LT') addStrings({ hMarket: 'Whole market: return and rank by category' }, { hMarket: 'Visa rinka: grąža ir vieta pagal kategorijas' });
 }
+if (!IS3 && !PX) {   // LT II (savininkas 2026-12-01): heatmap lentelės – pirmos, kortelės – po jomis; „Bendra reitingų lentelė“ nenaudojama nei II, nei III pakopoje
+  const pc = $('pcCards'), mg = $('mGrid'), ow = document.querySelector('.ovwrap'); if (pc && mg) { mg.after(pc); pc.style.margin = '22px 0 18px'; } if (ow) ow.hidden = true;
+}
 if (PX && PX.c !== 'LT') { ['btnEvents', 'evInfo'].forEach(id => { if ($(id)) $(id).style.display = 'none'; }); P.events = false; }
 renderHeader(PX ? PX.page : IS3 ? 'performance3' : 'performance', () => { labelControls(); syncAll(); });
 labelControls();
