@@ -1741,8 +1741,8 @@ function renderAll() {
   ['tcTitle', 'tcLead', 'altTitle', 'altLead', 'pgTitle', 'pgLead', 'smTitle', 'smLead', 'fcTitle', 'fcLead', 'foot'].forEach(id => { document.getElementById(id).textContent = T()[id]; });
   renderOverview(); renderTopChanges(); renderAlt(); renderPeers(); renderIx(); renderSim(); renderFund();
   const L = lang === 'lt';   // skirtukai (savininkas 2026-10-16: „per daug painus“) – viena dalis vienu metu
-  addSubnav([['ovTitle', L ? 'Ketvirčio apžvalga' : 'Quarter overview'], ['tcTitle', L ? 'Pirkimai ir pardavimai' : 'Buys and sells'], ['altTitle', L ? 'Alternatyvios' : 'Alternatives'],
-    ['pgTitle', L ? 'Palyginimas grupėje' : 'Peer comparison'], ['ixTitle', L ? 'Indeksiniai fondai' : 'Index funds'], ['smTitle', L ? 'Panašumas' : 'Similarity'], ['fcTitle', L ? 'Fondo portfelis' : 'Fund portfolio']].map(([id, label]) => ({ id, label })));
+  addSubnav([['ovTitle', L ? 'Ketvirčio pokyčiai portfeliuose' : 'Quarter changes in portfolios'], ['tcTitle', L ? 'Pirkimai ir pardavimai' : 'Buys and sells'], ['altTitle', L ? 'Alternatyvios ir likvidumas' : 'Alternatives & liquidity'],
+    ['pgTitle', L ? 'Grupės fondų portfeliai greta' : 'Group portfolios side by side'], ['ixTitle', L ? 'Indeksiniai ar aktyvūs' : 'Index or active'], ['smTitle', L ? 'Kiek valdytojų portfeliai panašūs' : 'How similar portfolios are'], ['fcTitle', L ? 'Viskas apie vieną fondą' : 'Everything about one fund']].map(([id, label]) => ({ id, label })));
 }
 renderHeader('portfolios', renderAll);
 renderAll();

@@ -475,7 +475,7 @@ const RPH = {
     b: 'fondide keskmine', st: ['Parim kuu', 'Halvim kuu', 'Plussis kuud', 'Fonde'], say: 'Iga punkt – kuu (fondivalitseja II samba fondide keskmine kuutootlus). Liigutage hiir punktile.' } };
 RPH.lv.info = RPH.en.info; RPH.et.info = RPH.en.info;
 function repHero() {
-  const host = document.getElementById('kpis'); if (!host) return false;
+  const host = document.getElementById('monTitle'); if (!host) return false;   // tik skirtuke „Mėnesių grąža“ (savininkas 2026-12-01)
   const H = RPH[ulang] || RPH[lang] || RPH.en, m = ST.m, nm = MLABEL[m], fs = fundsOf('II', m); if (!fs.length) return false;
   const e = Math.max(...REP.funds.filter(f => f.pl === 'II').map(f => f.ld)), y = yearOf(e), lastM = monthOf(e), i0 = mIdx(y - 1, 11), MN = T().months;
   const ret = (f, a, b) => { const p = pt(f, a), q = pt(f, b); return p && q && p[1] && q[1] != null ? (q[1] / p[1] - 1) * 100 : null; };
@@ -488,7 +488,7 @@ function repHero() {
     say: H.say, strip: { pts, fmt: v => pc(v) },
     stats: [[`${H.st[0]} · ${MN[bst.k]}`, pc(bst.v)], [`${H.st[1]} · ${MN[w.k]}`, pc(w.v)], [H.st[2], `${np} / ${ok.length}`], [H.st[3], String(fs.length)]],
     segs: [['m', MGRS.map(x => [x, MLABEL[x]]), m]], on: (n, v) => { ST.m = v; save(); renderAllParts(); },
-    info: H.info, xl: async () => { const tb = document.getElementById('monTable'); if (tb) await tableBook(tb); } }, 'before');
+    info: H.info, xl: async () => { const tb = document.getElementById('monTable'); if (tb) await tableBook(tb); } }, 'after');
   return true;
 }
 function repTabs() {                      // skirtukai; spausdinant rodomos visos dalys

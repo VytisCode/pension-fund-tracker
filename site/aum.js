@@ -645,7 +645,7 @@ async function decompXls() { await loadXlsx(); XLSX.writeFile(decompBook(), `${l
 
 function aumTabs() {                      // skirtukai (savininkas 2026-10-16: „per daug painus“)
   const L = lang === 'lt';
-  addSubnav([['chTitle', L ? 'Turtas' : 'Assets'], ['dcTitle', L ? 'Kas keitė turtą' : 'What changed assets'], ['gtTitle', L ? 'Turto pokytis' : 'Change in assets'],
+  addSubnav([['chTitle', L ? 'Turtas' : 'Assets'], ['dcTitle', L ? 'Grąža ir kitas turto pokytis' : 'Return and other asset change'], ['gtTitle', L ? 'Metų pokytis pagal valdytoją' : 'Change this year by manager'],
     ['qtTitle', L ? 'Ketvirčių pabaigose' : 'Quarter ends'], ['poTitle', L ? 'Reformos išmokos' : 'Reform payouts']].map(([id, label]) => ({ id, label })));
 }
 /* Edge kortelės viršuje (vietoj skaičių juostos): turtas, pokytis nuo metų pradžios, reformos išmokos ir III pakopos dydis – pagal valdytojus. Pokytis = turto skirtumas (apima investicijų rezultatą, išmokas ir kitą pokytį). */
@@ -753,7 +753,7 @@ const AUH = { pl: 'II', i: null }, AUHT = {
     info: 'Allikas: fondivalitsejate iga päev avaldatud fondide puhasvara (enne seda – Leedu Panga kvartali lõpu summad). Näidatakse ainult päevi, mil on kõigi fondivalitsejate andmed. Muutus ei näita, kui palju tuli tootlusest ja kui palju sissemaksetest, väljamaksetest või vahetustest. Excel – kõik arvud valemitega.' } };
 let AUHX = null;
 function auHero(last) {
-  const host = document.getElementById('kpis'); if (!host) return;
+  const host = document.getElementById('chLead'); if (!host) return;   // tik pirmame skirtuke „Turtas“ (kortelė ne visuose skirtukuose)
   const H = AUHT[ulang] || AUHT[lang] || AUHT.en, M = Object.keys(MLABEL), pl = AUH.pl;
   const at = (m, day) => AUM.funds.filter(f => f.pl === pl && (!m || f.p === m)).reduce((s, f) => { const i = lastOnOrBefore(f, day); return s + (i >= 0 && day - f.d[i] <= 10 ? f.a[i] : 0); }, 0);
   const ms = M.filter(m => AUM.funds.some(f => f.pl === pl && f.p === m)); if (!ms.length) return;
@@ -773,7 +773,7 @@ function auHero(last) {
     stats: [[b1 ? H.fr(iso(b1)) : H.st[0], chT(tot, v1)], [H.st[1], chT(tot, v0)], [H.st[2], `${MLABEL[top.m]} ${sh(top)}`], [H.st[3], String(rows.length)]],
     segs: [['pl', [['II', H.pl('II')], ['III', H.pl('III')]], pl]], on: (n, v) => { AUH.pl = v; AUH.i = null; auHero(last); },
     sl: { min: 0, max: stops.length - 1, v: i, aria: H.sl, lab: k => iso(stops[k]), on: k => { AUH.i = k; auHero(last); } },
-    info: H.info, xl: auHeroXl }, 'before');
+    info: H.info, xl: auHeroXl }, 'after');
 }
 async function auHeroXl() {   // įrodymų failas: valdytojų grynieji aktyvai (mėlyni) → suma, dalys ir pokyčiai (formulės)
   const x = AUHX; if (!x) return; const L = lang === 'lt', H = AUHT[ulang] || AUHT[lang] || AUHT.en, wb = XL.book(), z = '#,##0.00', r0 = 5, r1 = r0 + x.rows.length - 1, rt = r1 + 1;

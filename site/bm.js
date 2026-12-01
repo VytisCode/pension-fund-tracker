@@ -6,7 +6,7 @@
    – sekimo paklaida: paskutinių 36 pilnų mėnesių skirtumų standartinis nuokrypis × √12 (dienos skirtumai išpūstų dėl skirtingo vertinimo laiko).
    Excel – įrodymų failas: lapas „Duomenys“ (mėlyni vieneto vertė ir indeksas), visi rezultatai – formulės. */
 const BMT = {
-  lt: { tab: 'Indekso sekimas', lead: 'Kaip SEB II pakopos fondų grąža atitinka jų lyginamąjį indeksą: fondo grąža − indekso grąža, procentiniais punktais (p. p.). Kiti Lietuvos valdytojai indekso reikšmių kasdien neskelbia.',
+  lt: { tab: 'Fondas prieš indeksą', lead: 'Kaip SEB II pakopos fondų grąža atitinka jų lyginamąjį indeksą: fondo grąža − indekso grąža, procentiniais punktais (p. p.). Kiti Lietuvos valdytojai indekso reikšmių kasdien neskelbia.',
     pres: 'Turto išsaugojimo', ytdH: 'Skirtumas nuo metų pradžios (YTD) kiekvieną dieną', monH: 'Mėnesio skirtumas', date: 'Data', month: 'Mėnuo', year: 'Metai', rows: 'Eilutės', all: 'visos',
     yRow: y => `${y} m. iš viso`, part: d => `iki ${d}`, none: 'SEB lyginamojo indekso duomenų nėra.',
     capY: (y, b) => `Kiekviena eilutė: fondo grąža − indekso grąža nuo ${b} iki tos dienos. Žalia – fondas lenkia indeksą, raudona – atsilieka.`,
@@ -18,7 +18,7 @@ const BMT = {
     i2: 'Mėnesio skirtumas: fondo grąža − indekso grąža nuo praėjusio mėnesio paskutinės dienos iki paskutinės turimos dienos.',
     i3: 'Sekimo paklaida (tracking error) – kiek svyruoja fondo ir indekso mėnesio grąžų skirtumas: paskutinių 36 pilnų mėnesių skirtumų standartinis nuokrypis × √12. Mėnesiai, o ne dienos – nes fondo vieneto vertė ir indeksas gali būti įvertinti skirtingu laiku, todėl dienos skirtumai svyruoja daugiau, nei iš tikrųjų skiriasi portfelis. Kuo mažesnė, tuo artimiau fondas seka indeksą; ji nerodo, ar fondas lenkia, ar atsilieka.',
     src: 'Šaltinis: SEB fondų puslapiai (vieneto vertė ir lyginamasis indeksas).', xlName: 'SEB_indekso_sekimas' },
-  en: { tab: 'Benchmark tracking', lead: 'How the returns of SEB second-pillar funds match their benchmark: fund return − benchmark return, in percentage points (pp). Other Lithuanian managers do not publish daily benchmark values.',
+  en: { tab: 'Fund vs benchmark', lead: 'How the returns of SEB second-pillar funds match their benchmark: fund return − benchmark return, in percentage points (pp). Other Lithuanian managers do not publish daily benchmark values.',
     pres: 'Asset preservation', ytdH: 'Year-to-date (YTD) difference each day', monH: 'Monthly difference', date: 'Date', month: 'Month', year: 'Year', rows: 'Rows', all: 'all',
     yRow: y => `${y} full year`, part: d => `to ${d}`, none: 'No SEB benchmark data.',
     capY: (y, b) => `Each row: fund return − benchmark return from ${b} to that day. Green – fund ahead of the benchmark, red – behind.`,
@@ -30,7 +30,7 @@ const BMT = {
     i2: 'Monthly difference: fund return − benchmark return from the last day of the previous month to the latest available day.',
     i3: 'Tracking error – how much the monthly difference between fund and benchmark returns varies: standard deviation of the last 36 full-month differences × √12. Months rather than days, because the unit value and the benchmark may be valued at different times, so daily differences vary more than the portfolios really differ. The lower, the closer the fund tracks the benchmark; it does not show whether the fund is ahead or behind.',
     src: 'Source: SEB fund pages (unit value and benchmark).', xlName: 'SEB_benchmark_tracking' } };
-BMT.lv = { ...BMT.en, tab: 'Indeksa sekošana' }; BMT.et = { ...BMT.en, tab: 'Indeksi järgimine' };
+BMT.lv = { ...BMT.en, tab: 'Fonds pret indeksu' }; BMT.et = { ...BMT.en, tab: 'Fond vs indeks' };
 const bmT = () => BMT[ulang] || BMT[lang] || BMT.en;
 const BM_ORDER = ['turto', '1961-1967', '1968-1974', '1975-1981', '1982-1988', '1989-1995', '1996-2002', '2003-2009'];
 const BM = { y: null, n: 15, done: false };

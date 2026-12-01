@@ -31,7 +31,7 @@ addStrings({
   cMetrics: (a, ra, z, rz, v, rv) => `<b>${a}</b> earned the most (${ra}), <b>${z}</b> the least (${rz}); <b>${v}</b> was the least volatile (${rv}).`,
   cCal: (y, a, ra, z, rz) => `In ${y} the best was <b>${a}</b> (${ra}), the weakest <b>${z}</b> (${rz}).`,
   cFee: (y, lo, hi, d) => `Over ${y} years savings in the lowest-fee (${lo}) and highest-fee (${hi}) funds differ by <b>${d}</b>.`,
-  pnav: ['Whole market', 'Leaders & moves', 'Fund comparison', 'Risk', 'Years & months', 'Market insights'],
+  pnav: ['Return tables (heatmap)', 'Leaders & laggards', 'Fund chart', 'Risk & drawdowns', 'Returns by year & month', 'Market insights'],
   hMetrics: 'Performance metrics', hCal: 'Calendar-year returns', hRoll: 'Rolling returns (to the latest date)',
   hQP: 'Rank by period (this group; 1 = best)', hHm: 'Monthly returns heat map –',
   thRank: '#', thFund: 'Manager', thPeriodRet: 'Return, period', thVol: 'Volatility p.a., period', thMdd: 'Max drawdown, period',
@@ -118,7 +118,7 @@ addStrings({
   cMetrics: (a, ra, z, rz, v, rv) => `Daugiausia uždirbo <b>${a}</b> (${ra}), mažiausiai – <b>${z}</b> (${rz}); mažiausiai svyravo <b>${v}</b> (${rv}).`,
   cCal: (y, a, ra, z, rz) => `${y} m. geriausias – <b>${a}</b> (${ra}), silpniausias – <b>${z}</b> (${rz}).`,
   cFee: (y, lo, hi, d) => `Per ${y} ${y >= 10 ? 'metų' : 'metus'} mažiausio (${lo}) ir didžiausio (${hi}) mokesčio fonduose sukauptos sumos skiriasi <b>${d}</b>.`,
-  pnav: ['Visa rinka', 'Lyderiai ir judesiai', 'Fondų palyginimas', 'Rizika', 'Metai ir mėnesiai', 'Rinkos įžvalgos'],
+  pnav: ['Grąžų lentelės (heatmap)', 'Lyderiai ir atsilikėliai', 'Fondų grafikas', 'Rizika ir kritimai (drawdown)', 'Grąža pagal metus ir mėnesius', 'Rinkos įžvalgos'],
   hMetrics: 'Rezultatų rodikliai', hCal: 'Kalendorinių metų grąža', hRoll: 'Slenkanti grąža (iki paskutinės dienos)',
   hQP: 'Vieta pagal laikotarpį (ši grupė; 1 = geriausia)', hHm: 'Mėnesių grąžos šilumos žemėlapis –',
   thRank: '#', thFund: 'Valdytojas', thPeriodRet: 'Grąža laikotarpyje', thVol: 'Svyravimas per metus, laikotarpyje', thMdd: 'Didžiausias kritimas, laikotarpyje',
@@ -2002,7 +2002,7 @@ function labelControls() {
   $('btnAdv').innerHTML = T().advBtn;
   { const bm = $('btnMore'), card = $('chartCard'); bm.textContent = lang === 'lt' ? '⚙ Daugiau nustatymų' : '⚙ More settings';   // retai naudojami nustatymai suskleisti (savininkas 2026-10-16: „per daug painus“)
     bm.onclick = () => { const on = !card.classList.contains('more'); card.classList.toggle('more', on); bm.setAttribute('aria-pressed', on); }; }
-  addSubnav(['hMarket', 'hSum', 'hFund', 'hRisk', 'hYM', 'insTitle'].map((id, i) => ({ id, label: T().pnav[i] })).filter(x => x.id === 'hMarket' ? MKT : x.id !== 'insTitle' || (PX ? PX.pl === 'II' : !IS3)).concat(document.getElementById('bmSec') && !IS3 && (!PX || (PX.c === 'LT' && PX.pl === 'II')) ? [{ id: 'bmTitle', label: lang === 'lt' ? 'Indekso sekimas' : 'Benchmark tracking' }] : []));   // + Indekso sekimas (site/bm.js)   // vidinė navigacija (auditas #43)
+  addSubnav(['hMarket', 'hSum', 'hFund', 'hRisk', 'hYM', 'insTitle'].map((id, i) => ({ id, label: T().pnav[i] })).filter(x => x.id === 'hMarket' ? MKT : x.id !== 'insTitle' || (PX ? PX.pl === 'II' : !IS3)).concat(document.getElementById('bmSec') && !IS3 && (!PX || (PX.c === 'LT' && PX.pl === 'II')) ? [{ id: 'bmTitle', label: lang === 'lt' ? 'Fondas prieš indeksą' : 'Fund vs benchmark' }] : []));   // + Indekso sekimas (site/bm.js)   // vidinė navigacija (auditas #43)
   syncSumWin(); syncView();
 }
 function syncAll() {
