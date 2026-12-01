@@ -69,9 +69,100 @@ const WDS = {
       nrr: 'OECD “Pensions at a Glance”: netoasendusmäär – kui suure osa pensionieelsest palgast (pärast makse) saab keskmise palgaga mees, kes alustas tööd 22-aastaselt ja töötas kogu karjääri praeguste reeglite järgi. Teoreetiline mudel, mitte tegelike pensionide keskmine.',
       br: 'OECD: kõigi kogumispensionide väljamaksed aastas ÷ sissemaksed aastas (mõlemad riigi valuutas). Alla 100% – aastas maksti sisse rohkem kui välja; see peegeldab süsteemi vanust, mitte kvaliteeti.' },
     src: 'Allikas: OECD Data Explorer (Global Pension Statistics, Pensions at a Glance), litsents CC BY 4.0. Riikide nimed ja rühmad – meie.', rep: 'OECD väljaanded', xl: 'Kõik andmed – Excel', xlS: 'Andmed', xlM: 'Mediaan', xlR: 'Koht', cntry: 'Riik', load: 'Laadimine…' } };
+/* Kortelių antraštės įvardija rodiklį ir šalį (savininkas 2026-12-01: „pagal ką?“); šalies pavadinimas – prieš dvitaškį, kad nereikėtų linksniuoti */
+const WDX = {
+  lt: { gA: { bal: 'Baltijos šalių', eu: 'Europos šalių', world: 'pasaulio šalių' }, gM: { bal: 'Baltijos šalių', eu: 'Europos šalių', world: 'pasaulio šalių' },
+    a: (c, g) => `${c}: kelinta tarp ${g} pagal pensijų turtą, palyginti su BVP?`, gr: c => `${c}: kiek per 10 metų pasikeitė pensijų turtas, palyginti su BVP?`,
+    grR: (c, g) => `${c}: kelinta tarp ${g} pagal pensijų turto (% BVP) augimą per 10 metų?`, gap: (c, g) => `${c}: kiek pensijų turtas (% BVP) skiriasi nuo ${g} medianos?`,
+    peak: c => `${c}: ar pensijų turtas (% BVP) dabar didžiausias per visą istoriją?`, near: c => `${c}: kurių šalių pensijų turtas (% BVP) panašiausias?`,
+    eq: c => `${c}: kiek pensijų fondų turto investuota į akcijas?`, mix: c => `${c}: kaip paskirstytas pensijų fondų turtas – akcijos, obligacijos, pinigai?`,
+    eqch: c => `${c}: kiek per 10 metų pasikeitė akcijų dalis pensijų fondų turte?`, ic: c => `${c}: kiek kainuoja investavimas – OECD investavimo išlaidos, % turto per metus?`,
+    icch: c => `${c}: kiek per 10 metų pasikeitė investavimo išlaidos (% turto)?`, nrr: c => `${c}: kokią atlyginimo dalį pakeis pensija (OECD grynoji pakeitimo norma)?`,
+    nrrV: c => `${c}: kiek procentinių punktų pakeitimo normą padidina savanoriškos schemos?`, br: c => `${c}: kiek išmokama iš kaupiamųjų pensijų, palyginti su per metus gautomis įmokomis?`,
+    yes: 'Taip', no: 'Ne', rec: 'rekordas', recS: (g, y, n, N) => `${g}: ${y} m. rekordinį lygį pasiekė ${n} iš ${N} šalių`, nearS: (c, v, k, w) => `${c} ${v}; arčiausiai – ${k} (${w})`,
+    gapS: (c, v, g, m) => `${c} ${v}, ${g} mediana ${m}`, chS: (y0, y1) => `pokytis ${y0}–${y1}, p. p.`, lg: { eq: 'akcijos', bd: 'obligacijos', cs: 'pinigai ir indėliai', ot: 'kita' },
+    star: n => `* ${n}: OECD duomenų bazėje šios reikšmės nėra.`, sl: 'Metai',
+    nm: { a: 'pensijų turtas % BVP', eq: 'turto paskirstymas (akcijos, obligacijos, pinigai)', ic: 'investavimo išlaidos', br: 'įmokos ir išmokos', nrr: 'pakeitimo norma' },
+    foot: 'Kodėl kai kur nėra Estijos (ar kitos šalies): rodoma tik tai, ką skelbia OECD. Kur šalies nėra, kortelėje ji pažymėta žvaigždute (*).', fMiss: (n, ms) => `${n} – OECD neskelbia: ${ms}.`, fTill: (n, m, y) => `${n} – ${m}: OECD duomenys tik iki ${y} m.`,
+    fOwn: 'Estijos ir Latvijos fondų duomenys iš nacionalinių šaltinių – tų šalių puslapiuose.', noSl: ' OECD duomenų bazėje yra tik naujausio leidimo reikšmės (pagal 2024 m. taisykles), todėl metų slankiklio nėra.',
+    info: { grR: 'Pensijų turto ir BVP santykio pokytis per 10 metų, procentiniais punktais, visoms pasirinktos grupės šalims (OECD). Daugiau – santykis augo sparčiau; tai nerodo, ar dėl įmokų, grąžos ar BVP pokyčio.',
+      gap: 'Šalies pensijų turtas % BVP minus pasirinktos grupės šalių mediana tais pačiais metais, procentiniais punktais. Teigiamas – virš medianos.',
+      peak: 'Ar naujausių metų pensijų turto ir BVP santykis yra didžiausias nuo 2001 m. (OECD duomenys). Santykis mažėja ir kai krinta rinkos, ir kai BVP auga sparčiau nei turtas.',
+      near: 'Penkios šalys virš ir penkios žemiau pagal pensijų turtą % BVP pasirinktais metais (OECD). Panašus santykis nereiškia panašios pensijų sistemos.',
+      mix: 'Pensijų fondų turto paskirstymas: akcijos, obligacijos ir pinigai bei indėliai, įskaitant per investicinius fondus; „kita“ – likusi dalis (nekilnojamasis turtas, paskolos, kitos investicijos). OECD turto paskirstymo duomenys.',
+      eqch: 'Akcijų dalies pensijų fondų turte pokytis per 10 metų, procentiniais punktais (OECD). Rodo, kaip keitėsi investavimo pobūdis, ne kodėl.',
+      icch: 'OECD investavimo išlaidų (% turto per metus) pokytis per 10 metų, procentiniais punktais. Minusas – išlaidos sumažėjo. Šalys skaičiuoja nevienodai – lyginti atsargiai.',
+      nrrV: 'OECD grynoji pakeitimo norma su savanoriškomis schemomis minus tik privalomos sistemos norma, procentiniais punktais (vidutinį atlyginimą gaunantis vyras). Kurios schemos laikomos savanoriškomis – OECD klasifikacija („Pensions at a Glance“ šalių aprašai). 0 – OECD savanoriškų schemų į skaičiavimą neįtraukia.' } },
+  en: { gA: { bal: 'Baltic countries', eu: 'European countries', world: 'countries worldwide' }, gM: { bal: 'Baltic countries', eu: 'European countries', world: 'countries worldwide' },
+    a: (c, g) => `${c}: rank among ${g} by pension assets relative to GDP?`, gr: c => `${c}: how did pension assets relative to GDP change in 10 years?`,
+    grR: (c, g) => `${c}: rank among ${g} by 10-year growth of pension assets (% of GDP)?`, gap: (c, g) => `${c}: how far are pension assets (% of GDP) from the median of ${g}?`,
+    peak: c => `${c}: are pension assets (% of GDP) at an all-time high?`, near: c => `${c}: which countries have the most similar pension assets (% of GDP)?`,
+    eq: c => `${c}: what share of pension fund assets is invested in equities?`, mix: c => `${c}: how are pension fund assets split – equities, bonds, cash?`,
+    eqch: c => `${c}: how did the equity share of pension fund assets change in 10 years?`, ic: c => `${c}: how much does investing cost – OECD investment expenses, % of assets a year?`,
+    icch: c => `${c}: how did investment expenses (% of assets) change in 10 years?`, nrr: c => `${c}: what share of earnings will the pension replace (OECD net replacement rate)?`,
+    nrrV: c => `${c}: how many percentage points do voluntary schemes add to the replacement rate?`, br: c => `${c}: how much is paid out of funded pensions relative to contributions received in a year?`,
+    yes: 'Yes', no: 'No', rec: 'record', recS: (g, y, n, N) => `${g}: ${n} of ${N} countries at a record level in ${y}`, nearS: (c, v, k, w) => `${c} ${v}; closest – ${k} (${w})`,
+    gapS: (c, v, g, m) => `${c} ${v}, ${g} median ${m}`, chS: (y0, y1) => `change ${y0}–${y1}, pp`, lg: { eq: 'equities', bd: 'bonds', cs: 'cash and deposits', ot: 'other' },
+    star: n => `* ${n}: no value in the OECD database.`, sl: 'Year',
+    nm: { a: 'pension assets % of GDP', eq: 'asset allocation (equities, bonds, cash)', ic: 'investment expenses', br: 'contributions and benefits', nrr: 'replacement rate' },
+    foot: 'Why Estonia (or another country) is sometimes missing: only what the OECD publishes is shown. Where a country is missing, it is marked with an asterisk (*) in the card.', fMiss: (n, ms) => `${n} – not published by the OECD: ${ms}.`, fTill: (n, m, y) => `${n} – ${m}: OECD data only up to ${y}.`,
+    fOwn: 'Estonian and Latvian fund data from national sources are on those countries’ pages.', noSl: ' The OECD database holds only the latest edition (2024 rules), so there is no year slider.',
+    info: { grR: 'Change in pension assets relative to GDP over 10 years, percentage points, for all countries of the selected group (OECD). It does not show whether contributions, returns or GDP drove it.',
+      gap: 'Pension assets % of GDP minus the median of the selected group in the same year, percentage points. Positive – above the median.',
+      peak: 'Whether the latest pension assets-to-GDP ratio is the highest since 2001 (OECD). The ratio falls both when markets drop and when GDP grows faster than assets.',
+      near: 'Five countries above and five below by pension assets % of GDP in the chosen year (OECD). A similar ratio does not mean a similar pension system.',
+      mix: 'Pension fund asset allocation: equities, bonds and cash and deposits, including via investment funds; “other” – the rest (real estate, loans, other investments). OECD asset allocation data.',
+      eqch: 'Change in the equity share of pension fund assets over 10 years, percentage points (OECD). Shows how the investment profile changed, not why.',
+      icch: 'Change in OECD investment expenses (% of assets a year) over 10 years, percentage points. Minus – expenses fell. Countries measure them differently – compare with care.',
+      nrrV: 'OECD net replacement rate with voluntary schemes minus mandatory only, percentage points (man on average earnings). Which schemes count as voluntary is the OECD classification (Pensions at a Glance country profiles). 0 – the OECD includes no voluntary schemes.' } },
+  lv: { gA: { bal: 'Baltijas valstīm', eu: 'Eiropas valstīm', world: 'pasaules valstīm' }, gM: { bal: 'Baltijas valstu', eu: 'Eiropas valstu', world: 'pasaules valstu' },
+    a: (c, g) => `${c}: kurā vietā starp ${g} pēc pensiju aktīviem attiecībā pret IKP?`, gr: c => `${c}: kā 10 gados mainījās pensiju aktīvi attiecībā pret IKP?`,
+    grR: (c, g) => `${c}: kurā vietā starp ${g} pēc pensiju aktīvu (% no IKP) pieauguma 10 gados?`, gap: (c, g) => `${c}: cik pensiju aktīvi (% no IKP) atšķiras no ${g} mediānas?`,
+    peak: c => `${c}: vai pensiju aktīvi (% no IKP) tagad ir visu laiku augstākie?`, near: c => `${c}: kurām valstīm pensiju aktīvi (% no IKP) ir vislīdzīgākie?`,
+    eq: c => `${c}: kāda pensiju fondu aktīvu daļa ieguldīta akcijās?`, mix: c => `${c}: kā sadalīti pensiju fondu aktīvi – akcijas, obligācijas, nauda?`,
+    eqch: c => `${c}: kā 10 gados mainījās akciju daļa pensiju fondu aktīvos?`, ic: c => `${c}: cik maksā ieguldīšana – OECD ieguldīšanas izdevumi, % no aktīviem gadā?`,
+    icch: c => `${c}: kā 10 gados mainījās ieguldīšanas izdevumi (% no aktīviem)?`, nrr: c => `${c}: kādu algas daļu aizstās pensija (OECD neto aizvietojuma likme)?`,
+    nrrV: c => `${c}: par cik procentpunktiem brīvprātīgās shēmas palielina aizvietojuma likmi?`, br: c => `${c}: cik izmaksā no fondētajām pensijām attiecībā pret gadā saņemtajām iemaksām?`,
+    yes: 'Jā', no: 'Nē', rec: 'rekords', recS: (g, y, n, N) => `${g}: ${y}. g. rekordu sasniedza ${n} no ${N} valstīm`, nearS: (c, v, k, w) => `${c} ${v}; tuvākā – ${k} (${w})`,
+    gapS: (c, v, g, m) => `${c} ${v}, ${g} mediāna ${m}`, chS: (y0, y1) => `izmaiņa ${y0}–${y1}, pp`, lg: { eq: 'akcijas', bd: 'obligācijas', cs: 'nauda un noguldījumi', ot: 'cits' },
+    star: n => `* ${n}: OECD datubāzē šīs vērtības nav.`, sl: 'Gads',
+    nm: { a: 'pensiju aktīvi % no IKP', eq: 'aktīvu sadalījums (akcijas, obligācijas, nauda)', ic: 'ieguldīšanas izdevumi', br: 'iemaksas un izmaksas', nrr: 'aizvietojuma likme' },
+    foot: 'Kāpēc dažviet nav Igaunijas (vai citas valsts): rādīts tikai tas, ko publicē OECD. Ja valsts nav, kartītē tā atzīmēta ar zvaigznīti (*).', fMiss: (n, ms) => `${n} – OECD nepublicē: ${ms}.`, fTill: (n, m, y) => `${n} – ${m}: OECD dati tikai līdz ${y}. g.`,
+    fOwn: 'Igaunijas un Latvijas fondu dati no nacionālajiem avotiem – šo valstu lapās.', noSl: ' OECD datubāzē ir tikai jaunākā izdevuma vērtības (2024. g. noteikumi), tāpēc gadu slīdņa nav.',
+    info: { grR: 'Pensiju aktīvu un IKP attiecības izmaiņa 10 gados, procentpunktos, visām izvēlētās grupas valstīm (OECD). Neparāda, vai to noteica iemaksas, ienesīgums vai IKP.',
+      gap: 'Pensiju aktīvi % no IKP mīnus izvēlētās grupas mediāna tajā pašā gadā, procentpunktos. Pozitīvs – virs mediānas.',
+      peak: 'Vai jaunākā pensiju aktīvu un IKP attiecība ir augstākā kopš 2001. g. (OECD). Attiecība samazinās gan tirgum krītot, gan IKP augot ātrāk par aktīviem.',
+      near: 'Piecas valstis virs un piecas zem pēc pensiju aktīviem % no IKP izvēlētajā gadā (OECD). Līdzīga attiecība nenozīmē līdzīgu pensiju sistēmu.',
+      mix: 'Pensiju fondu aktīvu sadalījums: akcijas, obligācijas, nauda un noguldījumi, ieskaitot caur ieguldījumu fondiem; „cits“ – atlikums. OECD aktīvu sadalījuma dati.',
+      eqch: 'Akciju daļas izmaiņa pensiju fondu aktīvos 10 gados, procentpunktos (OECD). Parāda, kā mainījās ieguldījumu profils, ne kāpēc.',
+      icch: 'OECD ieguldīšanas izdevumu (% no aktīviem gadā) izmaiņa 10 gados, procentpunktos. Mīnuss – izdevumi samazinājās. Valstis tos mēra atšķirīgi.',
+      nrrV: 'OECD neto aizvietojuma likme ar brīvprātīgajām shēmām mīnus tikai obligātā, procentpunktos. Kuras shēmas ir brīvprātīgas – OECD klasifikācija. 0 – OECD brīvprātīgās shēmas neietver.' } },
+  et: { gA: { bal: 'Balti riikide', eu: 'Euroopa riikide', world: 'maailma riikide' }, gM: { bal: 'Balti riikide', eu: 'Euroopa riikide', world: 'maailma riikide' },
+    a: (c, g) => `${c}: mitmes ${g} seas pensionivara poolest võrreldes SKP-ga?`, gr: c => `${c}: kuidas muutus pensionivara võrreldes SKP-ga 10 aastaga?`,
+    grR: (c, g) => `${c}: mitmes ${g} seas pensionivara (% SKP-st) 10 aasta kasvu poolest?`, gap: (c, g) => `${c}: kui palju erineb pensionivara (% SKP-st) ${g} mediaanist?`,
+    peak: c => `${c}: kas pensionivara (% SKP-st) on praegu kõigi aegade kõrgeim?`, near: c => `${c}: millistel riikidel on kõige sarnasem pensionivara (% SKP-st)?`,
+    eq: c => `${c}: kui suur osa pensionifondide varast on aktsiates?`, mix: c => `${c}: kuidas on pensionifondide vara jaotatud – aktsiad, võlakirjad, raha?`,
+    eqch: c => `${c}: kuidas muutus aktsiate osa pensionifondide varas 10 aastaga?`, ic: c => `${c}: kui palju investeerimine maksab – OECD investeerimiskulud, % varast aastas?`,
+    icch: c => `${c}: kuidas muutusid investeerimiskulud (% varast) 10 aastaga?`, nrr: c => `${c}: kui suure osa palgast pension asendab (OECD netoasendusmäär)?`,
+    nrrV: c => `${c}: mitu protsendipunkti lisavad asendusmäärale vabatahtlikud skeemid?`, br: c => `${c}: kui palju makstakse kogumispensionidest välja võrreldes aasta sissemaksetega?`,
+    yes: 'Jah', no: 'Ei', rec: 'rekord', recS: (g, y, n, N) => `${g}: ${y}. a rekordtasemel ${n} riiki ${N}-st`, nearS: (c, v, k, w) => `${c} ${v}; lähim – ${k} (${w})`,
+    gapS: (c, v, g, m) => `${c} ${v}, ${g} mediaan ${m}`, chS: (y0, y1) => `muutus ${y0}–${y1}, pp`, lg: { eq: 'aktsiad', bd: 'võlakirjad', cs: 'raha ja hoiused', ot: 'muu' },
+    star: n => `* ${n}: OECD andmebaasis see väärtus puudub.`, sl: 'Aasta',
+    nm: { a: 'pensionivara % SKP-st', eq: 'varajaotus (aktsiad, võlakirjad, raha)', ic: 'investeerimiskulud', br: 'sissemaksed ja väljamaksed', nrr: 'asendusmäär' },
+    foot: 'Miks kohati Eesti (või mõni muu riik) puudub: näidatakse ainult seda, mida OECD avaldab. Kui riik puudub, on see kaardil tähistatud tärniga (*).', fMiss: (n, ms) => `${n} – OECD ei avalda: ${ms}.`, fTill: (n, m, y) => `${n} – ${m}: OECD andmed ainult kuni ${y}.`,
+    fOwn: 'Eesti ja Läti fondide andmed riiklikest allikatest on nende riikide lehtedel.', noSl: ' OECD andmebaasis on ainult viimase väljaande väärtused (2024. a reeglid), seega aastaliugurit pole.',
+    info: { grR: 'Pensionivara ja SKP suhte muutus 10 aastaga, protsendipunktides, valitud grupi kõigil riikidel (OECD). Ei näita, kas põhjus olid sissemaksed, tootlus või SKP.',
+      gap: 'Pensionivara % SKP-st miinus valitud grupi mediaan samal aastal, protsendipunktides. Positiivne – üle mediaani.',
+      peak: 'Kas viimase aasta pensionivara ja SKP suhe on kõrgeim alates 2001 (OECD). Suhe langeb nii turgude languse kui SKP kiirema kasvu korral.',
+      near: 'Viis riiki üleval ja viis all pensionivara % SKP-st poolest valitud aastal (OECD). Sarnane suhe ei tähenda sarnast pensionisüsteemi.',
+      mix: 'Pensionifondide varajaotus: aktsiad, võlakirjad, raha ja hoiused, sh investeerimisfondide kaudu; „muu“ – ülejäänu. OECD varajaotuse andmed.',
+      eqch: 'Aktsiate osa muutus pensionifondide varas 10 aastaga, protsendipunktides (OECD). Näitab, kuidas investeerimisprofiil muutus, mitte miks.',
+      icch: 'OECD investeerimiskulude (% varast aastas) muutus 10 aastaga, protsendipunktides. Miinus – kulud vähenesid. Riigid mõõdavad erinevalt.',
+      nrrV: 'OECD netoasendusmäär koos vabatahtlike skeemidega miinus ainult kohustuslik, protsendipunktides. Mis on vabatahtlik – OECD klassifikatsioon. 0 – OECD vabatahtlikke skeeme ei arvesta.' } } };
+const WX = () => WDX[ulang] || WDX[lang] || WDX.en;
 const W = () => WDS[ulang] || WDS[lang] || WDS.en;
-const WD_REP = [['OECD Pensions Outlook 2026', 'https://www.oecd.org/en/publications/oecd-pensions-outlook-2026_534da97b.html'], ['Pension Markets in Focus', 'https://www.oecd.org/en/publications/serials/pension-markets-in-focus_g1g72a9a.html'],
-  ['Pensions at a Glance', 'https://www.oecd.org/en/publications/serials/pensions-at-a-glance_19991363.html'], ['OECD Data Explorer', 'https://data-explorer.oecd.org/']];
+const WD_REP = [['OECD Pensions Outlook 2026', 'https://www.oecd.org/en/publications/oecd-pensions-outlook-2026_a51aa775-en.html'], ['Pension Markets in Focus 2025', 'https://www.oecd.org/en/publications/pension-markets-in-focus-2025_b095d0a0-en.html'],
+  ['Pensions at a Glance 2025', 'https://www.oecd.org/en/publications/2025/11/pensions-at-a-glance-2025_76510fe4.html'], ['OECD Data Explorer', 'https://data-explorer.oecd.org/']];
 const BAL = ['LT', 'LV', 'EE'], BCOL = { LT: 'var(--s6)', LV: 'var(--s4)', EE: 'var(--s1)' };
 const wdOther = 'color-mix(in srgb, var(--text-3) 42%, transparent)';
 let wdDN = null;
@@ -108,7 +199,7 @@ function wdHero() {
   let lastLo = -99, lo2 = false;                           // kitų Baltijos šalių etiketės – po juosta; arti viena kitos – žemiau
   const dots = rows.slice().sort((a, b) => a[1] - b[1]).map(([k, v, yr]) => { const b = BAL.includes(k);
     if (b && k !== WD.c) { lo2 = X(v) - lastLo < 14 && !lo2; lastLo = X(v); }
-    return `<span class="wddot${b ? ' b' : ''}${k === WD.c ? ' me' : ''}${b && k !== WD.c && lo2 ? ' lo2' : ''}" style="left:${X(v).toFixed(2)}%;${b ? `--c:${BCOL[k]}` : ''}" title="${hEsc(wdName(k))}: ${wdNum(v)} %${yr !== y ? ' ' + t.old(yr) : ''}">${b ? `<em>${wdFlag(k)} ${wdNum(v)} %</em>` : ''}</span>`; }).join('');
+    return `<span class="wddot${X(v) > 80 ? ' tr' : X(v) < 15 ? ' tl' : ''}${b ? ' b' : ''}${k === WD.c ? ' me' : ''}${b && k !== WD.c && lo2 ? ' lo2' : ''}" style="left:${X(v).toFixed(2)}%;${b ? `--c:${BCOL[k]}` : ''}" data-tip="${hEsc(`${wdFlag(k)} ${wdName(k)}: ${wdNum(v)} %${yr !== y ? ' ' + t.old(yr) : ''} · ${t.rank(rows.filter(r => r[1] > v).length + 1, rows.length, '').trim()}`)}" tabindex="0">${b ? `<em>${wdFlag(k)} ${wdNum(v)} %</em>` : ''}</span>`; }).join('');
   const ys = OECDD.y.filter(v => v >= 2010 && v <= wdLastYear('a'));
   return `<section class="wdhero">
     <div class="wdtop"><span class="ey">${hEsc(wdName(WD.c)).toUpperCase()} · ${hEsc(t.ey).toUpperCase()} · OECD · ${y}</span>
@@ -142,36 +233,107 @@ function wdNrr() {                                      // dviguba juosta: priva
     return `<div class="r${k === WD.c ? ' top' : ''}" data-x="${v}"><span class="n">${wdFlag(k)} ${hEsc(wdName(k))}</span><span class="t"><i style="width:${m / mx * 100}%;background:${col}"></i><i style="width:${(v - m) / mx * 100}%;background:${col};opacity:.4"></i></span><b>${wdNum(m)}${v > m ? ` → ${wdNum(v)}` : ''} %</b></div>`; }).join('')}</div>
     <div class="sel"><span class="chip">▮ ${hEsc(t.s.nrrM)}</span><span class="chip" style="opacity:.6">▮ ${hEsc(t.s.nrrV)}</span></div>`;
 }
+const wdSg = (v, p = 1) => v == null ? '–' : `${v >= 0 ? '+' : '−'}${num(Math.abs(v), p)}`;
+function wdMiss(have) {                                 // Baltijos šalys be duomenų: eilutė su žvaigždute + paaiškinimas po grafiku
+  const ks = BAL.filter(k => OECDD.c[k] && !have.includes(k));
+  return { rows: ks.map(k => [`${wdFlag(k)} ${wdName(k)}*`, wdOther, 0, '—*', false, null]), note: ks.length ? WX().star(ks.map(wdName).join(', ')) : '' };
+}
+function wdYears(s) {                                   // metai slankikliui: kai grupėje yra bent 5 šalys (Baltijoje – bent viena)
+  const gk = wdGroup(WD.g), n = WD.g === 'bal' ? 1 : 5;
+  const own = OECDD.c[WD.c] && OECDD.c[WD.c][s];          // pasirinkta šalis turi šį rodiklį – tik jos metai (LT OECD duomenys nuo 2010)
+  return OECDD.y.filter(y => y >= 2005 && y <= wdLastYear(s) && gk.filter(k => wdAt(k, s, y)).length >= n && (!own || wdAt(WD.c, s, y)));
+}
+function wdChRows(s, y1) {                              // [[šalis, pokytis per 10 m., metai]]
+  const y0 = y1 - 10;
+  return [...new Set([...wdGroup(WD.g), ...BAL])].map(k => { const a = wdAt(k, s, y1, 1), b = wdAt(k, s, y0, 1); return a && b ? [k, a[0] - b[0], a[1]] : null; }).filter(Boolean);
+}
 function wdCards() {
-  const t = W(), y = WD.y, c = WD.c, cn = wdName(c), out = [], ey = `OECD · ${t.g[WD.g]}`;
-  const big = (rows, asc) => { const me = rows.find(r => r[0] === c); return me ? `${wdNum(me[1], me[1] < 10 ? 2 : 1)} %` : '–'; };
-  const sub = (rows, s, asc, yy) => { const me = rows.find(r => r[0] === c), g = rows.filter(r => wdGroup(WD.g).includes(r[0]));
-    const nd = BAL.filter(k => !rows.some(r => r[0] === k)).map(k => t.nd(wdName(k))).join(' · ');
-    return [me ? `${cn} ${me[2]}${WD.g !== 'bal' ? ' · ' + t.rank(wdRank(rows.filter(r => r[0] === c || g.includes(r)), c, asc), rows.filter(r => r[0] === c || g.includes(r)).length, t.gN[WD.g]) : ''}` : t.nd(cn),
-      `${t.med} ${wdNum(wdMed(g.filter(r => r[2] === yy).map(r => r[1])))} %`, nd].filter(Boolean).join(' · '); };
-  const card = (k, s, yy, asc, ic) => { const rows = wdRows(s, yy, WD.g); if (!rows.length) return;
-    const me = rows.find(r => r[0] === c), g = rows.filter(r => r[0] === c || wdGroup(WD.g).includes(r[0]));
-    out.push(ecCard({ k: 'wd' + k, sz: 'w', ic, ey: `${ey} · ${yy}`, q: k === 'a' ? t.qa : t.q[k], big: k === 'a' && me && WD.g !== 'bal' ? `${wdRank(g, c, asc)} / ${g.length}` : big(rows, asc), sub: hEsc(sub(rows, s, asc, yy)) + (asc ? ` · ${hEsc(t.lower)}` : ''), xu: '%', info: hEsc(t.info[k]), vis: `<div class="wdscroll">${wdBars(rows, yy, k, asc)}</div>` })); };
-  card('a', 'a', y, false, 'building-bank');
+  const t = W(), x = WX(), y = WD.y, c = WD.c, cn = wdName(c), out = [], ey = `OECD · ${t.g[WD.g]}`, gk = wdGroup(WD.g), inG = k => k === c || gk.includes(k);
+  const ga = x.gA[WD.g], gm = x.gM[WD.g], yc = WD.yc || (WD.yc = {});
+  const pv = (v, s) => `${wdNum(v, v < 10 && s !== 'a' ? 2 : 1)} %`;
+  const subJ = (a, note) => hEsc(a.filter(Boolean).join(' · ')) + (note ? `<br><small>${hEsc(note)}</small>` : '');
+  const mk = (k, ic, q, info, build, ys, extra = {}) => {        // kortelė su metų slankikliu (kai metų daugiau nei vieni)
+    if (!ys.length) return; let yy = ys.includes(yc[k]) ? yc[k] : ys[ys.length - 1]; const o = build(yy); if (!o) return;
+    const sl = ys.length > 1 ? { n: ys.length, v: ys.indexOf(yy), lab: i => String(ys[i]), aria: x.sl,
+      on: i => { yc[k] = ys[i]; const n = build(ys[i]); if (!n) return; ecUpd('wd' + k, n); document.querySelectorAll(`.hgc[data-k="wd${k}"] .hgh .ey`).forEach(e => { e.textContent = `${ey} · ${ys[i]}`; }); } } : null;
+    out.push(ecCard({ k: 'wd' + k, sz: 'w', ic, ey: `${ey} · ${yy}`, q: hEsc(q), info: hEsc(info), xu: '%', sl, ...o, ...extra }));
+  };
+  // vieta / reikšmė tarp šalių pasirinktais metais
+  const rankB = (s, asc, rankBig) => yy => { const rows = wdRows(s, yy, WD.g); if (!rows.length) return null;
+    const me = rows.find(r => r[0] === c), g = rows.filter(r => inG(r[0])), m = wdMiss(rows.map(r => r[0]));
+    return { big: me ? (rankBig ? `${wdRank(g, c, asc)} / ${g.length}` : pv(me[1], s)) : '–',
+      sub: subJ([me ? `${cn} ${me[2]}: ${pv(me[1], s)}${rankBig ? '' : ' · ' + t.rank(wdRank(g, c, asc), g.length, t.gN[WD.g])}` : t.nd(cn), `${t.med} ${pv(wdMed(g.filter(r => r[2] === yy).map(r => r[1])), s)}`, asc ? t.lower : ''], m.note),
+      vis: `<div class="wdscroll">${ecBars(rows.slice().sort((a, b) => asc ? a[1] - b[1] : b[1] - a[1]).map(([k, v, yr]) => [wdLab(k, yr, yy), BAL.includes(k) ? BCOL[k] : wdOther, v, pv(v, s), k === c, v]).concat(m.rows))}</div>` }; };
+  // pokytis per 10 metų tarp šalių
+  const chB = (s, asc, rankBig, p) => yy => { const rows = wdChRows(s, yy); if (!rows.length) return null;
+    const me = rows.find(r => r[0] === c), g = rows.filter(r => inG(r[0])), m = wdMiss(rows.map(r => r[0]));
+    return { big: me ? (rankBig ? `${wdRank(g, c, asc)} / ${g.length}` : `${wdSg(me[1], p)} ${t.u.pp}`) : '–', cls: !rankBig && me ? (me[1] > 0 ? 'up' : me[1] < 0 ? 'down' : '') : '',
+      sub: subJ([x.chS(yy - 10, yy), me ? `${cn} ${wdSg(me[1], p)} ${t.u.pp}` : t.nd(cn), `${t.med} ${wdSg(wdMed(g.map(r => r[1])), p)} ${t.u.pp}`], m.note),
+      vis: `<div class="wdscroll">${ecBars(rows.slice().sort((a, b) => asc ? a[1] - b[1] : b[1] - a[1]).map(([k, v, yr]) => [wdLab(k, yr, yy), BAL.includes(k) ? BCOL[k] : wdOther, v, `${wdSg(v, p)} ${t.u.pp}`, k === c, v]).concat(m.rows))}</div>` }; };
+
+  mk('a', 'building-bank', x.a(cn, ga), t.info.a, rankB('a', false, true), wdYears('a'));
   const y1 = wdLastYear('a'), y0 = y1 - 10, ch = k => { const a = wdAt(k, 'a', y1, 1), b = wdAt(k, 'a', y0, 1); return a && b ? a[0] - b[0] : null; }, d = ch(c);
-  out.push(ecCard({ k: 'wdgr', sz: 'w', ic: 'arrow-trending', ey: `${ey} · ${y0}–${y1}`, q: t.q.gr, big: d == null ? '–' : `${d >= 0 ? '+' : '−'}${num(Math.abs(d), 1)} ${t.u.pp}`, cls: d > 0 ? 'up' : '',
-    sub: hEsc([t.s.gr(y0, y1), ...BAL.filter(k => k !== c).map(k => ch(k) == null ? '' : `${wdName(k)} ${ch(k) >= 0 ? '+' : '−'}${num(Math.abs(ch(k)), 1)} ${t.u.pp}`)].filter(Boolean).join(' · ')), info: hEsc(t.info.gr),
-    vis: wdLine(Math.max(OECDD.y[0], y0), y1) + ecBars(BAL.filter(k => ch(k) != null).map(k => [`${wdFlag(k)} ${wdName(k)}`, BCOL[k], Math.abs(ch(k)), `${ch(k) >= 0 ? '+' : '−'}${num(Math.abs(ch(k)), 1)} ${t.u.pp}`, k === c, ch(k)])) }));
-  card('eq', 'eq', wdLastYear('eq'), false, 'data-pie');
-  const nk = [...new Set([...wdGroup(WD.g), ...BAL])].filter(k => OECDD.c[k] && OECDD.c[k].nrr), me = OECDD.c[c] && OECDD.c[c].nrr;
-  if (nk.length) out.push(ecCard({ k: 'wdnrr', sz: 'w', ic: 'people', ey: `${ey} · ${me ? me[2] : ''}`, q: t.q.nrr, big: me ? `${wdNum(me[1])} %` : '–',
+  out.push(ecCard({ k: 'wdgr', sz: 'w', ic: 'arrow-trending', ey: `${ey} · ${y0}–${y1}`, q: hEsc(x.gr(cn)), big: d == null ? '–' : `${wdSg(d)} ${t.u.pp}`, cls: d > 0 ? 'up' : '',
+    sub: hEsc([t.s.gr(y0, y1), ...BAL.filter(k => k !== c).map(k => ch(k) == null ? '' : `${wdName(k)} ${wdSg(ch(k))} ${t.u.pp}`)].filter(Boolean).join(' · ')), info: hEsc(t.info.gr),
+    vis: wdLine(Math.max(OECDD.y[0], y0), y1) + ecBars(BAL.filter(k => ch(k) != null).map(k => [`${wdFlag(k)} ${wdName(k)}`, BCOL[k], Math.abs(ch(k)), `${wdSg(ch(k))} ${t.u.pp}`, k === c, ch(k)])) }));
+  mk('grR', 'trophy', x.grR(cn, ga), x.info.grR, chB('a', false, true, 1), wdYears('a').filter(v => v - 10 >= OECDD.y[0]));
+  // atotrūkis nuo grupės medianos kiekvienais metais
+  const gys = OECDD.y.filter(v => v >= 2005 && v <= y1), gap = gys.map(v => { const me = wdAt(c, 'a', v), md = wdMed(gk.map(k => (wdAt(k, 'a', v) || [])[0])); return me && md != null ? [v, me[0] - md, me[0], md] : null; }).filter(Boolean);
+  if (gap.length) { const L = gap[gap.length - 1];
+    out.push(ecCard({ k: 'wdgap', sz: 'w', ic: 'scales', ey: `${ey} · ${gap[0][0]}–${L[0]}`, q: hEsc(x.gap(cn, gm)), big: `${wdSg(L[1])} ${t.u.pp}`, cls: L[1] > 0 ? 'up' : 'down', xu: t.u.pp,
+      sub: hEsc(x.gapS(`${cn} ${L[0]}`, `${wdNum(L[2])} %`, t.g[WD.g], `${wdNum(L[3])} %`)), info: hEsc(x.info.gap),
+      vis: `<div class="wdscroll">${ecBars(gap.slice().reverse().map(([v, g2]) => [String(v), g2 >= 0 ? BCOL[c] : 'var(--neg, #b5452f)', g2, `${wdSg(g2)} ${t.u.pp}`, v === L[0], g2]))}</div>` })); }
+  // ar dabar rekordas
+  const pk = k => { const s = OECDD.c[k] && OECDD.c[k].a; if (!s) return null; let mx = -1, my = 0; s.forEach((v, i) => { if (v != null && v > mx) { mx = v; my = OECDD.y[i]; } }); const cur = wdAt(k, 'a', y1, 1); return cur ? { cur: cur[0], cy: cur[1], mx, my } : null; };
+  const me2 = pk(c), gN = gk.filter(k => wdAt(k, 'a', y1)), rec = gN.filter(k => { const p = pk(k); return p && p.cy === y1 && p.cur >= p.mx - 1e-9; });
+  if (me2) out.push(ecCard({ k: 'wdpeak', sz: 'w', ic: 'target-arrow', ey: `${ey} · 2001–${y1}`, q: hEsc(x.peak(cn)), xu: '%', info: hEsc(x.info.peak),
+    big: me2.cur >= me2.mx - 1e-9 ? `${x.yes} – ${wdNum(me2.cur)} %` : `${x.no}: ${wdSg(me2.cur - me2.mx)} ${t.u.pp}`, cls: me2.cur >= me2.mx - 1e-9 ? 'up' : 'down',
+    sub: hEsc(x.recS(t.g[WD.g], y1, rec.length, gN.length)),
+    vis: ecBars(BAL.map(k => [k, pk(k)]).filter(r => r[1]).map(([k, p]) => [`${wdFlag(k)} ${wdName(k)} ${p.cy}`, BCOL[k], p.cur, p.cur >= p.mx - 1e-9 ? `${wdNum(p.cur)} % · ${x.rec}` : `${wdNum(p.cur)} % · ${x.rec} ${wdNum(p.mx)} % (${p.my})`, k === c, p.cur])) }));
+  // artimiausios šalys
+  mk('near', 'globe', x.near(cn), x.info.near, yy => { const rows = wdRows('a', yy, WD.g).filter(r => inG(r[0]) || BAL.includes(r[0])).sort((a, b) => b[1] - a[1]), i = rows.findIndex(r => r[0] === c); if (i < 0) return null;
+    const nb = rows.slice(Math.max(0, i - 5), i + 6), cl = rows.filter(r => r[0] !== c).sort((a, b) => Math.abs(a[1] - rows[i][1]) - Math.abs(b[1] - rows[i][1]))[0];
+    return { big: cl ? `${wdFlag(cl[0])} ${hEsc(wdName(cl[0]))}` : '–', sub: hEsc(cl ? x.nearS(`${cn} ${yy}:`, `${wdNum(rows[i][1])} %`, wdName(cl[0]), `${wdNum(cl[1])} %`) : ''),
+      vis: ecBars(nb.map(([k, v, yr]) => [wdLab(k, yr, yy), BAL.includes(k) ? BCOL[k] : wdOther, v, `${wdNum(v)} %`, k === c, v])) }; }, wdYears('a'));
+  // turto paskirstymas
+  mk('eq', 'data-pie', x.eq(cn), t.info.eq, rankB('eq', false, false), wdYears('eq'));
+  mk('mix', 'chart-multiple', x.mix(cn), x.info.mix, yy => { const rows = wdRows('eq', yy, WD.g); if (!rows.length) return null;
+    const mix = k => { const at = s => (wdAt(k, s, yy, BAL.includes(k) ? 3 : 0) || [0])[0]; const e = at('eq'), b = at('bd'), cs = at('cs'); return [e, b, cs, Math.max(0, 100 - e - b - cs)]; };
+    const me = rows.find(r => r[0] === c), mm = me && mix(c), m = wdMiss(rows.map(r => r[0])), op = [1, .55, .3, .12];
+    const bars = rows.slice().sort((a, b) => b[1] - a[1]).map(([k, v, yr]) => { const q = mix(k), col = BAL.includes(k) ? BCOL[k] : 'var(--text-3)';
+      return `<div class="r${k === c ? ' top' : ''}" data-x="${v}"><span class="n">${hEsc(wdLab(k, yr, yy))}</span><span class="t">${q.map((p, j) => `<i style="width:${p}%;background:${col};opacity:${op[j]}"></i>`).join('')}</span><b>${q.slice(0, 3).map(p => num(p, 0)).join(' / ')}</b></div>`; }).join('')
+      + m.rows.map(r => `<div class="r"><span class="n">${hEsc(r[0])}</span><span class="t"></span><b>—*</b></div>`).join('');
+    return { big: mm ? `${mm.slice(0, 3).map(p => num(p, 0)).join(' / ')} %` : '–', sub: subJ([`${yy}: ${x.lg.eq} / ${x.lg.bd} / ${x.lg.cs}; ${x.lg.ot} – ${mm ? num(mm[3], 0) + ' %' : ''}`], m.note),
+      vis: `<div class="wdscroll"><div class="hgbars lg wdnrr">${bars}</div></div><div class="sel">${['eq', 'bd', 'cs', 'ot'].map((s, j) => `<span class="chip" style="opacity:${Math.max(.45, op[j])}">▮ ${hEsc(x.lg[s])}</span>`).join('')}</div>` }; }, wdYears('eq'));
+  mk('eqch', 'arrow-trending', x.eqch(cn), x.info.eqch, chB('eq', false, false, 1), wdYears('eq').filter(v => wdChRows('eq', v).length));
+  mk('ic', 'money-hand', x.ic(cn), t.info.ic, rankB('ic', true, false), wdYears('ic'));
+  mk('icch', 'arrow-trending-down', x.icch(cn), x.info.icch, chB('ic', true, false, 2), wdYears('ic').filter(v => wdChRows('ic', v).length));
+  // pakeitimo norma (OECD skelbia tik naujausią leidimą)
+  const nk = [...new Set([...gk, ...BAL])].filter(k => OECDD.c[k] && OECDD.c[k].nrr), me = OECDD.c[c] && OECDD.c[c].nrr;
+  if (nk.length) out.push(ecCard({ k: 'wdnrr', sz: 'w', ic: 'people', ey: `${ey} · ${me ? me[2] : ''}`, q: hEsc(x.nrr(cn)), big: me ? `${wdNum(me[1])} %` : '–',
     sub: hEsc([me ? `${cn}: ${t.s.nrrM} ${wdNum(me[0])} %, ${t.s.nrrV} ${wdNum(me[1])} %` : t.nd(cn), OECDD.eu_nrr && WD.g !== 'world' ? `ES-27: ${wdNum(OECDD.eu_nrr[0])} % / ${wdNum(OECDD.eu_nrr[1])} %` : ''].filter(Boolean).join(' · ')), xu: '%',
-    info: hEsc(t.info.nrr), vis: `<div class="wdscroll">${wdNrr()}</div>` }));
-  card('ic', 'ic', wdLastYear('ic'), true, 'money-hand');
-  card('br', 'br', wdLastYear('br'), false, 'arrow-swap');
+    info: hEsc(t.info.nrr + x.noSl), vis: `<div class="wdscroll">${wdNrr()}</div>` }));
+  if (nk.length) { const rows = nk.map(k => [k, OECDD.c[k].nrr[1] - OECDD.c[k].nrr[0]]).sort((a, b) => b[1] - a[1]), mv = rows.find(r => r[0] === c);
+    out.push(ecCard({ k: 'wdnrrV', sz: 'w', ic: 'savings', ey: `${ey} · ${me ? me[2] : ''}`, q: hEsc(x.nrrV(cn)), big: mv ? `${wdSg(mv[1])} ${t.u.pp}` : '–', xu: t.u.pp, info: hEsc(x.info.nrrV + x.noSl),
+      sub: hEsc([me ? `${cn}: ${wdNum(me[0])} % → ${wdNum(me[1])} %` : t.nd(cn), `${t.med} ${wdSg(wdMed(rows.filter(r => inG(r[0])).map(r => r[1])))} ${t.u.pp}`].join(' · ')),
+      vis: `<div class="wdscroll">${ecBars(rows.map(([k, v]) => [`${wdFlag(k)} ${wdName(k)}`, BAL.includes(k) ? BCOL[k] : wdOther, v, `${wdSg(v)} ${t.u.pp}`, k === c, v]))}</div>` })); }
+  mk('br', 'arrow-swap', x.br(cn), t.info.br, rankB('br', false, false), wdYears('br'));
   return out.join('');
+}
+function wdFootMiss() {                                 // puslapio apačioje: kurių Baltijos šalių rodiklių OECD neskelbia (savininkas 2026-12-01)
+  const x = WX(), L = [];
+  BAL.forEach(k => { const d = OECDD.c[k]; if (!d) return; const miss = [];
+    ['a', 'eq', 'ic', 'br', 'nrr'].forEach(s => { if (!d[s]) { miss.push(x.nm[s]); return; } if (s === 'nrr') return;
+      let ly = 0; d[s].forEach((v, i) => { if (v != null) ly = OECDD.y[i]; }); if (ly && ly < wdLastYear(s) - 3) L.push(x.fTill(wdName(k), x.nm[s], ly)); });
+    if (miss.length) L.unshift(x.fMiss(wdName(k), miss.join(', '))); });
+  return L.length ? `<p class="note">${hEsc(x.foot)} ${hEsc(L.join(' '))} ${hEsc(x.fOwn)}</p>` : '';
 }
 function wdRender() {
   if (typeof OECDD === 'undefined' || !$('wdBody')) return;
   const t = W(); if (!WD.y || !OECDD.y.includes(WD.y)) WD.y = wdLastYear('a');
   $('wdT').textContent = t.t; $('wdL').textContent = t.l;
   $('wdBody').innerHTML = wdHero() + `<div class="hg jg wdg">${wdCards()}</div>`
-    + `<div class="wdfoot"><button type="button" class="btn" id="wdXl">⤓ ${hEsc(t.xl)}</button><span>${t.rep}: ${WD_REP.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${hEsc(n)}</a>`).join(' · ')}</span></div><p class="note">${hEsc(t.src)}</p>`;
+    + `<div class="wdfoot"><button type="button" class="btn" id="wdXl">⤓ ${hEsc(t.xl)}</button><span>${t.rep}: ${WD_REP.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${hEsc(n)}</a>`).join(' · ')}</span></div>${wdFootMiss()}<p class="note">${hEsc(t.src)}</p>`;
   const b = document.querySelector('.wdbig b[data-to]'), to = b && +b.dataset.to;   // skaičius „atskaičiuoja“ – atkreipia dėmesį (be judesio, jei naršyklė prašo)
   if (b && to && !(matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && !wdRender.done) {
     wdRender.done = true; const t0 = performance.now(), D = 900; const f = now => { const p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 3); b.textContent = wdNum(to * e); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f);
