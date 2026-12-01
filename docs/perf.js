@@ -944,22 +944,22 @@ function renderOverall() {
 const PRH = { g: null };
 const PRHT = {
   lt: { c: { LT: 'Lietuva', LV: 'Latvija', EE: 'Estija' }, pl: p => `${p} pakopa`, ey: 'Grąža grupėje',
-    t: (per, d, g, m, v, np, n, fd) => `Laikotarpiu „${per}“ (iki ${d}) grupėje „${g}“ daugiausia uždirbo ${m}${fd ? ' fondas' : ''} – ${v}; ${np === n ? `pliuse visi ${n} ${n % 10 === 0 || (n % 100 > 9 && n % 100 < 21) ? 'fondų' : n % 10 === 1 ? 'fondas' : 'fondai'}` : `pliuse ${np} iš ${n} fondų`}`,
+    t: (per, d, g, m, v, np, n, fd) => `${per} grupėje „${g}“ daugiausia uždirbo ${m}${fd ? ' fondas' : ''}: ${v}. ${np === n ? `Pliuse – visi ${n} ${n % 10 === 0 || (n % 100 > 9 && n % 100 < 21) ? 'fondų' : n % 10 === 1 ? 'fondas' : 'fondai'}` : `Pliuse – ${np} iš ${n} ${n % 10 === 1 && n % 100 !== 11 ? 'fondo' : 'fondų'}`}.`, to: d => `iki ${d}`,
     b: n => `geriausias iš ${n}`, med: 'mediana', st: ['Geriausias', 'Silpniausias', 'Skirtumas', 'Grupės mediana', 'Pliuse'],
     say: n => `Kiekvienas taškas – grupės fondas (${n}), spalva – valdytojas. Užveskite pelę ant taško. Grupę keiskite viršuje, laikotarpį – puslapio juostoje.`,
     info: 'Grąža – iš fondų vieneto verčių, jau po valdymo mokesčių, pasirinktu laikotarpiu (ilgesni nei metai – bendra, ne metinė; metinė – lentelėje „Vidutinė metinė grąža“). Lyginama tik tos pačios grupės fondai. Fondai, ilgiau nei 5 d. neatnaujinę vieneto vertės, neįtraukiami. Šaltiniai: LT – valdytojų skelbiamos vieneto vertės; LV – manapensija.lv; EE – pensionikeskus.ee (neapdoroti duomenys – „Įrankiai“ › „Duomenys“). Excel – lentelės „Grąža“ failas: kiekviena grąža – formulė iš pradžios ir pabaigos vieneto verčių.' },
   en: { c: { LT: 'Lithuania', LV: 'Latvia', EE: 'Estonia' }, pl: p => `pillar ${p}`, ey: 'Return in group',
-    t: (per, d, g, m, v, np, n, fd) => `${per} (to ${d}): in group “${g}” ${fd ? `the ${m} fund` : m} earned the most – ${v}; ${np === n ? `all ${n} funds are positive` : `${np} of ${n} funds are positive`}`,
+    t: (per, d, g, m, v, np, n, fd) => `${per} ${fd ? `the ${m} fund` : m} earned the most in group “${g}”: ${v}. ${np === n ? `All ${n} funds are positive` : `${np} of ${n} funds are positive`}.`, to: d => `to ${d}`,
     b: n => `best of ${n}`, med: 'median', st: ['Best', 'Weakest', 'Gap', 'Group median', 'Positive'],
     say: n => `Each dot is a fund in the group (${n}), colour = manager. Hover over a dot. Change the group above and the period in the page bar.`,
     info: 'Returns from fund unit values, already net of management fees, over the selected period (longer than a year – cumulative, not annualised; annualised – “Average annual return” table). Only funds of the same group are compared. Funds whose unit value is more than 5 days old are excluded. Sources: LT – managers’ published unit values; LV – manapensija.lv; EE – pensionikeskus.ee (raw data – “Tools” › “Data”). Excel – the “Return” table file: every return is a formula from start and end unit values.' },
   lv: { c: { LT: 'Lietuva', LV: 'Latvija', EE: 'Igaunija' }, pl: p => `${p} līmenis`, ey: 'Ienesīgums grupā',
-    t: (per, d, g, m, v, np, n, fd) => `Periodā “${per}” (līdz ${d}) grupā “${g}” visvairāk nopelnīja ${m}${fd ? ' fonds' : ''} – ${v}; ${np === n ? `plusā visi ${n} fondi` : `plusā ${np} no ${n} fondiem`}`,
+    t: (per, d, g, m, v, np, n, fd) => `${per} grupā “${g}” visvairāk nopelnīja ${m}${fd ? ' fonds' : ''}: ${v}. ${np === n ? `Plusā visi ${n} fondi` : `Plusā ${np} no ${n} fondiem`}.`, to: d => `līdz ${d}`,
     b: n => `labākais no ${n}`, med: 'mediāna', st: ['Labākais', 'Vājākais', 'Starpība', 'Grupas mediāna', 'Plusā'],
     say: n => `Katrs punkts – grupas fonds (${n}), krāsa – pārvaldītājs. Novietojiet peli uz punkta. Grupu mainiet augšā, periodu – lapas joslā.`,
     info: 'Ienesīgums – no fondu daļas vērtībām, jau pēc pārvaldīšanas komisijām, izvēlētajā periodā (ilgāk par gadu – kopējais, ne gada). Salīdzināti tikai vienas grupas fondi. Fondi, kuru daļas vērtība nav atjaunota ilgāk par 5 dienām, netiek iekļauti. Avoti: LT – pārvaldītāju daļas vērtības; LV – manapensija.lv; EE – pensionikeskus.ee. Excel – tabulas “Ienesīgums” fails ar formulām.' },
   et: { c: { LT: 'Leedu', LV: 'Läti', EE: 'Eesti' }, pl: p => `${p} sammas`, ey: 'Tootlus grupis',
-    t: (per, d, g, m, v, np, n, fd) => `Periood „${per}“ (kuni ${d}): grupis „${g}“ teenis enim ${m}${fd ? ' fond' : ''} – ${v}; ${np === n ? `plussis kõik ${n} fondi` : `plussis ${np} fondi ${n}-st`}`,
+    t: (per, d, g, m, v, np, n, fd) => `${per} teenis grupis „${g}“ enim ${m}${fd ? ' fond' : ''}: ${v}. ${np === n ? `Plussis on kõik ${n} fondi` : `Plussis on ${np} fondi ${n}-st`}.`, to: d => `kuni ${d}`,
     b: n => `parim ${n}-st`, med: 'mediaan', st: ['Parim', 'Nõrgim', 'Vahe', 'Grupi mediaan', 'Plussis'],
     say: n => `Iga punkt – grupi fond (${n}), värv – fondivalitseja. Liigutage hiir punktile. Gruppi muutke üleval, perioodi – lehe ribal.`,
     info: 'Tootlus – fondide osakuväärtustest, juba pärast valitsemistasusid, valitud perioodil (üle aasta – kogutootlus, mitte aastane). Võrreldakse ainult sama grupi fonde. Fondid, mille osakuväärtus on üle 5 päeva vana, jäetakse välja. Allikad: LT – fondivalitsejate osakuväärtused; LV – manapensija.lv; EE – pensionikeskus.ee. Excel – tabeli „Tootlus“ fail valemitega.' } };
@@ -975,7 +975,7 @@ function prHero() {
   const seb = it.find(y => /^seb/i.test(labelOf(y.p)) && y !== a), sh = y => { const l = labelOf(y.p); return l.length > 24 ? l.slice(0, 22).trim() + '…' : l; }, lab = y => `${sh(y)} ${fmtP(y.r)}`;
   const pts = it.map(y => ({ v: y.r, col: colorOf(y.p), cls: y === a ? 'b me' : (y === z || y === seb) ? 'b' : 'f', lab: lab(y), tip: `${labelOf(y.p)} · ${y.f.name || groupLabel(x.g)}: ${fmtP(y.r)}` }));
   const c = PX ? PX.c : 'LT', pl = PX ? PX.pl : IS3 ? 'III' : 'II', gl = groupLabel(x.g), per = periodText();
-  heroMount(host, { id: 'pr', ey: `${H.c[c] || c} · ${H.pl(pl)} · ${H.ey}`, title: H.t(per, iso(x.end), gl, labelOf(a.p), fmtP(a.r), np, n, !IS3 && !PX), big: a.r, dec: 2, sgn: 1, unit: '%', badge: H.b(n),
+  heroMount(host, { id: 'pr', ey: `${H.c[c] || c} · ${H.pl(pl)} · ${H.ey} · ${H.to(dLong3(iso(x.end)))}`, title: H.t(perAdv(P.period, P.from, P.to), iso(x.end), gl, labelOf(a.p), fmtP(a.r), np, n, !IS3 && !PX), big: a.r, dec: 2, sgn: 1, unit: '%', badge: H.b(n),
     say: H.say(n), strip: { pts, med: md != null ? [md, `${H.med} ${fmtP(md)}`] : null, fmt: v => fmtP(v, 1) },
     stats: [[`${H.st[0]} · ${labelOf(a.p)}`, fmtP(a.r)], [`${H.st[1]} · ${labelOf(z.p)}`, fmtP(z.r)], [H.st[2], `${num(a.r - z.r, 2)} ${pcT('pp')}`], [H.st[3], md != null ? fmtP(md) : '–'], [H.st[4], `${np} / ${n}`]],
     segs: gs.length > 1 ? [['g', gs.map(y => [y.g.id, groupLabel(y.g)]), x.g.id]] : [],
@@ -990,10 +990,10 @@ const PC = {
     lv: ['Kurš visbiežāk ir līderis grupās?', 'Cik fondu nopelnīja periodā?', 'Kurā grupā atšķirība ir vislielākā?', 'Kurā grupā fondiem veicās vislabāk?'],
     et: ['Kes juhib kõige rohkemates rühmades?', 'Mitu fondi teenis perioodil tulu?', 'Millises rühmas on vahe suurim?', 'Millises rühmas läks fondidel kõige paremini?'] },
   ey: { lt: 'Grąža', en: 'Return', lv: 'Ienesīgums', et: 'Tootlus' },
-  qs: { lt: [(m, k, n) => `${m} pirmauja ${k} iš ${n} grupių`, (a, n) => `${a} iš ${n} fondų uždirbo per laikotarpį`, (g, d) => `Didžiausias skirtumas – grupėje „${g}“: ${d}`, (g, v) => `Geriausiai sekėsi grupei „${g}“: mediana ${v}`],
-    en: [(m, k, n) => `${m} leads in ${k} of ${n} groups`, (a, n) => `${a} of ${n} funds made money over the period`, (g, d) => `The widest gap is in group “${g}”: ${d}`, (g, v) => `Group “${g}” did best: median ${v}`],
-    lv: [(m, k, n) => `${m} ir līderis ${k} no ${n} grupām`, (a, n) => `${a} no ${n} fondiem periodā nopelnīja`, (g, d) => `Lielākā starpība – grupā “${g}”: ${d}`, (g, v) => `Vislabāk veicās grupai “${g}”: mediāna ${v}`],
-    et: [(m, k, n) => `${m} juhib ${k} rühmas ${n}-st`, (a, n) => `${a} fondi ${n}-st teenis perioodil tulu`, (g, d) => `Suurim vahe on rühmas „${g}“: ${d}`, (g, v) => `Kõige paremini läks rühmal „${g}“: mediaan ${v}`] },
+  qs: { lt: [(p, m, k, n) => `${p} ${m} pirmauja ${k} iš ${n} ${n % 10 === 1 && n % 100 !== 11 ? 'grupės' : 'grupių'}`, (p, a, n) => `${p} uždirbo ${a} iš ${n} ${n % 10 === 1 && n % 100 !== 11 ? 'fondo' : 'fondų'}`, (p, g, d) => `${p} didžiausias skirtumas – grupėje „${g}“: ${d}`, (p, g, v) => `${p} geriausiai sekėsi grupei „${g}“: mediana ${v}`],
+    en: [(p, m, k, n) => `${p} ${m} led in ${k} of ${n} groups`, (p, a, n) => `${p} ${a} of ${n} funds made money`, (p, g, d) => `${p} the widest gap was in group “${g}”: ${d}`, (p, g, v) => `${p} group “${g}” did best: median ${v}`],
+    lv: [(p, m, k, n) => `${p} ${m} ir līderis ${k} no ${n} grupām`, (p, a, n) => `${p} nopelnīja ${a} no ${n} fondiem`, (p, g, d) => `${p} lielākā starpība – grupā “${g}”: ${d}`, (p, g, v) => `${p} vislabāk veicās grupai “${g}”: mediāna ${v}`],
+    et: [(p, m, k, n) => `${p} juhib ${m} ${k} rühmas ${n}-st`, (p, a, n) => `${p} teenis tulu ${a} fondi ${n}-st`, (p, g, d) => `${p} oli suurim vahe rühmas „${g}“: ${d}`, (p, g, v) => `${p} läks kõige paremini rühmal „${g}“: mediaan ${v}`] },
   lead: { lt: (k, n) => `pirmauja ${k} iš ${n} grupių`, en: (k, n) => `leads in ${k} of ${n} groups`, lv: (k, n) => `līderis ${k} no ${n} grupām`, et: (k, n) => `juhib ${k} rühmas ${n}-st` },
   tie: { lt: (k, n) => `lygiosios: kiekvienas pirmauja ${k} iš ${n} grupių`, en: (k, n) => `a tie: each leads in ${k} of ${n} groups`, lv: (k, n) => `neizšķirts: katrs ir līderis ${k} no ${n} grupām`, et: (k, n) => `viik: igaüks juhib ${k} rühmas ${n}-st` },
   gr: { lt: 'gr.', en: 'gr.', lv: 'gr.', et: 'r.' },
@@ -1022,7 +1022,7 @@ function pcRender() {
       g.funds.forEach(f => { if (isStale(f, rng.overallLast)) return; const s = seriesOf(f, rng.anchor, rng.end); if (s && s.ret != null && isFinite(s.ret)) it.push({ p: f.provider, r: s.ret, g }); });
       if (it.length) { it.sort((a, b) => b.r - a.r); gs.push({ g, it }); } });
     if (!gs.length) { el.innerHTML = ''; return; }
-    const per = periodText(), out = [], ey = pcT('ey'), Q = pcT('q'), QS = pcT('qs'), I = pcT('i'), pp = pcT('pp'), multi = gs.filter(x => x.it.length >= 2);
+    const per = periodText(), out = [], ey = pcT('ey'), Q = pcT('q'), QS0 = pcT('qs'), PA = perAdv(P.period, P.from, P.to), QS = QS0.map(f => (...a) => f(PA, ...a)), I = pcT('i'), pp = pcT('pp'), multi = gs.filter(x => x.it.length >= 2);
     const P1 = v => fmtP(v, 1), col = v => v >= 0 ? 'var(--dpos)' : 'var(--dneg)';
     const PB = ['1m', 'ytd', '1y', '3y', '5y'].filter(id => $('periods').querySelector(`button[data-id="${id}"]`));
     const more = `<span class="lbl">${hEsc(T().period || '')}:</span>` + PB.map(id => `<button type="button" class="btn" data-ecclick='#periods button[data-id="${id}"]' aria-pressed="${P.period === id}">${hEsc(T().periods[id])}</button>`).join('');

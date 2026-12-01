@@ -1364,15 +1364,15 @@ const PFH = { k: 'eq' }, PFHT = {
     say: n => `Maži taškai – fondai (${n}), dideli – valdytojų vidurkiai (svertiniai pagal fondų turtą). Užveskite pelę ant taško.`,
     info: 'Šaltinis: Lietuvos banko skelbiamos pensijų fondų investicijų ataskaitos (ketvirčio pabaiga); neapdoroti duomenys – „Įrankiai“ › „Duomenys“. Dalis – pozicijų vertė ÷ fondo investicijų suma; investiciniai fondai priskiriami pagal jų tipą (kaip lentelėje „Kas pasikeitė“). Valdytojo ir rinkos vidurkiai – svertiniai pagal fondų turtą ketvirčio pabaigoje. Excel – kiekvieno fondo turtas ir dalis (mėlyni) → svertiniai vidurkiai formulėmis.' },
   en: { ey: 'Portfolios', pl: p => `pillar ${p}`, k: { eq: 'Equities', bd: 'Bonds', alt: 'Alternatives', cash: 'Cash' }, kt: { eq: 'equities', bd: 'bonds', alt: 'alternative investments', cash: 'cash and money market' },
-    t: (q, p, k, v, m, mv) => `${q}: Lithuanian pillar ${p} pension funds held on average ${v} of assets in ${k}; the most – ${m} (${mv})`, b: 'asset-weighted market average', avg: 'average',
+    t: (q, p, k, v, m, mv) => `${q}, Lithuanian pillar ${p} pension funds held on average ${v} of assets in ${k}; the most – ${m} (${mv})`, b: 'asset-weighted market average', avg: 'average',
     st: ['Quarter before', 'Change', 'Highest', 'Lowest', 'Funds'], sl: 'Quarter',
     say: n => `Small dots are funds (${n}), large dots are managers’ averages (weighted by fund assets). Hover over a dot.`,
     info: 'Source: Bank of Lithuania pension fund investment reports (quarter end); raw data – “Tools” › “Data”. Share = value of holdings ÷ fund investments; investment funds are classified by their type (as in the “What changed” table). Manager and market averages are weighted by fund assets at quarter end. Excel – each fund’s assets and share (blue) → weighted averages as formulas.' } };
 PFHT.lv = { ...PFHT.en, ey: 'Portfeļi', pl: p => `${p} līmenis`, k: { eq: 'Akcijas', bd: 'Obligācijas', alt: 'Alternatīvie', cash: 'Nauda' }, kt: { eq: 'akcijās', bd: 'obligācijās', alt: 'alternatīvajos ieguldījumos', cash: 'naudā un naudas tirgū' },
-  t: (q, p, k, v, m, mv) => `${q}: Lietuvas ${p} līmeņa pensiju fondi vidēji ${v} aktīvu turēja ${k}; visvairāk – ${m} (${mv})`, b: 'tirgus svērtais vidējais', avg: 'vidējais', st: ['Ceturksni iepriekš', 'Izmaiņa', 'Visvairāk', 'Vismazāk', 'Fondi'], sl: 'Ceturksnis',
+  t: (q, p, k, v, m, mv) => `${q} Lietuvas ${p} līmeņa pensiju fondi vidēji ${v} aktīvu turēja ${k}; visvairāk – ${m} (${mv})`, b: 'tirgus svērtais vidējais', avg: 'vidējais', st: ['Ceturksni iepriekš', 'Izmaiņa', 'Visvairāk', 'Vismazāk', 'Fondi'], sl: 'Ceturksnis',
   say: n => `Mazie punkti – fondi (${n}), lielie – pārvaldītāju vidējie (svērti pēc aktīviem). Novietojiet peli uz punkta.` };
 PFHT.et = { ...PFHT.en, ey: 'Portfellid', pl: p => `${p} sammas`, k: { eq: 'Aktsiad', bd: 'Võlakirjad', alt: 'Alternatiivsed', cash: 'Raha' }, kt: { eq: 'aktsiates', bd: 'võlakirjades', alt: 'alternatiivsetes investeeringutes', cash: 'rahas ja rahaturul' },
-  t: (q, p, k, v, m, mv) => `${q}: Leedu ${p} samba pensionifondid hoidsid keskmiselt ${v} varadest ${k}; enim – ${m} (${mv})`, b: 'turu kaalutud keskmine', avg: 'keskmine', st: ['Kvartal varem', 'Muutus', 'Enim', 'Vähim', 'Fonde'], sl: 'Kvartal',
+  t: (q, p, k, v, m, mv) => `${q} hoidsid Leedu ${p} samba pensionifondid keskmiselt ${v} varadest ${k}; enim – ${m} (${mv})`, b: 'turu kaalutud keskmine', avg: 'keskmine', st: ['Kvartal varem', 'Muutus', 'Enim', 'Vähim', 'Fonde'], sl: 'Kvartal',
   say: n => `Väikesed punktid – fondid (${n}), suured – fondivalitsejate keskmised (kaalutud varade järgi). Liigutage hiir punktile.` };
 let PFHX = null;
 function pfMkt(k, qi) {   // rinkos svertinis vidurkis ir fondai
@@ -1390,7 +1390,7 @@ function pfHero(q1) {
     .concat(ms.map(y => ({ v: y.v, col: colorOf(y.m), cls: y === hi ? 'b me' : 'b', lab: `${y.m} ${pc(y.v)}`, tip: `${y.m} (${H.avg}): ${pc(y.v)}` })));
   PFHX = { q1, k, pl: OV.pl, fs, ms };
   const qs = Q.map((_, i) => i).filter(i => FUNDS.some(f => f.pl === OV.pl && f.q[i]));
-  heroMount(host, { id: 'pf', tone: 'dusk', ey: `${H.ey} · ${H.pl(OV.pl)} · ${qLabel(q1)}`, title: H.t(qLabel(q1), OV.pl, H.kt[k], pc(avg), hi.m, pc(hi.v)), big: avg, dec: 1, unit: '%', badge: H.b,
+  heroMount(host, { id: 'pf', tone: 'dusk', ey: `${H.ey} · ${H.pl(OV.pl)} · ${qLabel(q1)}`, title: H.t((([y, m]) => perAdv(`q:${y}-${m / 3}`))(Q[q1].split('-')), OV.pl, H.kt[k], pc(avg), hi.m, pc(hi.v)), big: avg, dec: 1, unit: '%', badge: H.b,
     say: H.say(fs.length), strip: { pts, med: [avg, `${H.avg} ${pc(avg)}`], fmt: v => pc(v), zero: true, max: 100 },
     stats: [[`${H.st[0]} (${qLabel(q1 - 1)})`, pc(prev)], [H.st[1], prev == null ? '–' : pfPP(avg - prev)], [H.st[2], `${hi.m} ${pc(hi.v)}`], [H.st[3], `${lo.m} ${pc(lo.v)}`], [H.st[4], String(fs.length)]],
     segs: [['k', Object.entries(H.k), k], ['pl', [['II', H.pl('II')], ['III', H.pl('III')]], OV.pl]],

@@ -759,7 +759,7 @@ function qfHero(pl, d, vals) {
   const bm = byMgr(pl, di), st = Object.entries(bm).filter(([, x]) => x.nav > 0).sort((a, b) => b[1].nav - a[1].nav).map(([m, x]) => [m, mkColor(m), x.nav, pctPlain(x.nav / V.nav * 100)]);
   const srcC = typeof CTRY !== 'undefined' && CTRY ? ({ LV: 'manapensija.lv', EE: 'pensionikeskus.ee' }[CTRY_COPY] || H.src) : H.src;
   const stats = [[H.part, mInt(V.part)], V.ytd != null && [H.ytd, pct(V.ytd)], V.qret != null && [H.qr, pct(V.qret)], V.gain != null && [t.kGain, `${V.gain < 0 ? '−' : '+'}${Math.abs(V.gain) >= 1000 ? `${num(Math.abs(V.gain) / 1000, 2)} ${H.u}` : `${num(Math.abs(V.gain), 1)} ${H.um}`}`], V.per != null && [H.per, `${mInt(V.per)} €`]].filter(Boolean);
-  heroMount(kp, { id: 'qf', tone: 'dusk', ey: `${H.ey} · ${H.pl(pl)} · ${t.dq(d)}`, title: H.t(['lt', 'en'].includes(ulang) && t.dLong ? t.dLong(d) : d, H.pl(pl), vS, ch), big, dec: bn ? 2 : 1, unit, badge: ch ? H.yoy(ch.s) : '',
+  heroMount(kp, { id: 'qf', tone: 'dusk', ey: `${H.ey} · ${H.pl(pl)} · ${t.dq(d)}`, title: H.t(dLong3(d), H.pl(pl), vS, ch), big, dec: bn ? 2 : 1, unit, badge: ch ? H.yoy(ch.s) : '',
     say: st.length ? H.sh(st[0][0], st[0][3]) : '', stack: st.map(([m, c, v, p]) => [m, c, v, p]), stats,
     sl: { min: 0, max: ds.length - 1, v: di, lab: i => t.dq(ds[i]), aria: H.q, on: i => { MS.d = ds[i]; mkSave(); mkRender(); } },
     info: H.info(srcC), xl: () => { const b = document.getElementById('qfXl'); if (b) b.click(); } }, 'before');

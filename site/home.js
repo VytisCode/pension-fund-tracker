@@ -296,7 +296,7 @@ if (HG_ON) {
 function hgHero(t, c) {
   const g = document.getElementById('hg'); if (!g) return;
   const H = HGH[ulang] || HGH[lang] || HGH.en, E = euroCmp(t, c); if (E.pe == null) return;
-  const ms = c.byW.filter(m => m.wk != null).sort((a, b) => a.wk - b.wk), a = iso(c.anchor), b = iso(c.end);
+  const ms = c.byW.filter(m => m.wk != null).sort((a, b) => a.wk - b.wk), a = dLong3(iso(c.anchor)), b = dLong3(iso(c.end));
   const d = E.inf ? { v: num(Math.abs(E.pe - E.inf.v), 2), up: E.pe >= E.inf.v } : null, real = E.inf ? ((1 + E.pe / 100) / (1 + E.inf.v / 100) - 1) * 100 : null;
   const pts = ms.map(m => ({ v: m.wk, col: mCol(m.id), cls: 'b', lab: `${mLab(m.id)} ${pct(m.wk)}`, tip: `${mLab(m.id)}: ${pct(m.wk)}` }));
   pts.push({ v: E.pe, col: '#ffffff', cls: 'me', lab: `${H.avg} ${pct(E.pe)}`, tip: `${H.avg}: ${pct(E.pe)}` });

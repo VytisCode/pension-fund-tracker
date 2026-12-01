@@ -2715,3 +2715,25 @@ function heroPng(sec) {                      // herojus → PNG: kopija su įter
   const go = () => { scan(); mo.observe(document.body, { childList: true, subtree: true }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
+/* ---------- Laikotarpis ir data sakinyje (savininkas 2026-12-01: kortelių antraštės – sakiniai komunikacijai: „Šiemet daugiausia uždirbo…“, ne „Laikotarpiu „Šie metai“…“).
+   perAdv(id, nuo, iki) – prieveiksmis pagal laikotarpio mygtuką (1d…max, q:YYYY-K, y:YYYY, ytd/y1/y3/y5/y10 – Baltijos puslapio raktai); dLong3('2026-11-27') – „2026 m. lapkričio 27 d.“ ---------- */
+const PADV = {
+  lt: { '1d': 'Per paskutinę dieną', '1w': 'Per paskutinę savaitę', '1m': 'Per paskutinį mėnesį', '3m': 'Per paskutinius 3 mėnesius', '6m': 'Per paskutinius 6 mėnesius', ytd: 'Šiemet', '1y': 'Per paskutinius 12 mėnesių',
+    '3y': 'Per paskutinius 3 metus', '5y': 'Per paskutinius 5 metus', '10y': 'Per paskutinius 10 metų', max: 'Per visą istoriją', q: (y, k) => `${y} m. ${['I', 'II', 'III', 'IV'][k - 1]} ketvirtį`, y: y => `${y} metais`, c: (a, b) => `Nuo ${a} iki ${b}`,
+    mon: ['sausio', 'vasario', 'kovo', 'balandžio', 'gegužės', 'birželio', 'liepos', 'rugpjūčio', 'rugsėjo', 'spalio', 'lapkričio', 'gruodžio'], d: (y, m, d, M) => `${y} m. ${M[m - 1]} ${d} d.` },
+  en: { '1d': 'Over the last day', '1w': 'Over the last week', '1m': 'Over the last month', '3m': 'Over the last 3 months', '6m': 'Over the last 6 months', ytd: 'This year', '1y': 'Over the last 12 months',
+    '3y': 'Over the last 3 years', '5y': 'Over the last 5 years', '10y': 'Over the last 10 years', max: 'Since inception', q: (y, k) => `In Q${k} ${y}`, y: y => `In ${y}`, c: (a, b) => `From ${a} to ${b}`,
+    mon: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], d: (y, m, d, M) => `${d} ${M[m - 1]} ${y}` },
+  lv: { '1d': 'Pēdējā dienā', '1w': 'Pēdējā nedēļā', '1m': 'Pēdējā mēnesī', '3m': 'Pēdējos 3 mēnešos', '6m': 'Pēdējos 6 mēnešos', ytd: 'Šogad', '1y': 'Pēdējos 12 mēnešos',
+    '3y': 'Pēdējos 3 gados', '5y': 'Pēdējos 5 gados', '10y': 'Pēdējos 10 gados', max: 'Visā vēsturē', q: (y, k) => `${y}. gada ${k}. ceturksnī`, y: y => `${y}. gadā`, c: (a, b) => `No ${a} līdz ${b}`,
+    mon: ['janvāris', 'februāris', 'marts', 'aprīlis', 'maijs', 'jūnijs', 'jūlijs', 'augusts', 'septembris', 'oktobris', 'novembris', 'decembris'], d: (y, m, d, M) => `${y}. gada ${d}. ${M[m - 1]}` },
+  et: { '1d': 'Viimasel päeval', '1w': 'Viimasel nädalal', '1m': 'Viimasel kuul', '3m': 'Viimase 3 kuu jooksul', '6m': 'Viimase 6 kuu jooksul', ytd: 'Tänavu', '1y': 'Viimase 12 kuu jooksul',
+    '3y': 'Viimase 3 aasta jooksul', '5y': 'Viimase 5 aasta jooksul', '10y': 'Viimase 10 aasta jooksul', max: 'Kogu ajaloo jooksul', q: (y, k) => `${y}. aasta ${k}. kvartalis`, y: y => `${y}. aastal`, c: (a, b) => `${a}–${b}`,
+    mon: ['jaanuar', 'veebruar', 'märts', 'aprill', 'mai', 'juuni', 'juuli', 'august', 'september', 'oktoober', 'november', 'detsember'], d: (y, m, d, M) => `${d}. ${M[m - 1]} ${y}` } };
+const padv = () => PADV[typeof ulang !== 'undefined' && PADV[ulang] ? ulang : (typeof lang !== 'undefined' && PADV[lang] ? lang : 'en')];
+function perAdv(id, a, b) {
+  const L = padv(), k = { y1: '1y', y3: '3y', y5: '5y', y10: '10y', inc: 'max', all: 'max' }[id] || id; let m;
+  if ((m = /^q:(\d{4})-([1-4])$/.exec(k))) return L.q(m[1], +m[2]); if ((m = /^y:(\d{4})$/.exec(k))) return L.y(m[1]);
+  if (k === 'custom') return L.c(a || '…', b || '…'); return L[k] || (typeof periodLabel === 'function' ? periodLabel(k) : k);
+}
+const dLong3 = s => { const L = padv(), [y, m, d] = String(s).slice(0, 10).split('-'); return L.d(y, +m, +d, L.mon); };
