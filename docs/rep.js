@@ -424,6 +424,10 @@ const RPC = {
   of: { lt: 'iš', en: 'of', lv: 'no', et: '/' }, ey: { lt: 'Ataskaitos', en: 'Reports', lv: 'Pārskati', et: 'Aruanded' }, avg: { lt: 'vidurkis', en: 'average', lv: 'vidējais', et: 'keskmine' },
   med: { lt: 'nuo metų pradžios, palyginti su grupės mediana', en: 'since the start of the year vs the group median', lv: 'kopš gada sākuma pret grupas mediānu', et: 'aasta algusest võrreldes rühma mediaaniga' },
   bmS: { lt: 'nuo metų pradžios, fondas − indeksas', en: 'since the start of the year, fund − benchmark', lv: 'kopš gada sākuma, fonds − indekss', et: 'aasta algusest, fond − indeks' } };
+RPC.s = { lt: [m => (k, n) => `${k} iš ${n} ${m} fondų šiemet lenkia savo grupės medianą`, m => (k, n) => `${k} iš ${n} ${m} fondų šiemet lenkia lyginamąjį indeksą`],
+  en: [m => (k, n) => `${k} of ${n} ${m} funds beat their group median this year`, m => (k, n) => `${k} of ${n} ${m} funds beat their benchmark this year`],
+  lv: [m => (k, n) => `${k} no ${n} ${m} fondiem šogad pārspēj savas grupas mediānu`, m => (k, n) => `${k} no ${n} ${m} fondiem šogad pārspēj salīdzināmo indeksu`],
+  et: [m => (k, n) => `${k} ${m} fondi ${n}-st edestab tänavu oma rühma mediaani`, m => (k, n) => `${k} ${m} fondi ${n}-st edestab tänavu võrdlusindeksit`] };   // antraštės – teiginiai (savininkas 2026-12-01)
 const rpT = k => RPC[k][ulang] || RPC[k].en;
 function repCards() {
   let el = document.getElementById('kpis');
@@ -446,14 +450,46 @@ function repCards() {
         vis: ecBars(pf.map(x => [gL(x.f), colorOf(m), x.n, String(x.n)])) })); }
     const all = REP.funds.filter(f => f.pl === 'II'), med = a => { const s = a.slice().sort((x, z) => x - z), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
     const gr = fs.map(f => { const peers = all.filter(x => x.g === f.g).map(x => ret(x, i0, 'L')).filter(v => v != null), v = ret(f, i0, 'L'); return peers.length >= 3 && v != null ? { f, d: v - med(peers) } : null; }).filter(Boolean).sort((a, b) => b.d - a.d);
-    if (gr.length) out.push(ecCard({ k: 'rp2', sz: 'w', ic: 'people', ey, q: Q[2], big: `${gr.filter(x => x.d > 0).length} ${rpT('of')} ${gr.length}`, sub: rpT('med'), info: I[2],
+    if (gr.length) out.push(ecCard({ k: 'rp2', sz: 'w', ic: 'people', ey, q: hEsc(rpT('s')[0](nm)(gr.filter(x => x.d > 0).length, gr.length)), big: `${gr.filter(x => x.d > 0).length} ${rpT('of')} ${gr.length}`, sub: rpT('med'), info: I[2],
       vis: ecBars(gr.map(x => [gL(x.f), sc(x.d), x.d, pp(x.d) + ' p. p.'])) }));
     const bm = fs.map(f => { let ie = -1; for (let i = NM - 1; i > i0; i--) if (f.m[i] != null && f.bm && f.bm[i] != null) { ie = i; break; }   // tas pats laikotarpis fondui ir indeksui: paskutinė mėnesio pabaiga, kai yra abu
       if (ie < 0) return null; const v = ret(f, i0, ie), b = ret(f, i0, ie, true); return v != null && b != null ? { f, d: v - b, e: M[ie] } : null; }).filter(Boolean).sort((a, b) => b.d - a.d);
-    if (bm.length) out.push(ecCard({ k: 'rp3', sz: 'w', ic: 'target-arrow', ey, q: Q[3], big: `${bm.filter(x => x.d > 0).length} ${rpT('of')} ${bm.length}`, sub: `${rpT('bmS')} · ${iso(Math.max(...bm.map(x => x.e)))}`, info: I[3],
+    if (bm.length) out.push(ecCard({ k: 'rp3', sz: 'w', ic: 'target-arrow', ey, q: hEsc(rpT('s')[1](nm)(bm.filter(x => x.d > 0).length, bm.length)), big: `${bm.filter(x => x.d > 0).length} ${rpT('of')} ${bm.length}`, sub: `${rpT('bmS')} · ${iso(Math.max(...bm.map(x => x.e)))}`, info: I[3],
       vis: ecBars(bm.map(x => [gL(x.f), sc(x.d), x.d, pp(x.d) + ' p. p.'])) }));
     el.className = 'hg jg'; el.style.margin = '6px 0 18px'; el.innerHTML = out.join(''); ecFold(el); return out.length > 0;
   } catch (x) { console.warn(x); return false; }
+}
+/* ---------- Didžioji kortelė „Ataskaitos“ viršuje (savininkas 2026-12-01: OECD stiliaus kortelė; antraštė – sakinys komunikacijai).
+   Pasirinkto valdytojo II pakopos fondų metai: didelis skaičius – fondų grąžos nuo metų pradžios paprastas vidurkis, taškai – kiekvieno mėnesio vidutinė grąža
+   (tie patys skaičiai kaip kortelėse ir lentelėje „Mėnesių grąža“). Valdytojo jungiklis kortelėje; Excel – lentelė „Mėnesių grąža“. ---------- */
+const RPH = {
+  lt: { ey: 'Ataskaitos · II pakopa', t: (m, v, np, n, w, wv) => `Šiemet ${m} II pakopos fondai vidutiniškai uždirbo ${v}; pliuse – ${np} iš ${n} mėnesių, blogiausias – ${w} (${wv})`,
+    b: 'fondų vidurkis', st: ['Geriausias mėnuo', 'Blogiausias mėnuo', 'Pliuse mėnesių', 'Fondų'], say: 'Kiekvienas taškas – mėnuo (valdytojo II pakopos fondų vidutinė mėnesio grąža). Užveskite pelę ant taško.',
+    info: 'Valdytojo II pakopos fondų (gyvenimo ciklo ir turto išsaugojimo) grąžų paprastas, nesvertinis vidurkis: didelis skaičius – nuo metų pradžios iki paskutinės dienos, taškai – kiekvieno mėnesio, iš mėnesio pabaigos vieneto verčių (jau po mokesčių). Šaltinis – valdytojų skelbiamos vieneto vertės (neapdoroti duomenys – „Įrankiai“ › „Duomenys“). Excel – lentelė „Mėnesių grąža“ su skaičiavimais.' },
+  en: { ey: 'Reports · pillar II', t: (m, v, np, n, w, wv) => `This year ${m} pillar II funds returned ${v} on average; ${np} of ${n} months were positive, the worst was ${w} (${wv})`,
+    b: 'funds’ average', st: ['Best month', 'Worst month', 'Positive months', 'Funds'], say: 'Each dot is a month (average monthly return of the manager’s pillar II funds). Hover over a dot.',
+    info: 'Simple, unweighted average of the manager’s pillar II fund returns (life-cycle and capital preservation): the large number – since the start of the year to the latest day, dots – each month, from month-end unit values (net of fees). Source – managers’ published unit values (raw data – “Tools” › “Data”). Excel – the “Monthly returns” table with calculations.' },
+  lv: { ey: 'Pārskati · II līmenis', t: (m, v, np, n, w, wv) => `Šogad ${m} II līmeņa fondi vidēji nopelnīja ${v}; plusā ${np} mēn. no ${n}, sliktākais – ${w} (${wv})`,
+    b: 'fondu vidējais', st: ['Labākais mēnesis', 'Sliktākais mēnesis', 'Mēneši plusā', 'Fondi'], say: 'Katrs punkts – mēnesis (pārvaldītāja II līmeņa fondu vidējais mēneša ienesīgums). Novietojiet peli uz punkta.' },
+  et: { ey: 'Aruanded · II sammas', t: (m, v, np, n, w, wv) => `Tänavu teenisid ${m} II samba fondid keskmiselt ${v}; plussis ${np} kuud ${n}-st, halvim – ${w} (${wv})`,
+    b: 'fondide keskmine', st: ['Parim kuu', 'Halvim kuu', 'Plussis kuud', 'Fonde'], say: 'Iga punkt – kuu (fondivalitseja II samba fondide keskmine kuutootlus). Liigutage hiir punktile.' } };
+RPH.lv.info = RPH.en.info; RPH.et.info = RPH.en.info;
+function repHero() {
+  const host = document.getElementById('kpis'); if (!host) return false;
+  const H = RPH[ulang] || RPH[lang] || RPH.en, m = ST.m, nm = MLABEL[m], fs = fundsOf('II', m); if (!fs.length) return false;
+  const e = Math.max(...REP.funds.filter(f => f.pl === 'II').map(f => f.ld)), y = yearOf(e), lastM = monthOf(e), i0 = mIdx(y - 1, 11), MN = T().months;
+  const ret = (f, a, b) => { const p = pt(f, a), q = pt(f, b); return p && q && p[1] && q[1] != null ? (q[1] / p[1] - 1) * 100 : null; };
+  const avgOf = xs => { const v = xs.filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  const ok = Array.from({ length: lastM + 1 }, (_, k) => ({ k, v: avgOf(fs.map(f => ret(f, k === 0 ? i0 : mIdx(y, k - 1), k === lastM ? 'L' : mIdx(y, k)))) })).filter(x => x.v != null);
+  const ytd = avgOf(fs.map(f => ret(f, i0, 'L'))); if (ytd == null || !ok.length) return false;
+  const w = ok.reduce((a, b) => b.v < a.v ? b : a), bst = ok.reduce((a, b) => b.v > a.v ? b : a), np = ok.filter(x => x.v > 0).length, pc = v => pct(v);
+  const pts = ok.map(x => ({ v: x.v, col: x.v >= 0 ? '#8fe0a8' : '#ff9c8a', cls: x === w || x === bst ? 'b' : 'f', lab: `${MN[x.k]} ${pc(x.v)}`, tip: `${MN[x.k]} ${y}: ${pc(x.v)}` }));
+  heroMount(host, { id: 'rp', tone: 'dusk', ey: `${H.ey} · ${nm} · ${dLong3(iso(e))}`, title: H.t(nm, pc(ytd), np, ok.length, MN[w.k].toLowerCase(), pc(w.v)), big: ytd, dec: 2, sgn: 1, unit: '%', badge: H.b,
+    say: H.say, strip: { pts, fmt: v => pc(v) },
+    stats: [[`${H.st[0]} · ${MN[bst.k]}`, pc(bst.v)], [`${H.st[1]} · ${MN[w.k]}`, pc(w.v)], [H.st[2], `${np} / ${ok.length}`], [H.st[3], String(fs.length)]],
+    segs: [['m', MGRS.map(x => [x, MLABEL[x]]), m]], on: (n, v) => { ST.m = v; save(); renderAllParts(); },
+    info: H.info, xl: async () => { const tb = document.getElementById('monTable'); if (tb) await tableBook(tb); } }, 'before');
+  return true;
 }
 function repTabs() {                      // skirtukai; spausdinant rodomos visos dalys
   const L = lang === 'lt';
@@ -462,7 +498,8 @@ function repTabs() {                      // skirtukai; spausdinant rodomos viso
 }
 function renderAllParts() {
   const lbd = String(REP.lbDate || ''), lbIso = lbd.length === 8 ? `${lbd.slice(0, 4)}-${lbd.slice(4, 6)}-${lbd.slice(6)}` : lbd;
-  if (!repCards()) kpiRow([[T().kpFunds, REP.funds.length, `${T().kpII} ${REP.funds.filter(f => f.pl === 'II').length} · ${T().kpIII} ${REP.funds.filter(f => f.pl === 'III').length}`],
+  const okC = repCards(); try { if (okC && repHero()) ['rp0', 'rp1'].forEach(k => { const c = document.querySelector(`#kpis [data-k="${k}"]`); if (c) c.remove(); }); } catch (x) { console.warn(x); }   // blogiausias mėnuo ir pliuse mėnesiai – didžiojoje kortelėje
+  if (!okC) kpiRow([[T().kpFunds, REP.funds.length, `${T().kpII} ${REP.funds.filter(f => f.pl === 'II').length} · ${T().kpIII} ${REP.funds.filter(f => f.pl === 'III').length}`],
     [T().kpMonth, iso(M[NM - 1])], lbIso ? [T().kpLb, lbIso] : null, [T().kpUntil, iso(Math.max(...REP.funds.map(f => f.ld)))]]);
   document.getElementById('sub').textContent = `${T().navReports} · ${T().updated} ${REP.generated}`;
   const bar = document.getElementById('mgrBar');
