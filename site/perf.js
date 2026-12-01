@@ -188,14 +188,14 @@ const presetRange = (per, end, group, sel) => presetRangeF(per, end, group.funds
 // amžiaus grupių tvarka visur vienoda: turto išsaugojimo, 1961–1967 … 2003–2009 (auditas #32)
 { const R3 = { bond: '0', mixed: '1', equity: '2', e30: '1a', e75: '1b', e100: '1c', zz: 'z' };   // III pakopa – pagal riziką (obligacijų, mišraus, akcijų), kaip „Kategorijų grafikuose“; LV – nuo mažiausios akcijų dalies, EE r1…r4, „kiti“ – gale
   DATA.groups.sort((a, b) => (a.id === 'turto' ? '0' : R3[a.id] || a.id).localeCompare(b.id === 'turto' ? '0' : R3[b.id] || b.id)); }
-const P = { period: 'ytd', from: '', to: '', group: DATA.groups[DATA.groups.length - 1].id, provs: new Set(DATA.providers.map(p => p.id)),
+const P = { fgv: 'all', period: 'ytd', from: '', to: '', group: DATA.groups[DATA.groups.length - 1].id, provs: new Set(DATA.providers.map(p => p.id)),
   hmGroup: DATA.groups[DATA.groups.length - 1].id, hl: null, pin: null, view: 'ret', diffRef: 'avg', zoom: null, events: false, adv: false, cs: null, rf: null, hmProv: null, sumWin: 'sel', ovP: new Set(['1y', '3y', '5y', 'max']), gx: false, idx: new Set(['MSCI_ACWI', 'SP500']) };
 const $ = id => document.getElementById(id);
 const byId = id => DATA.groups.find(g => g.id === id);
 
 /* ---------- būsenos išsaugojimas (naršyklėje) ir dalijimosi nuoroda ---------- */
 function saveState() {
-  try { localStorage.setItem(STKEY, JSON.stringify({ real: !!P.real, period: P.period, from: P.from, to: P.to, group: P.group, provs: [...P.provs], adv: P.adv, rfUser: P.rf, view: P.view, diffRef: P.diffRef, hmProv: P.hmProv, hmGroup: P.hmGroup, mref: P.mref, cpi: !!P.cpi, sumWin: P.sumWin, ovP: [...P.ovP], gx: P.gx, idx: [...P.idx] })); } catch (e) {}
+  try { localStorage.setItem(STKEY, JSON.stringify({ fgv: P.fgv, real: !!P.real, period: P.period, from: P.from, to: P.to, group: P.group, provs: [...P.provs], adv: P.adv, rfUser: P.rf, view: P.view, diffRef: P.diffRef, hmProv: P.hmProv, hmGroup: P.hmGroup, mref: P.mref, cpi: !!P.cpi, sumWin: P.sumWin, ovP: [...P.ovP], gx: P.gx, idx: [...P.idx] })); } catch (e) {}
 }
 function applyState(s) {
   if (!s) return;
@@ -203,6 +203,7 @@ function applyState(s) {
   P.real = s.real === true && typeof CPI !== 'undefined';   // reali grąža – tik „Fondų palyginimo“ grafikui (savininkas 2026-10-16)
   if (typeof s.from === 'string') P.from = s.from; if (typeof s.to === 'string') P.to = s.to;
   if (s.group === 'all' || byId(s.group)) P.group = s.group;
+  if (s.fgv === 'one' || s.fgv === 'all') P.fgv = s.fgv;
   if (byId(s.hmGroup)) P.hmGroup = s.hmGroup;
   if (Array.isArray(s.provs)) { const v = s.provs.filter(id => DATA.providers.some(p => p.id === id)); if (v.length) P.provs = new Set(v); }
   if (s.view === 'ret' || s.view === 'diff') P.view = s.view;
@@ -1200,7 +1201,7 @@ function renderFunds() {
   });
   lastParts = parts;
   const rngs = parts.map(x => x.rng);
-  $('chartCard').hidden = ALL; $('allNote').hidden = true; fgRender(ALL, parts);
+  $('chartCard').hidden = ALL || P.fgv !== 'one'; $('allNote').hidden = true; fgRender(ALL);
   if (ALL) { $('cov').hidden = false; renderCoverage(gs, true); } else { drawChart(); renderCoverage(gs, false); }
 
   setCap('tMetrics', ALL ? spanText(periodText(), rngs) + '. ' + T().capMetrics2 : T().capMetrics(`${iso(rngs[0].anchor)}`, iso(rngs[0].end)));
@@ -1261,17 +1262,18 @@ const gHead = g => `<tr class="gsep"><td colspan="40">${groupLabel(g)}</td></tr>
 let FG = [];
 const FGT = { lt: [['Viena grupė (išsamiai)', 'Visos grupės greta'], ['Viena kategorija (išsamiai)', 'Visos kategorijos greta']], en: [['One group (in detail)', 'All groups side by side'], ['One category (in detail)', 'All categories side by side']],
   lv: [['Viena grupa (detalizēti)', 'Visas grupas blakus'], ['Viena kategorija (detalizēti)', 'Visas kategorijas blakus']], et: [['Üks grupp (üksikasjalikult)', 'Kõik grupid kõrvuti'], ['Üks kategooria (üksikasjalikult)', 'Kõik kategooriad kõrvuti']] };
-function fgRender(ALL, parts) {
+function fgRender(ALL) {   // vaizdas (P.fgv) nepriklauso nuo grupės pasirinkimo – numatytasis „Visos grupės greta“ (savininkas 2026-12-01)
   const sg = $('fgSeg'), grid = $('fGrid'); if (!sg || !grid) return;
   if (!ALL) P.g1 = P.group;
-  const W = (FGT[ulang] || FGT.en)[IS3 && (!PX || PX.c === 'LT') ? 1 : 0];
-  sg.innerHTML = `<button type="button" data-v="1" aria-pressed="${!ALL}">${W[0]}</button><button type="button" data-v="all" aria-pressed="${ALL}">${W[1]}</button>`;
-  sg.onclick = e => { const b = e.target.closest('button'); if (!b) return;
-    const v = b.dataset.v === 'all' ? 'all' : (byId(P.g1) ? P.g1 : DATA.groups[DATA.groups.length - 1].id); if (v === P.group) return;
-    P.group = v; $('group').value = v; resetZoom(); saveState(); syncChips(); renderFunds(); };
-  grid.hidden = !ALL; FG = [];
-  if (!ALL) { grid.innerHTML = ''; return; }
-  grid.innerHTML = parts.map((pt, i) => `<section class="card fgc"><div class="group-h" data-noeb="1" style="margin-top:0">${groupLabel(pt.g)}</div><div class="meta" id="fgm${i}"></div><div class="chart" id="fgc${i}"></div><div class="finals" id="fgf${i}"></div></section>`).join('');
+  const GR = ALL || P.fgv !== 'one', W = (FGT[ulang] || FGT.en)[IS3 && (!PX || PX.c === 'LT') ? 1 : 0];
+  sg.innerHTML = `<button type="button" data-v="one" aria-pressed="${!GR}">${W[0]}</button><button type="button" data-v="all" aria-pressed="${GR}">${W[1]}</button>`;
+  sg.onclick = e => { const b = e.target.closest('button'); if (!b) return; P.fgv = b.dataset.v;
+    if (P.fgv === 'one' && P.group === 'all') { P.group = byId(P.g1) ? P.g1 : DATA.groups[DATA.groups.length - 1].id; $('group').value = P.group; syncChips(); }
+    resetZoom(); saveState(); renderFunds(); };
+  grid.hidden = !GR; FG = [];
+  if (!GR) { grid.innerHTML = ''; return; }
+  const parts = DATA.groups.map(g => ({ g, rng: rangeFor(g, true) }));
+  grid.innerHTML = parts.map((pt, i) => `<section class="card fgc" id="fgs${i}"><div class="group-h" data-noeb="1" style="margin-top:0">${groupLabel(pt.g)}</div><div class="meta" id="fgm${i}"></div><div class="chart" id="fgc${i}"></div><div class="finals" id="fgf${i}"></div></section>`).join('');
   REAL = !!P.real;
   try {
     FG = parts.map((pt, i) => { const fs = pt.g.funds.filter(f => P.provs.has(f.provider) && !isStale(f, pt.rng.overallLast));
@@ -1279,11 +1281,12 @@ function fgRender(ALL, parts) {
       $('fgm' + i).textContent = `${periodText()}: ${iso(pt.rng.anchor)} → ${iso(pt.rng.end)}${P.real ? ' · ' + T().realOn : ''}${late.length ? ' ' + T().notShown(late.join(', ')) : ''}`;
       $('fgf' + i).innerHTML = series.map(r => ({ r, v: r.points.length ? r.points[r.points.length - 1][1] : null })).filter(o => o.v != null).sort((x, y) => y.v - x.v)   // galutinės reikšmės visada matomos
         .map(o => `<span><i style="background:${colorOf(o.r.provider)}"></i>${labelOf(o.r.provider)} <b>${pct(o.v, 2)}</b></span>`).join('');
+      $('fgs' + i).classList.toggle('wide', series.length > 9);   // daug fondų (III pakopos akcijų) – per visą plotį ir aukštesnis, kad linijos išsiskirtų
       return { el: $('fgc' + i), series, a: pt.rng.anchor, e: pt.rng.end }; });
   } finally { REAL = false; }
   fgPaint();
 }
-function fgPaint() { FG.forEach(c => { if (c.el.isConnected && c.series.length) drawLineChart(c.el, c.series, c.a, c.e, { height: Math.max(240, Math.min(360, Math.round((c.el.clientWidth || 520) * 0.5))), unit: ' %', axisUnit: '%' }); }); }
+function fgPaint() { FG.forEach(c => { if (c.el.isConnected && c.series.length) drawLineChart(c.el, c.series, c.a, c.e, { height: c.series.length > 9 ? Math.max(320, Math.min(520, Math.round((c.el.clientWidth || 900) * 0.42))) : Math.max(240, Math.min(360, Math.round((c.el.clientWidth || 520) * 0.5))), unit: ' %', axisUnit: '%' }); }); }
 /* grąžos ir rizikos žemėlapis: savi laikotarpio, amžiaus grupių ir tiekėjų pasirinkimai; spalva – tiekėjas */
 const RM = { per: null, groups: null, provs: null };
 /* Rizikos ir „Metai ir mėnesiai“ skirtukų kortelės – tik pasirinktai grupei (lyginama grupės viduje), virš įrankių; suskleidžiamos kaip ir kitos */
