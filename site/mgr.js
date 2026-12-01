@@ -286,6 +286,10 @@ const MGC = {
   rk: { lt: (k, n) => `${k} vieta iš ${n} valdytojų`, en: (k, n) => `place ${k} of ${n} managers`, lv: (k, n) => `${k}. vieta no ${n} pārvaldītājiem`, et: (k, n) => `${k}. koht ${n} fondivalitseja seas` },
 };
 MGC.rkc = { lt: (k, n) => `${k} vieta iš ${n} pagal mažiausią mokestį`, en: (k, n) => `place ${k} of ${n} by lowest fee`, lv: (k, n) => `${k}. vieta no ${n} pēc zemākās komisijas`, et: (k, n) => `${k}. koht ${n}-st madalaima tasu järgi` };
+MGC.s = { lt: [(n, v) => `${n} valdo ${v} II pakopos rinkos`, null, (n, v) => `${n} II pakopos fondų svertinis mokestis – ${v}`, (n, v) => `${n} III pakopoje valdo ${v}`],
+  en: [(n, v) => `${n} manages ${v} of the pillar II market`, null, (n, v) => `${n}’s pillar II funds charge ${v} (asset-weighted)`, (n, v) => `${n} manages ${v} in pillar III`],
+  lv: [(n, v) => `${n} pārvalda ${v} II līmeņa tirgus`, null, (n, v) => `${n} II līmeņa plānu svērtā komisija – ${v}`, (n, v) => `${n} III līmenī pārvalda ${v}`],
+  et: [(n, v) => `${n} haldab ${v} II samba turust`, null, (n, v) => `${n} II samba fondide kaalutud tasu – ${v}`, (n, v) => `${n} haldab III sambas ${v}`] };   // antraštės – teiginiai (savininkas 2026-12-01)
 const mgcT = k => MGC[k][ulang] || MGC[k].en;
 function mgCards(o) {
   const { p, cut, live, aAll, ytdM, yNow, pay, feeW } = o, t = T();
@@ -299,23 +303,53 @@ function mgCards(o) {
     const aII = q => cut ? (sumAt(aumFs(q, 'II'), cut, 92) || 0) * 1e6 : live.filter(f => own(f, q)).reduce((s, f) => s + f.assets, 0);
     const tot = cut ? (sumAt(aumFs(null, 'II'), cut, 92) || 0) * 1e6 : aAll;
     if (tot) { const sh = PROVS.map(q => ({ q, v: aII(q) / tot * 100 })).filter(x => x.v > 0).sort((a, b) => b.v - a.v), m = sh.find(x => x.q === p);
-      if (m) out.push(ecCard({ k: 'mg0', ctl: more, sz: 'w', img: 'sec2-mgr.jpg', ic: 'building-bank', ey: E[0], q: Q[0](hEsc(me)), big: fmt(m.v, 1) + pctSfx(), sub: `${kpMoney(aII(p))} · ${mgcT('rk')(sh.indexOf(m) + 1, sh.length)}${pay ? ` · ${t.kPay(yNow)}: −${kpMoney(-pay * 1e6).replace(/^−/, '')}` : ''}`, info: I[0], xt: 'aumT',
+      if (m) out.push(ecCard({ k: 'mg0', ctl: more, sz: 'w', img: 'sec2-mgr.jpg', ic: 'building-bank', ey: E[0], q: hEsc(mgcT('s')[0](me, fmt(m.v, 1) + pctSfx())), big: fmt(m.v, 1) + pctSfx(), sub: `${kpMoney(aII(p))} · ${mgcT('rk')(sh.indexOf(m) + 1, sh.length)}${pay ? ` · ${t.kPay(yNow)}: −${kpMoney(-pay * 1e6).replace(/^−/, '')}` : ''}`, info: I[0], xt: 'aumT',
         vis: bars(sh, v => fmt(v, 1) + pctSfx()) })); }
     const mY = ytdM.find(x => x.q === p);
     if (mY) out.push(ecCard({ k: 'mg1', more, sz: 'w', ic: 'arrow-trending', ey: E[1], q: Q[1](hEsc(me)), big: pct(mY.v), sub: mgcT('rk')(ytdM.indexOf(mY) + 1, ytdM.length), info: I[1], xt: 't2',
       vis: bars(ytdM, v => pct(v)) }));
     if (feeW != null) { const fw = PROVS.map(q => { let s = 0, w = 0; fundsII(q).forEach(x => { const r = repOf('II', q, kII(x)), f = live.find(y => y === x.f); if (r && r.fee != null && f) { s += r.fee * f.assets; w += f.assets; } }); return { q, v: w ? s / w : null }; }).filter(x => x.v != null).sort((a, b) => a.v - b.v);
-      const m = fw.find(x => x.q === p); if (m) out.push(ecCard({ k: 'mg2', more, sz: 'w', ic: 'money-hand', ey: E[2], q: Q[2](hEsc(me)), big: fmt(m.v, 2) + pctSfx(), sub: `${t.kFee} · ${mgcT('rkc')(1 + fw.filter(x => +x.v.toFixed(2) < +m.v.toFixed(2)).length, fw.length)}`, info: I[2], xt: 't2',
+      const m = fw.find(x => x.q === p); if (m) out.push(ecCard({ k: 'mg2', more, sz: 'w', ic: 'money-hand', ey: E[2], q: hEsc(mgcT('s')[2](me, fmt(m.v, 2) + pctSfx())), big: fmt(m.v, 2) + pctSfx(), sub: `${t.kFee} · ${mgcT('rkc')(1 + fw.filter(x => +x.v.toFixed(2) < +m.v.toFixed(2)).length, fw.length)}`, info: I[2], xt: 't2',
         vis: bars(fw, v => fmt(v, 2) + pctSfx()) })); }
     const a3 = q => cut ? (sumAt(aumFs(q, 'III'), cut, 92) || 0) * 1e6 : fundsIII(q).reduce((s, f) => s + (f.aum || 0), 0);
     const r3 = PROVS.map(q => ({ q, v: a3(q) })).filter(x => x.v > 0).sort((a, b) => b.v - a.v), m3 = r3.find(x => x.q === p);
-    if (m3) out.push(ecCard({ k: 'mg3', more, sz: 'w', ic: 'savings', ey: E[3], q: Q[3](hEsc(me)), big: kpMoney(m3.v), sub: mgcT('rk')(r3.indexOf(m3) + 1, r3.length), info: I[3], xt: 't3',
+    if (m3) out.push(ecCard({ k: 'mg3', more, sz: 'w', ic: 'savings', ey: E[3], q: hEsc(mgcT('s')[3](me, kpMoney(m3.v))), big: kpMoney(m3.v), sub: mgcT('rk')(r3.indexOf(m3) + 1, r3.length), info: I[3], xt: 't3',
       vis: bars(r3, v => kpMoney(v)) }));
     if (out.length < 2) return false;
     el.className = 'hg jg'; el.style.margin = '6px 0 18px'; el.innerHTML = out.join(''); ecFold(el); return true;
   } catch (e) { console.warn(e); return false; }
 }
 
+/* ---------- Didžioji valdytojo kortelė (savininkas 2026-12-01: analitiniai puslapiai kaip OECD kortelė; antraštė – sakinys komunikacijai).
+   Dideli taškai – kiekvieno valdytojo vidutinė gyvenimo ciklo fondų grąža (LV/EE – visų fondų, svertinė turtu; kaip kortelėje „Grąža“), pasirinktas – paryškintas;
+   maži taškai – pasirinkto valdytojo fondai kiekvienoje grupėje. Laikotarpio jungiklis kortelėje; Excel – II pakopos fondų lentelė su formulėmis. ---------- */
+const MGH = { per: 'ytd' }, MGHT = {
+  lt: { ey: 'Valdytojas', t: (a, n, lc, v, k, m) => `${a} ${n} ${lc ? 'gyvenimo ciklo ' : ''}fondų vidutinė grąža buvo ${v} – ${k} vieta iš ${m} valdytojų`, b: (k, m) => `${k} vieta iš ${m}`, avg: 'vidurkis',
+    st: ['Geriausia grupė', 'Silpniausia grupė', 'Rinkos vidurkis', 'Valdytojų'], say: 'Dideli taškai – valdytojų vidurkiai, maži – pasirinkto valdytojo fondai kiekvienoje grupėje. Užveskite pelę ant taško.',
+    info: 'Valdytojo grąža – jo gyvenimo ciklo fondų (po vieną kiekvienoje gimimo metų grupėje) grąžų paprastas vidurkis, toks pat kaip kortelėje „Grąža“; LV/EE – visų valdytojo fondų, svertinis turtu. Grąža – iš vieneto verčių, jau po mokesčių; ilgesni nei metai laikotarpiai – bendra, ne metinė grąža. Rinkos vidurkis – valdytojų vidurkių vidurkis. Šaltiniai: LT – valdytojų skelbiamos vieneto vertės; LV – manapensija.lv; EE – pensionikeskus.ee. Excel – II pakopos fondų lentelė su formulėmis.' },
+  en: { ey: 'Manager', t: (a, n, lc, v, k, m) => `${a} ${n}’s ${lc ? 'life-cycle ' : ''}funds returned ${v} on average – place ${k} of ${m} managers`, b: (k, m) => `place ${k} of ${m}`, avg: 'average',
+    st: ['Best group', 'Weakest group', 'Market average', 'Managers'], say: 'Large dots are managers’ averages, small dots the selected manager’s funds in each group. Hover over a dot.',
+    info: 'Manager return – simple average of its life-cycle funds (one per birth-year group), as in the “Return” card; LV/EE – all the manager’s funds, weighted by assets. Returns from unit values, net of fees; periods longer than a year – cumulative, not annualised. Market average – average of the managers’ averages. Sources: LT – managers’ unit values; LV – manapensija.lv; EE – pensionikeskus.ee. Excel – pillar II fund table with formulas.' },
+  lv: { ey: 'Pārvaldītājs', t: (a, n, lc, v, k, m) => `${a} ${n} fondu vidējais ienesīgums bija ${v} – ${k}. vieta no ${m} pārvaldītājiem`, b: (k, m) => `${k}. vieta no ${m}`, avg: 'vidējais',
+    st: ['Labākā grupa', 'Vājākā grupa', 'Tirgus vidējais', 'Pārvaldītāji'], say: 'Lielie punkti – pārvaldītāju vidējie, mazie – izvēlētā pārvaldītāja fondi katrā grupā. Novietojiet peli uz punkta.' },
+  et: { ey: 'Fondivalitseja', t: (a, n, lc, v, k, m) => `${a} oli ${n} fondide keskmine tootlus ${v} – ${k}. koht ${m} fondivalitseja seas`, b: (k, m) => `${k}. koht ${m}-st`, avg: 'keskmine',
+    st: ['Parim grupp', 'Nõrgim grupp', 'Turu keskmine', 'Fondivalitsejaid'], say: 'Suured punktid – fondivalitsejate keskmised, väikesed – valitud fondivalitseja fondid igas grupis. Liigutage hiir punktile.' } };
+MGHT.lv.info = MGHT.en.info; MGHT.et.info = MGHT.en.info;
+function mgHero(p) {
+  const host = document.getElementById('kpis'); if (!host) return;
+  const H = MGHT[ulang] || MGHT[lang] || MGHT.en, per = MGH.per, me = mLab(p);
+  const ms = PROVS.map(q => ({ q, v: mean(LC.map(g => mgrRet(g, per, q))) })).filter(x => x.v != null).sort((a, b) => b.v - a.v), m = ms.find(x => x.q === p);
+  if (!m || ms.length < 2) { const o = document.getElementById('hb_mg'); if (o) o.remove(); return; }
+  const gs = LC.map(g => ({ g, v: mgrRet(g, per, p) })).filter(x => x.v != null).sort((a, b) => b.v - a.v), mk = mean(ms.map(x => x.v)), k = ms.indexOf(m) + 1;
+  const pts = gs.map(x => ({ v: x.v, col: mCol(p), cls: 'f', tip: `${me} · ${groupLabel(x.g)}: ${pct(x.v)}` }))
+    .concat(ms.map(x => ({ v: x.v, col: mCol(x.q), cls: x.q === p ? 'b me' : 'b', lab: `${mLab(x.q)} ${pct(x.v)}`, tip: `${mLab(x.q)} (${H.avg}): ${pct(x.v)}` })));
+  const end = Math.max(...LC.map(g => peerRets(g, per).end).filter(isFinite));
+  heroMount(host, { id: 'mg', ey: `${H.ey} · ${me} · ${dLong3(iso(end))}`, title: H.t(perAdv(per), me, !CTRY, pct(m.v), k, ms.length), big: m.v, dec: 2, sgn: 1, unit: '%', badge: H.b(k, ms.length),
+    say: H.say, strip: { pts, med: [mk, `${H.avg} ${pct(mk)}`], fmt: v => pct(v) },
+    stats: gs.length ? [[`${H.st[0]} · ${groupLabel(gs[0].g)}`, pct(gs[0].v)], [`${H.st[1]} · ${groupLabel(gs[gs.length - 1].g)}`, pct(gs[gs.length - 1].v)], [H.st[2], pct(mk)], [H.st[3], String(ms.length)]] : [],
+    segs: [['per', PERS.map(x => [x, periodLabel(x)]), per]], on: (n, v) => { MGH.per = v; mgHero(p); },
+    info: H.info, xl: async () => { const tb = $('t2'); if (tb) await tableBook(tb); } }, 'before');
+}
 /* ---------- valdytojo suvestinė ---------- */
 function renderManager() {
   const t = T(), p = ST.p, ii = fundsII(p), iii = fundsIII(p);
@@ -328,7 +362,8 @@ function renderManager() {
   const me = ytdM.find(x => x.q === p);
   const feeW = (() => { let s = 0, w = 0; ii.forEach(x => { const r = repOf('II', p, kII(x)), f = mine.find(y => y === x.f); if (r && r.fee != null && f) { s += r.fee * f.assets; w += f.assets; } }); return w ? s / w : null; })();
   const yNow = new Date((cut || last) * DAY).getUTCFullYear(), pay = AUM.payouts.filter(e => e.p === p && e.q.startsWith(yNow + '-')).reduce((s, e) => s + e.flow, 0);
-  if (!mgCards({ p, cut, last, live, aAll, ytdM, yNow, pay, feeW })) kpiRow([[t.kII, kpMoney(aII), iso(aD)], aAll && [t.kShare, fmt(aII / aAll * 100, 1) + pctSfx()],
+  const okC = mgCards({ p, cut, last, live, aAll, ytdM, yNow, pay, feeW }); try { if (okC) { mgHero(p); if (document.getElementById('hb_mg')) { const c1 = document.querySelector('#kpis [data-k="mg1"]'); if (c1) c1.remove(); } } } catch (e) { console.warn(e); }   // „Grąža“ kortelė – tie patys skaičiai kaip didžiojoje
+  if (!okC) kpiRow([[t.kII, kpMoney(aII), iso(aD)], aAll && [t.kShare, fmt(aII / aAll * 100, 1) + pctSfx()],
     me && [t.kYtd, pct(me.v), t.kYtdS(ytdM.indexOf(me) + 1, ytdM.length)], feeW != null && [t.kFee, fmt(feeW, 2) + pctSfx()],
     pay ? [t.kPay(yNow), kpMoney(-pay * 1e6).replace(/^/, '−')] : null, iii.length && [t.kIII, kpMoney(aIII)]]);
   let h = '';
