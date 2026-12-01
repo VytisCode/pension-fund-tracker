@@ -176,6 +176,7 @@ function byYear(tbl, y, est, what) {
 function wageAt(day, pay, est) {
   if (pay === 'mma') {          // oficiali metų vidutinė MMA (bruto, neto); neto dar nepaskelbtas – pagal naujausią neto ir bruto santykį
     const y = yearOf(day), m = byYear(J.minWage, y, est, 'MMA');
+    if (m[1] != null && est && (J.minWagePrelim || []).includes(String(y))) est.add(`${lang === 'lt' ? 'MMA neto' : 'Net MMA'} ${y} – ${lang === 'lt' ? 'preliminari SADM vertė' : 'preliminary ministry figure'}`);
     if (m[1] != null || y < 2010) return { g: m[0], n: m[1] };
     const ky = Math.max(...Object.keys(J.minWage).map(Number).filter(k => J.minWage[k][1] != null)), k = J.minWage[ky];
     if (est) est.add(`${lang === 'lt' ? 'MMA neto' : 'Net MMA'} ${y} ≈ ${lang === 'lt' ? 'bruto' : 'gross'} × ${ky} ${lang === 'lt' ? 'neto ir bruto santykis' : 'net-to-gross ratio'}`);

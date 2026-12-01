@@ -81,6 +81,7 @@ def build() -> dict:
         "pensionsQ": {r["year"]: int(m.group(1)) for r in _rows("pensions.csv") if (m := re.search(r"\((\d) ketv\.\)", r["source"]))},
         "cpi": {r["month"]: _f(r["cpi"]) for r in _rows("cpi.csv")},
         "minWage": {r["year"]: [_f(r["gross"]), _f(r["net"])] for r in _rows("min_wage.csv")},
+        "minWagePrelim": [r["year"] for r in _rows("min_wage.csv") if "preliminary" in r["source"]],   # neto – SADM preliminari (savininkas 2026-12-01), kol VDA nepaskelbė
         "annuity": round(_annuity_factors()["std"], 4),
         "fresh": freshness(),
         "annuityModel": {**{k: round(v, 6) for k, v in _annuity_factors().items()}, **{k: ANNUITY[k] for k in ("age", "guar_to", "lump_max", "free_above", "calc")}},
@@ -116,7 +117,7 @@ def freshness() -> list:
     my = max(int(r["year"]) for r in mw)                                # kitų metų MMA žinoma iki sausio
     add("min_wage", "Minimali mėnesinė alga (MMA)", "Minimum monthly wage", str(my), date(my + 1, 1, 31), False,
         "https://socmin.lrv.lt/")
-    mn = max(int(r["year"]) for r in mw if r["net"])
+    mn = max(int(r["year"]) for r in mw if r["net"] and "preliminary" not in r["source"])   # preliminari SADM neto – ne oficiali
     add("min_wage_net", "MMA neto (metų vidurkis)", "Minimum wage, net (annual average)", str(mn), date(mn + 2, 4, 15), False,
         "https://osp.stat.gov.lt/pagrindiniai-salies-rodikliai")
     iy = max(int(r["year"]) for r in _rows("state_incentive.csv"))     # paskata metams žinoma iki sausio pabaigos
