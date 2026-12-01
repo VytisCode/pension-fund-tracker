@@ -4,7 +4,8 @@ Vidutinis mėnesinis darbo užmokestis (bruto, neto, metinis) iš Valstybės duo
 (savininko prašymas 2026-10-14 – kuo mažiau rankinio darbo).
 
 Šaltinis: osp-rs.stat.gov.lt SDMX rinkinys S3R0050_M3060847 (rasta su --probe, 2024 m. 2223,0 / 1368,0 – sutampa su failu).
-Minimalios mėnesinės algos VDA SDMX rinkiniuose nėra – ji lieka rankinė (kartą per metus).
+MMA bruto – S3R300_M3061202 (metinis, rasta 2026-12-01 su tools/probe_mma.py; tikrina ir prideda naujus metus į min_wage.csv).
+MMA neto VDA SDMX nėra – rankinė; kol oficialios nėra, naudojama SADM preliminari (savininkas 2026-12-01).
 Pridedami tik nauji metai (seni neperrašomi, skirtumai tik parašomi žurnale); neįtikėtinas pokytis atmetamas.
 """
 import re
@@ -20,7 +21,7 @@ def get(url: str) -> str:
         return r.read().decode("utf-8", "replace")
 
 
-DATASETS = {"wages": "S3R0050_M3060847"}   # „Darbo užmokestis (mėnesinis)“, metinis, visa ekonomika (EVRK TOTAL), abi lytys; bruto ir neto
+DATASETS = {"wages": "S3R0050_M3060847", "min_wage": "S3R300_M3061202"}   # „Darbo užmokestis (mėnesinis)“, metinis, visa ekonomika (EVRK TOTAL), abi lytys; bruto ir neto
 OUT = __import__("pathlib").Path(__file__).resolve().parent.parent / "imports" / "journey" / "wages.csv"
 
 
@@ -65,6 +66,38 @@ def update_wages():
         w.writerows(rows)
 
 
+def update_min_wage():
+    """MMA bruto iš VDA: tikrina rankines vertes, prideda tik kitus metus (neto – tuščias)."""
+    import csv
+    out = OUT.parent / "min_wage.csv"
+    data = {}
+    for o in re.findall(r"<g:Obs>(.*?)</g:Obs>", get(BASE + "data/" + DATASETS["min_wage"]), re.S):
+        kv = dict(re.findall(r'<g:Value id="([^"]+)" value="([^"]*)"', o)); v = re.search(r'ObsValue value="([^"]+)"', o)
+        if v and kv.get("MATVNT") == "eur" and re.fullmatch(r"\d{4}", kv.get("LAIKOTARPIS", "")):
+            data[int(kv["LAIKOTARPIS"])] = round(float(v.group(1)), 2)
+    with out.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    have = {int(r["year"]): r for r in rows}
+    print("VDA MMA bruto:", dict(sorted(data.items())[-3:]))
+    added = False
+    for y, g in sorted(data.items()):
+        if y in have:
+            if y >= 2015 and abs(float(have[y]["gross"]) - g) > 0.5:
+                print(f"  MMA {y}: faile {have[y]['gross']}, VDA {g} – skiriasi (neperrašoma, patikrinti)")
+            continue
+        last = max(have)
+        if y != last + 1 or not (0.95 < g / float(have[last]["gross"]) < 1.3):
+            print(f"  MMA {y}: praleidžiama (ne kiti metai arba neįtikėtinas pokytis)")
+            continue
+        new = {"year": str(y), "gross": f"{g:g}", "net": "", "source": "osp.stat.gov.lt"}
+        rows.append(new); have[y] = new; added = True
+        print(f"  pridėta MMA {y}: {g}")
+    if added:
+        with out.open("w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=["year", "gross", "net", "source"], lineterminator="\n")
+            w.writeheader(); w.writerows(rows)
+
+
 def probe():
     text = get(BASE + "dataflow/")
     print(f"dataflow: {len(text)} simbolių; pradžia: {text[:300]!r}")
@@ -83,3 +116,7 @@ if __name__ == "__main__":
         probe()
     else:
         update_wages()
+        try:
+            update_min_wage()
+        except Exception as e:                       # MMA – papildoma patikra, nestabdo atlyginimų
+            print("MMA (VDA) nepavyko:", e)

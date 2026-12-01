@@ -74,7 +74,7 @@ SOURCES = [
     dict(id="minw", lt="Minimali mėnesinė alga", en="Minimum monthly wage", url="https://socmin.lrv.lt/",
          src_lt="Socialinės apsaugos ir darbo ministerija", src_en="Ministry of Social Security and Labour", pages=["journey"], mode="manual",
          f_lt="kartą per metus (rudenį – kitiems metams)", f_en="yearly (autumn, for next year)",
-         how_lt="Kai Vyriausybė patvirtina kitų metų MMA – pranešti Claude.", how_en="When the Government sets next year’s minimum wage, tell Claude."),
+         how_lt="Kai Vyriausybė patvirtina kitų metų MMA – pranešti Claude (bruto ir SADM preliminarią neto). Bruto vėliau automatiškai sutikrinama su VDA; oficialios neto VDA duomenų rinkiniuose nėra.", how_en="When the Government sets next year’s minimum wage, tell Claude (gross and the ministry’s preliminary net). Gross is later checked automatically against the State Data Agency; official net is not in its datasets."),
     dict(id="sodra", lt="Sodros įmokų pervedimo į fondus datos", en="Dates of Sodra transfers to funds",
          url="https://www.sodra.lt/pensijos/papildomai-kaupiama-pensija/pagrindine-informacija", src_lt="Sodra", src_en="Sodra",
          pages=["journey"], mode="auto", f_lt="kartą per metus (grafikas)", f_en="yearly (schedule)",
