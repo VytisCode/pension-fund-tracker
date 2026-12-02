@@ -207,8 +207,9 @@ jobs:
         id: build
         if: always()
         run: |
-          if git diff --quiet -- data/nav_history.csv data/pillar3_history.csv data/indexes.csv imports/journey/cpi.csv imports/journey/pensions.csv imports/journey/wages.csv data/fees.csv data/portfolios.csv data/lb_results_history.csv data/baltic_ee.csv data/baltic_lv_index.csv data/baltic_lv_plans.csv data/lv_reports.csv data/lv_holdings.csv data/lv_files.csv data/baltic_lv_lb.csv data/ee_holdings.csv data/hicp.csv data/baltic_macro.csv data/news.csv data/seimas.csv \
-             && [ -z "$(git status --porcelain -- imports/lb_results imports/lb_portfolios imports/lb_fees)" ]; then
+          # Bet koks pasikeitęs ar naujas duomenų CSV (data/*.csv) ar importas (imports/) -> svetainė generuojama iš naujo.
+          # (Anksčiau – ranka rašytas failų sąrašas; nauji šaltiniai, pvz. OECD, LV VSAA, LV perėjimai, į jį nepateko.)
+          if [ -z "$(git status --porcelain -- 'data/*.csv' imports)" ]; then
             echo "Duomenys nepasikeitė – svetainės nekeičiame."
           else
             python -c "import openpyxl" 2>/dev/null || pip install -q openpyxl   # be naršyklės žingsnio nebūna įdiegta
