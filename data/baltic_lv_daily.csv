@@ -150694,3 +150694,52 @@ date,pillar,slug,name,provider,nav,assets_eur,participants,stock_pct,risk,first_
 2026-12-01,II,swedbank-plans-dinamika-indekss-15-54,Swedbank plāns Dinamika Indekss 15-54,"""Swedbank Ieguldījumu Pārvaldes Sabiedrība"" AS",1.4651253,43889734,10268,98,Augsts risks,2026-12-02
 2026-12-01,II,swedbank-plans-sabalansetais-55-59,Swedbank plāns Sabalansētais 55-59,"""Swedbank Ieguldījumu Pārvaldes Sabiedrība"" AS",3.2353612,1006924645,160279,48,Vidējs risks,2026-12-02
 2026-12-01,II,swedbank-plans-stabilitate-60-plus,Swedbank plāns Stabilitāte 60+,"""Swedbank Ieguldījumu Pārvaldes Sabiedrība"" AS",2.3461317,295295380,48237,10,Zems risks,2026-12-02
+2026-12-01,III,c-akciju-indeksu-pensiju-plans-18-45,C Akciju indeksu pensiju plāns 18-45,"Akciju sabiedrība ""CBL Atklātais pensiju fonds""",1.4922,6440649,3453,95,Augsts risks,2026-12-03
+2026-12-01,III,c-aktivais-pensiju-plans-46-55,C Aktīvais pensiju plāns 46-55,"Akciju sabiedrība ""CBL Atklātais pensiju fonds""",1.3032,24705274,15556,47,Vidējs risks,2026-12-03
+2026-12-01,III,c-sabalansetais-pensiju-plans-56-plus,C Sabalansētais pensiju plāns 56+,"Akciju sabiedrība ""CBL Atklātais pensiju fonds""",1.2188,44274439,21996,23,Zems risks,2026-12-03
+2026-12-01,III,indexo-pensiju-plans-akcijas,INDEXO pensiju plāns AKCIJAS,Indexo Atklātais Pensiju Fonds AS,1.8514,86026044,30466,100,Augsts risks,2026-12-03
+2026-12-01,III,indexo-pensiju-plans-obligacijas,INDEXO pensiju plāns OBLIGĀCIJAS,Indexo Atklātais Pensiju Fonds AS,0.95,7215726,7838,0,Zems risks,2026-12-03
+2026-12-01,III,invl-pensiju-plans-ekstra-18-49,INVL pensiju plāns Ekstra 18-49,"Akciju sabiedrība ""INVL atklātais pensiju fonds""",1.5151,1520071,1751,48,Vidējs risks,2026-12-03
+2026-12-01,III,invl-pensiju-plans-komforts-50-69,INVL pensiju plāns Komforts 50 – 69,"Akciju sabiedrība ""INVL atklātais pensiju fonds""",2.0166,377773,429,23,Zems risks,2026-12-03
+2026-12-01,III,luminor-nakotne-indekss-pensiju-plans-16-50,Luminor Nākotne Indekss pensiju plāns 16-50,Luminor Latvijas atklātais pensiju fonds AS,1.1773,2260920,1355,98,Augsts risks,2026-12-03
+2026-12-01,III,luminor-nakotne-indekss-plus-pensiju-plans-16-50,Luminor Nākotne Indekss+ pensiju plāns 16–50,Luminor Latvijas atklātais pensiju fonds AS,1.5098,9063575,3598,99,Augsts risks,2026-12-03
+2026-12-01,III,luminor-nakotne-pensiju-plans-50-55,Luminor Nākotne pensiju plāns 50-55,Luminor Latvijas atklātais pensiju fonds AS,2.2431,41701339,9737,71,Augsts risks,2026-12-03
+2026-12-01,III,luminor-nakotne-pensiju-plans-55-plus,Luminor Nākotne pensiju plāns 55+,Luminor Latvijas atklātais pensiju fonds AS,1.966,33487371,10046,23,Zems risks,2026-12-03
+2026-12-01,III,seb-klimata-indeksu-pensiju-plans-18-54,SEB-Klimata indeksu pensiju plāns 18-54,"Akciju sabiedrība ""SEB atklātais pensiju fonds""",1.8932,56323725,15346,100,Augsts risks,2026-12-03
+2026-12-01,III,seb-lidzsvara-pensiju-plans-55-59,SEB-Līdzsvara pensiju plāns 55-59,"Akciju sabiedrība ""SEB atklātais pensiju fonds""",2.3128,110207025,39294,58,Vidējs risks,2026-12-03
+2026-12-01,III,seb-stabilais-pensiju-plans-60-plus,SEB-Stabilais pensiju plāns 60+,"Akciju sabiedrība ""SEB atklātais pensiju fonds""",1.8901,182823522,43719,19,Zems risks,2026-12-03
+2026-12-01,III,swedbank-pensiju-plans-dinamika-18-49,Swedbank pensiju plāns Dinamika 18–49,"""Swedbank Atklātais Pensiju Fonds"" AS",3.6628,210803879,99440,97,Augsts risks,2026-12-03
+2026-12-01,III,swedbank-pensiju-plans-dinamika-indekss-18-49,Swedbank pensiju plāns Dinamika Indekss 18–49,"""Swedbank Atklātais Pensiju Fonds"" AS",1.4771,37521729,16755,99,Augsts risks,2026-12-03
+2026-12-01,III,swedbank-pensiju-plans-sabalansetais-50-54,Swedbank pensiju plāns Sabalansētais 50–54,"""Swedbank Atklātais Pensiju Fonds"" AS",2.3856,268776153,101491,58,Vidējs risks,2026-12-03
+2026-12-01,III,swedbank-pensiju-plans-stabilitate-55-plus,Swedbank pensiju plāns Stabilitāte 55+,"""Swedbank Atklātais Pensiju Fonds"" AS",2.0526,121454987,48462,15,Zems risks,2026-12-03
+2026-12-02,II,c-akciju-indeksu-plans-15-50,C Akciju indeksu plāns 15-50,"""CBL Asset Management"" Ieguldījumu pārvaldes akciju sabiedrība",1.6744361,410506701,32045,99,Augsts risks,2026-12-03
+2026-12-02,II,c-aktivais-plans-51-60,C Aktīvais plāns 51-60,"""CBL Asset Management"" Ieguldījumu pārvaldes akciju sabiedrība",3.6985578,623947973,93359,47,Vidējs risks,2026-12-03
+2026-12-02,II,c-ilgtspejas-plans-15-50,C Ilgtspējas plāns 15-50,"""CBL Asset Management"" Ieguldījumu pārvaldes akciju sabiedrība",1.7324614,85519600,19392,98,Augsts risks,2026-12-03
+2026-12-02,II,c-universalais-plans-61-plus,C Universālais plāns 61+,"""CBL Asset Management"" Ieguldījumu pārvaldes akciju sabiedrība",2.647998,211829429,56576,6,Zems risks,2026-12-03
+2026-12-02,II,indexo-dzives-cikla-plans-1960-1969,INDEXO dzīves cikla plāns 1960-1969,INDEXO Asset Management IPAS,1.0637148,2458625,226,25,Zems risks,2026-12-03
+2026-12-02,II,indexo-dzives-cikla-plans-1970-1979,INDEXO dzīves cikla plāns 1970-1979,INDEXO Asset Management IPAS,1.5558482,24418261,1575,99,Augsts risks,2026-12-03
+2026-12-02,II,indexo-dzives-cikla-plans-1980-1989,INDEXO dzīves cikla plāns 1980-1989,INDEXO Asset Management IPAS,1.5771638,32142775,2202,99,Augsts risks,2026-12-03
+2026-12-02,II,indexo-dzives-cikla-plans-1990-plus,INDEXO dzīves cikla plāns 1990+,INDEXO Asset Management IPAS,1.5735751,32253059,6326,100,Augsts risks,2026-12-03
+2026-12-02,II,indexo-plans-izaugsme-55-62,INDEXO plāns Izaugsme 55-62,"IPAS ""Indexo""",1.6565516,244215005,15871,50,Vidējs risks,2026-12-03
+2026-12-02,II,indexo-plans-jauda-16-55,INDEXO plāns Jauda 16-55,"IPAS ""Indexo""",2.4641047,1309949584,102207,100,Augsts risks,2026-12-03
+2026-12-02,II,indexo-plans-konservativais-62-plus,INDEXO plāns Konservatīvais 62+,"IPAS ""Indexo""",0.9888646,31653511,6276,25,Zems risks,2026-12-03
+2026-12-02,II,invl-ekstra-plans-50-65,INVL Ekstra plāns 50–65,"Ieguldījumu pārvaldes akciju sabiedrība ""INVL Asset Management""",3.317712,329928380,29186,50,Vidējs risks,2026-12-03
+2026-12-02,II,invl-komforta-plans-55-65,INVL Komforta plāns 55–65,"Ieguldījumu pārvaldes akciju sabiedrība ""INVL Asset Management""",2.9354868,91704124,10075,25,Zems risks,2026-12-03
+2026-12-02,II,invl-konservativais-plans-58-plus,INVL Konservatīvais plāns 58+,"Ieguldījumu pārvaldes akciju sabiedrība ""INVL Asset Management""",2.8797488,80939804,18759,0,Zems risks,2026-12-03
+2026-12-02,II,invl-maksimalais-plans-15-60,INVL Maksimālais plāns 15–60,"Ieguldījumu pārvaldes akciju sabiedrība ""INVL Asset Management""",2.1107847,59638743,13017,100,Augsts risks,2026-12-03
+2026-12-02,II,luminor-indekss-plus-plans-16-50,Luminor Indekss+ plāns 16-50,Luminor Asset Management IPAS,1.501072,32143883,4995,99,Augsts risks,2026-12-03
+2026-12-02,II,luminor-plans-16-50,Luminor plāns 16-50,Luminor Asset Management IPAS,1.6094596,500020147,54675,100,Augsts risks,2026-12-03
+2026-12-02,II,luminor-plans-50-60,Luminor plāns 50-60,Luminor Asset Management IPAS,1.7125603,532203953,45900,67,Vidējs risks,2026-12-03
+2026-12-02,II,luminor-plans-60-plus,Luminor plāns 60+,Luminor Asset Management IPAS,2.7510199,178660785,19201,24,Zems risks,2026-12-03
+2026-12-02,II,luminor-plans-62-65,Luminor plāns 62-65,Luminor Asset Management IPAS,1.6952435,105380712,23250,0,Zems risks,2026-12-03
+2026-12-02,II,seb-indeksu-plans-15-54,SEB indeksu plāns 15-54,"Ieguldījumu pārvaldes akciju sabiedrība ""SEB Investment Management""",2.5073575,770991071,55034,99,Augsts risks,2026-12-03
+2026-12-02,II,seb-izaugsmes-plans-15-54,SEB izaugsmes plāns 15-54,"Ieguldījumu pārvaldes akciju sabiedrība ""SEB Investment Management""",2.0763699,453149637,51041,96,Augsts risks,2026-12-03
+2026-12-02,II,seb-lidzsvara-plans-55-59,SEB līdzsvara plāns 55-59,"Ieguldījumu pārvaldes akciju sabiedrība ""SEB Investment Management""",3.6839547,659316072,76381,42,Vidējs risks,2026-12-03
+2026-12-02,II,seb-stabilais-plans-60-plus,SEB stabilais plāns 60+,"Ieguldījumu pārvaldes akciju sabiedrība ""SEB Investment Management""",3.0061602,453388739,65458,21,Zems risks,2026-12-03
+2026-12-02,II,swedbank-dzives-cikla-plans-1970-plus,Swedbank dzīves cikla plāns 1970+,"""Swedbank Ieguldījumu Pārvaldes Sabiedrība"" AS",1.9822174,1093350354,78064,80,Augsts risks,2026-12-03
+2026-12-02,II,swedbank-dzives-cikla-plans-1980-plus,Swedbank dzīves cikla plāns 1980+,"""Swedbank Ieguldījumu Pārvaldes Sabiedrība"" AS",2.0641833,1144041931,85453,98,Augsts risks,2026-12-03
+2026-12-02,II,swedbank-dzives-cikla-plans-1990-plus,Swedbank dzīves cikla plāns 1990+,"""Swedbank Ieguldījumu Pārvaldes Sabiedrība"" AS",2.0926595,691297141,122681,98,Augsts risks,2026-12-03
+2026-12-02,II,swedbank-dzives-cikla-plans-2000-plus,Swedbank dzīves cikla plāns 2000+,"""Swedbank Ieguldījumu Pārvaldes Sabiedrība"" AS",1.197121,28285015,12558,99,Augsts risks,2026-12-03
+2026-12-02,II,swedbank-plans-dinamika-indekss-15-54,Swedbank plāns Dinamika Indekss 15-54,"""Swedbank Ieguldījumu Pārvaldes Sabiedrība"" AS",1.4715074,44146817,10268,98,Augsts risks,2026-12-03
+2026-12-02,II,swedbank-plans-sabalansetais-55-59,Swedbank plāns Sabalansētais 55-59,"""Swedbank Ieguldījumu Pārvaldes Sabiedrība"" AS",3.2412797,1008884791,160290,48,Vidējs risks,2026-12-03
+2026-12-02,II,swedbank-plans-stabilitate-60-plus,Swedbank plāns Stabilitāte 60+,"""Swedbank Ieguldījumu Pārvaldes Sabiedrība"" AS",2.3470004,295544523,48093,10,Zems risks,2026-12-03
