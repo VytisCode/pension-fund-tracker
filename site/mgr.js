@@ -369,14 +369,18 @@ function renderManager() {
   let h = '';
   const per2 = pers().map(per => ({ per, rs: ii.map(({ g }) => peerRets(g, per)) }));
   const endD = Math.max(...ii.map(({ g }) => peerRets(g, 'ytd').end));
-  const cell = (v, pl) => `<td class="n${pl && pl.n > 2 && pl.k === 1 ? ' top' : pl && pl.n > 2 && pl.k === pl.n ? ' bot' : ''}">${v == null ? '–' : pct(v)}${pl ? `<small>${pl.k}/${pl.n}</small>` : ''}</td>`;
+  // vieta – spalvotas žetonas, turtas ir didž. kritimas – juostos (savininkas 2026-12-03, Power BI principu)
+  const RKC = ['#5e9c76', '#9dc3a5', '#cfddbf', '#f1e3c4', '#e8b4a0', '#c9765a'], rkc = (k, n) => RKC[n < 2 ? 2 : Math.round((k - 1) / (n - 1) * 5)];
+  const cell = (v, pl) => `<td class="n">${v == null ? '–' : pct(v)}${pl ? `<small class="mpill" style="background:${rkc(pl.k, pl.n)}">${pl.k}${ulang === 'lt' ? ' iš ' : '/'}${pl.n}</small>` : ''}</td>`;
+  const barTd = (v, mx, txt, neg) => `<td class="n mbar">${v == null || !mx ? txt : `<span class="mb${neg ? ' neg' : ''}" style="width:${(Math.abs(v) / mx * 64).toFixed(1)}px"></span>${txt}`}</td>`;
+  const aMx2 = Math.max(0, ...ii.map(x => assetsII(p, kII(x)) || 0)), dMx = Math.max(0, ...ii.map(({ f }) => { const r = risk(f, Math.max(...ii.map(({ g }) => peerRets(g, 'ytd').end)), 36); return r ? Math.abs(r.dd) : 0; }));
   const rows2 = ii.map(({ g, f }, i) => {
     const k = kII({ g, f }), r = repOf('II', p, k), rk = risk(f, endD, 36);
-    return `<tr><td>${CTRY ? `${hEsc(f.name)}<small> · ${groupLabel(g)}</small>` : groupLabel(g)}</td>${per2.map(x => { const pr = x.rs[i]; return cell(pr.rets[f.provider], placeOf(pr.rets, f.provider)); }).join('')}<td class="n">${r && r.fee != null ? fmt(r.fee) : '–'}</td><td class="n">${fmt(assetsII(p, k), 1)}</td><td class="n">${rk ? fmt(rk.vol) : '–'}</td><td class="n">${rk ? fmt(rk.dd) : '–'}</td></tr>`;
+    return `<tr><td>${CTRY ? `${hEsc(f.name)}<small> · ${groupLabel(g)}</small>` : groupLabel(g)}</td>${per2.map(x => { const pr = x.rs[i]; return cell(pr.rets[f.provider], placeOf(pr.rets, f.provider)); }).join('')}<td class="n">${r && r.fee != null ? fmt(r.fee) : '–'}</td>${barTd(assetsII(p, k), aMx2, fmt(assetsII(p, k), 1))}<td class="n">${rk ? fmt(rk.vol) : '–'}</td>${barTd(rk ? rk.dd : null, dMx, rk ? fmt(rk.dd) : '–', true)}</tr>`;
   }).join('');
   h += `<section class="card" data-src="nav"><h2>${t.h2}</h2><div class="meta">${t.m2(iso(endD))}</div><div class="scroll"><table class="mt" id="t2"><thead><tr><th>${CTRY ? t.thFund : t.thG}</th>${pers().map(x => `<th class="n">${perLabel(x)}</th>`).join('')}<th class="n">${t.thFee}</th><th class="n">${t.thAum}</th><th class="n">${t.thVol}</th><th class="n">${t.thDd}</th></tr></thead><tbody>${rows2}</tbody></table></div></section>`;
   if (iii.length) {
-    const rows3 = iii.map(f => `<tr><td>${hEsc(f.n)}</td><td>${catL(f.g)}</td>${pers().map(per => { const ps = peersIII(f, per); return cell(ps[f.n], placeOf(ps, f.n)); }).join('')}<td class="n">${f.fee != null ? fmt(f.fee) : '–'}</td><td class="n">${fmt(assetsIII(f), 1)}</td></tr>`).join('');
+    const rows3 = iii.map(f => `<tr><td>${hEsc(f.n)}</td><td>${catL(f.g)}</td>${pers().map(per => { const ps = peersIII(f, per); return cell(ps[f.n], placeOf(ps, f.n)); }).join('')}<td class="n">${f.fee != null ? fmt(f.fee) : '–'}</td>${barTd(assetsIII(f), Math.max(0, ...iii.map(x => assetsIII(x) || 0)), fmt(assetsIII(f), 1))}</tr>`).join('');
     h += `<section class="card" data-src="p3"><h2>${t.h3}</h2><div class="meta">${t.m3(iso(REP.months[M3E()]))}</div><div class="scroll"><table class="mt" id="t3"><thead><tr><th>${t.thFund}</th><th>${t.thCat}</th>${pers().map(x => `<th class="n">${perLabel(x)}</th>`).join('')}<th class="n">${t.thFee}</th><th class="n">${t.thAum}</th></tr></thead><tbody>${rows3}</tbody></table></div></section>`;
   }
   h += aumHTML();

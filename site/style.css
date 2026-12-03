@@ -524,7 +524,7 @@ table.pgT .pgkw { display: inline-flex; align-items: center; gap: 8px; }
 table.pgT th.pgk .pgi { color: var(--accent); flex: none; } table.pgT th.pgk small { color: var(--text-3); margin-left: 4px; font-weight: 400; }
 table.pgT tr.pgs td { text-align: left; background: var(--surface); color: var(--text-2); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding-top: 10px; }
 table.pgT td { position: relative; min-width: 92px; }
-table.pgT td .pgbar { position: absolute; left: 6px; bottom: 4px; height: 3px; max-width: calc(100% - 12px); border-radius: 2px; background: color-mix(in srgb, var(--accent) 45%, transparent); }
+table.pgT td .pgbar { position: absolute; left: 6px; bottom: 4px; height: 3px; max-width: calc(100% - 12px); border-radius: 2px; background: hsl(104 38% 58%); }
 table.pgT td .pgv { position: relative; }
 table.pgT td.pgb { font-weight: 700; background: color-mix(in srgb, var(--accent) 9%, transparent); }
 table.pgT td.pgz { color: var(--text-3); }
@@ -1405,3 +1405,24 @@ tr.gsep + tr.gstart td { border-top: 0; }
 #tPmx tr.pmxf td:first-child { padding-left: 30px; }
 #tPmx td[style*="background"] { color: var(--text); }
 #tPmx .pmxs { vertical-align: middle; }
+.mx.fc td.dvm { font-size: 12px; white-space: nowrap; }
+.mx.fc td.dvm.up { color: #2f7a3c; } .mx.fc td.dvm.dn { color: #a8432a; }
+:root[data-theme="dark"] .mx.fc td.dvm.up { color: #8fcf9c; } :root[data-theme="dark"] .mx.fc td.dvm.dn { color: #e59a83; }
+/* Ataskaitos › KPI (rep.js, savininkas 2026-12-03) */
+#kpiTable td.kn { font-weight: 600; color: var(--text); }
+#kpiTable td.kref { color: var(--text-2); background: transparent; }
+#kpiTable .kpill { display: inline-block; min-width: 44px; text-align: center; padding: 1px 8px; border-radius: 999px; color: #1a1a19; font-size: 12px; }
+#kpiTable td.kA { text-align: left; white-space: nowrap; }
+#kpiTable .kbar { display: inline-block; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: hsl(104 38% 58%); }
+/* Valdytojas › reitingo lentelės (mgr.js, savininkas 2026-12-03): vieta – žetonas, turtas ir kritimas – juostos */
+.mt td small.mpill, :root .mt td small.mpill { color: #1a1a19 !important; display: inline-block; min-width: 34px; text-align: center; margin-left: 6px; padding: 0 6px; border-radius: 999px; font-size: 11px; color: #1a1a19; opacity: 1 !important; filter: none; }
+.mt td.mbar { text-align: left; white-space: nowrap; }
+.mt .mb { display: inline-block; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: hsl(104 38% 58%); }
+.mt .mb.neg { background: color-mix(in srgb, #c9765a 70%, transparent); }
+/* Turtas › metų pokytis (aum.js gtTable, savininkas 2026-12-03): abipusės juostos mln. € langeliuose */
+#gtTable td.gtc { white-space: nowrap; }
+#gtTable .gtw { position: relative; display: inline-block; width: 82px; height: 12px; margin-left: 8px; vertical-align: -1px; }
+#gtTable .gtz { position: absolute; left: 41px; top: -2px; bottom: -2px; border-left: 1px solid var(--line); }
+#gtTable .gtb { position: absolute; top: 1px; height: 10px; border-radius: 2px; }
+#gtTable .gtb.neg { right: 41px; background: color-mix(in srgb, #c9765a 70%, transparent); }
+#gtTable .gtb.pos { left: 41px; background: color-mix(in srgb, #5e9c76 70%, transparent); }

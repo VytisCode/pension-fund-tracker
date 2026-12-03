@@ -323,10 +323,11 @@ function renderKpi() {
     if (!fs.length) continue;
     const aumOf = f => endKey === 'L' ? f.aum : f.am && f.am[endKey];      // AUM pasirinktą datą
     const aumTot = fs.reduce((a, f) => a + (aumOf(f) || 0), 0);
+    const aumMax = Math.max(1, ...fs.map(f => aumOf(f) || 0));
     xb.table.push([pl === 'II' ? T().pl2 : T().pl3]);
     const tRows = [];
     let wsum = 0, wret = 0;
-    body += `<tr class="sep"><td colspan="16">${pl === 'II' ? T().pl2 : T().pl3}</td></tr>`;
+    body += `<tr class="sep"><td colspan="15">${pl === 'II' ? T().pl2 : T().pl3}</td></tr>`;
     body += fs.map(f => {
       // visi grupės fondai (visų valdytojų) – kad mediana, vieta ir palyginimai būtų patikrinami Excel
       const peers = REP.funds.filter(x => x.pl === pl && x.g === f.g).sort((a, b) => MGRS.indexOf(a.p) - MGRS.indexOf(b.p) || a.n.localeCompare(b.n));
@@ -344,18 +345,29 @@ function renderKpi() {
         pl === 'II' ? (f.risky == null ? '' : T().eq(f.risky)) : (f.risky || ''), aum ?? null, aum && aumTot ? { v: aum / aumTot * 100 } : null]);
       const vs = (a, b) => a == null || b == null ? '' : a >= b ? 'good' : 'bad';
       const risk = pl === 'II' ? (f.risky == null ? '–' : T().eq(f.risky)) : (f.risky || '–');
-      return `<tr><td class="l">${shortName(f)}</td><td>${pc(net)}</td><td class="${vs(net, med)}">${pc(med)}</td><td>${pc(gross.v)}</td><td class="rsub">${f.fee == null ? '–' : num(f.fee, 2)}</td><td class="${vs(gross.v, saa.v)}">${pc(saa.v)}</td>`
-        + `<td class="${net != null && saa.v != null ? (net >= saa.v ? 'up' : 'down') : ''}">${net != null && saa.v != null ? pp(net - saa.v) : '–'}</td><td class="${gross.v != null && saa.v != null ? (gross.v >= saa.v ? 'up' : 'down') : ''}">${gross.v != null && saa.v != null ? pp(gross.v - saa.v) : '–'}</td>`
+      // Power BI principu (savininkas 2026-12-03): spalvinama paties fondo grąža pagal atstumą nuo konkurentų medianos (ne medianos langelis),
+      // skirtumai nuo indekso – ▲▼, vieta – žetonas „3 iš 6“, turtas – mln. € su juosta (Excel – tikslūs eurai)
+      const kH = net != null && med != null ? ` style="background:${kpiHeat(net - med)}" title="${hEsc(T().kpiDvT(pp(net - med)))}"` : '';
+      const ar = (a, b) => a == null || b == null ? '–' : (a >= b ? '▲ ' : '▼ ') + pp(a - b).replace(/^[+−-]/, '');
+      return `<tr><td class="l">${shortName(f)}</td><td class="kn"${kH}>${pc(net)}</td><td class="kref">${pc(med)}</td><td>${pc(gross.v)}</td><td class="rsub">${f.fee == null ? '–' : num(f.fee, 2)}</td><td class="kref">${pc(saa.v)}</td>`
+        + `<td class="${net != null && saa.v != null ? (net >= saa.v ? 'up' : 'down') : ''}">${ar(net, saa.v)}</td><td class="${gross.v != null && saa.v != null ? (gross.v >= saa.v ? 'up' : 'down') : ''}">${ar(gross.v, saa.v)}</td>`
         + cmpv.map((c, k) => `<td class="${k ? '' : 'bl'}">${pl === 'II' ? pc(c && c.v) : ''}</td>`).join('')
-        + `<td class="bl">${rk ?? '–'}</td><td>${cnt || '–'}</td><td>${risk}</td><td class="bl">${aum ? num(aum, 0) : '–'}</td><td>${aum && aumTot ? pc(aum / aumTot * 100) : '–'}</td></tr>`;
+        + `<td class="bl">${rk == null ? '–' : `<span class="kpill" style="background:${kpiRk(rk, cnt)}">${T().kpiOf(rk, cnt)}</span>`}</td><td>${risk}</td><td class="bl kA">${aum ? `<span class="kbar" style="width:${(aum / aumMax * 56).toFixed(1)}px"></span>${num(aum / 1e6, 1)}` : '–'}</td><td>${aum && aumTot ? pc(aum / aumTot * 100) : '–'}</td></tr>`;
     }).join('');
     xb.table.push([T().total, tRows.length ? { f: `(${tRows.map(([r, a]) => `'${T().sheetC}'!I${r}*${a}`).join('+')})/${wsum}`, v: wret / wsum } : null, ...Array(12).fill(null), aumTot, { v: 100 }]);
-    body += `<tr class="tot"><td class="l">${T().total}</td><td>${wsum ? pc(wret / wsum) : '–'}</td><td colspan="12"></td><td class="bl">${num(aumTot, 0)}</td><td>100%</td></tr>`;
+    body += `<tr class="tot"><td class="l">${T().total}</td><td>${wsum ? pc(wret / wsum) : '–'}</td><td colspan="11"></td><td class="bl kA"><b>${num(aumTot / 1e6, 1)}</b></td><td>100%</td></tr>`;
   }
-  document.getElementById('kpiTable').innerHTML = `<thead><tr><th class="l">${T().thFund}</th><th>${T().thNet}</th><th>${T().thMed}</th><th>${T().thGross}</th><th>${T().thFee}</th><th>${T().thSaa}</th><th>${T().thNetD}</th><th>${T().thGrossD}</th>${cols.map((m, k) => `<th class="${k ? '' : 'bl'}">${MLABEL[m]}</th>`).join('')}<th class="bl">${T().thRank}</th><th>${T().thN}</th><th>${T().thRisk}</th><th class="bl">${T().thAum}</th><th>${T().thShare}</th></tr></thead><tbody>${body}</tbody>`;
+  document.getElementById('kpiTable').innerHTML = `<thead><tr><th class="l">${T().thFund}</th><th>${T().thNet}</th><th>${T().thMed}</th><th>${T().thGross}</th><th>${T().thFee}</th><th>${T().thSaa}</th><th>${T().thNetD}</th><th>${T().thGrossD}</th>${cols.map((m, k) => `<th class="${k ? '' : 'bl'}">${MLABEL[m]}</th>`).join('')}<th class="bl">${T().thRank}</th><th>${T().thRisk}</th><th class="bl">${T().thAumM}</th><th>${T().thShare}</th></tr></thead><tbody>${body}</tbody>`;
   document.getElementById('kpiNote').textContent = T().kpiNote(short(M[ai]), short(endDay), ann);
   MODELS.kpi = Object.assign(xb, { name: `${MLABEL[ST.m]} KPI ${T().per[ST.per]} ${iso(endDay)}` });
 }
+
+const kpiHeat = d => { const t = Math.min(1, Math.abs(d) / 3), dk = typeof isDarkUI === 'function' && isDarkUI();     // atstumas nuo medianos, p. p.; pilna spalva – ±3 p. p.
+  return dk ? (d >= 0 ? `hsl(145,30%,${14 + 17 * t}%)` : `hsl(12,42%,${15 + 18 * t}%)`) : (d >= 0 ? `hsl(142,26%,${93 - 44 * t}%)` : `hsl(15,50%,${92 - 35 * t}%)`); };
+const kpiRk = (r, n) => ['#5e9c76', '#9dc3a5', '#cfddbf', '#f1e3c4', '#e8b4a0', '#c9765a'][n < 2 ? 2 : Math.round((r - 1) / (n - 1) * 5)];
+addStrings({ kpiOf: (r, n) => `${r} of ${n}`, kpiDvT: d => `${d} from the peer median; full colour = ±3 p.p.`, thAumM: 'Net assets, € m' },
+  { kpiOf: (r, n) => `${r} iš ${n}`, kpiDvT: d => `${d} nuo konkurentų medianos; pilna spalva – ±3 p. p.`, thAumM: 'Turtas, mln. €' });
+addStrings3({ kpiOf: (r, n) => `${r} no ${n}`, thAumM: 'Aktīvi, milj. €' }, { kpiOf: (r, n) => `${r} / ${n}`, thAumM: 'Varad, mln €' });
 
 /* ---------- Excel ---------- */
 function loadScript(src) { return new Promise((ok, no) => { if (window.XLSX) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }

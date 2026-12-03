@@ -343,10 +343,14 @@ function renderGrowth() {
   const vals = rows.map(r => calc(r.s));
   const tot = { v: vals.reduce((x, c) => x + c.v, 0), end: null, base: {} };
   pers.forEach(p => { tot.base[p] = vals.some(c => c.base[p] == null) ? null : vals.reduce((x, c) => x + c.base[p], 0); });
+  const gMx = {}; pers.forEach(p => { gMx[p] = Math.max(0, ...vals.map(c => c.base[p] == null ? 0 : Math.abs(c.v - c.base[p]))); });
   const line = (label, c, isTot) => `<tr class="${isTot ? 'tot' : ''}"><td class="l">${label}</td><td>${mEur(c.v)}</td><td class="pfsub">${c.end == null ? '' : iso(c.end)}</td>` + pers.map(p => {
     const b = c.base[p], v = c.v;
     if (b == null) return '<td class="bl">–</td><td>–</td>';
-    return `<td class="bl ${cls(v - b)}">${signed(v - b, mEur)}</td><td class="${cls(v - b)}">${signed((v / b - 1) * 100, x => num(x, 2))}${pctSfx()}</td>`;
+    // abipusė juosta mln. € langelyje (savininkas 2026-12-03, Power BI principu): ilgis – lyginant su didžiausiu pokyčiu tame stulpelyje; „Iš viso“ – be juostos
+    const w = isTot || !gMx[p] ? 0 : Math.min(1, Math.abs(v - b) / gMx[p]) * 40;
+    const bar = isTot ? '<span class="gtw"></span>' : `<span class="gtw"><span class="gtz"></span>${w ? `<span class="gtb ${v - b < 0 ? 'neg' : 'pos'}" style="width:${w.toFixed(1)}px"></span>` : ''}</span>`;
+    return `<td class="bl gtc ${cls(v - b)}"><span class="gtv">${signed(v - b, mEur)}</span>${bar}</td><td class="${cls(v - b)}">${signed((v / b - 1) * 100, x => num(x, 2))}${pctSfx()}</td>`;
   }).join('') + '</tr>';
   document.getElementById('gtTitle').textContent = `${T().gtTitle} · ${ST.pl === 'II' ? 'II' : 'III'} ${lang === 'lt' ? 'pakopa' : 'pillar'}${ST.g === 'all' ? '' : ' · ' + grpLabel(ST.pl, ST.g)}`;
   document.getElementById('gtTable').innerHTML = `<thead><tr><th class="l" rowspan="2">${T().thMgr}</th><th rowspan="2">${T().thAum}</th><th rowspan="2">${T().thDate}</th>${pers.map(p => `<th class="grp bl" colspan="2">${T().per[p]}</th>`).join('')}</tr>
