@@ -1388,3 +1388,20 @@ tr.gsep + tr.gstart td { border-top: 0; }
 .fgt td.name { white-space: normal; }
 .fgrid .card { margin: 0; }
 .fcsel { margin-top: 6px; width: 100%; max-width: 220px; }
+
+/* Matrica „Grupė → fondai pagal laikotarpius“ (perf.js renderPmx, savininkas 2026-12-03) */
+.pmx { margin: 22px 0 8px; padding: 14px 16px; }
+.pmx .group-h .seg { margin-left: 8px; }
+#tPmx { width: auto; min-width: 860px; }
+#tPmx th, #tPmx td { text-align: right; padding: 4px 10px; white-space: nowrap; }
+#tPmx th:first-child, #tPmx td:first-child { text-align: left; min-width: 300px; }
+#tPmx td.pmxp, #tPmx th.pmxp { text-align: center; }
+#tPmx td.pmxa, #tPmx th.pmxa { text-align: left; min-width: 190px; }
+#tPmx .pmxb { display: inline-block; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+#tPmx tr.pmxg { cursor: pointer; background: color-mix(in srgb, var(--hover) 80%, transparent); font-weight: 600; }
+#tPmx tr.pmxg:hover { background: var(--hover); }
+#tPmx tr.pmxg small { font-weight: 400; color: var(--text-3); margin-left: 4px; }
+#tPmx .pmxt { display: inline-block; width: 12px; color: var(--text-3); }
+#tPmx tr.pmxf td:first-child { padding-left: 30px; }
+#tPmx td[style*="background"] { color: var(--text); }
+#tPmx .pmxs { vertical-align: middle; }
