@@ -918,3 +918,11 @@ ts,src,ev,dd,n,msg
 2026-12-03T11:29,p3.SWEDBANK,new,2026-12-02,6,
 2026-12-03T11:57,nav.ALLIANZ,new,2026-12-02,8,
 2026-12-03T11:57,p3.ARTEA,new,2026-12-02,1,
+2026-12-03T12:57,nav.GOINDEX,new,2026-12-02,8,
+2026-12-03T12:57,nav.LUMINOR,new,2026-12-02,8,
+2026-12-03T12:57,nav.SEB,new,2026-12-02,8,
+2026-12-03T12:57,p3.GOINDEX,new,2026-12-02,2,
+2026-12-03T12:57,p3.LUMINOR,new,2026-12-02,5,
+2026-12-03T12:57,p3.SEB,new,2026-12-02,4,
+2026-12-03T12:57,eonia,fail,,,network: HTTPError: HTTP Error 503: Service Temporarily Unavailable
+2026-12-03T12:57,estr,fail,,,network: TimeoutError: The read operation timed out
