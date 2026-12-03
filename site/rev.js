@@ -14,7 +14,7 @@ addStrings({
   hMgr: 'Managers: average life-cycle fund', mMgr: 'Place among managers in brackets. Returns are not annualised.', thMgr: 'Manager', thPer: 'This period', thYtd: 'Since start of year', thYoy: '12 months',
   hGrp: 'Groups: leader and last fund in the period', thG: 'Group', thLead: 'Leader', thLast: 'Last', thGap: 'Gap, pp',
   hAum: 'Pillar II assets: what changed them', mAum: '€ m. Return = assets × unit value change; other change (contributions, payouts and switches together, not published separately) – the rest of the change; payouts – reform payouts.',
-  thStart: 'Start', thRet: 'Return', thFlow: 'Contributions & switches', thPay: 'Payouts', thEnd: 'End', total: 'Total',
+  thStart: 'Start', thRet: 'Return', thFlow: 'Other change (excl. return)', thPay: 'Payouts', thEnd: 'End', total: 'Total',
   hP3: 'Pillar III: leaders by category', mP3: 'Month-end unit values.', thCat: 'Category', cat: { bond: 'Bonds', mixed: 'Mixed', equity: 'Equity' },
   hPf: q => `Portfolio changes in the quarter (${q})`, mPf: 'All pillar II funds of the manager together; change in share of the portfolio, pp; new holdings – securities not held at the previous quarter end.',
   thEq: 'Shares', thBd: 'Bonds', thFd: 'Funds & ETFs', thCash: 'Cash', thNew: 'Largest new holdings',
@@ -33,15 +33,15 @@ addStrings({
   hMgr: 'Valdytojai: vidutinis gyvenimo ciklo fondas', mMgr: 'Skliaustuose – vieta tarp valdytojų. Grąža ne metinė.', thMgr: 'Valdytojas', thPer: 'Šis laikotarpis', thYtd: 'Nuo metų pradžios', thYoy: '12 mėn.',
   hGrp: 'Grupės: laikotarpio lyderis ir paskutinis', thG: 'Grupė', thLead: 'Lyderis', thLast: 'Paskutinis', thGap: 'Skirtumas, p. p.',
   hAum: 'II pakopos turtas: kas jį pakeitė', mAum: 'Mln. €. Grąža = turtas × vieneto vertės pokytis; kitas pokytis (įmokos, išmokos ir perėjimai kartu, atskirai neskelbiami) – likęs pokytis; išmokos – reformos išmokos.',
-  thStart: 'Pradžia', thRet: 'Grąža', thFlow: 'Įmokos ir perėjimai', thPay: 'Išmokos', thEnd: 'Pabaiga', total: 'Iš viso',
+  thStart: 'Pradžia', thRet: 'Grąža', thFlow: 'Kitas pokytis (be grąžos)', thPay: 'Išmokos', thEnd: 'Pabaiga', total: 'Iš viso',
   hP3: 'III pakopa: lyderiai pagal kategoriją', mP3: 'Mėnesio pabaigos vieneto vertės.', thCat: 'Kategorija', cat: { bond: 'Obligacijų', mixed: 'Mišrūs', equity: 'Akcijų' },
   hPf: q => `Portfelių pokyčiai per ketvirtį (${q})`, mPf: 'Visi valdytojo II pakopos fondai kartu; dalies portfelyje pokytis, p. p.; naujos pozicijos – vertybiniai popieriai, kurių nebuvo praėjusio ketvirčio pabaigoje.',
   thEq: 'Akcijos', thBd: 'Obligacijos', thFd: 'Fondai ir ETF', thCash: 'Pinigai', thNew: 'Didžiausios naujos pozicijos',
   noPf: 'Šio ketvirčio portfelių ataskaitos dar nepaskelbtos.',
   foot: 'Grąža – vieneto vertės pokytis (mokesčiai jau atskaityti), ne metinė. Informacinė medžiaga, ne investavimo rekomendacija.',
 });
-addStrings3({ selR: "Periods:", optM: "Mēneši", optQ: "Ceturkšņi", pr: "🖶 Drukāt / PDF", hSay: "Galvenais", thYoy: "12 mēneši", hGrp: "Grupas: līderis un pēdējais fonds periodā", thStart: "Sākums", thRet: "Ienesīgums", thFlow: "Iemaksas un pārejas", thEnd: "Beigas", total: "Kopā", hP3: "III līmenis: līderi pa kategorijām", mP3: "Mēneša beigu daļu vērtības." },
-  { selR: "Periood:", optM: "Kuud", optQ: "Kvartalid", pr: "🖶 Prindi / PDF", hSay: "Põhipunktid", thYoy: "12 kuud", hGrp: "Grupid: liider ja viimane fond perioodil", thStart: "Algus", thRet: "Tootlus", thFlow: "Sissemaksed ja vahetused", thEnd: "Lõpp", total: "Kokku", hP3: "III sammas: liidrid kategooriate kaupa", mP3: "Kuu lõpu osakuväärtused." });   // 4 etapas: LV/ET antraštės ir stulpeliai (ilgesni tekstai – kol kas angliškai)
+addStrings3({ selR: "Periods:", optM: "Mēneši", optQ: "Ceturkšņi", pr: "🖶 Drukāt / PDF", hSay: "Galvenais", thYoy: "12 mēneši", hGrp: "Grupas: līderis un pēdējais fonds periodā", thStart: "Sākums", thRet: "Ienesīgums", thFlow: "Citas izmaiņas (bez ienesīguma)", thEnd: "Beigas", total: "Kopā", hP3: "III līmenis: līderi pa kategorijām", mP3: "Mēneša beigu daļu vērtības." },
+  { selR: "Periood:", optM: "Kuud", optQ: "Kvartalid", pr: "🖶 Prindi / PDF", hSay: "Põhipunktid", thYoy: "12 kuud", hGrp: "Grupid: liider ja viimane fond perioodil", thStart: "Algus", thRet: "Tootlus", thFlow: "Muu muutus (tootluseta)", thEnd: "Lõpp", total: "Kokku", hP3: "III sammas: liidrid kategooriate kaupa", mP3: "Kuu lõpu osakuväärtused." });   // 4 etapas: LV/ET antraštės ir stulpeliai (ilgesni tekstai – kol kas angliškai)
 /* LV/EE kopija (review_lv.html, review_ee.html; PERTVARKA-SALYS.md 3 etapas): DATA.providers – fondai, todėl valdytojo grąža grupėje –
    jo fondų vidurkis, svertinis turtu; turtas – data_bx_flow.js mėnesio pabaigos (sujungimai įskaičiuoti į valdytojo srautus);
    III pakopos ir portfelių pokyčių skilčių nėra (kitokios kategorijos, LB portfelių ataskaitų nėra) */
