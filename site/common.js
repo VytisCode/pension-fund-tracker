@@ -1008,7 +1008,7 @@ function drawLineChart(el, series, x0, x1, opts = {}) {
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', T().chartLabel);
   const add = (tag, attrs, parent = svg) => { const n = document.createElementNS(ns, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
 
-  niceTicks(lo, hi).forEach(t => {
+  niceTicks(lo, hi, Math.max(5, Math.round((H - m.t - m.b) / 42))).forEach(t => {   // tankesnis tinklelis (savininkas 2026-12-04, Power BI principu)
     add('line', Object.assign({ x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: t === 0 ? 'var(--axis)' : 'var(--grid)', 'stroke-width': 1 }, t === 0 ? {} : V2 ? { 'stroke-opacity': 0.8 } : { 'stroke-opacity': 0.7, 'stroke-dasharray': '2 3' }));   // švelnesnis tinklelis (auditas #46)
     const tx = add('text', { x: m.l - 8, y: Y(t) + 4, 'text-anchor': 'end', fill: 'var(--text-3)', 'font-size': 11 }); tx.textContent = num(t, t % 1 ? 1 : 0) + (opts.axisUnit ?? '%');
   });
@@ -1017,7 +1017,7 @@ function drawLineChart(el, series, x0, x1, opts = {}) {
   if (years > 5) { const yStep = Math.max(years > 6 ? 2 : 1, Math.ceil(years * 40 / plotW));   // siauruose grafikuose – rečiau
     for (let y = cur.getUTCFullYear() + 1; Date.UTC(y, 0, 1) / DAY < x1; y += yStep) ticks.push([Math.round(Date.UTC(y, 0, 1) / DAY), String(y)]); }
   else {
-    const months = years * 12, maxT = Math.max(2, Math.floor(plotW / 62)), stepM = [1, 2, 3, 6, 12].find(k => months / k <= maxT) || 12;
+    const months = years * 12, maxT = Math.max(2, Math.floor(plotW / 38)), stepM = [1, 2, 3, 6, 12].find(k => months / k <= maxT) || 12;
     for (let t = Date.UTC(cur.getUTCFullYear(), cur.getUTCMonth() + 1, 1); t / DAY < x1; ) {
       const dt = new Date(t), mo = dt.getUTCMonth();
       if (mo % stepM === 0) ticks.push([Math.round(t / DAY), (mo === 0 || !ticks.length ? dt.getUTCFullYear() + ' ' : '') + T().monShort[mo]]);
@@ -1027,7 +1027,7 @@ function drawLineChart(el, series, x0, x1, opts = {}) {
   const tickTxt = (x, label, anchor) => { const tx = add('text', { x, y: H - 6, 'text-anchor': anchor, fill: 'var(--text-3)', 'font-size': 11 }); tx.textContent = label; };
   tickTxt(m.l, iso(x0), 'start');
   ticks.forEach(([d, label]) => {
-    if (d <= x0 || d > x1 || X(d) - m.l < 100) return;      // neužlipti ant pradžios žymos
+    if (d <= x0 || d > x1 || X(d) - m.l < 80) return;      // neužlipti ant pradžios žymos
     tickTxt(X(d), label, 'middle');
   });
 
@@ -1051,11 +1051,11 @@ function drawLineChart(el, series, x0, x1, opts = {}) {
     labels.forEach(l => {
       const c = add('circle', { cx: X(x1), cy: Y(l.r.points[l.r.points.length - 1][1]), r: 3.5, fill: sCol(l.r), stroke: 'var(--card)', 'stroke-width': 2 });
       const t = add('text', { class: 'endlab', x: W - m.r + 8, y: l.y + 4, fill: 'var(--text-2)', 'font-size': 12, style: opts.onPick ? 'cursor:pointer' : 'cursor:default' });
-      if (opts.onPick) t.addEventListener('click', () => opts.onPick(l.r.provider));
+      t.addEventListener('click', () => opts.onPick ? opts.onPick(l.r.provider) : pin(l.r.provider));   // paspaudus – linija paryškinama, kitos pilkos (savininkas 2026-12-04, Power BI principu)
       { const mx = Math.max(4, Math.floor((m.r - 8) / 7.2) - 9), lb = sLab(l.r); t.textContent = (lb.length > mx ? lb.slice(0, mx - 1).trimEnd() + '…' : lb) + ' '; if (lb.length > mx) add('title', {}, t).textContent = lb; }
       const tv = add('tspan', { 'font-weight': 700, fill: document.documentElement.dataset.design === 'v2' ? sCol(l.r) : 'var(--text)' }, t); const lv = l.r.points[l.r.points.length - 1][1]; tv.textContent = opts.fmt ? opts.fmt(lv) : pct(lv, 1);
       els[l.r.provider].push(c, t);
-      t.addEventListener('mouseenter', () => ctl.highlight(l.r.provider)); t.addEventListener('mouseleave', () => ctl.highlight(opts.hl || null));
+      t.addEventListener('mouseenter', () => ctl.highlight(l.r.provider)); t.addEventListener('mouseleave', () => ctl.highlight(el._pin || opts.hl || null));
     });
   }
   const cross = add('line', { y1: m.t, y2: H - m.b, stroke: 'var(--axis)', 'stroke-width': 1, visibility: 'hidden' });
@@ -1073,9 +1073,13 @@ function drawLineChart(el, series, x0, x1, opts = {}) {
       .filter(o => o.v !== null).sort((a, b) => b.v - a.v);
     if (!vals.length) return;
     cross.setAttribute('x1', X(day)); cross.setAttribute('x2', X(day)); cross.setAttribute('visibility', 'visible');
-    tip.innerHTML = `<b>${iso(day)}</b>` + vals.map(o => `<div><span><span class="sw" style="background:${sCol(o.r)}"></span>${sLab(o.r)}</span><span>${opts.fmt ? opts.fmt(o.v) : pct(o.v).replace(' %', opts.unit || ' %')}</span></div>`).join('');
+    tip.innerHTML = `<b>${iso(day)}</b>` + vals.map(o => `<div${el._pin ? (o.r.provider === el._pin ? ' style="font-weight:700"' : ' style="opacity:.55"') : ''}><span><span class="sw" style="background:${sCol(o.r)}"></span>${sLab(o.r)}</span><span>${opts.fmt ? opts.fmt(o.v) : pct(o.v).replace(' %', opts.unit || ' %')}</span></div>`).join('');
     tip.style.display = 'block'; place(ev);
   };
+  // paspaudus ant linijos – ji paryškinama (kitos pilkos), paspaudus tuščioje vietoje arba ant tos pačios – vėl visos (Power BI „highlight“)
+  hit.addEventListener('click', ev => { if (dragging) return; const day = dayAt(ev), rect = svg.getBoundingClientRect(), py = (ev.clientY - rect.top) * (H / rect.height);
+    let best = null, bd = 12; series.forEach(r => { let v = null; for (let i = r.points.length - 1; i >= 0; i--) if (r.points[i][0] <= day) { v = r.points[i][1]; break; } if (v === null) return; const dd = Math.abs(Y(v) - py); if (dd < bd) { bd = dd; best = r.provider; } });
+    pin(best && best !== el._pin ? best : null); move(ev); });
   hit.addEventListener('mousemove', move); hit.addEventListener('touchmove', e => move(e.touches[0]), { passive: true });
   hit.addEventListener('mouseleave', () => { if (!dragging) { tip.style.display = 'none'; cross.setAttribute('visibility', 'hidden'); } });
   if (opts.onZoom) {                              // pelės tempimas = priartinimas
@@ -1109,7 +1113,9 @@ function drawLineChart(el, series, x0, x1, opts = {}) {
       }));
     },
   };
-  ctl.highlight(opts.hl || null);
+  function pin(id) { el._pin = id || null; ctl.highlight(el._pin || opts.hl || null); }
+  if (el._pin && !series.some(r => r.provider === el._pin)) el._pin = null;   // perpiešus be tos linijos – paryškinimas nuimamas
+  ctl.highlight(el._pin || opts.hl || null);
   return ctl;
 }
 
