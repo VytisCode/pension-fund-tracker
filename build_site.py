@@ -761,7 +761,37 @@ def build_newsletter(ver: dict) -> None:
                 grp = "turto" if g == "TIPF" else (lambda a, b: f"{1900 + int(a) if int(a) > 30 else 2000 + int(a)}-{1900 + int(b) if int(b) > 30 else 2000 + int(b)}")(*g.split("/"))
                 pfd.setdefault(r["date"], {}).setdefault(f"{PFX[pre]}|{grp}", {})[KEEP[r["metric"]]] = round(float(r["value"]), 2)
     pf = [{"d": d, "f": pfd[d]} for d in sorted(pfd)[-2:]]   # dvi paskutinės ketvirčių pabaigos (pokyčiui)
-    (DOCS / "data_nl.js").write_text("const NL=" + json.dumps({"ix": ix, "txt": txt, "saa": saa, "chk": chk, "pf": pf}, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    # Valdytojų išskirtinumai (savininkas 2026-12-04: rašyti tik tai, kuo valdytojas skiriasi nuo kitų) – iš LB II pakopos portfelių
+    # (data/portfolios.csv) naujausios ketvirčio pabaigos: tiesioginės akcijos, aktyvūs/indeksiniai fondai (fund_attributes approach),
+    # sintetiniai (swap) ETF, aukso sektoriaus fondai; % viso valdytojo II pakopos turto
+    pfx = {}
+    pp = ROOT / "data" / "portfolios.csv"
+    if pp.exists() and pf:
+        d0 = pf[-1]["d"]
+        attr = {r["isin"]: r for r in _csv.DictReader((ROOT / "data" / "fund_attributes.csv").open(encoding="utf-8"))}
+        PRV = {"Allianz": "ALLIANZ", "Artea": "ARTEA", "Goindex": "GOINDEX", "Luminor": "LUMINOR", "SEB": "SEB", "Swedbank": "SWEDBANK"}
+        acc = {}
+        for r in _csv.DictReader(pp.open(encoding="utf-8")):
+            if r["date"] != d0 or r["pillar"] != "II" or r["provider"] not in PRV:
+                continue
+            v = float(r["value"] or 0); a = attr.get(r["pos_id"], {}); m = acc.setdefault(PRV[r["provider"]], {"tot": 0, "deq": 0, "act": 0, "idx": 0, "swap": 0, "gold": 0, "gn": {}})
+            m["tot"] += v
+            nm = (r["name"] + " " + a.get("name", "")).lower()
+            if r["type"] == "equity":
+                m["deq"] += v
+            if r["type"] == "fund":
+                m["act"] += v if a.get("approach") == "active" else 0
+                m["idx"] += v if a.get("approach") == "index" else 0
+                m["swap"] += v if "swap" in nm else 0
+                if "gold" in nm or "aukso" in nm:
+                    m["gold"] += v; k = a.get("name") or r["name"]; m["gn"][k] = m["gn"].get(k, 0) + v
+        for k, m in acc.items():
+            t = m["tot"] or 1
+            pfx[k] = {x: round(m[x] / t * 100, 2) for x in ("deq", "act", "idx", "swap", "gold")}
+            if m["gn"]:
+                pfx[k]["gn"] = max(m["gn"], key=m["gn"].get)
+        pfx = {"d": d0, "m": pfx}
+    (DOCS / "data_nl.js").write_text("const NL=" + json.dumps({"ix": ix, "txt": txt, "saa": saa, "chk": chk, "pf": pf, "pfx": pfx}, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     for n in ("newsletter.html", "newsletter.js"):
         shutil.copyfile(SITE / n, DOCS / n)
     text = (DOCS / "newsletter.html").read_text(encoding="utf-8")

@@ -216,23 +216,33 @@ function pfSent(R) {
   const usTxt = !N ? '' : ` JAV akcijų dalis SEB akcijų portfelyje buvo ${lower === N ? 'mažesnė nei kitų valdytojų vidurkis visose' : lower === 0 ? 'didesnė nei kitų valdytojų vidurkis visose' : `mažesnė nei kitų valdytojų vidurkis ${lower} iš ${N}`} gyvenimo ciklo grupėse (SEB – ${rg(us.map(r => r.seb.us))}, kitų vidurkis – ${rg(us.map(r => r.oUs))}).`;
   return `Naujausi turimi portfelių duomenys – ${R.d} (ketvirčio pabaiga; vėliau sudėtis galėjo pasikeisti). Tuomet SEB gyvenimo ciklo fondų akcijų dalis nuo kitų valdytojų vidurkio skyrėsi nuo ${pp1(Math.min(...dEq))} iki ${pp1(Math.max(...dEq)).replace(/\.$/, '')}.${usTxt}`;
 }
-function pfComp(P) {   // konkurentų portfelių aprašymai – po sakinį valdytojui, su data
-  const pf = pfOf(P); if (!pf) return [];
-  return NL_ORDER.filter(m => m !== 'SEB').map(m => {
-    const ks = Object.keys(pf.cur.f).filter(k => k.startsWith(m + '|')); if (!ks.length) return null;
-    const lc = ks.filter(k => !k.endsWith('|turto')).map(k => ({ g: k.split('|')[1], v: pf.cur.f[k] })), tf = pf.cur.f[`${m}|turto`];
-    if (!lc.length) return null;
-    const eqs = lc.map(x => x.v.eq), lo = lc.find(x => x.v.eq === Math.min(...eqs)), hi = lc.find(x => x.v.eq === Math.max(...eqs));
-    const cov = lc.map(x => x.v.cov).filter(v => v != null), usL = lc.filter(x => x.v.eq > 5).map(x => x.v.us), alt = Math.max(...lc.map(x => x.v.alt || 0)), t10 = lc.map(x => x.v.top10).filter(v => v != null);
-    const prevEq = pf.prev ? avg(lc.map(x => (pf.prev.f[`${m}|${x.g}`] || {}).eq).filter(v => v != null)) : null, dEq = prevEq == null ? null : avg(eqs) - prevEq;
-    const s = `${labelOf(m)} (${pf.cur.d}): akcijų dalis gyvenimo ciklo fonduose – nuo ${pc0(lo.v.eq)} (${lo.g.replace('-', '–')}) iki ${pc0(hi.v.eq)} (${hi.g.replace('-', '–')})`
-      + (tf ? `, turto išsaugojimo fonde – ${pc0(tf.eq)}` : '')
-      + (alt >= 0.5 ? `; alternatyvios investicijos – iki ${pc1(alt)}` : '; alternatyvių investicijų beveik nėra')
-      + (usL.length ? `; JAV akcijos sudaro ${rg(usL)} akcijų dalies` : '')
-      + (t10.length ? `; 10 didžiausių pozicijų – ${rg(t10)} turto` : '')
-      + (cov.length && Math.min(...cov) < 95 ? ` (sudėtis pro fondus žinoma ${rg(cov)} turto)` : '')
-      + (dEq != null && Math.abs(dEq) >= 0.5 ? `. Per ketvirtį (nuo ${pf.prev.d}) vidutinė akcijų dalis ${dEq > 0 ? 'padidėjo' : 'sumažėjo'} ${pp1(Math.abs(dEq)).replace(/^[+−]/, '')}` : dEq != null ? `. Per ketvirtį (nuo ${pf.prev.d}) vidutinė akcijų dalis beveik nepakito` : '');
-    return s.endsWith('.') ? s : s + '.'; }).filter(Boolean);
+/* Konkurentų išskirtinumai (savininkas 2026-12-04: ne šablonas apie kiekvieną, o tik kuo valdytojas skiriasi nuo kitų).
+   Bruožas rašomas tik jei valdytojo reikšmė ryškiai išsiskiria iš visų kitų (įskaitant SEB): „vienintelis“ – kitų ≤ 0,5 %,
+   „daugiausia“ – ≥ 2 kartus daugiau nei kitų didžiausia ir ≥ 5 p. p.; pasyvi strategija – ≥ 95 % turto indeksiniuose fonduose. */
+function pfComp(P) {
+  const pf = pfOf(P), X = NL.pfx && NL.pfx.m; if (!pf || !X) return [];
+  const lcOf = m => Object.keys(pf.cur.f).filter(k => k.startsWith(m + '|') && !k.endsWith('|turto')).map(k => ({ g: k.split('|')[1], v: pf.cur.f[k] }));
+  const val = {}; NL_ORDER.forEach(m => { const lc = lcOf(m), x = X[m]; if (!x || !lc.length) return;
+    const prev = pf.prev ? avg(lc.map(o => (pf.prev.f[`${m}|${o.g}`] || {}).eq).filter(v => v != null)) : null;
+    val[m] = Object.assign({ alt: Math.max(...lc.map(o => o.v.alt || 0)), dEq: prev == null ? null : avg(lc.map(o => o.v.eq)) - prev }, x); });
+  const others = (m, k) => Math.max(...Object.keys(val).filter(o => o !== m).map(o => val[o][k] || 0));
+  const lead = (m, k) => { const v = val[m][k] || 0, o = others(m, k); return v >= 5 && v >= 2 * o ? o : null; };
+  const out = [];
+  NL_ORDER.filter(m => m !== 'SEB' && val[m]).forEach(m => { const v = val[m], tr = []; let o;
+    if (v.idx >= 95) tr.push(`taiko pasyvią strategiją – ${pc1(v.idx)} turto investuota į indeksinius fondus ir ETF`);
+    { const ds = lcOf(m).map(x => { const ot = NL_ORDER.filter(n => n !== m).map(n => pf.cur.f[`${n}|${x.g}`]).filter(Boolean).map(y => y.eq);   // akcijų dalis grupėje vs kitų vidurkis (≥ 15 p. p.)
+        return ot.length ? { g: x.g, v: x.v.eq, o: avg(ot), d: x.v.eq - avg(ot) } : null; }).filter(x => x && Math.abs(x.d) >= 15).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
+      if (ds.length) { const x = ds[0], same = ds.filter(y => Math.sign(y.d) === Math.sign(x.d)).length - 1;
+        tr.push(`akcijų dalis labiausiai išsiskiria ${x.g.replace('-', '–')} fonde – ${pc0(x.v)}, kai kitų valdytojų vidurkis ${pc0(x.o)}` + (same ? ` (${x.d > 0 ? 'daugiau' : 'mažiau'} akcijų nei kiti – dar ${same} ${same === 1 ? 'grupėje' : 'grupėse'})` : '')); } }
+    if ((o = lead(m, 'deq')) != null) tr.push(`dalį akcijų perka tiesiogiai, ne per fondus – tiesioginės akcijos sudaro ${pc0(v.deq)} turto (kitų valdytojų – iki ${pc0(o)})`);
+    if ((o = lead(m, 'alt')) != null) tr.push(`turi daugiausia alternatyvių, mažiau likvidžių investicijų – iki ${pc0(v.alt)} fondo turto (kitų – iki ${pc0(o)})`);
+    if ((o = lead(m, 'act')) != null) tr.push(`daugiausia investuoja per aktyviai valdomus fondus – ${pc0(v.act)} turto (kitų – iki ${pc0(o)})`);
+    if (v.gold >= 2 && others(m, 'gold') <= 0.5) tr.push(`vienintelis turi reikšmingą aukso sektoriaus poziciją – ${v.gn ? v.gn.replace(/ (C|I|A) Acc.*$/i, '').replace('Schroder International Selection Fund', 'Schroder ISF') : 'aukso fondas'}, ${pc0(v.gold)} turto`);
+    if (v.swap >= 2 && others(m, 'swap') <= 0.5) tr.push(`vienintelis naudoja sintetinius (swap) ETF – ${pc0(v.swap)} turto`);
+    if (v.dEq != null && Math.abs(v.dEq) >= 3) tr.push(`per ketvirtį vidutinę akcijų dalį ${v.dEq > 0 ? 'padidino' : 'sumažino'} ${pp1(Math.abs(v.dEq)).replace(/^[+−]/, '')}`);
+    if (tr.length) { const t = `${labelOf(m)} ${tr.length === 2 ? tr.join(', o ') : tr.join('; ')}`; out.push(t.endsWith('.') ? t : t + '.'); } });
+  if (out.length) out[0] = `Pagal ${NL.pfx.d} portfelius: ${out[0]}`;
+  return out;
 }
 function letterHTML(P, inline, imgs) {
   const G = fundRows(P), mG = MON_G[P.m - 1], mA = MON_A[P.m - 1], tail = P.part ? ` ${ph(`mėnuo dar nesibaigė – duomenys iki ${isoLt(P.e)}`)}` : '';
@@ -285,7 +295,7 @@ function letterHTML(P, inline, imgs) {
       return [pfNote(p(pfSent(R)), 'Kiekvienas skaičius – lentelėje žemiau ir Excel lape „Portfeliai“. Tai portfelių struktūra ketvirčio pabaigoje, ne priežasties įrodymas: kiek ji lėmė grąžų skirtumą, rodytų tik atribucija.'), pfTable(R, inline)]; })(),
     ttl(`PF rezultatai YTD (${isoLt(P.y0)} – ${isoLt(P.e)}).`), tbl('ytd', false), tbl('ytd', true),
     p(`Nuo metų pradžios: ${placeSent(G, 'ytd')}`),
-    ...(() => { const C = pfComp(P); return C.length ? C.map((x, i) => pfNote(p(x), i ? '' : 'Skaičiai – Excel lapas „Portfeliai“ (kiekvieno fondo eilutė). Akcijų, alternatyvų ir 10 didžiausių pozicijų dalys – % fondo turto; JAV dalis – % akcijų. Vidutinė akcijų dalis – paprastas gyvenimo ciklo fondų vidurkis.')) : [p(ph('LAUKIAMA: konkurentų portfelių duomenys'))]; })(),
+    ...(() => { const C = pfComp(P); return C.length ? C.map((x, i) => pfNote(p(x), i ? '' : 'Rašomi tik išskirtinumai: „vienintelis“ – kitų valdytojų ≤ 0,5 %; „daugiausia“ – bent 2 kartus daugiau nei kitų didžiausia; pasyvi – ≥ 95 % turto indeksiniuose fonduose; grupės akcijų dalis – kai skiriasi nuo kitų valdytojų vidurkio ≥ 15 p. p. Tiesioginės akcijos, aktyvūs/indeksiniai, swap ETF, aukso fondai – % viso valdytojo II pakopos turto (LB portfeliai); alternatyvos – didžiausia gyvenimo ciklo fondo dalis (sudėtis pro fondus). Skaičiai – Excel lapas „Portfeliai“.')) : [p(ph('LAUKIAMA: konkurentų portfelių duomenys'))]; })(),
     ttl(`PF rezultatai MTD (${isoLt(P.m0)} – ${isoLt(P.e)}) palyginti su lyginamuoju indeksu.`), p(ph('Įterpiama viduje: SEB atribucijos lentelė ir komentaras')),
     ttl(`PF rezultatai YTD (${isoLt(P.y0)} – ${isoLt(P.e)}) palyginti su lyginamuoju indeksu.`), p(ph('Įterpiama viduje: SEB atribucijos lentelė ir komentaras')),
   ];
@@ -383,6 +393,9 @@ async function nlXl() {
       sh.push([gLab(r.g), { f: seb('C'), v: r.seb.eq, z: '0.0', s: 'calc' }, { f: oth('C'), v: r.oEq, z: '0.0', s: 'calc' }, { f: `B${n}-C${n}`, v: r.seb.eq - r.oEq, z: '+0.0;-0.0', s: 'res' },
         { f: seb('F'), v: r.seb.alt, z: '0.0', s: 'calc' }, { f: oth('F'), v: r.oAlt, z: '0.0', s: 'calc' }, { f: seb('H'), v: r.seb.us, z: '0', s: 'calc' },
         { f: `AVERAGEIFS(${col('H')},${A},"<>SEB",${B},$A${n},${col('C')},">5")`, v: r.oUs, z: '0', s: 'calc' }]); });
+    if (NL.pfx && NL.pfx.m) { sh.push([]); sh.push([{ v: `Valdytojų išskirtinumai (${NL.pfx.d}, % viso valdytojo II pakopos turto; LB portfeliai, fondų požymiai – data/fund_attributes.csv)`, s: 'b' }]);
+      sh.push(['Valdytojas', 'Tiesioginės akcijos, %', 'Aktyvūs fondai, %', 'Indeksiniai fondai ir ETF, %', 'Sintetiniai (swap) ETF, %', 'Aukso sektoriaus fondai, %', 'Aukso fondas'].map(v => ({ v, s: 'hdr' })));
+      NL_ORDER.forEach(m => { const x = NL.pfx.m[m]; if (x) sh.push([m === 'SEB' ? 'SEB' : labelOf(m), IN2(x.deq), IN2(x.act), IN2(x.idx), IN2(x.swap), IN2(x.gold), x.gn || '']); }); }
     XL.sheet(wb, 'Portfeliai', sh, { cols: [20, 18, 11, 12, 10, 13, 9, 12, 13, 13, 14, 14], freeze: { r: 3 }, filter: `A3:L${L}` }); } }
   await XL.save(wb, `Naujienlaiskis_${P.y}-${String(P.m).padStart(2, '0')}.xlsx`);
 }
