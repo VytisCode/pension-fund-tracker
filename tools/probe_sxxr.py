@@ -27,12 +27,13 @@ def get(u, hdr=None):
 for q in ("STOXX 600", "STOXX Europe 600 Net", "SXXR", "STOXX 600 Net Return"):
     st, b = get("https://symlookup.cnbc.com/symservice/symlookup.do?prefix=" + urllib.request.quote(q) + "&partnerid=20064&pgok=1&pgsize=50")
     log(f"lookup {q!r}: {st} {b[:1500]!r}")
-for s in (".SXXR", ".STOXXR", "SXXR", ".SXXGR", ".STOXXNR", ".SXXT", "LYP6-DE", "MEUD-FR", "EXSA-DE", "SXR8-DE", "XSX6-DE"):
+for s in ("SXXR", ".SXXGR", ".STOXX", "MEUD-FR"):
     st, b = get(f"https://ts-api.cnbc.com/harmony/app/bars/{s}/1D/20251220000000/20261105000000/adjusted/EST5EDT.json",
                 {"Accept": "application/json", "Referer": "https://www.cnbc.com/"})
     try:
         bars = (json.loads(b).get("barData") or {}).get("priceBars") or []
-        log(f"cnbc {s}: {st} bars={len(bars)} first={bars[:1]} last={bars[-1:]}")
+        sel = {x["tradeTime"][:8]: x["close"] for x in bars if x["tradeTime"][:8] in ("20251230", "20251231", "20260930", "20261030", "20261031")}
+        log(f"cnbc {s}: {st} bars={len(bars)} {sel}")
     except Exception:  # noqa: BLE001
         log(f"cnbc {s}: {st} {b[:200]!r}")
 

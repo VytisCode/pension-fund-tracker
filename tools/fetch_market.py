@@ -6,7 +6,7 @@
   {isin, indexCreatingTimeStamp: 0, dayDate: dabar ms} – visa dienos istorija; atsakymas „devalue“ formatu.
   Laiko žyma = vidurnaktis Europe/Berlin. SOLEBLS Solactive skelbia Kanados doleriais (CAD) – savininkas 2026-12-04;
   eurais perskaičiuojama naudojant ECB EUR/CAD (EURCAD) – tai daro svetainės generatorius, CSV lieka kaip šaltinyje.
-- CNBC (ts-api.cnbc.com, tas pats kaip indexes.py S&P 500): NASDAQ-100, Russell 2000, STOXX Europe 600 (kainų indeksai),
+- CNBC (ts-api.cnbc.com, tas pats kaip indexes.py S&P 500): NASDAQ-100, Russell 2000, STOXX Europe 600 (kainų indeksai; SXXR – STOXX Europe 600 Net Return EUR, su dividendais – laiške naudojamas šis),
   iShares SNAW ir AYEM ETF (Xetra, EUR), S&P 500 kainų indeksas (USD).
 - ECB: EUR/USD ir EUR/CAD kursai.
 
@@ -36,7 +36,7 @@ BERLIN = ZoneInfo("Europe/Berlin")
 # tikeris (Bloomberg) → ISIN; pavadinimai ir valiutos – site/newsletter.js
 SOLACTIVE = {"SOLEUSOV": "DE000SLA44D6", "SOLEUSRC": "DE000SLA7S63", "SOLEUHYC": "DE000SLA2W47",
              "SOLEBLS": "DE000SLA8QH7", "SESGGMN": "DE000SLA7XH5", "SCTBGMN": "DE000SL0E3B1"}
-CNBC = {"NDX": ".NDX", "RTY": ".RUT", "SXXP": ".STOXX", "SPX": ".SPX", "SNAW": "SNAW-DE", "AYEM": "AYEM-DE"}
+CNBC = {"NDX": ".NDX", "RTY": ".RUT", "SXXP": ".STOXX", "SXXR": "SXXR", "SPX": ".SPX", "SNAW": "SNAW-DE", "AYEM": "AYEM-DE"}
 ECB = {"EURUSD": "USD", "EURCAD": "CAD"}
 CNBC_URL = "https://ts-api.cnbc.com/harmony/app/bars/{s}/1D/{a}000000/{b}000000/adjusted/EST5EDT.json"
 ECB_URL = "https://data-api.ecb.europa.eu/service/data/EXR/D.{c}.EUR.SP00.A?format=csvdata&startPeriod={start}"
