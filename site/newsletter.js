@@ -73,7 +73,7 @@ function ixRet(t, P) {
   return { e, m0, y0, mtd: r(m0, e), ytd: r(y0, e) };
 }
 function fundRows(P) {
-  const groups = DATA.groups.slice().sort((a, b) => (a.id === 'turto') - (b.id === 'turto') || a.id.localeCompare(b.id));
+  const groups = DATA.groups.slice().sort((a, b) => (a.id === 'turto' ? '0' : a.id).localeCompare(b.id === 'turto' ? '0' : b.id));   // kaip Rezultatų lentelėse (perf.js): turto išsaugojimo, 1961–1967 … 2003–2009
   return groups.map(g => {
     const fs = g.funds.map(f => {
       const e = at(f, P.e), m0 = at(f, P.m0), y0 = at(f, P.y0), fresh = e && P.e - e[0] <= 6;
@@ -95,26 +95,32 @@ function ixTable(list, P, inline) {
       + `<td class="n"${st}>${r.mtd == null ? `<small>${t.miss}</small>` : fmtP(r.mtd)}</td><td class="n"${st}>${r.ytd == null ? '–' : fmtP(r.ytd)}</td></tr>`; }).join('');
   return `<thead><tr>${t.thI.map((h, i) => `<th${i > 3 ? ' class="n"' : ''}${st}>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody>`;
 }
-function heat(x, mx, place, n) {
-  if (x == null) return '';
-  if (place) { const q = n > 1 ? (x - 1) / (n - 1) : 0; return q <= 0.5 ? `color-mix(in srgb, var(--dpos) ${Math.round(40 * (1 - 2 * q))}%, transparent)` : `color-mix(in srgb, var(--dneg) ${Math.round(40 * (2 * q - 1))}%, transparent)`; }
-  const a = Math.min(1, Math.abs(x) / (mx || 1)); return `color-mix(in srgb, var(${x >= 0 ? '--dpos' : '--dneg'}) ${Math.round(8 + 37 * a)}%, transparent)`;
-}
-function heatInline(x, mx, place, n) {               // Outlook nesupranta color-mix – kopijavimui fiksuotos spalvos
-  if (x == null) return '';
-  const mix = (c, a) => `rgba(${c},${a.toFixed(2)})`;
-  if (place) { const q = n > 1 ? (x - 1) / (n - 1) : 0; return q <= 0.5 ? mix('47,143,18', 0.4 * (1 - 2 * q)) : mix('200,50,40', 0.4 * (2 * q - 1)); }
-  const a = Math.min(1, Math.abs(x) / (mx || 1)); return mix(x >= 0 ? '47,143,18' : '200,50,40', 0.08 + 0.37 * a);
-}
+/* Kaip Rezultatai › II pakopa › „Visa rinka“ (savininkas 2026-12-04): eilutės – grupės (turto išsaugojimo viršuje, jauniausi apačioje),
+   stulpeliai – valdytojai (MARKET_ORDER), spalva – vieta grupėje (rk1…rk6), grąžoje – mediana ir vidurkiai (paprastas, svertinis pagal GA). */
+const NL_ORDER = ['SEB', 'SWEDBANK', 'ARTEA', 'ALLIANZ', 'LUMINOR', 'GOINDEX'];
+const RK = ['#5e9c76', '#9dc3a5', '#cfddbf', '#f1e3c4', '#e8b4a0', '#c9765a'];
+const rkBg = (rank, n) => (!rank || n < 2) ? '' : RK[Math.round((rank - 1) / (n - 1) * 5)];
+const medOf = xs => { const a = xs.filter(x => x != null).sort((x, y) => x - y); if (!a.length) return null; const h = a.length >> 1; return a.length % 2 ? a[h] : (a[h - 1] + a[h]) / 2; };
+const avgOf = xs => { const a = xs.filter(x => x != null); return a.length ? a.reduce((s, x) => s + x, 0) / a.length : null; };
+const rankMap = vals => { const ok = vals.filter(x => x.v != null); const m = new Map(); ok.forEach(x => m.set(x.k, 1 + ok.filter(o => o.v > x.v).length)); return { m, n: ok.length }; };
 function fundTable(G, k, place, inline) {
-  const t = nlT(), st = inline ? 'border:1px solid #ccc;padding:3px 6px;' : '';
-  const mx = Math.max(0.01, ...G.flatMap(x => x.fs.map(o => Math.abs(o[k] || 0))));
-  const head = `<thead><tr><th style="${st}">${place ? t.thP : t.thR}</th>${G.map(x => `<th class="c" style="${st}">${gLab(x.g)}</th>`).join('')}</tr></thead>`;
-  const body = DATA.providers.map(p => `<tr class="${p.id === 'SEB' ? 'seb' : ''}"><td style="${st}${p.id === 'SEB' && inline ? 'font-weight:700;' : ''}">${hEsc(p.label)}</td>` + G.map(x => {
-    const o = x.fs.find(q => q.f.provider === p.id); const v = o ? (place ? o[k + 'P'] : o[k]) : null, n = o ? o[k + 'N'] : 0;
-    const bg = inline ? heatInline(v, mx, place, n) : heat(v, mx, place, n);
-    return `<td class="c" style="${st}${bg ? `background:${bg};` : ''}${p.id === 'SEB' && inline ? 'font-weight:700;' : ''}">${v == null ? '–' : place ? `${v}` : fmtP(v).replace(' %', '')}</td>`; }).join('') + '</tr>').join('');
-  return head + `<tbody>${body}</tbody>`;
+  const t = nlT(), st = inline ? 'border:1px solid #ccc;padding:3px 6px;' : '', L = lang === 'lt';
+  const provs = NL_ORDER.map(id => DATA.providers.find(p => p.id === id)).filter(p => p && G.some(x => x.fs.some(o => o.f.provider === p.id)));
+  const fmt = v => fmtP(v).replace(' %', '');
+  const cell = (txt, bg, bold) => `<td class="c" style="${st}${bg ? `background:${bg};color:#1d1d1d;` : ''}${bold ? 'font-weight:700;' : ''}">${txt}</td>`;
+  const head = `<thead><tr><th style="${st}">${place ? t.thP : t.thR}</th>${provs.map(p => `<th class="c" style="${st}">${hEsc(p.label)}</th>`).join('')}${place ? '' : `<th class="c" style="${st}">${L ? 'Mediana' : 'Median'}</th>`}</tr></thead>`;
+  const get = (x, pid) => x.fs.find(q => q.f.provider === pid);
+  const body = G.map(x => `<tr><td style="${st}">${hEsc(gLab(x.g))}</td>` + provs.map(p => { const o = get(x, p.id), v = o ? o[k] : null;
+      return v == null ? cell('–') : cell(place ? `${o[k + 'P']}` : fmt(v), rkBg(o[k + 'P'], o[k + 'N']), p.id === 'SEB'); }).join('')
+    + (place ? '' : cell(fmt(medOf(provs.map(p => { const o = get(x, p.id); return o ? o[k] : null; }))), '', false)) + '</tr>').join('');
+  // vidurkių eilutės (kaip svetainėje): spalva – vieta tarp valdytojų pagal tą vidurkį
+  const avgRow = (lab, fn, f2, inv) => { const vals = provs.map(p => ({ k: p.id, v: fn(p.id) })), r = rankMap(vals.map(x => ({ k: x.k, v: x.v == null ? null : inv ? -x.v : x.v })));
+    return `<tr><td style="${st}font-style:italic">${lab}</td>${vals.map(x => x.v == null ? cell('–') : cell(f2(x.v), rkBg(r.m.get(x.k), r.n), x.k === 'SEB')).join('')}${place ? '' : cell('', '', false)}</tr>`; };
+  const simple = pid => avgOf(G.map(x => { const o = get(x, pid); return o ? (place ? o[k + 'P'] : o[k]) : null; }));
+  const wavg = pid => { let s = 0, w = 0; G.forEach(x => { const o = get(x, pid); if (o && o[k] != null && o.f.assets > 0) { s += o[k] * o.f.assets; w += o.f.assets; } }); return w > 0 ? s / w : null; };
+  const foot = place ? avgRow(L ? 'Vidurkis' : 'Average', simple, v => v.toFixed(1).replace('.', ','), true)
+    : avgRow(L ? 'Vidurkis' : 'Average', simple, fmt) + avgRow(L ? 'Svertinis (pagal GA)' : 'Weighted (by net assets)', wavg, fmt);
+  return head + `<tbody>${body}${foot}</tbody>`;
 }
 
 /* ---------- laiško tekstas (tik iš skaičių) ---------- */
