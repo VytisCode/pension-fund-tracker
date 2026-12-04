@@ -27,12 +27,12 @@ while queue and len(seen) < 120:
         log.append(f"-- {s} {e}"); continue
     names |= set(re.findall(r"_actions/([A-Za-z0-9_]+)", js))
     names |= set(re.findall(r'["\'](get[A-Z][A-Za-z0-9]+)["\']', js))
-    for m in re.finditer(r".{120}(?:Weights|indexWeights|getIndexMembers|weighting|_actions).{200}", js):
+    for m in re.finditer(r".{120}(?:Weights|indexWeights|getIndexMembers|weighting|_actions|isclaimer|redistribut|icens|personal use|terms).{600}", js):
         log.append(f"ctx {s}: {m.group(0)}")
     queue += ["/_astro/" + x.split("/")[-1] for x in re.findall(r'["\'](?:\./|/_astro/|\.\./)?([A-Za-z0-9_.-]+\.js)["\']', js)]
 log.append("names: " + ", ".join(sorted(names)))
 
-tries = [("getIndexMembers", {"isin": ISIN}), ("getIndexMembers", {"isin": ISIN, "showAll": True}), ("getIndexMembers", {"isin": ISIN, "all": True}),
+tries = [("getIndexMembersSnapshots", {"isin": ISIN}), ("getIndexMembersSnapshots", {"isin": "DE000SLA7XH5"}), ("getIndexMembersSnapshots", {"isin": "DE000SLA44D6"}), ("getIndexMembers", {"isin": ISIN}), ("getIndexMembers", {"isin": ISIN, "showAll": True}), ("getIndexMembers", {"isin": ISIN, "all": True}),
          ("getIndexMembers", {"isin": ISIN, "limit": 10000}), ("getIndexMembers", {"isin": ISIN, "full": True})]
 tries += [(n, {"isin": ISIN}) for n in sorted(names) if re.search(r"(?i)weight|member|compos|constit", n) and n != "getIndexMembers"]
 for n, body in tries:
