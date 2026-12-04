@@ -731,7 +731,13 @@ def build_newsletter(ver: dict) -> None:
             ser[t + "_USD"] = usd
             ser[t] = {d: v / usd_fx[d] for d, v in usd.items() if d in usd_fx}
     ix = {t: {"d": [day_number(d) for d in sorted(m)], "v": [round(m[d], 6) for d in sorted(m)]} for t, m in ser.items()}
-    (DOCS / "data_nl.js").write_text("const NL=" + json.dumps({"ix": ix}, separators=(",", ":")) + ";\n", encoding="utf-8")
+    txt = {}   # mėnesio komentaras (Claude suplanuota užduotis): data/nl_text/<YYYY-MM>.json – bond/macro/eq/sources/drafted/checked
+    for f in sorted((ROOT / "data" / "nl_text").glob("*.json")):
+        try:
+            txt[f.stem] = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError as e:
+            print(f"nl_text {f.name}: {e}")
+    (DOCS / "data_nl.js").write_text("const NL=" + json.dumps({"ix": ix, "txt": txt}, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     for n in ("newsletter.html", "newsletter.js"):
         shutil.copyfile(SITE / n, DOCS / n)
     text = (DOCS / "newsletter.html").read_text(encoding="utf-8")

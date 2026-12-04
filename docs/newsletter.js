@@ -8,18 +8,18 @@
 const NLS = {
   lt: { hTop: 'Mėnesio naujienlaiškis (II pakopa)', nTop: 'Laiško juodraštis iš dashboard duomenų: indeksų ir fondų grąžos, vietos grupėse. Geltonos žymės – ką įrašo žmogus. Skaičiai – iš viešų šaltinių; kiekvieną galima patikrinti Excel faile (formulės).',
     lMon: 'Mėnuo', cp: 'Kopijuoti laišką', cpOk: 'Nukopijuota ✓', hLet: 'Laiško juodraštis', nLet: 'Grafikai jau įdėti į laišką. „Kopijuoti laišką“ – įklijuokite į Outlook laišką (Ctrl+V). „Outlook laiškas (.eml)“ – atsisiųstą failą atidarykite: Outlook atidarys naują laišką su lentelėmis ir grafikais, liks įrašyti gavėjus. Geltonos vietos – papildyti ranka arba iš mėnesio Claude juodraščio.', eml: 'Outlook laiškas (.eml)',
-    hBond: 'Obligacijų indeksai', hEq: 'Akcijų indeksai ir ETF', thI: ['Indeksas', 'Tikeris', 'Tipas, valiuta', 'Pradžia', 'Pabaiga', 'MTD', 'YTD'],
+    hBond: 'Obligacijų indeksai', hEq: 'Akcijų indeksai ir ETF', thI: ['Kas tai', 'Indeksas', 'Tikeris', 'Tipas, valiuta', 'Pradžia', 'Pabaiga', 'MTD', 'YTD'],
     nBond: 'Šaltinis: Solactive (solactive.com, pagal ISIN). SOLEBLS Solactive skelbia Kanados doleriais – čia perskaičiuota eurais pagal ECB EUR/CAD kursą tą pačią dieną.',
-    nEq: 'Šaltiniai: Solactive (SESGGMN, SCTBGMN), CNBC (S&P 500, NASDAQ-100, Russell 2000, STOXX Europe 600 – kainų indeksai; SNAW, AYEM – Xetra kainos eurais). JAV indeksai perskaičiuoti eurais (USD ÷ ECB EUR/USD tą pačią dieną), kaip laiške.',
+    nEq: 'Šaltiniai: Solactive (SESGGMN, SCTBGMN), CNBC (S&P 500, NASDAQ-100, Russell 2000, STOXX Europe 600 Gross Return – su dividendais, kaip laiške; SNAW, AYEM – Xetra kainos eurais). JAV indeksai perskaičiuoti eurais (USD ÷ ECB EUR/USD tą pačią dieną), kaip laiške.',
     chM: 'Per mėnesį, %', chY: 'Nuo metų pradžios, %', hFm: 'II pakopos fondai: mėnesio grąža ir vieta grupėje', hFy: 'II pakopos fondai: grąža nuo metų pradžios ir vieta grupėje',
     nF: (a, b) => `Laikotarpis ${a} – ${b}. Vieta – tarp tos pačios gimimo metų grupės fondų (1 = didžiausia grąža). Vieneto vertės – tik tikros skelbimo dienos.`,
     thR: 'Grąža, %', thP: 'Vieta grupėje', miss: 'nėra duomenų', partial: d => `(iki ${d})`,
     hNext: 'Kas dar ruošiama', nNext: 'Portfelių skirtumai pagal valdytoją (iš naujausių LB portfelių ir Morningstar sudėties) – kitas etapas. Makro komentaro juodraštį kas mėnesį paruoš Claude (suplanuota užduotis), abejotinos vietos pažymėtos. Palyginimas su lyginamuoju indeksu (atribucija) – SEB vidiniai duomenys, įterpiami viduje; svetainėje jų nebus.' },
   en: { hTop: 'Monthly newsletter (pillar II)', nTop: 'Draft of the monthly letter from dashboard data: index and fund returns, places within groups. Yellow marks – to be filled in by a person. All numbers come from public sources and can be checked in the Excel file (formulas).',
     lMon: 'Month', cp: 'Copy letter', cpOk: 'Copied ✓', hLet: 'Letter draft (Lithuanian)', nLet: 'Charts are already in the letter. “Copy letter” – paste into an Outlook message (Ctrl+V). “Outlook message (.eml)” – open the downloaded file: Outlook opens a new message with tables and charts; add recipients. Yellow parts – to be filled in by hand or from the monthly Claude draft.', eml: 'Outlook message (.eml)',
-    hBond: 'Bond indices', hEq: 'Equity indices and ETFs', thI: ['Index', 'Ticker', 'Type, currency', 'Start', 'End', 'MTD', 'YTD'],
+    hBond: 'Bond indices', hEq: 'Equity indices and ETFs', thI: ['What it is', 'Index', 'Ticker', 'Type, currency', 'Start', 'End', 'MTD', 'YTD'],
     nBond: 'Source: Solactive (solactive.com, by ISIN). Solactive publishes SOLEBLS in Canadian dollars – converted here to euros at the same-day ECB EUR/CAD rate.',
-    nEq: 'Sources: Solactive (SESGGMN, SCTBGMN), CNBC (S&P 500, NASDAQ-100, Russell 2000, STOXX Europe 600 – price indices; SNAW, AYEM – Xetra prices in EUR). US indices converted to euros (USD ÷ same-day ECB EUR/USD), as in the letter.',
+    nEq: 'Sources: Solactive (SESGGMN, SCTBGMN), CNBC (S&P 500, NASDAQ-100, Russell 2000, STOXX Europe 600 Gross Return – with dividends, as in the letter; SNAW, AYEM – Xetra prices in EUR). US indices converted to euros (USD ÷ same-day ECB EUR/USD), as in the letter.',
     chM: 'Month, %', chY: 'Year to date, %', hFm: 'Pillar II funds: monthly return and place in group', hFy: 'Pillar II funds: year-to-date return and place in group',
     nF: (a, b) => `Period ${a} – ${b}. Place – among funds of the same birth-year group (1 = highest return). Unit values – real publication days only.`,
     thR: 'Return, %', thP: 'Place in group', miss: 'no data', partial: d => `(to ${d})`,
@@ -30,6 +30,7 @@ const nlT = () => NLS[lang] || NLS.en;
 const MON_N = ['sausis', 'vasaris', 'kovas', 'balandis', 'gegužė', 'birželis', 'liepa', 'rugpjūtis', 'rugsėjis', 'spalis', 'lapkritis', 'gruodis'];
 const MON_G = ['sausio', 'vasario', 'kovo', 'balandžio', 'gegužės', 'birželio', 'liepos', 'rugpjūčio', 'rugsėjo', 'spalio', 'lapkričio', 'gruodžio'];
 const MON_A = ['Sausį', 'Vasarį', 'Kovą', 'Balandį', 'Gegužę', 'Birželį', 'Liepą', 'Rugpjūtį', 'Rugsėjį', 'Spalį', 'Lapkritį', 'Gruodį'];
+const IX = (typeof NL !== 'undefined' && NL.ix) || {};
 // [tikeris, pavadinimas laiške, tipas, šaltinis, ISIN]
 const NL_BOND = [['SOLEUSOV', 'Solactive Eurozone Government Bond Index TR', 'TR, EUR', 'Solactive', 'DE000SLA44D6'],
   ['SOLEUSRC', 'Solactive ISS ESG Screened Euro IG Corporate Bond TR Index', 'TR, EUR', 'Solactive', 'DE000SLA7S63'],
@@ -39,12 +40,21 @@ const NL_EQ = [['SESGGMN', 'Solactive ISS ESG Screened Global Markets Index NTR'
   ['SNAW', 'iShares MSCI World Screened UCITS ETF', 'kaina, EUR (Xetra)', 'CNBC', ''],
   ['AYEM', 'iShares MSCI EM IMI Screened UCITS ETF', 'kaina, EUR (Xetra)', 'CNBC', ''],
   ['SPX', 'S&P 500', 'kaina, EUR (iš USD)', 'CNBC + ECB', ''], ['NDX', 'NASDAQ-100', 'kaina, EUR (iš USD)', 'CNBC + ECB', ''], ['RTY', 'Russell 2000', 'kaina, EUR (iš USD)', 'CNBC + ECB', ''],
-  ['SXXP', 'STOXX Europe 600 Price Index EUR', 'kaina, EUR', 'CNBC', '']];
+  (IX.SXXGR ? ['SXXGR', 'STOXX Europe 600 Gross Return EUR', 'su dividendais (GR), EUR', 'CNBC', ''] : ['SXXP', 'STOXX Europe 600 Price Index EUR', 'kaina, EUR (be dividendų)', 'CNBC', ''])];   // laiške – su dividendais (SXXGR); kol nesurinkta – kainų indeksas
 const NL_EXTRA = [['SCTBGMN', 'Solactive ISS ESG Global Markets Climate Transition Benchmark Index NTR (Klimato ateities lyginamasis)', 'NTR', 'Solactive', 'DE000SL0E3B1']];
+// suprantami pavadinimai kolegoms (savininkas 2026-12-04): laiško sakiniuose ir grafikų legendose – „pavadinimas (tikeris)“; lentelėje – papildomas stulpelis
+const NL_LT = { SOLEUSOV: 'Euro zonos vyriausybių obligacijos', SOLEUSRC: 'Euro įmonių investicinio reitingo obligacijos',
+  SOLEUHYC: 'Euro įmonių aukšto pajamingumo obligacijos', SOLEBLS: 'Besivystančių šalių vyriausybių obligacijos vietos valiuta',
+  SESGGMN: 'Pasaulio akcijos, ESG atranka', SNAW: 'Išsivysčiusių šalių akcijų ETF', AYEM: 'Besivystančių šalių akcijų ETF',
+  SPX: 'JAV didžiųjų įmonių akcijos, S&P 500', NDX: 'JAV technologijų akcijos, NASDAQ-100', RTY: 'JAV mažųjų įmonių akcijos, Russell 2000',
+  SXXGR: 'Europos akcijos, STOXX 600', SXXP: 'Europos akcijos, STOXX 600', SCTBGMN: 'Pasaulio akcijos, klimato pertvarkos indeksas – Klimato ateities fondui' };
+const NL_EN = { SOLEUSOV: 'Euro area government bonds', SOLEUSRC: 'Euro investment-grade corporate bonds (ESG)', SOLEUHYC: 'Euro high-yield corporate bonds',
+  SOLEBLS: 'Emerging-market local-currency government bonds', SESGGMN: 'Global equities (ESG)', SNAW: 'Developed-market equities (ETF)', AYEM: 'Emerging-market equities (ETF)',
+  SPX: 'US large caps (S&P 500)', NDX: 'US tech (NASDAQ-100)', RTY: 'US small caps (Russell 2000)', SXXGR: 'European equities (STOXX 600)', SXXP: 'European equities (STOXX 600)', SCTBGMN: 'Global equities, climate transition' };
+const nlName = (t, en) => ((en ? NL_EN : NL_LT)[t] || t);
 // eurais perskaičiuojami indeksai: [pradinė eilutė, ECB kursas, valiuta] (build_site.build_newsletter)
 const NL_CONV = { SOLEBLS: ['SOLEBLS_CAD', 'EURCAD', 'CAD'], SPX: ['SPX_USD', 'EURUSD', 'USD'], NDX: ['NDX_USD', 'EURUSD', 'USD'], RTY: ['RTY_USD', 'EURUSD', 'USD'] };
 const NL_COL = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)', 'var(--s5)', 'var(--s6)', '#8c8c8c', '#c0392b'];
-const IX = (typeof NL !== 'undefined' && NL.ix) || {};
 
 /* ---------- datos ir grąžos ---------- */
 const ymEnd = (y, m) => dayOf(new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10));   // m – 1..12; paskutinė mėnesio diena
@@ -81,9 +91,9 @@ const isoLt = d => iso(d);
 function ixTable(list, P, inline) {
   const t = nlT(), st = inline ? ' style="border:1px solid #ccc;padding:3px 6px"' : '';
   const rows = list.map(([k, name, typ]) => { const r = ixRet(k, P);
-    return `<tr><td${st}>${hEsc(name)}</td><td${st}>${k}</td><td${st}>${hEsc(typ)}</td><td class="n"${st}>${r.m0 ? isoLt(r.m0[0]) : '–'}</td><td class="n"${st}>${r.e ? isoLt(r.e[0]) : '–'}</td>`
+    return `<tr><td${st}><b>${hEsc(nlName(k, lang !== 'lt'))}</b></td><td${st}>${hEsc(name)}</td><td${st}>${k}</td><td${st}>${hEsc(typ)}</td><td class="n"${st}>${r.m0 ? isoLt(r.m0[0]) : '–'}</td><td class="n"${st}>${r.e ? isoLt(r.e[0]) : '–'}</td>`
       + `<td class="n"${st}>${r.mtd == null ? `<small>${t.miss}</small>` : fmtP(r.mtd)}</td><td class="n"${st}>${r.ytd == null ? '–' : fmtP(r.ytd)}</td></tr>`; }).join('');
-  return `<thead><tr>${t.thI.map((h, i) => `<th${i > 2 ? ' class="n"' : ''}${st}>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody>`;
+  return `<thead><tr>${t.thI.map((h, i) => `<th${i > 3 ? ' class="n"' : ''}${st}>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody>`;
 }
 function heat(x, mx, place, n) {
   if (x == null) return '';
@@ -110,7 +120,7 @@ function fundTable(G, k, place, inline) {
 /* ---------- laiško tekstas (tik iš skaičių) ---------- */
 const ph = s => `<span class="ph">[${s}]</span>`;
 function ixSent(list, P, k) {
-  const rs = list.map(([t, name]) => ({ name, r: ixRet(t, P)[k] })), ok = rs.filter(x => x.r != null);
+  const rs = list.map(([t]) => ({ name: `${nlName(t)} (${t})`, r: ixRet(t, P)[k] })), ok = rs.filter(x => x.r != null);
   if (!ok.length) return ph('LAUKIAMA: indeksų duomenys');
   const parts = rs.map(x => x.r == null ? `${x.name} ${ph('nėra duomenų')}` : `${x.name} ${fmtP(x.r)}`);
   const up = ok.filter(x => x.r > 0).length, n = ok.length;
@@ -130,6 +140,10 @@ function placeSent(G, k) {
 }
 function letterHTML(P, inline, imgs) {
   const G = fundRows(P), mG = MON_G[P.m - 1], mA = MON_A[P.m - 1], tail = P.part ? ` ${ph(`mėnuo dar nesibaigė – duomenys iki ${isoLt(P.e)}`)}` : '';
+  const TX = (NL.txt || {})[`${P.y}-${String(P.m).padStart(2, '0')}`] || null;   // Claude mėnesio komentaras (data/nl_text/<YYYY-MM>.json)
+  const cm = (k, lab) => { const v = TX && TX[k]; if (!v) return p(ph(lab));
+    const tag = TX.checked ? '' : ` <span class="ph">[Claude juodraštis ${TX.drafted || ''} – patikrinkite]</span>`;
+    return v.split(/\n\s*\n/).map((x, i) => `<p>${hEsc(x.trim()).replace(/\[(patikrinti[^\]]*)\]/g, (m, q) => ph(q))}${i === 0 ? tag : ''}</p>`).join(''); };
   const p = s => `<p>${s}</p>`, gr = (k, lab) => { const g = imgs && imgs[k];   // grafikas – PNG paveikslėlis (įterpiamas ir kopijuojant)
     return g ? `<p><img src="${g.src}" width="${g.w}" height="${g.h}" alt="${hEsc(lab.replace('Grafikas: ', ''))}" style="max-width:100%;height:auto"></p>` : p(ph(lab + ' – ruošiamas…')); }, ttl = s => `<p class="lh"${inline ? ' style="font-weight:700"' : ''}>${s}</p>`;
   const tbl = (k, pl) => `<table class="nt"${inline ? ' style="border-collapse:collapse;font-size:12px"' : ''}>${fundTable(G, k, pl, inline)}</table>`;
@@ -140,26 +154,27 @@ function letterHTML(P, inline, imgs) {
     p(`Laba diena, siunčiu pensijų fondų rezultatus už ${P.y} m. ${mG} mėn.${tail}`),
     p(ph(`LAUKIAMA – patvirtina žmogus: Per ${P.y} m. ${mG} mėn. investavimo strategijos pažeidimų nenustatyta.`)),
     ixP(NL_BOND, 'mtd', `${mA} obligacijų indeksai`),
-    p(ph('LAUKIAMA: obligacijų rinkos priežastys (pajamingumai, infliacija, centriniai bankai, nafta) – su šaltiniais')),
+    cm('bond', 'LAUKIAMA: obligacijų rinkos priežastys (pajamingumai, infliacija, centriniai bankai, nafta) – su šaltiniais'),
     gr('cBondM', `Grafikas: obligacijų indeksai per ${mG} mėn.`),
     ixP(NL_BOND, 'ytd', `Nuo metų pradžios iki ${mG} pabaigos obligacijų indeksai`),
     gr('cBondY', 'Grafikas: obligacijų indeksai nuo metų pradžios'),
-    p(ph('LAUKIAMA: makroekonominė aplinka (JAV, Europa, centriniai bankai) – su šaltiniais')),
+    cm('macro', 'LAUKIAMA: makroekonominė aplinka (JAV, Europa, centriniai bankai) – su šaltiniais'),
     ixP(NL_EQ, 'mtd', `${mA} akcijų indeksai ir ETF`),
     p('JAV indeksų (S&P 500, NASDAQ-100, Russell 2000) grąžos – kainų indeksai, perskaičiuoti eurais (be dividendų); ETF – kainos eurais.'),
-    p(ph('LAUKIAMA: akcijų rinkos priežastys – su šaltiniais')),
+    cm('eq', 'LAUKIAMA: akcijų rinkos priežastys – su šaltiniais'),
     gr('cEqM', `Grafikas: akcijų indeksai per ${mG} mėn.`),
     ixP(NL_EQ, 'ytd', 'Nuo metų pradžios akcijų indeksai ir ETF'),
     gr('cEqY', 'Grafikas: akcijų indeksai nuo metų pradžios'),
-    ttl('PF rezultatai MTD.'), tbl('mtd', false), tbl('mtd', true),
+    ttl(`PF rezultatai MTD (${isoLt(P.m0)} – ${isoLt(P.e)}).`), tbl('mtd', false), tbl('mtd', true),
     p(`${mA}: ${placeSent(G, 'mtd')}`),
     p(ph('LAUKIAMA: rezultatų skirtumų paaiškinimas (portfelių skirtumai su data)')),
-    ttl('PF rezultatai YTD.'), tbl('ytd', false), tbl('ytd', true),
+    ttl(`PF rezultatai YTD (${isoLt(P.y0)} – ${isoLt(P.e)}).`), tbl('ytd', false), tbl('ytd', true),
     p(`Nuo metų pradžios: ${placeSent(G, 'ytd')}`),
     p(ph('LAUKIAMA: konkurentų portfelių aprašymai (Allianz, Luminor, Artea, Goindex, Swedbank) – naujausių portfelių data kiekviename sakinyje')),
-    ttl('PF rezultatai MTD palyginti su lyginamuoju indeksu.'), p(ph('Įterpiama viduje: SEB atribucijos lentelė ir komentaras')),
-    ttl('PF rezultatai YTD palyginti su lyginamuoju indeksu.'), p(ph('Įterpiama viduje: SEB atribucijos lentelė ir komentaras')),
+    ttl(`PF rezultatai MTD (${isoLt(P.m0)} – ${isoLt(P.e)}) palyginti su lyginamuoju indeksu.`), p(ph('Įterpiama viduje: SEB atribucijos lentelė ir komentaras')),
+    ttl(`PF rezultatai YTD (${isoLt(P.y0)} – ${isoLt(P.e)}) palyginti su lyginamuoju indeksu.`), p(ph('Įterpiama viduje: SEB atribucijos lentelė ir komentaras')),
   ];
+  if (TX && TX.sources && TX.sources.length) out.push(`<p style="font-size:9pt;color:#666">Šaltiniai: ${TX.sources.map((x, i) => `[${i + 1}] <a href="${hEsc(x.url)}">${hEsc(x.t)}</a>`).join('; ')}</p>`);
   let h = out.join('');
   if (inline) h = h.replace(/<span class="ph">/g, '<span style="background:#fff2cc;border:1px dashed #c58a00">');
   return h;
@@ -170,8 +185,11 @@ function chart(el, list, P, k) {
   const x0 = k === 'mtd' ? P.m0 : P.y0, ser = [];
   list.forEach(([t, name], i) => { const s = IX[t]; if (!s) return; const b = at(s, x0); if (!b) return;
     const pts = [[x0, 0]]; for (let j = lastOnOrBefore(s, x0) + 1; j < s.d.length && s.d[j] <= P.e; j++) pts.push([s.d[j], (s.v[j] / b[1] - 1) * 100]);
-    if (pts.length > 1) ser.push({ provider: t, label: `${t}`, color: NL_COL[i % NL_COL.length], points: pts }); });
+    if (pts.length > 1) ser.push({ provider: t, label: `${nlName(t, lang !== 'lt')} (${t})`, color: NL_COL[i % NL_COL.length], points: pts }); });
   drawLineChart(el, ser, x0, P.e, { zero: true, fmt: v => fmtP(v) });
+  let lg = el.nextElementSibling; if (!lg || !lg.classList.contains('nllg')) { lg = document.createElement('div'); lg.className = 'nllg'; el.after(lg); }   // legenda po grafiku (siaurame grafike linijų galų užrašų nėra)
+  lg.innerHTML = ser.map(r => { const v = r.points[r.points.length - 1][1];
+    return `<span><i style="background:${r.color}"></i>${hEsc(r.label)} <b>${fmtP(v)}</b></span>`; }).join('');
 }
 
 /* ---------- Excel įrodymų failas ---------- */
@@ -181,7 +199,7 @@ async function nlXl() {
   // Indeksai: įvestis – trijų datų reikšmės; MTD/YTD – formulės
   const ix = [[{ v: 'Rinkų indeksai: reikšmės laikotarpio datomis', s: 'title' }],
     [{ v: 'Šaltinis: Solactive https://www.solactive.com/index/<ISIN>/ (Astro getDayHistoryChartData), CNBC ts-api.cnbc.com, ECB https://data.ecb.europa.eu (EUR/CAD, EUR/USD). Mėlyni – pradiniai duomenys, juodi – formulės.', s: 'note' }],
-    ['Tikeris', 'Pavadinimas', 'Tipas', 'Šaltinis', 'ISIN', 'YTD pradžios data', 'Reikšmė', 'MTD pradžios data', 'Reikšmė', 'Pabaigos data', 'Reikšmė', 'MTD', 'YTD'].map(v => ({ v, s: 'hdr' }))];
+    ['Tikeris', 'Pavadinimas', 'Tipas', 'Šaltinis', 'ISIN', 'YTD pradžios data', 'Reikšmė', 'MTD pradžios data', 'Reikšmė', 'Pabaigos data', 'Reikšmė', 'MTD', 'YTD', 'Kas tai'].map(v => ({ v, s: 'hdr' }))];
   const ixRow = {};
   [...NL_BOND, ...NL_EQ, ...NL_EXTRA].forEach(([t, name, typ, src, isin]) => {
     const r = ixRet(t, P), n = ix.length + 1; ixRow[t] = n;
@@ -189,7 +207,7 @@ async function nlXl() {
     if (cv && IX[cv[0]] && IX[cv[1]]) {     // eurais = reikšmė vietos valiuta ÷ ECB EUR/valiuta kursas (formulė)
       const cell = (x, row) => x ? { f: `${XL.col(row)}${n + 1}/${XL.col(row)}${n + 2}`, v: x[1], z: '0.0000', s: 'calc' } : null;
       ix.push([t, name, typ, src, isin, r.y0 ? D(r.y0[0]) : null, cell(r.y0, 6), r.m0 ? D(r.m0[0]) : null, cell(r.m0, 8), r.e ? D(r.e[0]) : null, cell(r.e, 10),
-        r.mtd == null ? null : { f: `K${n}/I${n}-1`, v: r.mtd / 100, z: '0.00%', s: 'res' }, r.ytd == null ? null : { f: `K${n}/G${n}-1`, v: r.ytd / 100, z: '0.00%', s: 'res' }]);
+        r.mtd == null ? null : { f: `K${n}/I${n}-1`, v: r.mtd / 100, z: '0.00%', s: 'res' }, r.ytd == null ? null : { f: `K${n}/G${n}-1`, v: r.ytd / 100, z: '0.00%', s: 'res' }, nlName(t)]);
       const q = (s, d) => { const x = at(s, d); return x ? IN(x[1], '0.0000') : null; };
       const S0 = IX[cv[0]], F0 = IX[cv[1]];
       ix.push([{ v: `  ${t}, ${cv[2]} (${src.split(' ')[0]})`, s: 'note' }, null, null, src.split(' ')[0], isin, r.y0 ? D(r.y0[0]) : null, q(S0, r.y0 ? r.y0[0] : 0), r.m0 ? D(r.m0[0]) : null, q(S0, r.m0 ? r.m0[0] : 0), r.e ? D(r.e[0]) : null, q(S0, r.e ? r.e[0] : 0)]);
@@ -197,7 +215,7 @@ async function nlXl() {
       return;
     }
     ix.push([t, name, typ, src, isin, r.y0 ? D(r.y0[0]) : null, r.y0 ? IN(r.y0[1], '0.0000') : null, r.m0 ? D(r.m0[0]) : null, r.m0 ? IN(r.m0[1], '0.0000') : null, r.e ? D(r.e[0]) : null, r.e ? IN(r.e[1], '0.0000') : null,
-      r.mtd == null ? null : { f: `K${n}/I${n}-1`, v: r.mtd / 100, z: '0.00%', s: 'res' }, r.ytd == null ? null : { f: `K${n}/G${n}-1`, v: r.ytd / 100, z: '0.00%', s: 'res' }]);
+      r.mtd == null ? null : { f: `K${n}/I${n}-1`, v: r.mtd / 100, z: '0.00%', s: 'res' }, r.ytd == null ? null : { f: `K${n}/G${n}-1`, v: r.ytd / 100, z: '0.00%', s: 'res' }, nlName(t)]);
   });
   // Fondai: vieneto vertės (įvestis), grąžos ir vietos (formulės: COUNTIFS toje pačioje grupėje)
   const fd = [[{ v: 'II pakopos fondai: vieneto vertės, grąžos ir vietos grupėje', s: 'title' }],

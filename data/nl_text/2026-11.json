@@ -1,0 +1,34 @@
+{
+ "month": "2026-11",
+ "drafted": "2026-12-04",
+ "checked": false,
+ "bond": "Lapkritį euro zonos vyriausybių obligacijos brango antrą mėnesį iš eilės: Vokietijos 10 metų obligacijų pajamingumas per mėnesį sumažėjo maždaug 0,2 p. p., iki ~3,26–3,28 % [3][2]. JAV 10 metų obligacijų pajamingumas mėnesio viduryje buvo pakilęs iki ~5,15 %, tačiau mėnesį baigė panašiame lygyje kaip pradėjo, ~4,9 % [4][5] [patikrinti: lapkričio 30 d. lygis tik iš vieno antrinio šaltinio]. Įmonių obligacijų indeksai kilo mažiau nei vyriausybių. Rinkose daugėjo nerimo dėl Prancūzijos: lapkričio 27 d. S&P pakeitė jos kredito reitingo perspektyvą į neigiamą [1].",
+ "macro": "JAV: spalio vartotojų kainos augo 0,4 % per mėnesį (laukta 0,3 %), bazinės – 0,3 % (laukta 0,2 %) [4]; spalio PCE infliacija – 3,8 % per metus, bazinė – 3,3 % [6] [patikrinti su BEA]. III ketvirčio BVP augimas patikslintas iki 4,3 % metiniu tempu [6] [patikrinti su BEA]. Spalį sukurta 165 tūkst. darbo vietų, nedarbo lygis – 4,1 % [4]. Fed palūkanų intervalas – 3,75–4,00 %; lapkričio pabaigoje ateities sandoriai visiškai įkainojo palūkanų didinimą gruodžio 8–9 d. posėdyje [1].\n\nEuro zona: infliacija lapkritį sulėtėjo iki 3,7 % nuo 4 % spalį [2] [patikrinti su Eurostat išankstiniu įverčiu]; rinkos beveik neabejoja, kad ECB gruodį didins palūkanas 0,25 p. p. [2]. Euras per mėnesį atpigo apie 2,5 % JAV dolerio atžvilgiu (ECB kursai).",
+ "eq": "Lapkritis akcijoms buvo prastas: S&P 500 dolerio išraiška nukrito 3,1 % (blogiausias mėnuo nuo kovo), Nasdaq Composite – 3,8 %, MSCI pasaulio indeksas – 3,2 % [1]. Pagrindinė priežastis – abejonės dėl dirbtinio intelekto investicijų atsiperkamumo ir finansavimo: Nvidia akcijos per mėnesį atpigo apie 25–27 % [1][5]. Spaudimą didino ir Fed palūkanų didinimo lūkesčiai [5]. Eurais JAV indeksų nuosmukis buvo gerokai mažesnis, nes euras dolerio atžvilgiu atpigo. Europos akcijos (STOXX 600) mėnesį baigė beveik nepakitusios (–0,4 % be dividendų) [1].",
+ "sources": [
+  {
+   "t": "Reuters (perspausdinta Global Banking & Finance), 2026-11-30",
+   "url": "https://www.globalbankingandfinance.com/stocks-end-rough-november-positive-note-20261130/"
+  },
+  {
+   "t": "Trading Economics, naujienų srautas (2026-12-01…03)",
+   "url": "https://tradingeconomics.com/germany/government-bond-yield/news/515063"
+  },
+  {
+   "t": "News Minimalist (pagal investing.com), 2026-11-30",
+   "url": "https://www.newsminimalist.com/articles/german-bunds-head-for-second-monthly-rally-as-yields-hold-near-one-week-high-bf9d6347"
+  },
+  {
+   "t": "HB Capital, CRE Macro Watch, 2026-11-17 (BLS, CME duomenys)",
+   "url": "https://www.hbcapitalre.com/cre-macro-watch-november-2026-jobs-treasury-yields-financing-2/"
+  },
+  {
+   "t": "Economic Reader, 2026-12-02",
+   "url": "https://economicreader.com/u-s-stock-market-monthly-review-november-2026/"
+  },
+  {
+   "t": "Admirals, Fed gruodžio posėdžio apžvalga (antriniai šaltiniai)",
+   "url": "https://admiralmarkets.com/analytics/traders-blog/fed-rate-decision-december-2026-preview"
+  }
+ ]
+}
