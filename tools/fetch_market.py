@@ -190,7 +190,9 @@ def main(argv):
     save(data)
     today = date.today()
     nxt = today + timedelta(days=3)
-    if "--members" in argv or (today.month in (3, 6, 9, 12) and nxt.month != today.month):
+    # IŠJUNGTA 2026-12-04: Solactive „Index Components Disclaimer“ draudžia sudėties duomenis rinkti robotais ir platinti be
+    # rašytinio Solactive sutikimo (repo ir svetainė – vieši). Sudėtis gali būti naudojama tik gavus licenciją / iš SEB.
+    if False and ("--members" in argv or (today.month in (3, 6, 9, 12) and nxt.month != today.month)):
         for t, isin in SOLACTIVE.items():
             try:
                 members(t, isin, today)
