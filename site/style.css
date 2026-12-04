@@ -1233,6 +1233,14 @@ table.myt.yrs td.l { width: 18%; } table.myt.yrs { font-size: 12.5px; } table.my
 [data-design="v2"] .ixs-e { background: #e6f0dc; color: #4b6b1f; }
 [data-design="v2"] .ixs-m { background: #f6ecd6; color: #7a5a14; }
 [data-design="v2"] .ixc-active, [data-design="v2"] .ixs-a { background: #f6e0d8; color: #9a3b22; }
+/* Portfeliai › Nukrypimai nuo indekso (ow.js) */
+[data-design="v2"] .owc-OW { background: #dcefe4; color: #1f6b43; } [data-design="v2"] .owc-UW { background: #f6e0d8; color: #9a3b22; } [data-design="v2"] .owc-N { background: var(--hover); color: var(--text-2); }
+.owgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 12px; margin-top: 12px; }
+@media (max-width: 520px) { .owgrid { grid-template-columns: 1fr; } }
+#owBox > .card { margin-top: 12px; } #owBox .note { margin-top: 10px; }
+.owt tr.sel td { background: var(--hover); font-weight: 600; } .owt tfoot th { border-top: 1px solid var(--grid); }
+.owbar { position: relative; display: block; height: 10px; background: linear-gradient(var(--grid), var(--grid)) 50% 0 / 1px 100% no-repeat; }
+.owbar i { position: absolute; top: 1px; height: 8px; border-radius: 2px; } .owbar i.p { background: #3d8b5f; } .owbar i.n { background: #c0603f; }
 [data-design="v2"] .ixc-und { background: #eee; color: #555; }
 [data-design="v2"] .ixc-dir { background: #e3e8f2; color: #2f4a7a; }
 [data-design="v2"] tr.ixdet > td { background: var(--card); white-space: normal; padding: 10px 12px 14px; }

@@ -1086,6 +1086,55 @@ def pf_fund_label(code, provider, pillar, name):
     return short, "III"
 
 
+
+def ow_payload() -> dict:
+    """Portfeliai › „Nukrypimai nuo indekso“ (savininkas 2026-12-04, SEB II): fondo struktūra (data/lookthrough.csv, Morningstar,
+    ketvirčio pabaiga) vs lyginamasis indeksas – SEB strategijos neutralūs svoriai (data/seb_strategy_saa.csv) ir akcijų indekso
+    SESGGMN regionai/sektoriai bei obligacijų indeksų duration (data/bench_mix.csv – tik suminės dalys iš privačios Solactive sudėties,
+    tools/bench_mix.py). OW/UW ir „active share“ pjūviuose skaičiuoja site/ow.js."""
+    bm_p, saa_p, lt_p = ROOT / "data" / "bench_mix.csv", ROOT / "data" / "seb_strategy_saa.csv", ROOT / "data" / "lookthrough.csv"
+    if not (bm_p.exists() and saa_p.exists() and lt_p.exists()):
+        return {}
+    bm = {}
+    for r in csv.DictReader(open(bm_p, encoding="utf-8")):
+        b = bm.setdefault(r["index"], {})
+        if r["as_of"] < b.get("as_of", ""):
+            continue
+        if r["as_of"] > b.get("as_of", ""):
+            b.clear(); b["as_of"] = r["as_of"]
+        b.setdefault(r["dim"], {})[r["key"]] = round(float(r["weight"]), 4)
+        if r["dim"] == "sector":
+            b["cov"] = float(r["cov"])
+        if r["dim"] == "bond":
+            b["y"] = float(r["cov"])
+    lt, qs = {}, set()
+    for r in csv.DictReader(open(lt_p, encoding="utf-8")):
+        if r["fund_code"].startswith("SBN-") and not r["metric"].startswith("top"):
+            try:
+                lt.setdefault(r["date"], {}).setdefault(r["fund_code"], {})[r["metric"]] = float(r["value"])
+                qs.add(r["date"])
+            except ValueError:
+                pass
+    year = int(max(qs)[:4]) if qs else date.today().year
+    funds = []
+    for r in csv.DictReader(open(saa_p, encoding="utf-8")):
+        if not int(r["year_from"]) <= year <= int(r["year_to"]):
+            continue
+        w = {k: float(r[k]) for k in ("SESGGMN", "SOLEUSOV", "SOLEUSRC", "SOLEUHYC", "SOLEBLS")}
+        funds.append({"c": r["fund_code"], "g": r["group"], "saa": w, "src": r["source_url"]})
+    qs = sorted(q for q in qs if any(f["c"] in lt[q] for f in funds))
+    q = qs[-1] if qs else None
+    if not q:
+        return {}
+    keep = ("tot_eur", "mix_eq", "mix_bd", "mix_cash", "mix_alt", "mix_oth", "bd_dur", "bd_direct", "cov_reg", "cov_sec", "cov_dur")
+    for f in funds:
+        m = lt[q].get(f["c"], {})
+        f["m"] = {k: m[k] for k in keep if k in m}
+        f["reg"] = {k[4:]: m[k] for k in m if k.startswith("reg_")}
+        f["sec"] = {k[4:]: m[k] for k in m if k.startswith("sec_")}
+    return {"q": q, "y": year, "bench": bm, "funds": funds}
+
+
 def build_portfolios(ver: dict) -> None:
     """Portfelių polapis: docs/data_pf.js iš data/portfolios.csv (žr. portfolios.py) + site/portfolios.html, site/pf.js."""
     path = ROOT / "data" / "portfolios.csv"
@@ -1187,7 +1236,9 @@ def build_portfolios(ver: dict) -> None:
         liq = {}
     (DOCS / "data_liq.js").write_text("const LIQ=" + json.dumps(liq, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     shutil.copyfile(SITE / "liq.js", DOCS / "liq.js")
-    ver = {**ver, **{n: hashlib.md5((DOCS / n).read_bytes()).hexdigest()[:8] for n in ("data_pf.js", "pf.js", "data_liq.js", "liq.js")}}
+    (DOCS / "data_ow.js").write_text("const OW=" + json.dumps(ow_payload(), ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    shutil.copyfile(SITE / "ow.js", DOCS / "ow.js")
+    ver = {**ver, **{n: hashlib.md5((DOCS / n).read_bytes()).hexdigest()[:8] for n in ("data_pf.js", "pf.js", "data_liq.js", "liq.js", "data_ow.js", "ow.js")}}
     text = (DOCS / "portfolios.html").read_text(encoding="utf-8")
     # valdymo mokesčiai „Bendroms metinėms išlaidoms“ (mokestis + investicinių fondų TER): II – data_fee.js, III – data_rep.js
     try:
@@ -1212,7 +1263,7 @@ def build_portfolios(ver: dict) -> None:
         text = text.replace('<script src="pf.js"></script>', '<script>var PFEE = ' + json.dumps(pfee) + ';</script>\n<script src="pf.js"></script>')
     except Exception as e:
         print("portfeliai: mokesčių nepavyko pridėti:", e)
-    for n in ("style.css", "common.js", "data_pf.js", "pf.js", "data_liq.js", "liq.js"):
+    for n in ("style.css", "common.js", "data_pf.js", "pf.js", "data_liq.js", "liq.js", "data_ow.js", "ow.js"):
         text = text.replace(f'src="{n}"', f'src="{n}?v={ver[n]}"').replace(f'href="{n}"', f'href="{n}?v={ver[n]}"')
     (DOCS / "portfolios.html").write_text(text, encoding="utf-8")
     print(f"docs/data_pf.js: {len(data_js) / 1024:.0f} KB, ketvirčių: {len(quarters)}, fondų: {len(out)}, pozicijų: {len(secs)}")

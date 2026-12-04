@@ -1739,10 +1739,10 @@ function renderAll() {
   if (0) kpiRow([[T().kpQ, Q[qi]], [T().kpFunds, live.length], [T().kpPos, num(live.reduce((s, f) => s + f.q[qi].size, 0), 0)], [T().kpSecs, num(secs, 0)], [T().kpFrom, Q[0]]]);
   document.getElementById('sub').textContent = `${T().navPortfolios} · ${lang === 'lt' ? 'LB ataskaitos' : 'Bank of Lithuania reports'} ${qLabel(0)} – ${qLabel(NQ - 1)}`;
   ['tcTitle', 'tcLead', 'altTitle', 'altLead', 'pgTitle', 'pgLead', 'smTitle', 'smLead', 'fcTitle', 'fcLead', 'foot'].forEach(id => { document.getElementById(id).textContent = T()[id]; });
-  renderOverview(); renderTopChanges(); renderAlt(); renderPeers(); renderIx(); renderSim(); renderFund();
+  renderOverview(); renderTopChanges(); renderAlt(); renderPeers(); renderIx(); renderSim(); renderFund(); if (window.renderOw) renderOw();
   const L = lang === 'lt';   // skirtukai (savininkas 2026-10-16: „per daug painus“) – viena dalis vienu metu
   addSubnav([['ovTitle', L ? 'Ketvirčio pokyčiai portfeliuose' : 'Quarter changes in portfolios'], ['tcTitle', L ? 'Pirkimai ir pardavimai' : 'Buys and sells'], ['altTitle', L ? 'Alternatyvios ir likvidumas' : 'Alternatives & liquidity'],
-    ['pgTitle', L ? 'Grupės fondų portfeliai greta' : 'Group portfolios side by side'], ['ixTitle', L ? 'Indeksiniai ar aktyvūs' : 'Index or active'], ['smTitle', L ? 'Kiek valdytojų portfeliai panašūs' : 'How similar portfolios are'], ['fcTitle', L ? 'Viskas apie vieną fondą' : 'Everything about one fund']].map(([id, label]) => ({ id, label })));
+    ['pgTitle', L ? 'Grupės fondų portfeliai greta' : 'Group portfolios side by side'], ['ixTitle', L ? 'Indeksiniai ar aktyvūs' : 'Index or active'], ['owTitle', L ? 'Nukrypimai nuo indekso' : 'Deviations from benchmark'], ['smTitle', L ? 'Kiek valdytojų portfeliai panašūs' : 'How similar portfolios are'], ['fcTitle', L ? 'Viskas apie vieną fondą' : 'Everything about one fund']].map(([id, label]) => ({ id, label })));
 }
 renderHeader('portfolios', renderAll);
 renderAll();

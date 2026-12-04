@@ -2520,3 +2520,31 @@ Other change (excl. investment)	Citas izmaiņas (bez ieguldījumiem)	Muu muutus 
 Other change (excl. investment): {N}	Citas izmaiņas (bez ieguldījumiem): {N}	Muu muutus (v.a investeeringud): {N}
 Asset change split into return, reform payouts and other change.	Aktīvu izmaiņa sadalīta: ienesīgums, reformas izmaksas un citas izmaiņas.	Varade muutus jaotatuna: tootlus, reformi väljamaksed ja muu muutus.
 Net MMA {N} – preliminary ministry figure	Minimālā alga neto {N} – ministrijas provizoriskais skaitlis	Alampalk neto {N} – ministeeriumi esialgne näitaja
+Deviations from benchmark	Novirzes no etalona	Kõrvalekalded võrdlusindeksist
+Where SEB II pillar funds hold more (OW – overweight), less (UW – underweight) or the same (neutral) as their benchmark: asset classes, equity regions and sectors, bond duration. Active share is the percentage that would have to be moved for the cut to match the benchmark.	Kur SEB 2. līmeņa plāni tur vairāk (OW – overweight), mazāk (UW – underweight) vai tikpat (neutral), cik to etalons: aktīvu klases, akciju reģioni un nozares, obligāciju durācija. Active share – cik procentu būtu jāpārvieto, lai griezums sakristu ar etalonu.	Kus SEB II samba fondidel on rohkem (OW – overweight), vähem (UW – underweight) või sama palju (neutral) kui võrdlusindeksil: varaklassid, aktsiate regioonid ja sektorid, võlakirjade duratsioon. Active share – mitu protsenti tuleks ümber paigutada, et lõige ühtiks võrdlusindeksiga.
+Neutral band	Neitrālā robeža	Neutraalne vahemik
+pp	p. p.	pp
+⤓ Excel – all funds, formulas	⤓ Excel – visi plāni, formulas	⤓ Excel – kõik fondid, valemid
+All funds: active share by cut	Visi plāni: active share pa griezumiem	Kõik fondid: active share lõigete kaupa
+Fund – quarter end {D}; index equity part – {D}; strategy weights – {N}.	Plāns – ceturkšņa beigas {D}; indeksa akciju daļa – {D}; stratēģijas svari – {N}.	Fond – kvartali lõpp {D}; indeksi aktsiaosa – {D}; strateegia kaalud – {N}.
+Asset classes	Aktīvu klases	Varaklassid
+Equity regions	Akciju reģioni	Aktsiate regioonid
+Equity sectors	Akciju nozares	Aktsiate sektorid
+Bond duration, fund − benchmark	Obligāciju durācija, plāns − etalons	Võlakirjade duratsioon, fond − võrdlusindeks
+Largest OW	Lielākais OW	Suurim OW
+Largest UW	Lielākais UW	Suurim UW
+Asset classes, % of fund assets	Aktīvu klases, % no plāna aktīviem	Varaklassid, % fondi varast
+Equities by region, % of equities	Akcijas pa reģioniem, % no akcijām	Aktsiad regiooniti, % aktsiatest
+Equities by sector, % of equities	Akcijas pa nozarēm, % no akcijām	Aktsiad sektoriti, % aktsiatest
+Cut	Griezums	Lõige
+Benchmark	Etalons	Võrdlusindeks
+Difference, pp	Starpība, p. p.	Vahe, pp
+Difference, y	Starpība, g.	Vahe, a
+Status	Statuss	Staatus
+Alternatives and other	Alternatīvie un citi	Alternatiivid ja muu
+Bond modified duration, years	Obligāciju modificētā durācija, gadi	Võlakirjade modifitseeritud duratsioon, aastat
+Directly held bonds, % of bonds	Tieši turētās obligācijas, % no obligācijām	Otse hoitavad võlakirjad, % võlakirjadest
+Equities are {N} % of fund assets (benchmark – {N} %).	Akcijas veido {N} % no plāna aktīviem (etalonā – {N} %).	Aktsiad moodustavad {N} % fondi varast (võrdlusindeksis – {N} %).
+Bonds are only {N} % of fund assets, so comparing their duration with the benchmark is not meaningful.	Obligācijas veido tikai {N} % no plāna aktīviem, tāpēc to durācijas salīdzinājums ar etalonu nav jēgpilns.	Võlakirjad moodustavad vaid {N} % fondi varast, seega nende duratsiooni võrdlus võrdlusindeksiga pole sisukas.
+SEB asset preservation	SEB aktīvu saglabāšanas	SEB vara säilitamise
+neutral	neitrāls	neutraalne
