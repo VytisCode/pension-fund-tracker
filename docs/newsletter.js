@@ -164,9 +164,16 @@ function letterHTML(P, inline, imgs) {
     const s2 = s.n > 1 ? ` Geriausias rezultatas – ${s.one(s.best)}, ${s.worst.r < 0 ? 'labiausiai nukrito' : 'silpniausias –'} ${s.one(s.worst)}.` : '';
     const s3 = s.rest.length ? ` Kiti: ${s.rest.join('; ')}.` : '';
     return p(s1 + s2 + s3); };
+  // pažeidimai: pasirinkimas dešinėje (išsaugomas naršyklėje pagal mėnesį); laiške – tik pasirinktas sakinys
+  const ym = `${P.y}-${String(P.m).padStart(2, '0')}`, vs = nlViolGet(ym);
+  const violP = () => { const txt = vs === 'ok' ? `Per ${P.y} m. ${mG} mėn. investavimo strategijos pažeidimų nenustatyta.`
+      : vs === 'bad' ? `Per ${P.y} m. ${mG} mėn. nustatyta investavimo strategijos pažeidimų: ${ph('aprašyti')}`
+      : ph(`LAUKIAMA – pasirinkite dešinėje: ar per ${P.y} m. ${mG} mėn. nustatyta investavimo strategijos pažeidimų`);
+    if (inline) return p(txt);
+    return `<div class="lr"><p>${txt}</p><aside class="ln"><label class="nv">Strategijos pažeidimai <select data-viol="${ym}"><option value=""${vs ? '' : ' selected'}>– pasirinkite –</option><option value="ok"${vs === 'ok' ? ' selected' : ''}>Nenustatyta</option><option value="bad"${vs === 'bad' ? ' selected' : ''}>Nustatyta</option></select></label></aside></div>`; };
   const out = [
     p(`Laba diena, siunčiu pensijų fondų rezultatus už ${P.y} m. ${mG} mėn.${tail}`),
-    p(ph(`LAUKIAMA – patvirtina žmogus: Per ${P.y} m. ${mG} mėn. investavimo strategijos pažeidimų nenustatyta.`)),
+    violP(),
     ixP(NL_BOND, 'mtd', mA, 'obligacijų indeksų', 'obligacijų indeksai'),
     cm('bond', 'LAUKIAMA: obligacijų rinkos priežastys (pajamingumai, infliacija, centriniai bankai, nafta) – su šaltiniais'),
     gr('cBondM', `Grafikas: obligacijų indeksai per ${mG} mėn.`),
@@ -290,6 +297,11 @@ function render() {
   nlImgs = null; const tok = ++nlTok;
   letterImgs().then(m => { if (tok !== nlTok) return; nlImgs = m; $('letter').innerHTML = letterHTML(P, false, m); placeNotes(); });
 }
+const nlViolMem = {};
+const nlViolGet = ym => { try { return localStorage.getItem('nlViol_' + ym) || nlViolMem[ym] || ''; } catch (e) { return nlViolMem[ym] || ''; } };
+document.addEventListener('change', e => { const x = e.target.closest('[data-viol]'); if (!x) return;
+  nlViolMem[x.dataset.viol] = x.value; try { localStorage.setItem('nlViol_' + x.dataset.viol, x.value); } catch (er) { /* be naršyklės atminties – galioja iki perkrovimo */ }
+  $('letter').innerHTML = letterHTML(periodOf($('mon').value), false, nlImgs); placeNotes(); });
 /* paraštės pastabos: kiekviena – ties savo pastraipa; jei užliptų ant ankstesnės – nustumiama žemyn */
 function placeNotes() {
   const L = $('letter'); if (!L) return; let y = 0; const wide = innerWidth > 1180;
