@@ -7,7 +7,7 @@
    SEB vidiniai duomenys (atribucija, pažeidimai) čia niekada nededami – svetainė vieša (savininkas 2026-12-04). */
 const NLS = {
   lt: { hTop: 'Mėnesio naujienlaiškis (II pakopa)', nTop: 'Laiško juodraštis iš dashboard duomenų: indeksų ir fondų grąžos, vietos grupėse. Geltonos žymės – ką įrašo žmogus. Skaičiai – iš viešų šaltinių; kiekvieną galima patikrinti Excel faile (formulės).',
-    lMon: 'Mėnuo', cp: 'Kopijuoti laišką', cpOk: 'Nukopijuota ✓', hLet: 'Laiško juodraštis', nLet: 'Nukopijuokite ir įklijuokite į Outlook. Grafikus įkelkite iš kortelių žemiau (⧉ arba ⤓). Geltonos vietos – papildyti ranka arba iš mėnesio Claude juodraščio.',
+    lMon: 'Mėnuo', cp: 'Kopijuoti laišką', cpOk: 'Nukopijuota ✓', hLet: 'Laiško juodraštis', nLet: 'Grafikai jau įdėti į laišką. „Kopijuoti laišką“ – įklijuokite į Outlook laišką (Ctrl+V). „Outlook laiškas (.eml)“ – atsisiųstą failą atidarykite: Outlook atidarys naują laišką su lentelėmis ir grafikais, liks įrašyti gavėjus. Geltonos vietos – papildyti ranka arba iš mėnesio Claude juodraščio.', eml: 'Outlook laiškas (.eml)',
     hBond: 'Obligacijų indeksai', hEq: 'Akcijų indeksai ir ETF', thI: ['Indeksas', 'Tikeris', 'Tipas, valiuta', 'Pradžia', 'Pabaiga', 'MTD', 'YTD'],
     nBond: 'Šaltinis: Solactive (solactive.com, pagal ISIN). SOLEBLS Solactive skelbia Kanados doleriais – čia perskaičiuota eurais pagal ECB EUR/CAD kursą tą pačią dieną.',
     nEq: 'Šaltiniai: Solactive (SESGGMN, SCTBGMN), CNBC (S&P 500, NASDAQ-100, Russell 2000, STOXX Europe 600 – kainų indeksai; SNAW, AYEM – Xetra kainos eurais). JAV indeksai perskaičiuoti eurais (USD ÷ ECB EUR/USD tą pačią dieną), kaip laiške.',
@@ -16,7 +16,7 @@ const NLS = {
     thR: 'Grąža, %', thP: 'Vieta grupėje', miss: 'nėra duomenų', partial: d => `(iki ${d})`,
     hNext: 'Kas dar ruošiama', nNext: 'Portfelių skirtumai pagal valdytoją (iš naujausių LB portfelių ir Morningstar sudėties) – kitas etapas. Makro komentaro juodraštį kas mėnesį paruoš Claude (suplanuota užduotis), abejotinos vietos pažymėtos. Palyginimas su lyginamuoju indeksu (atribucija) – SEB vidiniai duomenys, įterpiami viduje; svetainėje jų nebus.' },
   en: { hTop: 'Monthly newsletter (pillar II)', nTop: 'Draft of the monthly letter from dashboard data: index and fund returns, places within groups. Yellow marks – to be filled in by a person. All numbers come from public sources and can be checked in the Excel file (formulas).',
-    lMon: 'Month', cp: 'Copy letter', cpOk: 'Copied ✓', hLet: 'Letter draft (Lithuanian)', nLet: 'Copy and paste into Outlook. Add charts from the cards below (⧉ or ⤓). Yellow parts – to be filled in by hand or from the monthly Claude draft.',
+    lMon: 'Month', cp: 'Copy letter', cpOk: 'Copied ✓', hLet: 'Letter draft (Lithuanian)', nLet: 'Charts are already in the letter. “Copy letter” – paste into an Outlook message (Ctrl+V). “Outlook message (.eml)” – open the downloaded file: Outlook opens a new message with tables and charts; add recipients. Yellow parts – to be filled in by hand or from the monthly Claude draft.', eml: 'Outlook message (.eml)',
     hBond: 'Bond indices', hEq: 'Equity indices and ETFs', thI: ['Index', 'Ticker', 'Type, currency', 'Start', 'End', 'MTD', 'YTD'],
     nBond: 'Source: Solactive (solactive.com, by ISIN). Solactive publishes SOLEBLS in Canadian dollars – converted here to euros at the same-day ECB EUR/CAD rate.',
     nEq: 'Sources: Solactive (SESGGMN, SCTBGMN), CNBC (S&P 500, NASDAQ-100, Russell 2000, STOXX Europe 600 – price indices; SNAW, AYEM – Xetra prices in EUR). US indices converted to euros (USD ÷ same-day ECB EUR/USD), as in the letter.',
@@ -128,9 +128,10 @@ function placeSent(G, k) {
   if (cnt(hi) === ps.length - 1) { const o = seb.find(x => x.o[k + 'P'] === lo); return `SEB fondai užėmė ${hi} vietą${iš}, išskyrus ${gLab(o.g)} grupę – ${lo} vieta.`; }
   return `SEB fondai užėmė ${lo}–${hi} vietas${iš}.`;
 }
-function letterHTML(P, inline) {
+function letterHTML(P, inline, imgs) {
   const G = fundRows(P), mG = MON_G[P.m - 1], mA = MON_A[P.m - 1], tail = P.part ? ` ${ph(`mėnuo dar nesibaigė – duomenys iki ${isoLt(P.e)}`)}` : '';
-  const p = s => `<p>${s}</p>`, ttl = s => `<p class="lh"${inline ? ' style="font-weight:700"' : ''}>${s}</p>`;
+  const p = s => `<p>${s}</p>`, gr = (k, lab) => { const g = imgs && imgs[k];   // grafikas – PNG paveikslėlis (įterpiamas ir kopijuojant)
+    return g ? `<p><img src="${g.src}" width="${g.w}" height="${g.h}" alt="${hEsc(lab.replace('Grafikas: ', ''))}" style="max-width:100%;height:auto"></p>` : p(ph(lab + ' – ruošiamas…')); }, ttl = s => `<p class="lh"${inline ? ' style="font-weight:700"' : ''}>${s}</p>`;
   const tbl = (k, pl) => `<table class="nt"${inline ? ' style="border-collapse:collapse;font-size:12px"' : ''}>${fundTable(G, k, pl, inline)}</table>`;
   const ixP = (list, k, intro) => { const s = ixSent(list, P, k); if (typeof s === 'string') return p(s);
     const dir = s.up === s.n ? 'visi kilo' : s.up === 0 ? 'visi krito' : `${s.up} iš ${s.n} kilo`;
@@ -140,16 +141,16 @@ function letterHTML(P, inline) {
     p(ph(`LAUKIAMA – patvirtina žmogus: Per ${P.y} m. ${mG} mėn. investavimo strategijos pažeidimų nenustatyta.`)),
     ixP(NL_BOND, 'mtd', `${mA} obligacijų indeksai`),
     p(ph('LAUKIAMA: obligacijų rinkos priežastys (pajamingumai, infliacija, centriniai bankai, nafta) – su šaltiniais')),
-    p(ph(`Grafikas: obligacijų indeksai per ${mG} mėn. – kortelė „Obligacijų indeksai“, ⧉`)),
+    gr('cBondM', `Grafikas: obligacijų indeksai per ${mG} mėn.`),
     ixP(NL_BOND, 'ytd', `Nuo metų pradžios iki ${mG} pabaigos obligacijų indeksai`),
-    p(ph('Grafikas: obligacijų indeksai nuo metų pradžios – ⧉')),
+    gr('cBondY', 'Grafikas: obligacijų indeksai nuo metų pradžios'),
     p(ph('LAUKIAMA: makroekonominė aplinka (JAV, Europa, centriniai bankai) – su šaltiniais')),
     ixP(NL_EQ, 'mtd', `${mA} akcijų indeksai ir ETF`),
     p('JAV indeksų (S&P 500, NASDAQ-100, Russell 2000) grąžos – kainų indeksai, perskaičiuoti eurais (be dividendų); ETF – kainos eurais.'),
     p(ph('LAUKIAMA: akcijų rinkos priežastys – su šaltiniais')),
-    p(ph(`Grafikas: akcijų indeksai per ${mG} mėn. – ⧉`)),
+    gr('cEqM', `Grafikas: akcijų indeksai per ${mG} mėn.`),
     ixP(NL_EQ, 'ytd', 'Nuo metų pradžios akcijų indeksai ir ETF'),
-    p(ph('Grafikas: akcijų indeksai nuo metų pradžios – ⧉')),
+    gr('cEqY', 'Grafikas: akcijų indeksai nuo metų pradžios'),
     ttl('PF rezultatai MTD.'), tbl('mtd', false), tbl('mtd', true),
     p(`${mA}: ${placeSent(G, 'mtd')}`),
     p(ph('LAUKIAMA: rezultatų skirtumų paaiškinimas (portfelių skirtumai su data)')),
@@ -244,8 +245,10 @@ function render() {
   }
   const P = periodOf(sel.value), G = fundRows(P);
   ['hTop', 'nTop', 'lMon', 'hLet', 'nLet', 'hBond', 'nBond', 'hEq', 'nEq', 'hFm', 'hFy', 'hNext', 'nNext'].forEach(k => { const e = $(k); if (e) e.textContent = t[k]; });
-  $('cpBtn').textContent = t.cp;
-  $('hBondM').textContent = $('hEqM').textContent = t.chM; $('hBondY').textContent = $('hEqY').textContent = t.chY;
+  $('cpBtn').textContent = t.cp; $('emlBtn').textContent = t.eml;
+  const mN = lang === 'lt' ? `${P.y} m. ${MON_G[P.m - 1]} mėn.` : `${P.y}-${String(P.m).padStart(2, '0')}`;
+  $('hBondM').textContent = `${t.hBond}: ${mN}, %`; $('hEqM').textContent = `${t.hEq}: ${mN}, %`;
+  $('hBondY').textContent = `${t.hBond}: ${t.chY}`; $('hEqY').textContent = `${t.hEq}: ${t.chY}`;
   $('nFm').textContent = t.nF(iso(P.m0), iso(P.e)); $('nFy').textContent = t.nF(iso(P.y0), iso(P.e));
   $('letter').innerHTML = letterHTML(P, false);
   $('tBond').innerHTML = ixTable(NL_BOND, P); $('tEq').innerHTML = ixTable([...NL_EQ, ...NL_EXTRA], P);
@@ -253,14 +256,44 @@ function render() {
   $('tFyR').innerHTML = fundTable(G, 'ytd', false); $('tFyP').innerHTML = fundTable(G, 'ytd', true);
   chart($('cBondM'), NL_BOND, P, 'mtd'); chart($('cBondY'), NL_BOND, P, 'ytd');
   chart($('cEqM'), NL_EQ, P, 'mtd'); chart($('cEqY'), NL_EQ, P, 'ytd');
+  nlImgs = null; const tok = ++nlTok;
+  letterImgs().then(m => { if (tok !== nlTok) return; nlImgs = m; $('letter').innerHTML = letterHTML(P, false, m); });
+}
+/* grafikai laiškui: PNG (2× raiška) iš kortelių grafikų → data: URL; tas pats ir kopijuojant, ir .eml faile */
+let nlImgs = null, nlTok = 0;
+const blobUrl = b => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); });
+async function letterImgs() {
+  const m = {};
+  for (const k of ['cBondM', 'cBondY', 'cEqM', 'cEqY']) {
+    const box = $(k); if (!box || !box.querySelector('svg') || !box.clientWidth) continue;
+    try { const b = await chartPng(box), bm = await createImageBitmap(b); m[k] = { src: await blobUrl(b), w: Math.round(bm.width / 2), h: Math.round(bm.height / 2) }; } catch (e) { /* be grafiko – lieka geltona vieta */ }
+  }
+  return m;
+}
+async function ensureImgs() { if (!nlImgs) nlImgs = await letterImgs(); return nlImgs; }
+function nlSubject(P) { return `Pensijų fondų rezultatai – ${P.y} m. ${MON_G[P.m - 1]} mėn.`; }
+/* .eml su X-Unsent: 1 – Outlook atidaro kaip naują (nesiųstą) laišką su įterptais grafikais (CID) */
+async function nlEml() {
+  const P = periodOf($('mon').value), m = await ensureImgs(), parts = [];
+  let html = `<html><head><meta charset="utf-8"></head><body><div style="font-family:Calibri,Arial,sans-serif;font-size:11pt">${letterHTML(P, true, m)}</div></body></html>`;
+  Object.keys(m).forEach((k, i) => { const cid = `${k}.${i}@nl`; html = html.split(m[k].src).join(`cid:${cid}`);
+    parts.push(`Content-Type: image/png; name="${k}.png"\r\nContent-Transfer-Encoding: base64\r\nContent-ID: <${cid}>\r\nContent-Disposition: inline; filename="${k}.png"\r\n\r\n${m[k].src.split(',')[1].replace(/.{76}/g, '$&\r\n')}`); });
+  const b64 = s => { const u = new TextEncoder().encode(s); let x = ''; for (let i = 0; i < u.length; i += 0x8000) x += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(x).replace(/.{76}/g, '$&\r\n'); };
+  const B = 'nl_' + Date.now().toString(36), subj = '=?UTF-8?B?' + btoa(String.fromCharCode(...new TextEncoder().encode(nlSubject(P)))) + '?=';
+  const eml = [`X-Unsent: 1`, `Subject: ${subj}`, `MIME-Version: 1.0`, `Content-Type: multipart/related; boundary="${B}"; type="text/html"`, '',
+    `--${B}`, 'Content-Type: text/html; charset="utf-8"', 'Content-Transfer-Encoding: base64', '', b64(html),
+    ...parts.map(x => `--${B}\r\n${x}`), `--${B}--`, ''].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([eml], { type: 'message/rfc822' }));
+  a.download = `naujienlaiskis_${P.y}-${String(P.m).padStart(2, '0')}.eml`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
 }
 $('cpBtn').onclick = async () => {
-  const P = periodOf($('mon').value), html = `<div style="font-family:Calibri,Arial,sans-serif;font-size:11pt">${letterHTML(P, true)}</div>`, b = $('cpBtn');
+  const P = periodOf($('mon').value), m = await ensureImgs(), html = `<div style="font-family:Calibri,Arial,sans-serif;font-size:11pt">${letterHTML(P, true, m)}</div>`, b = $('cpBtn');
   const tmp = document.createElement('div'); tmp.innerHTML = html; const txt = tmp.innerText;
   try { await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([txt], { type: 'text/plain' }) })]); }
   catch (e) { try { await navigator.clipboard.writeText(txt); } catch (e2) { return; } }
   b.textContent = nlT().cpOk; setTimeout(() => { b.textContent = nlT().cp; }, 1500);
 };
 $('xlBtn').onclick = () => nlXl();
+$('emlBtn').onclick = () => nlEml();
 renderHeader('newsletter', render);
 render();
