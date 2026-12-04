@@ -219,6 +219,18 @@ function pfSent(R) {
 /* Konkurentų išskirtinumai (savininkas 2026-12-04: ne šablonas apie kiekvieną, o tik kuo valdytojas skiriasi nuo kitų).
    Bruožas rašomas tik jei valdytojo reikšmė ryškiai išsiskiria iš visų kitų (įskaitant SEB): „vienintelis“ – kitų ≤ 0,5 %,
    „daugiausia“ – ≥ 2 kartus daugiau nei kitų didžiausia ir ≥ 5 p. p.; pasyvi strategija – ≥ 95 % turto indeksiniuose fonduose. */
+/* Kuo išsiskiria SEB (savininkas 2026-12-04: „kad skaitytojai žinotų, kuo mes kitokie“). Tik duomenimis pagrįsti teiginiai:
+   SFDR 8/9 fondų dalis – rašoma kaip išskirtinumas tik jei SEB didžiausia ir ≥ 10 p. p. daugiau nei kitų didžiausia;
+   alternatyvos – visada su tikra vieta tarp valdytojų (SEB nėra pirmas – taip ir rašoma). % viso valdytojo II pakopos turto. */
+function pfSeb() {
+  const X = NL.pfx && NL.pfx.m, s = X && X.SEB; if (!s || s.s89 == null) return null;
+  const ot = NL_ORDER.filter(m => m !== 'SEB' && X[m]).map(m => X[m].s89 || 0), mx = Math.max(...ot), mn = Math.min(...ot), t = [];
+  if (s.s89 >= mx + 10) t.push(`SEB labiausiai išsiskiria tvariomis investicijomis: ${NL.pfx.d} ${pc0(s.s89)} II pakopos turto buvo investuota per fondus, kurie pagal ES tvarių finansų atskleidimo reglamentą (SFDR) priskirti 8 straipsniui (skatina aplinkos ar socialines savybes) arba 9 straipsniui (turi tvaraus investavimo tikslą); kitų valdytojų – nuo ${pc0(mn)} iki ${pc0(mx)}.`);
+  const H = NL.pfx.h || {}, ah = m => { const e = (H[m] || []).filter(x => x[0] <= NL.pfx.d).pop(); return e && e[1] ? e[3] / e[1] * 100 : null; };
+  const a = ah('SEB'), more = NL_ORDER.filter(m => m !== 'SEB' && ah(m) != null && ah(m) > a).sort((x, y) => ah(y) - ah(x));
+  if (a != null && a >= 1) t.push(`Turime ir alternatyvių, mažiau likvidžių investicijų (privataus kapitalo, infrastruktūros, nekilnojamojo turto fondų): ${pc1(a)} turto` + (more.length ? ` – daugiau turi tik ${more.map(m => `${labelOf(m)} (${pc1(ah(m))})`).join(' ir ')}.` : ' – daugiausia rinkoje.'));
+  return t.length ? t.join(' ') : null;
+}
 function pfComp(P) {
   const pf = pfOf(P), X = NL.pfx && NL.pfx.m; if (!pf || !X) return [];
   const lcOf = m => Object.keys(pf.cur.f).filter(k => k.startsWith(m + '|') && !k.endsWith('|turto')).map(k => ({ g: k.split('|')[1], v: pf.cur.f[k] }));
@@ -307,6 +319,7 @@ function letterHTML(P, inline, imgs) {
       return [pfNote(p(pfSent(R)), 'Kiekvienas skaičius – lentelėje žemiau ir Excel lape „Portfeliai“. Tai portfelių struktūra ketvirčio pabaigoje, ne priežasties įrodymas: kiek ji lėmė grąžų skirtumą, rodytų tik atribucija.'), pfTable(R, inline)]; })(),
     ttl(`PF rezultatai YTD (${isoLt(P.y0)} – ${isoLt(P.e)}).`), tbl('ytd', false), tbl('ytd', true),
     p(`Nuo metų pradžios: ${placeSent(G, 'ytd')}`),
+    ...(() => { const S = pfSeb(); return S ? [pfNote(p(S), 'SFDR klasė – Morningstar (data/fund_attributes.csv). Skaičiuojama nuo viso valdytojo II pakopos turto (LB portfeliai): tiesioginės akcijos ir obligacijos SFDR klasės neturi, todėl neįskaičiuotos (svarbu Swedbank – 45 % tiesioginių akcijų); fondai be žinomos klasės (daugiausia privataus kapitalo) – neįskaičiuoti. Alternatyvos – likvidumo analizės sąrašas (data/liq_alternatives.csv), % viso II pakopos turto. Skaičiai – Excel lapas „Portfeliai“.')] : []; })(),
     ...(() => { const C = pfComp(P); return C.length ? C.map((x, i) => pfNote(p(x), i ? '' : 'Rašomi tik išskirtinumai (istorija – LB portfeliai nuo 2019 m.; alternatyvos – likvidumo analizės sąrašas data/liq_alternatives.csv; II pakopos turto pokytis apima ir grąžą, ir pinigų srautus): „vienintelis“ – kitų valdytojų ≤ 0,5 %; „daugiausia“ – bent 2 kartus daugiau nei kitų didžiausia; pasyvi – ≥ 95 % turto indeksiniuose fonduose; grupės akcijų dalis – kai skiriasi nuo kitų valdytojų vidurkio ≥ 15 p. p. Tiesioginės akcijos, aktyvūs/indeksiniai, swap ETF, aukso fondai – % viso valdytojo II pakopos turto (LB portfeliai); alternatyvos – didžiausia gyvenimo ciklo fondo dalis (sudėtis pro fondus). Skaičiai – Excel lapas „Portfeliai“.')) : [p(ph('LAUKIAMA: konkurentų portfelių duomenys'))]; })(),
     ttl(`PF rezultatai MTD (${isoLt(P.m0)} – ${isoLt(P.e)}) palyginti su lyginamuoju indeksu.`), p(ph('Įterpiama viduje: SEB atribucijos lentelė ir komentaras')),
     ttl(`PF rezultatai YTD (${isoLt(P.y0)} – ${isoLt(P.e)}) palyginti su lyginamuoju indeksu.`), p(ph('Įterpiama viduje: SEB atribucijos lentelė ir komentaras')),
@@ -406,8 +419,8 @@ async function nlXl() {
         { f: seb('F'), v: r.seb.alt, z: '0.0', s: 'calc' }, { f: oth('F'), v: r.oAlt, z: '0.0', s: 'calc' }, { f: seb('H'), v: r.seb.us, z: '0', s: 'calc' },
         { f: `AVERAGEIFS(${col('H')},${A},"<>SEB",${B},$A${n},${col('C')},">5")`, v: r.oUs, z: '0', s: 'calc' }]); });
     if (NL.pfx && NL.pfx.m) { sh.push([]); sh.push([{ v: `Valdytojų išskirtinumai (${NL.pfx.d}, % viso valdytojo II pakopos turto; LB portfeliai, fondų požymiai – data/fund_attributes.csv)`, s: 'b' }]);
-      sh.push(['Valdytojas', 'Tiesioginės akcijos, %', 'Aktyvūs fondai, %', 'Indeksiniai fondai ir ETF, %', 'Sintetiniai (swap) ETF, %', 'Aukso sektoriaus fondai, %', 'Aukso fondas'].map(v => ({ v, s: 'hdr' })));
-      NL_ORDER.forEach(m => { const x = NL.pfx.m[m]; if (x) sh.push([m === 'SEB' ? 'SEB' : labelOf(m), IN2(x.deq), IN2(x.act), IN2(x.idx), IN2(x.swap), IN2(x.gold), x.gn || '']); }); }
+      sh.push(['Valdytojas', 'Tiesioginės akcijos, %', 'Aktyvūs fondai, %', 'Indeksiniai fondai ir ETF, %', 'Sintetiniai (swap) ETF, %', 'Aukso sektoriaus fondai, %', 'SFDR 8/9 fondai, %', 'Fondai be SFDR klasės, %', 'Aukso fondas'].map(v => ({ v, s: 'hdr' })));
+      NL_ORDER.forEach(m => { const x = NL.pfx.m[m]; if (x) sh.push([m === 'SEB' ? 'SEB' : labelOf(m), IN2(x.deq), IN2(x.act), IN2(x.idx), IN2(x.swap), IN2(x.gold), IN2(x.s89), IN2(x.sna), x.gn || '']); }); }
     XL.sheet(wb, 'Portfeliai', sh, { cols: [20, 18, 11, 12, 10, 13, 9, 12, 13, 13, 14, 14], freeze: { r: 3 }, filter: `A3:L${L}` }); } }
   await XL.save(wb, `Naujienlaiskis_${P.y}-${String(P.m).padStart(2, '0')}.xlsx`);
 }

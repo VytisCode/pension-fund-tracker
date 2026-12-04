@@ -785,7 +785,7 @@ def build_newsletter(ver: dict) -> None:
                 h[2] += hv
             if r["date"] != d0:
                 continue
-            v = float(r["value"] or 0); a = attr.get(r["pos_id"], {}); m = acc.setdefault(PRV[r["provider"]], {"tot": 0, "deq": 0, "act": 0, "idx": 0, "swap": 0, "gold": 0, "gn": {}})
+            v = float(r["value"] or 0); a = attr.get(r["pos_id"], {}); m = acc.setdefault(PRV[r["provider"]], {"tot": 0, "deq": 0, "act": 0, "idx": 0, "swap": 0, "gold": 0, "s89": 0, "sna": 0, "gn": {}})
             m["tot"] += v
             nm = (r["name"] + " " + a.get("name", "")).lower()
             if r["type"] == "equity":
@@ -794,11 +794,14 @@ def build_newsletter(ver: dict) -> None:
                 m["act"] += v if a.get("approach") == "active" else 0
                 m["idx"] += v if a.get("approach") == "index" else 0
                 m["swap"] += v if "swap" in nm else 0
+                sf = a.get("sfdr", "")   # SFDR klasė (Morningstar, fund_attributes.csv); tuščia – nežinoma (daugiausia privataus kapitalo fondai)
+                m["s89"] += v if sf in ("8", "9") else 0
+                m["sna"] += v if not sf else 0
                 if "gold" in nm or "aukso" in nm:
                     m["gold"] += v; k = a.get("name") or r["name"]; m["gn"][k] = m["gn"].get(k, 0) + v
         for k, m in acc.items():
             t = m["tot"] or 1
-            pfx[k] = {x: round(m[x] / t * 100, 2) for x in ("deq", "act", "idx", "swap", "gold")}
+            pfx[k] = {x: round(m[x] / t * 100, 2) for x in ("deq", "act", "idx", "swap", "gold", "s89", "sna")}
             if m["gn"]:
                 pfx[k]["gn"] = max(m["gn"], key=m["gn"].get)
         pfx = {"d": d0, "m": pfx, "h": {m: [[d, round(t / 1e6, 1), round(e / 1e6, 1), round(a / 1e6, 1)] for d, (t, e, a) in sorted(v.items()) if t > 0] for m, v in hist.items()}}
