@@ -1,8 +1,4 @@
-ta: 8 fondų
-
-III pakopa – Vilnius: 2026-12-03 13:46, laukiama diena: 2026-12-02
-ARTEA: gauta 23133 eil., nauja/pakeista 1; viskas iki 2026-12-02
-GOINDEX: gauta 2 eil., nauja/pakeista 0; dar trūksta: Goindex subalansuotas, Goindex pasaulio akcijų
+nauja/pakeista 0; dar trūksta: Goindex subalansuotas, Goindex pasaulio akcijų
 
 Vilnius: 2026-12-03 13:46, laukiama diena: 2026-12-02
 SEB: gauta 8 eil., nauja/pakeista 0; dar trūksta: 8 fondų
@@ -241,4 +237,9 @@ GOINDEX: gauta 8 eil., nauja/pakeista 8; viskas iki 2026-12-03
 III pakopa – Vilnius: 2026-12-04 13:46, laukiama diena: 2026-12-03
 ARTEA: jau atnaujinta iki 2026-12-03
 GOINDEX: gauta 2 eil., nauja/pakeista 2; viskas iki 2026-12-03
+
+Vilnius: 2026-12-04 14:16, laukiama diena: 2026-12-03
+ARTEA: jau atnaujinta iki 2026-12-03
+ALLIANZ: gauta 40 eil., nauja/pakeista 8; viskas iki 2026-12-03
+GOINDEX: jau atnaujinta iki 2026-12-03
 

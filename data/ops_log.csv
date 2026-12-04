@@ -954,3 +954,6 @@ ts,src,ev,dd,n,msg
 2026-12-04T11:52,p3.GOINDEX,new,2026-12-03,2,
 2026-12-04T11:52,eonia,fail,,,network: HTTPError: HTTP Error 503: Service Temporarily Unavailable
 2026-12-04T11:52,idx.EUR_GOV7Y,fail,,,network: HTTPError: HTTP Error 503: Service Temporarily Unavailable
+2026-12-04T12:23,nav.ALLIANZ,new,2026-12-03,8,
+2026-12-04T12:23,eonia,ok,,,vėl veikia
+2026-12-04T12:23,idx.EUR_GOV7Y,ok,,,vėl veikia
