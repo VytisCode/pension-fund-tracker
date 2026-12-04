@@ -44,6 +44,10 @@
   .nllg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--text-2); margin-top: 4px; }
   .nllg i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
   .nlwarn { color: var(--warn); font-weight: 600; }
+  .nlhow { float: right; max-width: 330px; margin: 0 0 8px 14px; font-size: 12.5px; color: var(--text-2); border: 1px solid var(--line, #ddd); border-radius: 8px; padding: 6px 10px; background: var(--bg-2, transparent); }
+  .nlhow summary { cursor: pointer; font-weight: 600; color: var(--text); }
+  .nlhow ul { margin: 6px 0 0; padding-left: 16px; } .nlhow li { margin: 3px 0; }
+  @media (max-width: 700px) { .nlhow { float: none; max-width: none; margin: 0 0 8px; } }
 </style>
 </head>
 <body>
@@ -51,6 +55,12 @@
   <header id="top"></header>
   <main class="nl">
     <section class="card">
+      <details class="nlhow" id="nlHow"><summary>Kaip atsinaujina?</summary><ul>
+        <li><b>Indeksai ir fondų grąžos</b> – automatiškai kiekvieną darbo dieną.</li>
+        <li><b>Mėnesio komentaras</b> (obligacijos, makro, akcijos) – Claude parašo kiekvieno mėnesio 3 d. rytą. Prie kiekvieno skaičiaus – šaltinio sakinys; žalias – rastas citatoje, oranžinis – patikrinkite.</li>
+        <li><b>Portfeliai ir strategijos patikra</b> – kas ketvirtį, kai Lietuvos bankas paskelbia portfelius (sudėtį pro fondus Claude atnaujina iš Morningstar).</li>
+        <li><b>Pažeidimai</b> – pasirenkate dešinėje (padeda kortelė „SEB strategijos patikra“); <b>atribuciją</b> įterpiate patys – SEB vidiniai duomenys į svetainę nededami.</li>
+        <li>Skiltis su „[LAUKIAMA]“ – duomenų dar nėra.</li></ul></details>
       <h2 id="hTop"></h2><p class="note" id="nTop"></p>
       <div class="nlbar"><label class="field"><span id="lMon"></span> <select id="mon"></select></label><span class="sp"></span>
         <button class="btn" type="button" id="cpBtn"></button><button class="btn" type="button" id="emlBtn"></button><button class="btn xl" type="button" id="xlBtn">Excel</button></div>
