@@ -770,9 +770,20 @@ def build_newsletter(ver: dict) -> None:
         d0 = pf[-1]["d"]
         attr = {r["isin"]: r for r in _csv.DictReader((ROOT / "data" / "fund_attributes.csv").open(encoding="utf-8"))}
         PRV = {"Allianz": "ALLIANZ", "Artea": "ARTEA", "Goindex": "GOINDEX", "Luminor": "LUMINOR", "SEB": "SEB", "Swedbank": "SWEDBANK"}
-        acc = {}
+        acc, hist = {}, {}
+        from liquidity import load_cfg as _liq_cfg, norm as _liq_norm   # alternatyvų sąrašas (data/liq_alternatives.csv)
+        amap = _liq_cfg()[2]
         for r in _csv.DictReader(pp.open(encoding="utf-8")):
-            if r["date"] != d0 or r["pillar"] != "II" or r["provider"] not in PRV:
+            if r["pillar"] != "II" or r["provider"] not in PRV:
+                continue
+            # ketvirčių istorija: II pakopos turtas, tiesioginės akcijos, alternatyvos (mln. €) – „nuo kada“ ir „kodėl išaugo dalis“
+            h = hist.setdefault(PRV[r["provider"]], {}).setdefault(r["date"], [0.0, 0.0, 0.0])
+            hv = float(r["value"] or 0); h[0] += hv
+            if r["type"] == "equity":
+                h[1] += hv
+            elif r["type"] == "fund" and amap.get(r["pos_id"] if r["pos_id"] in amap else _liq_norm(r["name"])):
+                h[2] += hv
+            if r["date"] != d0:
                 continue
             v = float(r["value"] or 0); a = attr.get(r["pos_id"], {}); m = acc.setdefault(PRV[r["provider"]], {"tot": 0, "deq": 0, "act": 0, "idx": 0, "swap": 0, "gold": 0, "gn": {}})
             m["tot"] += v
@@ -790,7 +801,7 @@ def build_newsletter(ver: dict) -> None:
             pfx[k] = {x: round(m[x] / t * 100, 2) for x in ("deq", "act", "idx", "swap", "gold")}
             if m["gn"]:
                 pfx[k]["gn"] = max(m["gn"], key=m["gn"].get)
-        pfx = {"d": d0, "m": pfx}
+        pfx = {"d": d0, "m": pfx, "h": {m: [[d, round(t / 1e6, 1), round(e / 1e6, 1), round(a / 1e6, 1)] for d, (t, e, a) in sorted(v.items()) if t > 0] for m, v in hist.items()}}
     (DOCS / "data_nl.js").write_text("const NL=" + json.dumps({"ix": ix, "txt": txt, "saa": saa, "chk": chk, "pf": pf, "pfx": pfx}, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     for n in ("newsletter.html", "newsletter.js"):
         shutil.copyfile(SITE / n, DOCS / n)

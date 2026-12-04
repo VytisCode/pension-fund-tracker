@@ -234,8 +234,15 @@ function pfComp(P) {
         return ot.length ? { g: x.g, v: x.v.eq, o: avg(ot), d: x.v.eq - avg(ot) } : null; }).filter(x => x && Math.abs(x.d) >= 15).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
       if (ds.length) { const x = ds[0], same = ds.filter(y => Math.sign(y.d) === Math.sign(x.d)).length - 1;
         tr.push(`akcijų dalis labiausiai išsiskiria ${x.g.replace('-', '–')} fonde – ${pc0(x.v)}, kai kitų valdytojų vidurkis ${pc0(x.o)}` + (same ? ` (${x.d > 0 ? 'daugiau' : 'mažiau'} akcijų nei kiti – dar ${same} ${same === 1 ? 'grupėje' : 'grupėse'})` : '')); } }
-    if ((o = lead(m, 'deq')) != null) tr.push(`dalį akcijų perka tiesiogiai, ne per fondus – tiesioginės akcijos sudaro ${pc0(v.deq)} turto (kitų valdytojų – iki ${pc0(o)})`);
-    if ((o = lead(m, 'alt')) != null) tr.push(`turi daugiausia alternatyvių, mažiau likvidžių investicijų – iki ${pc0(v.alt)} fondo turto (kitų – iki ${pc0(o)})`);
+    const H = ((NL.pfx.h || {})[m] || []).filter(x => x[0] <= NL.pfx.d), sh = x => x[1] ? x[2] / x[1] * 100 : 0, ah = x => x[1] ? x[3] / x[1] * 100 : 0, mE = x => Math.round(x).toLocaleString('lt-LT') + ' mln. €';
+    if ((o = lead(m, 'deq')) != null) { let i = H.length - 1; while (i > 0 && sh(H[i - 1]) >= 5) i--;   // nuo kada tiesioginės akcijos ≥ 5 % turto
+      const big = H.findIndex((x, j) => j >= i && sh(x) >= v.deq * 0.8);
+      tr.push(`dalį akcijų perka tiesiogiai, ne per fondus – tiesioginės akcijos sudaro ${pc0(v.deq)} turto (kitų valdytojų – iki ${pc0(o)})`
+        + (i > 0 ? `; iki ${H[i - 1][0]} jos sudarė tik ${pc0(sh(H[i - 1]))}, ${H[i][0]} – ${pc0(sh(H[i]))}` + (big > i ? `, nuo ${H[big][0]} – ${pc0(sh(H[big]))}` : '') : '')); }
+    if ((o = lead(m, 'alt')) != null) { const e = H[H.length - 1], b = H.length > 4 ? H[H.length - 5] : null;   // prieš metus
+      const why = e && b && b[3] > 0 && Math.abs(e[3] / b[3] - 1) <= 0.15 && e[1] / b[1] - 1 <= -0.2;   // alternatyvų suma beveik nepakito, turtas sumažėjo ≥ 20 %
+      tr.push(`turi daugiausia alternatyvių, mažiau likvidžių investicijų – iki ${pc0(v.alt)} fondo turto (kitų – iki ${pc0(o)})`
+        + (why ? `; jų dalis per metus išaugo nuo ${pc1(ah(b))} iki ${pc1(ah(e))} viso II pakopos turto daugiausia todėl, kad alternatyvų suma eurais beveik nepakito (${mE(b[3])} → ${mE(e[3])}), o II pakopos turtas po pensijų reformos sumažėjo nuo ${mE(b[1])} iki ${mE(e[1])}` : '')); }
     if ((o = lead(m, 'act')) != null) tr.push(`daugiausia investuoja per aktyviai valdomus fondus – ${pc0(v.act)} turto (kitų – iki ${pc0(o)})`);
     if (v.gold >= 2 && others(m, 'gold') <= 0.5) tr.push(`vienintelis turi reikšmingą aukso sektoriaus poziciją – ${v.gn ? v.gn.replace(/ (C|I|A) Acc.*$/i, '').replace('Schroder International Selection Fund', 'Schroder ISF') : 'aukso fondas'}, ${pc0(v.gold)} turto`);
     if (v.swap >= 2 && others(m, 'swap') <= 0.5) tr.push(`vienintelis naudoja sintetinius (swap) ETF – ${pc0(v.swap)} turto`);
@@ -295,7 +302,7 @@ function letterHTML(P, inline, imgs) {
       return [pfNote(p(pfSent(R)), 'Kiekvienas skaičius – lentelėje žemiau ir Excel lape „Portfeliai“. Tai portfelių struktūra ketvirčio pabaigoje, ne priežasties įrodymas: kiek ji lėmė grąžų skirtumą, rodytų tik atribucija.'), pfTable(R, inline)]; })(),
     ttl(`PF rezultatai YTD (${isoLt(P.y0)} – ${isoLt(P.e)}).`), tbl('ytd', false), tbl('ytd', true),
     p(`Nuo metų pradžios: ${placeSent(G, 'ytd')}`),
-    ...(() => { const C = pfComp(P); return C.length ? C.map((x, i) => pfNote(p(x), i ? '' : 'Rašomi tik išskirtinumai: „vienintelis“ – kitų valdytojų ≤ 0,5 %; „daugiausia“ – bent 2 kartus daugiau nei kitų didžiausia; pasyvi – ≥ 95 % turto indeksiniuose fonduose; grupės akcijų dalis – kai skiriasi nuo kitų valdytojų vidurkio ≥ 15 p. p. Tiesioginės akcijos, aktyvūs/indeksiniai, swap ETF, aukso fondai – % viso valdytojo II pakopos turto (LB portfeliai); alternatyvos – didžiausia gyvenimo ciklo fondo dalis (sudėtis pro fondus). Skaičiai – Excel lapas „Portfeliai“.')) : [p(ph('LAUKIAMA: konkurentų portfelių duomenys'))]; })(),
+    ...(() => { const C = pfComp(P); return C.length ? C.map((x, i) => pfNote(p(x), i ? '' : 'Rašomi tik išskirtinumai (istorija – LB portfeliai nuo 2019 m.; alternatyvos – likvidumo analizės sąrašas data/liq_alternatives.csv; II pakopos turto pokytis apima ir grąžą, ir pinigų srautus): „vienintelis“ – kitų valdytojų ≤ 0,5 %; „daugiausia“ – bent 2 kartus daugiau nei kitų didžiausia; pasyvi – ≥ 95 % turto indeksiniuose fonduose; grupės akcijų dalis – kai skiriasi nuo kitų valdytojų vidurkio ≥ 15 p. p. Tiesioginės akcijos, aktyvūs/indeksiniai, swap ETF, aukso fondai – % viso valdytojo II pakopos turto (LB portfeliai); alternatyvos – didžiausia gyvenimo ciklo fondo dalis (sudėtis pro fondus). Skaičiai – Excel lapas „Portfeliai“.')) : [p(ph('LAUKIAMA: konkurentų portfelių duomenys'))]; })(),
     ttl(`PF rezultatai MTD (${isoLt(P.m0)} – ${isoLt(P.e)}) palyginti su lyginamuoju indeksu.`), p(ph('Įterpiama viduje: SEB atribucijos lentelė ir komentaras')),
     ttl(`PF rezultatai YTD (${isoLt(P.y0)} – ${isoLt(P.e)}) palyginti su lyginamuoju indeksu.`), p(ph('Įterpiama viduje: SEB atribucijos lentelė ir komentaras')),
   ];
