@@ -2,24 +2,61 @@
  "month": "2026-11",
  "drafted": "2026-12-04",
  "checked": false,
- "bond": "Lapkritį euro zonos vyriausybių obligacijos brango antrą mėnesį iš eilės: Vokietijos 10 metų obligacijų pajamingumas per mėnesį sumažėjo maždaug 0,2 p. p., iki ~3,26–3,28 % [3][2]. JAV 10 metų obligacijų pajamingumas mėnesio viduryje buvo pakilęs iki ~5,15 %, tačiau mėnesį baigė panašiame lygyje kaip pradėjo, ~4,9 % [4][5] [patikrinti: lapkričio 30 d. lygis tik iš vieno antrinio šaltinio]. Įmonių obligacijų indeksai kilo mažiau nei vyriausybių. Rinkose daugėjo nerimo dėl Prancūzijos: lapkričio 27 d. S&P pakeitė jos kredito reitingo perspektyvą į neigiamą [1].",
- "macro": "JAV: spalio vartotojų kainos augo 0,4 % per mėnesį (laukta 0,3 %), bazinės – 0,3 % (laukta 0,2 %) [4]; spalio PCE infliacija – 3,8 % per metus, bazinė – 3,3 % [6] [patikrinti su BEA]. III ketvirčio BVP augimas patikslintas iki 4,3 % metiniu tempu [6] [patikrinti su BEA]. Spalį sukurta 165 tūkst. darbo vietų, nedarbo lygis – 4,1 % [4]. Fed palūkanų intervalas – 3,75–4,00 %; lapkričio pabaigoje ateities sandoriai visiškai įkainojo palūkanų didinimą gruodžio 8–9 d. posėdyje [1].\n\nEuro zona: infliacija lapkritį sulėtėjo iki 3,7 % nuo 4 % spalį [2] [patikrinti su Eurostat išankstiniu įverčiu]; rinkos beveik neabejoja, kad ECB gruodį didins palūkanas 0,25 p. p. [2]. Euras per mėnesį atpigo apie 2,5 % JAV dolerio atžvilgiu (ECB kursai).",
- "eq": "Lapkritis akcijoms buvo prastas: S&P 500 dolerio išraiška nukrito 3,1 % (blogiausias mėnuo nuo kovo), Nasdaq Composite – 3,8 %, MSCI pasaulio indeksas – 3,2 % [1]. Pagrindinė priežastis – abejonės dėl dirbtinio intelekto investicijų atsiperkamumo ir finansavimo: Nvidia akcijos per mėnesį atpigo apie 25–27 % [1][5]. Spaudimą didino ir Fed palūkanų didinimo lūkesčiai [5]. Eurais JAV indeksų nuosmukis buvo gerokai mažesnis, nes euras dolerio atžvilgiu atpigo. Europos akcijos (STOXX 600) mėnesį baigė beveik nepakitusios (–0,4 % be dividendų) [1].",
  "sources": [
+  {
+   "t": "SEB Biržos laikmatis, 2026-11-06",
+   "url": "https://www.seb.lt/infobankas/seb-birzos-laikmatis/birzos-laikmatis-stiprus-technologiju-imoniu-ispardavimas-pasiunte"
+  },
+  {
+   "t": "SEB Biržos laikmatis, 2026-11-11",
+   "url": "https://www.seb.lt/infobankas/seb-birzos-laikmatis/birzos-laikmatis-aukstesne-nei-tiketasi-jav-infliacija-stabdo-birzu"
+  },
+  {
+   "t": "SEB Biržos laikmatis, 2026-11-12",
+   "url": "https://www.seb.lt/infobankas/seb-birzos-laikmatis/birzos-laikmatis-europos-birzos-fiksuoja-naujus-rekordus-2026-11-12"
+  },
+  {
+   "t": "SEB Biržos laikmatis, 2026-11-13",
+   "url": "https://www.seb.lt/infobankas/seb-birzos-laikmatis/birzos-laikmatis-aukso-kainos-nuosmukis-tesiasi-2026-11-13"
+  },
+  {
+   "t": "SEB Biržos laikmatis, 2026-11-19",
+   "url": "https://www.seb.lt/infobankas/seb-birzos-laikmatis/birzos-laikmatis-po-rekordinio-ipo-siandien-birzoje-laukiama"
+  },
+  {
+   "t": "SEB Biržos laikmatis, 2026-11-20",
+   "url": "https://www.seb.lt/infobankas/seb-birzos-laikmatis/birzos-laikmatis-akciju-birzose-isibegejo-ispardavimas-2026-11-20"
+  },
+  {
+   "t": "SEB Biržos laikmatis, 2026-11-24",
+   "url": "https://www.seb.lt/infobankas/seb-birzos-laikmatis/birzos-laikmatis-huango-sugrizimas-i-nvidia-rinkoms-ipute-optimizmo"
+  },
+  {
+   "t": "SEB Biržos laikmatis, 2026-11-26",
+   "url": "https://www.seb.lt/infobankas/seb-birzos-laikmatis/birzos-laikmatis-rinku-demesio-centre-di-imoniu-ispardavimas-fed-ir"
+  },
+  {
+   "t": "SEB Biržos laikmatis, 2026-12-01",
+   "url": "https://www.seb.lt/infobankas/seb-birzos-laikmatis/birzos-laikmatis-jav-administracija-perspeja-apie-reiksmingai"
+  },
+  {
+   "t": "SEB Biržos laikmatis, 2026-12-02",
+   "url": "https://www.seb.lt/infobankas/seb-birzos-laikmatis/birzos-laikmatis-lapkriti-euro-zonoje-uzfiksuota-zenkli-defliacija"
+  },
   {
    "t": "Reuters (perspausdinta Global Banking & Finance), 2026-11-30",
    "url": "https://www.globalbankingandfinance.com/stocks-end-rough-november-positive-note-20261130/"
-  },
-  {
-   "t": "Trading Economics, naujienų srautas (2026-12-01…03)",
-   "url": "https://tradingeconomics.com/germany/government-bond-yield/news/515063"
   },
   {
    "t": "News Minimalist (pagal investing.com), 2026-11-30",
    "url": "https://www.newsminimalist.com/articles/german-bunds-head-for-second-monthly-rally-as-yields-hold-near-one-week-high-bf9d6347"
   },
   {
-   "t": "HB Capital, CRE Macro Watch, 2026-11-17 (BLS, CME duomenys)",
+   "t": "Trading Economics, naujienų srautas",
+   "url": "https://tradingeconomics.com/germany/government-bond-yield/news/515063"
+  },
+  {
+   "t": "HB Capital, CRE Macro Watch, 2026-11-17",
    "url": "https://www.hbcapitalre.com/cre-macro-watch-november-2026-jobs-treasury-yields-financing-2/"
   },
   {
@@ -27,8 +64,225 @@
    "url": "https://economicreader.com/u-s-stock-market-monthly-review-november-2026/"
   },
   {
-   "t": "Admirals, Fed gruodžio posėdžio apžvalga (antriniai šaltiniai)",
-   "url": "https://admiralmarkets.com/analytics/traders-blog/fed-rate-decision-december-2026-preview"
+   "t": "JournalArta, 2026-11-25",
+   "url": "https://journalarta.com/en/2026/11/26/fed-inflation-treasury-yields-december-rate-vote/"
+  },
+  {
+   "t": "Reuters (perspausdinta Spokesman-Review), 2026-11-29",
+   "url": "https://www.spokesman.com/stories/2026/nov/29/stocks-set-to-end-rough-november-on-a-high-note/"
+  },
+  {
+   "t": "Mūsų skaičiavimas: ECB EUR/USD kursai ir CNBC indeksų reikšmės (Excel failas, lapas „Indeksai“)",
+   "url": ""
+  }
+ ],
+ "bond": [
+  {
+   "t": "Lapkritį euro zonos vyriausybių obligacijos brango jau antrą mėnesį iš eilės. Vokietijos dešimties metų obligacijų pajamingumas per mėnesį nukrito 0,21 procentinio punkto – iki maždaug 3,28 %.",
+   "n": [
+    {
+     "s": 12,
+     "q": "The yield on the German 10-year bond stood at 3.278% in morning trading, down 21 basis points for November"
+    },
+    {
+     "s": 12,
+     "q": "German Bunds Head for Second Monthly Rally as Yields Hold Near One-Week High"
+    },
+    {
+     "s": 13,
+     "q": "Germany's 10-year Bund yield steadied at around 3.26% following a recent rise",
+     "check": "Vokietijos pajamingumų SEB komentaruose nėra – abu šaltiniai antriniai."
+    }
+   ]
+  },
+  {
+   "t": "JAV obligacijų rinkoje mėnuo buvo neramus. Paskelbus aukštesnę nei tikėtasi spalio infliaciją, dešimties metų obligacijų pajamingumas pakilo iki 5 %, o lapkričio viduryje siekė jau 5,12 %. Antroje mėnesio pusėje jis kiek nusileido ir mėnesį baigė šiek tiek žemiau 5 %.",
+   "n": [
+    {
+     "s": 2,
+     "q": "10 metų pajamingumas paaugo 11 bazinių punktų iki 5 procentų."
+    },
+    {
+     "s": 4,
+     "q": "10 metų trukmės padidėjo 13 bazinių punktų – iki 5,12 procento"
+    },
+    {
+     "s": 6,
+     "q": "JAV 10 metų trukmės obligacijų pajamingumas sumažėjo 8 baziniais punktais, iki 5,01 procento"
+    },
+    {
+     "s": 10,
+     "q": "JAV 10 metų obligacijų pajamingumas, pakilęs 11 bazinių punktų, peržengė psichologiškai svarbią 5 proc. ribą ir pasiekė 5,06 procento.",
+     "check": "Iš to išeina, kad lapkričio pabaigoje buvo ~4,95 %; Economic Reader nurodo 4,92 %."
+    }
+   ]
+  },
+  {
+   "t": "Europoje dėmesio sulaukė Prancūzija: lapkričio pabaigoje S&P jos kredito reitingo perspektyvą pakeitė į neigiamą, nurodydama didėjantį biudžeto spaudimą.",
+   "n": [
+    {
+     "s": 17,
+     "q": "On Friday, S&P revised its outlook on France's credit rating to “negative,” citing growing budget pressures.",
+     "check": "Data (lapkričio 27 d., penktadienis) išvesta iš straipsnio datos."
+    }
+   ]
+  }
+ ],
+ "macro": [
+  {
+   "t": "JAV infliacija išlieka atkakli. Spalį vartotojų kainos per mėnesį paaugo 0,4 %, o be maisto ir energijos – 0,3 %, abu rodikliai viršijo prognozes. Fed stebima PCE infliacija per metus paspartėjo iki 3,8 %, bazinė – iki 3,3 %.",
+   "n": [
+    {
+     "s": 2,
+     "q": "spalio mėnesį JAV kainų lygis, palyginti su rugsėju, paaugo 0,4 procento."
+    },
+    {
+     "s": 2,
+     "q": "Tuo tarpu grynoji infliacija, neapimanti maisto ir energetikos kainų, padidėjo 0,3 procento."
+    },
+    {
+     "s": 14,
+     "q": "Consumer prices rose 0.4% for the month against the 0.3% economists expected"
+    },
+    {
+     "s": 8,
+     "q": "spalį metinė infliacija paspartėjo iki 3,8 proc. ir pasiekė aukščiausią lygį nuo gegužės mėnesio."
+    },
+    {
+     "s": 8,
+     "q": "Spalį šis rodiklis pakilo labiau, nei buvo prognozuota, iki 3,3 proc."
+    }
+   ]
+  },
+  {
+   "t": "Ekonomika tuo tarpu auga sparčiai: trečiojo ketvirčio BVP augimas paspartėjo iki 4,3 %, spalį sukurta 165 tūkst. darbo vietų, o nedarbas sumažėjo iki 4,1 %. Spalio pabaigos Fed posėdžio protokolas parodė pasirengimą kelti palūkanas, tad rinka beveik neabejoja, kad gruodžio 9 d. jos bus padidintos (dabar palūkanų intervalas – 3,75–4,00 %).",
+   "n": [
+    {
+     "s": 8,
+     "q": "Metinis BVP augimo tempas paspartėjo nuo 2,2 proc. antrąjį ketvirtį iki 4,3 proc. trečiąjį"
+    },
+    {
+     "s": 14,
+     "q": "Nonfarm payrolls rose 165,000 against the roughly 59,000 economists expected",
+     "check": "Darbo rinkos duomenys – tik iš vieno antrinio šaltinio."
+    },
+    {
+     "s": 14,
+     "q": "the unemployment rate edged down to 4.1% from 4.2%"
+    },
+    {
+     "s": 5,
+     "q": "Vakar paskelbtas spalio pabaigoje vykusio FED posėdžio protokolas signalizuoja apie pasirengimą kelti palūkanų normas."
+    },
+    {
+     "s": 8,
+     "q": "Rinka šiam scenarijui šiuo metu teikia beveik 100 proc. tikimybę"
+    },
+    {
+     "s": 16,
+     "q": "from the current 3.75%-4.00% policy rate range"
+    }
+   ]
+  },
+  {
+   "t": "Euro zonoje kainos lapkritį per mėnesį net sumažėjo, todėl metinė infliacija sulėtėjo iki 3,7 % (spalį – 4 %), o grynoji – iki 2,4 %. Infliaciją mažino ir pigusi energija: nafta ir dujos per mėnesį atpigo beveik penktadaliu. Vis dėlto rinka maždaug 90 % tikimybe tikisi, kad gruodžio 17 d. ECB palūkanas padidins. Euras dolerio atžvilgiu per mėnesį atpigo apie 2,5 % ir nukrito žemiau 1,09 – žemiausiai nuo 2025 m. balandžio.",
+   "n": [
+    {
+     "s": 10,
+     "q": "Lapkritį euro zonoje užfiksuota ženkli defliacija"
+    },
+    {
+     "s": 10,
+     "q": "Atitinkamai metinis infliacijos rodiklis sulėtėjo iki 3,7 proc., nuo 4 proc. spalį."
+    },
+    {
+     "s": 10,
+     "q": "metinis grynosios infliacijos tempas sulėtėjo iki 2,4 procento"
+    },
+    {
+     "s": 9,
+     "q": "lapkričio mėnesį beveik 20 proc. atpigusi naftos ir dujų kaina",
+     "check": "Ryšys su infliacija – mūsų formuluotė pagal SEB komentaro kontekstą."
+    },
+    {
+     "s": 9,
+     "q": "rinka vis dar užtikrintai (90 proc. tikimybė) tikisi, kad gruodžio 17 d. ECB palūkanų normas padidins."
+    },
+    {
+     "s": 9,
+     "q": "EUR/USD kursas vakar sumažėjo 0,5 proc. ir nukrito žemiau 1,09, t. y. iki žemiausio lygio nuo 2025 metų balandžio."
+    },
+    {
+     "s": 18,
+     "q": "EUR/USD 2026-10-30 → 2026-11-30: −2,49 %"
+    }
+   ]
+  }
+ ],
+ "eq": [
+  {
+   "t": "Akcijoms lapkritis buvo sunkus. S&P 500 doleriais nukrito 3,1 % – tai prasčiausias mėnuo nuo kovo, Nasdaq neteko 3,8 %, MSCI pasaulio indeksas – 3,2 %.",
+   "n": [
+    {
+     "s": 11,
+     "q": "posted a 3.1% monthly loss, the worst since March"
+    },
+    {
+     "s": 11,
+     "q": "lost 3.8% this month"
+    },
+    {
+     "s": 11,
+     "q": "posted a 3.2% drop in November, its largest monthly slide since March's 7.4% fall"
+    }
+   ]
+  },
+  {
+   "t": "Mėnesio pradžioje technologijų akcijas smukdė demokratų pergalė JAV rinkimuose ir jų ketinimai griežčiau reguliuoti dirbtinį intelektą: NASDAQ per dieną krito 5,5 % ir įžengė į korekcijos teritoriją. Vėliau išpardavimą kurstė abejonės, ar investicijos į dirbtinį intelektą atsipirks. „Nvidia“ akcijas blaškė ir vadovo Jenseno Huango likimas: po jo sugrįžimo akcijos per dieną šoktelėjo 31,5 %, tačiau per mėnesį vis tiek atpigo maždaug ketvirtadaliu.",
+   "n": [
+    {
+     "s": 1,
+     "q": "rinkimus laimėję demokratų atstovai ketina imtis griežčiau reguliuoti dirbtinio intelekto technologijas"
+    },
+    {
+     "s": 1,
+     "q": "NASDAQ smuko 5,52 proc. ir įžengė į korekcijos teritoriją"
+    },
+    {
+     "s": 6,
+     "q": "baimėmis dėl dirbtinio intelekto investicijų atsiperkamumo potencialo"
+    },
+    {
+     "s": 3,
+     "q": "Pranešama, kad „Nvidia“ valdyba susitiko spręsti Jenseno likimo",
+     "check": "SEB lapkričio 13 d. įraše – apie J. Huango atsistatydinimą (tikslios citatos neturime)."
+    },
+    {
+     "s": 7,
+     "q": "Pačios „Nvidia“ akcijų kaina pakilo 31,5 procento"
+    },
+    {
+     "s": 11,
+     "q": "posted a 25% drop for November"
+    }
+   ]
+  },
+  {
+   "t": "Euro investuotojui nuosmukis buvo gerokai švelnesnis, nes dolerio brangimas didžiąją dalį nuostolių atsvėrė: eurais S&P 500 per mėnesį neteko tik 0,6 %. Europos akcijos (STOXX 600) lapkričio viduryje dar pasiekė rekordą, o mėnesį baigė beveik nepakitusios.",
+   "n": [
+    {
+     "s": 18,
+     "q": "S&P 500 eurais (USD ÷ ECB EUR/USD) 2026-10-30 → 2026-11-30: −0,63 %"
+    },
+    {
+     "s": 3,
+     "q": "STOXX 600, šoktelėjęs 0,72 proc., užsidarė rekordiniame lygyje."
+    },
+    {
+     "s": 11,
+     "q": "Europe's STOXX 600 index ended roughly flat and saw a 0.44% loss for the month."
+    }
+   ]
   }
  ]
 }
