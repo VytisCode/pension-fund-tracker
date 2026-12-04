@@ -748,7 +748,20 @@ def build_newsletter(ver: dict) -> None:
             if r["fund_code"] in codes and r["metric"].startswith("mix_") and r["date"] >= "2024-09-30":
                 mix.setdefault((r["date"], r["fund_code"]), {})[r["metric"][4:]] = float(r["value"])
     chk = [dict(d=d, c=c, **m) for (d, c), m in sorted(mix.items())]
-    (DOCS / "data_nl.js").write_text("const NL=" + json.dumps({"ix": ix, "txt": txt, "saa": saa, "chk": chk}, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    # Portfelių struktūra (savininkas 2026-12-04: „remkis paskutiniais turimais portfelių duomenimis“) – visų II pakopos fondų naujausia
+    # ketvirčio pabaiga iš lookthrough.csv: akcijos/obligacijos/pinigai/alternatyvos/kita (% turto), regionai (% akcijų), 10 didžiausių (% turto)
+    PFX = {"AVI": "ALLIANZ", "GOX": "GOINDEX", "INV": "ARTEA", "LMN": "LUMINOR", "SBN": "SEB", "SWD": "SWEDBANK"}
+    KEEP = {"mix_eq": "eq", "mix_bd": "bd", "mix_cash": "cash", "mix_alt": "alt", "mix_oth": "oth", "reg_us": "us", "reg_eurozone": "ez",
+            "reg_europe_ex_euro": "eux", "top10": "top10", "cov_fund": "cov"}
+    pfd = {}
+    if lt.exists():
+        for r in _csv.DictReader(lt.open(encoding="utf-8")):
+            pre, _, g = r["fund_code"].partition("-")
+            if pre in PFX and r["metric"] in KEEP:
+                grp = "turto" if g == "TIPF" else (lambda a, b: f"{1900 + int(a) if int(a) > 30 else 2000 + int(a)}-{1900 + int(b) if int(b) > 30 else 2000 + int(b)}")(*g.split("/"))
+                pfd.setdefault(r["date"], {}).setdefault(f"{PFX[pre]}|{grp}", {})[KEEP[r["metric"]]] = round(float(r["value"]), 2)
+    pf = [{"d": d, "f": pfd[d]} for d in sorted(pfd)[-2:]]   # dvi paskutinės ketvirčių pabaigos (pokyčiui)
+    (DOCS / "data_nl.js").write_text("const NL=" + json.dumps({"ix": ix, "txt": txt, "saa": saa, "chk": chk, "pf": pf}, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     for n in ("newsletter.html", "newsletter.js"):
         shutil.copyfile(SITE / n, DOCS / n)
     text = (DOCS / "newsletter.html").read_text(encoding="utf-8")

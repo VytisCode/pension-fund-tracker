@@ -186,6 +186,54 @@ function numMiss(t, notes) {
   const m = numSpans(t, notes).filter(x => x[2] < 0).map(x => t.slice(x[0], x[1]));
   return m.length ? `<div class="nw">⚠ Be citatos: ${m.map(hEsc).join('; ')}</div>` : '';
 }
+/* ---------- portfeliai (savininkas 2026-12-04: „remkis paskutiniais turimais portfelių duomenimis“) ----------
+   NL.pf – dvi paskutinės ketvirčių pabaigos iš data/lookthrough.csv (LB pozicijos + Morningstar sudėtis pro fondus):
+   eq/bd/cash/alt/oth – % turto, us/ez/eux – % akcijų, top10 – % turto. Tik struktūra: priežastį (kiek ji lėmė grąžą) rodytų atribucija. */
+const pc0 = v => v == null ? '–' : Math.round(v).toString() + ' %', pc1 = v => v == null ? '–' : v.toFixed(1).replace('.', ',') + ' %';
+const pp1 = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1).replace('.', ',') + ' p. p.';
+const rg = a => { const lo = Math.round(Math.min(...a)), hi = Math.round(Math.max(...a)); return lo === hi ? `${lo} %` : `${lo}–${hi} %`; };
+const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+function pfOf(P) {   // naujausia ketvirčio pabaiga ne vėliau nei laiško pabaiga (ir ankstesnė – pokyčiui)
+  const L = (NL.pf || []).filter(x => x.d <= iso(P.e)); return L.length ? { cur: L[L.length - 1], prev: L.length > 1 ? L[L.length - 2] : null } : null;
+}
+function pfRows(P, G) {
+  const pf = pfOf(P); if (!pf) return null;
+  const rows = G.map(x => { const id = x.g.id, seb = pf.cur.f[`SEB|${id}`], oth = NL_ORDER.filter(m => m !== 'SEB').map(m => pf.cur.f[`${m}|${id}`]).filter(Boolean);
+    const o = x.fs.find(q => q.f.provider === 'SEB');
+    return seb ? { g: x.g, seb, n: oth.length, oEq: avg(oth.map(v => v.eq)), oAlt: avg(oth.map(v => v.alt)), oUs: avg(oth.filter(v => v.eq > 5).map(v => v.us)), pos: o && o.mtdP, N: o && o.mtdN } : null; }).filter(Boolean);
+  return { d: pf.cur.d, rows };
+}
+function pfTable(R, inline) {
+  const st = inline ? ' style="border:1px solid #ccc;padding:3px 6px"' : '', c = v => `<td class="n"${st}>${v}</td>`;
+  const h = ['Grupė', 'SEB vieta (MTD)', 'SEB akcijos', 'Kitų vid. akcijos', 'SEB alternatyvos', 'Kitų vid. alternatyvos', 'SEB JAV dalis akcijose', 'Kitų vid. JAV dalis akcijose'];
+  return `<table class="nt"${inline ? ' style="border-collapse:collapse;font-size:12px"' : ''}><thead><tr>${h.map((x, i) => `<th${i ? ' class="n"' : ''}${st}>${x}</th>`).join('')}</tr></thead><tbody>`
+    + R.rows.map(r => `<tr><td${st}>${gLab(r.g)}</td>${c(r.pos ? `${r.pos} iš ${r.N}` : '–')}${c(pc1(r.seb.eq))}${c(pc1(r.oEq))}${c(pc1(r.seb.alt))}${c(pc1(r.oAlt))}${c(r.seb.eq > 5 ? pc0(r.seb.us) : '–')}${c(r.oUs == null ? '–' : pc0(r.oUs))}</tr>`).join('') + '</tbody></table>';
+}
+function pfSent(R) {
+  const lc = R.rows.filter(r => r.g.id !== 'turto' && r.oEq != null), dEq = lc.map(r => r.seb.eq - r.oEq), us = lc.filter(r => r.seb.eq > 5 && r.oUs != null);
+  if (!lc.length) return '';
+  const lower = us.filter(r => r.seb.us < r.oUs).length, N = us.length;
+  const usTxt = !N ? '' : ` JAV akcijų dalis SEB akcijų portfelyje buvo ${lower === N ? 'mažesnė nei kitų valdytojų vidurkis visose' : lower === 0 ? 'didesnė nei kitų valdytojų vidurkis visose' : `mažesnė nei kitų valdytojų vidurkis ${lower} iš ${N}`} gyvenimo ciklo grupėse (SEB – ${rg(us.map(r => r.seb.us))}, kitų vidurkis – ${rg(us.map(r => r.oUs))}).`;
+  return `Naujausi turimi portfelių duomenys – ${R.d} (ketvirčio pabaiga; vėliau sudėtis galėjo pasikeisti). Tuomet SEB gyvenimo ciklo fondų akcijų dalis nuo kitų valdytojų vidurkio skyrėsi nuo ${pp1(Math.min(...dEq))} iki ${pp1(Math.max(...dEq)).replace(/\.$/, '')}.${usTxt}`;
+}
+function pfComp(P) {   // konkurentų portfelių aprašymai – po sakinį valdytojui, su data
+  const pf = pfOf(P); if (!pf) return [];
+  return NL_ORDER.filter(m => m !== 'SEB').map(m => {
+    const ks = Object.keys(pf.cur.f).filter(k => k.startsWith(m + '|')); if (!ks.length) return null;
+    const lc = ks.filter(k => !k.endsWith('|turto')).map(k => ({ g: k.split('|')[1], v: pf.cur.f[k] })), tf = pf.cur.f[`${m}|turto`];
+    if (!lc.length) return null;
+    const eqs = lc.map(x => x.v.eq), lo = lc.find(x => x.v.eq === Math.min(...eqs)), hi = lc.find(x => x.v.eq === Math.max(...eqs));
+    const cov = lc.map(x => x.v.cov).filter(v => v != null), usL = lc.filter(x => x.v.eq > 5).map(x => x.v.us), alt = Math.max(...lc.map(x => x.v.alt || 0)), t10 = lc.map(x => x.v.top10).filter(v => v != null);
+    const prevEq = pf.prev ? avg(lc.map(x => (pf.prev.f[`${m}|${x.g}`] || {}).eq).filter(v => v != null)) : null, dEq = prevEq == null ? null : avg(eqs) - prevEq;
+    const s = `${labelOf(m)} (${pf.cur.d}): akcijų dalis gyvenimo ciklo fonduose – nuo ${pc0(lo.v.eq)} (${lo.g.replace('-', '–')}) iki ${pc0(hi.v.eq)} (${hi.g.replace('-', '–')})`
+      + (tf ? `, turto išsaugojimo fonde – ${pc0(tf.eq)}` : '')
+      + (alt >= 0.5 ? `; alternatyvios investicijos – iki ${pc1(alt)}` : '; alternatyvių investicijų beveik nėra')
+      + (usL.length ? `; JAV akcijos sudaro ${rg(usL)} akcijų dalies` : '')
+      + (t10.length ? `; 10 didžiausių pozicijų – ${rg(t10)} turto` : '')
+      + (cov.length && Math.min(...cov) < 95 ? ` (sudėtis pro fondus žinoma ${rg(cov)} turto)` : '')
+      + (dEq != null && Math.abs(dEq) >= 0.5 ? `. Per ketvirtį (nuo ${pf.prev.d}) vidutinė akcijų dalis ${dEq > 0 ? 'padidėjo' : 'sumažėjo'} ${pp1(Math.abs(dEq)).replace(/^[+−]/, '')}` : dEq != null ? `. Per ketvirtį (nuo ${pf.prev.d}) vidutinė akcijų dalis beveik nepakito` : '');
+    return s.endsWith('.') ? s : s + '.'; }).filter(Boolean);
+}
 function letterHTML(P, inline, imgs) {
   const G = fundRows(P), mG = MON_G[P.m - 1], mA = MON_A[P.m - 1], tail = P.part ? ` ${ph(`mėnuo dar nesibaigė – duomenys iki ${isoLt(P.e)}`)}` : '';
   const TX = (NL.txt || {})[`${P.y}-${String(P.m).padStart(2, '0')}`] || null;   // Claude mėnesio komentaras (data/nl_text/<YYYY-MM>.json)
@@ -198,6 +246,7 @@ function letterHTML(P, inline, imgs) {
   const cm = (k, lab) => { const v = TX && TX[k]; if (!v || !v.length) return p(ph(lab));
     return v.map((x, i) => inline ? `<p>${hEsc(x.t)}</p>`
       : `<div class="lr"><p>${numMark(x.t, x.n || [])}</p><aside class="ln">${i === 0 && !TX.checked ? `<div class="nh">Claude juodraštis ${hEsc(TX.drafted || '')} – patikrinkite</div>` : ''}${(x.n || []).map(note).join('')}${numMiss(x.t, x.n || [])}</aside></div>`).join(''); };
+  const pfNote = (h, t) => inline || !t ? h : `<div class="lr">${h}<aside class="ln"><div class="nq"><div class="ns">LB II pakopos portfeliai + Morningstar sudėtis pro fondus</div><q>${hEsc(t)}</q></div></aside></div>`;
   const p = s => `<p>${s}</p>`, gr = (k, lab) => { const g = imgs && imgs[k];   // grafikas – PNG paveikslėlis (įterpiamas ir kopijuojant)
     return g ? `<p><img src="${g.src}" width="${g.w}" height="${g.h}" alt="${hEsc(lab.replace('Grafikas: ', ''))}" style="max-width:100%;height:auto"></p>` : p(ph(lab + ' – ruošiamas…')); }, ttl = s => `<p class="lh"${inline ? ' style="font-weight:700"' : ''}>${s}</p>`;
   const tbl = (k, pl) => `<table class="nt"${inline ? ' style="border-collapse:collapse;font-size:12px"' : ''}>${fundTable(G, k, pl, inline)}</table>`;
@@ -232,10 +281,11 @@ function letterHTML(P, inline, imgs) {
     gr('cEqY', 'Grafikas: akcijų indeksai nuo metų pradžios'),
     ttl(`PF rezultatai MTD (${isoLt(P.m0)} – ${isoLt(P.e)}).`), tbl('mtd', false), tbl('mtd', true),
     p(`${mA}: ${placeSent(G, 'mtd')}`),
-    p(ph('LAUKIAMA: rezultatų skirtumų paaiškinimas (portfelių skirtumai su data)')),
+    ...(() => { const R = pfRows(P, G); if (!R || !R.rows.length) return [p(ph('LAUKIAMA: portfelių duomenys'))];
+      return [pfNote(p(pfSent(R)), 'Kiekvienas skaičius – lentelėje žemiau ir Excel lape „Portfeliai“. Tai portfelių struktūra ketvirčio pabaigoje, ne priežasties įrodymas: kiek ji lėmė grąžų skirtumą, rodytų tik atribucija.'), pfTable(R, inline)]; })(),
     ttl(`PF rezultatai YTD (${isoLt(P.y0)} – ${isoLt(P.e)}).`), tbl('ytd', false), tbl('ytd', true),
     p(`Nuo metų pradžios: ${placeSent(G, 'ytd')}`),
-    p(ph('LAUKIAMA: konkurentų portfelių aprašymai (Allianz, Luminor, Artea, Goindex, Swedbank) – naujausių portfelių data kiekviename sakinyje')),
+    ...(() => { const C = pfComp(P); return C.length ? C.map((x, i) => pfNote(p(x), i ? '' : 'Skaičiai – Excel lapas „Portfeliai“ (kiekvieno fondo eilutė). Akcijų, alternatyvų ir 10 didžiausių pozicijų dalys – % fondo turto; JAV dalis – % akcijų. Vidutinė akcijų dalis – paprastas gyvenimo ciklo fondų vidurkis.')) : [p(ph('LAUKIAMA: konkurentų portfelių duomenys'))]; })(),
     ttl(`PF rezultatai MTD (${isoLt(P.m0)} – ${isoLt(P.e)}) palyginti su lyginamuoju indeksu.`), p(ph('Įterpiama viduje: SEB atribucijos lentelė ir komentaras')),
     ttl(`PF rezultatai YTD (${isoLt(P.y0)} – ${isoLt(P.e)}) palyginti su lyginamuoju indeksu.`), p(ph('Įterpiama viduje: SEB atribucijos lentelė ir komentaras')),
   ];
@@ -317,6 +367,23 @@ async function nlXl() {
         { f: `E${n}+F${n}`, v: r.risky, z: '0.00', s: 'calc' }, { f: `J${n}-C${n}`, v: r.dev, z: '+0.00;-0.00', s: 'res' }, { f: `J${n}/(100-H${n})*100-C${n}`, v: r.devX, z: '+0.00;-0.00', s: 'calc' },
         { f: `IF(ABS(K${n})<=1,"iki 1 p. p.",IF(ABS(L${n})<=1,"daugiau nei 1 p. p. tik dėl pinigų","daugiau nei 1 p. p."))`, v: ST_TXT[r.st] }]); });
     XL.sheet(wb, 'Strategija', st, { cols: [24, 12, 14, 40, 10, 10, 10, 10, 10, 11, 12, 14, 30], freeze: { r: 3 } }); }
+  { const pf = pfOf(P); if (pf) {   // Portfeliai: pradiniai duomenys (mėlyni) + grupių palyginimas formulėmis
+    const IN2 = v => v == null ? null : { v, s: 'in', z: '0.00' }, ks = Object.keys(pf.cur.f).sort();
+    const sh = [[{ v: `Portfelių struktūra ${pf.cur.d} (naujausia turima ketvirčio pabaiga)`, s: 'title' }],
+      [{ v: 'Šaltinis: LB II pakopos pensijų fondų ketvirčio portfeliai (https://www.lb.lt/lt/pensiju-fondai-1) + Morningstar fondų/ETF sudėtis (sudėtis pro fondus, data/lookthrough.csv). Akcijos…Kita, 10 didžiausių – % fondo turto; JAV, Euro zona – % akcijų.', s: 'note' }],
+      ['Valdytojas', 'Grupė', 'Akcijos, %', 'Obligacijos, %', 'Pinigai, %', 'Alternatyvos, %', 'Kita, %', 'JAV, % akcijų', 'Euro zona, % akcijų', '10 didžiausių, %', 'Sudėtis žinoma, % turto', `Akcijos ${pf.prev ? pf.prev.d : ''}, %`].map(v => ({ v, s: 'hdr' }))];
+    ks.forEach(k => { const [m, g] = k.split('|'), v = pf.cur.f[k], pv = pf.prev && pf.prev.f[k];
+      sh.push([m === 'SEB' ? 'SEB' : labelOf(m), g === 'turto' ? 'Turto išsaugojimo' : g.replace('-', '–'), IN2(v.eq), IN2(v.bd), IN2(v.cash), IN2(v.alt), IN2(v.oth), IN2(v.us), IN2(v.ez), IN2(v.top10), IN2(v.cov), IN2(pv && pv.eq)]); });
+    const L = sh.length; sh.push([]);
+    sh.push([{ v: 'SEB ir kitų valdytojų vidurkis pagal grupę (formulės)', s: 'b' }]);
+    sh.push(['Grupė', 'SEB akcijos, %', 'Kitų vid. akcijos, %', 'Skirtumas, p. p.', 'SEB alternatyvos, %', 'Kitų vid. alternatyvos, %', 'SEB JAV, % akcijų', 'Kitų vid. JAV, % akcijų'].map(v => ({ v, s: 'hdr' })));
+    const R = pfRows(P, fundRows(P));
+    (R ? R.rows : []).forEach(r => { const n = sh.length + 1, A = `$A$4:$A$${L}`, B = `$B$4:$B$${L}`, col = c => `$${c}$4:$${c}$${L}`;
+      const seb = c => `SUMIFS(${col(c)},${A},"SEB",${B},$A${n})`, oth = c => `AVERAGEIFS(${col(c)},${A},"<>SEB",${B},$A${n})`;
+      sh.push([gLab(r.g), { f: seb('C'), v: r.seb.eq, z: '0.0', s: 'calc' }, { f: oth('C'), v: r.oEq, z: '0.0', s: 'calc' }, { f: `B${n}-C${n}`, v: r.seb.eq - r.oEq, z: '+0.0;-0.0', s: 'res' },
+        { f: seb('F'), v: r.seb.alt, z: '0.0', s: 'calc' }, { f: oth('F'), v: r.oAlt, z: '0.0', s: 'calc' }, { f: seb('H'), v: r.seb.us, z: '0', s: 'calc' },
+        { f: `AVERAGEIFS(${col('H')},${A},"<>SEB",${B},$A${n},${col('C')},">5")`, v: r.oUs, z: '0', s: 'calc' }]); });
+    XL.sheet(wb, 'Portfeliai', sh, { cols: [20, 18, 11, 12, 10, 13, 9, 12, 13, 13, 14, 14], freeze: { r: 3 }, filter: `A3:L${L}` }); } }
   await XL.save(wb, `Naujienlaiskis_${P.y}-${String(P.m).padStart(2, '0')}.xlsx`);
 }
 
