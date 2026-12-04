@@ -230,7 +230,7 @@ function chart(el, list, P, k) {
   list.forEach(([t, name], i) => { const s = IX[t]; if (!s) return; const b = at(s, x0); if (!b) return;
     const pts = [[x0, 0]]; for (let j = lastOnOrBefore(s, x0) + 1; j < s.d.length && s.d[j] <= P.e; j++) pts.push([s.d[j], (s.v[j] / b[1] - 1) * 100]);
     if (pts.length > 1) ser.push({ provider: t, label: `${nlName(t, lang !== 'lt')} (${t})`, color: NL_COL[i % NL_COL.length], points: pts }); });
-  drawLineChart(el, ser, x0, P.e, { zero: true, fmt: v => fmtP(v) });
+  drawLineChart(el, ser, x0, P.e, { zero: true, fmt: v => fmtP(v), endLab: r => r.provider });   // linijų galuose – tikeris ir reikšmė, pilni pavadinimai – legendoje (savininkas 2026-12-04: „Besivystančių … +8,10 %“)
   let lg = el.nextElementSibling; if (!lg || !lg.classList.contains('nllg')) { lg = document.createElement('div'); lg.className = 'nllg'; el.after(lg); }   // legenda po grafiku (siaurame grafike linijų galų užrašų nėra)
   lg.innerHTML = ser.map(r => { const v = r.points[r.points.length - 1][1];
     return `<span><i style="background:${r.color}"></i>${hEsc(r.label)} <b>${fmtP(v)}</b></span>`; }).join('');
@@ -353,7 +353,7 @@ async function letterImgs() {
   const m = {};
   for (const k of ['cBondM', 'cBondY', 'cEqM', 'cEqY']) {
     const box = $(k); if (!box || !box.querySelector('svg') || !box.clientWidth) continue;
-    try { const b = await chartPng(box), bm = await createImageBitmap(b); m[k] = { src: await blobUrl(b), w: Math.round(bm.width / 2), h: Math.round(bm.height / 2) }; } catch (e) { /* be grafiko – lieka geltona vieta */ }
+    try { const b = await chartPng(box, { w: 760, h: 300 }), bm = await createImageBitmap(b); m[k] = { src: await blobUrl(b), w: Math.round(bm.width / 2), h: Math.round(bm.height / 2) }; } catch (e) { /* be grafiko – lieka geltona vieta */ }
   }
   return m;
 }

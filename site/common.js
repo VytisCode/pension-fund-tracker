@@ -990,7 +990,7 @@ function drawLineChart(el, series, x0, x1, opts = {}) {
   el.querySelectorAll('svg, p.na').forEach(s => s.remove());
   const nIn = series.length; series = series.filter(r => r.points.length > 1);
   const W = opts.width || el.clientWidth || 600, H = opts.height || Math.max(240, Math.min(340, W * 0.5));
-  const wide = W > 560, labW = () => { const ls = series.filter(r => r.points.length > 1).map(r => String(r.label || labelOf(r.provider) || '').length); return ls.length ? Math.min(Math.round(W * 0.24), Math.round((Math.max(...ls) + 9) * 7.2 + 14)) : 16; };
+  const wide = W > 560, labW = () => { const ls = series.filter(r => r.points.length > 1).map(r => String(opts.endLab ? opts.endLab(r) : (r.label || labelOf(r.provider) || '')).length); return ls.length ? Math.min(Math.round(W * 0.24), Math.round((Math.max(...ls) + 9) * 7.2 + 14)) : 16; };
   const m = { l: opts.ml ?? 46, r: opts.mr ?? (wide ? labW() : 16), t: opts.events && opts.events.length ? 26 : 10, b: 26 };   // be nurodytos paraštės – vieta užrašams linijų galuose (maketas 9)
   if (!series.length || x1 <= x0) { const t = T(), none = !nIn; el.insertAdjacentHTML('beforeend', `<p class="na state st-empty" role="status">${svgI('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', 22)}<span><b>${none ? t.stNoSel : t.stNoPer}</b><span>${none ? t.stNoSelW : t.stNoPerW}</span></span></p>`); return null; }
   const els = {};                               // provider -> [elementai] paryškinimui
@@ -1052,7 +1052,7 @@ function drawLineChart(el, series, x0, x1, opts = {}) {
       const c = add('circle', { cx: X(x1), cy: Y(l.r.points[l.r.points.length - 1][1]), r: 3.5, fill: sCol(l.r), stroke: 'var(--card)', 'stroke-width': 2 });
       const t = add('text', { class: 'endlab', x: W - m.r + 8, y: l.y + 4, fill: 'var(--text-2)', 'font-size': 12, style: opts.onPick ? 'cursor:pointer' : 'cursor:default' });
       t.addEventListener('click', () => opts.onPick ? opts.onPick(l.r.provider) : pin(l.r.provider));   // paspaudus – linija paryškinama, kitos pilkos (savininkas 2026-12-04, Power BI principu)
-      { const mx = Math.max(4, Math.floor((m.r - 8) / 7.2) - 9), lb = sLab(l.r); t.textContent = (lb.length > mx ? lb.slice(0, mx - 1).trimEnd() + '…' : lb) + ' '; if (lb.length > mx) add('title', {}, t).textContent = lb; }
+      { const mx = Math.max(4, Math.floor((m.r - 8) / 7.2) - 9), lb = opts.endLab ? opts.endLab(l.r) : sLab(l.r); t.textContent = (lb.length > mx ? lb.slice(0, mx - 1).trimEnd() + '…' : lb) + ' '; if (lb.length > mx) add('title', {}, t).textContent = lb; }
       const tv = add('tspan', { 'font-weight': 700, fill: document.documentElement.dataset.design === 'v2' ? sCol(l.r) : 'var(--text)' }, t); const lv = l.r.points[l.r.points.length - 1][1]; tv.textContent = opts.fmt ? opts.fmt(lv) : pct(lv, 1);
       els[l.r.provider].push(c, t);
       t.addEventListener('mouseenter', () => ctl.highlight(l.r.provider)); t.addEventListener('mouseleave', () => ctl.highlight(el._pin || opts.hl || null));
@@ -1726,10 +1726,10 @@ const PNG_UI = /spustel|paspaud|užved|užvesk|dukart|pažymėk|click|hover|tap 
 function chartPng(box, o = {}) {
   return new Promise((ok, no) => {
     let svg = box.querySelector(':scope > svg') || box.querySelector('svg'); if (!svg) return no();
-    const dl = box._dl, slide = o.slide && dl && !dl.opts.width && svg.isConnected;
+    const dl = box._dl, slide = o.slide && dl && !dl.opts.width && svg.isConnected, fixW = !slide && o.w && dl && !dl.opts.width && svg.isConnected;   // o.w – perpiešti nurodytu pločiu (laiško paveikslėliai)
     const cs0 = getComputedStyle(document.documentElement), v = k => cs0.getPropertyValue(k).trim(), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
     let W = Math.ceil(svg.getBoundingClientRect().width), H = Math.ceil(svg.getBoundingClientRect().height);
-    if (slide) W = 1248;
+    if (slide) W = 1248; if (fixW) { W = o.w; H = o.h || Math.round(W * 0.4); }
     const fs = slide ? { t: 22, c: 15, s: 13, l: 14, f: 12 } : { t: 16, c: 13, s: 12, l: 12, f: 11 };
     const cut = (s, px) => { const n = Math.floor(W / (px * 0.53)); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
     const title = chartTitle(box);
@@ -1740,14 +1740,15 @@ function chartPng(box, o = {}) {
     if (ctx) { y += fs.c + 8; head += `<text x="16" y="${y}" font-size="${fs.c}" font-weight="600" fill="${v('--text-2')}">${esc(ctx)}</text>`; }
     if (sub) { y += fs.s + 6; head += `<text x="16" y="${y}" font-size="${fs.s}" fill="${v('--text-2')}">${esc(sub)}</text>`; }
     const lg = box._legend || []; let lx = 16, ly = y + fs.l + 12;
-    lg.forEach(x => { const t = x.l + (x.v ? '  ' + x.v : ''), w = 34 + t.length * fs.l * 0.56; if (lx + w > W + 16 && lx > 16) { lx = 16; ly += fs.l + 8; }
+    const colW = fixW && lg.length ? Math.max(...lg.map(x => 34 + (x.l + (x.v ? '  ' + x.v : '')).length * fs.l * 0.56)) : 0;   // laiško paveikslėliuose legenda lygiais stulpeliais
+    lg.forEach(x => { const t = x.l + (x.v ? '  ' + x.v : ''), w = colW ? (colW * 2 <= W ? colW : W) : 34 + t.length * fs.l * 0.56; if (lx + w > W + 16 && lx > 16) { lx = 16; ly += fs.l + 8; }
       const col = x.c.startsWith('var(') ? cs0.getPropertyValue(x.c.slice(4, -1)).trim() : x.c;
       head += `<line x1="${lx}" x2="${lx + 18}" y1="${ly - fs.l * 0.33}" y2="${ly - fs.l * 0.33}" stroke="${col}" stroke-width="3"${x.d ? ` stroke-dasharray="${x.d}"` : ''}/><text x="${lx + 23}" y="${ly}" font-size="${fs.l}" fill="${v('--text-2')}">${esc(x.l)}${x.v ? `<tspan font-weight="700" fill="${v('--text')}">  ${esc(x.v)}</tspan>` : ''}</text>`;
       lx += w; });
     const top = (lg.length ? ly : y) + 14, bottom = slide ? 30 : 24;
     let tmp = null;
-    if (slide) {                                         // perpiešti skaidrės dydžiu (16:9)
-      H = Math.max(260, 720 - top - bottom);
+    if (slide || fixW) {                                 // perpiešti skaidrės (16:9) arba nurodytu dydžiu
+      if (slide) H = Math.max(260, 720 - top - bottom);
       tmp = document.createElement('div'); tmp.className = box.className; tmp.style.cssText = `position:absolute;left:-20000px;top:0;width:${W}px` ; tmp.setAttribute('aria-hidden', 'true');
       (box.parentElement || document.body).append(tmp);
       drawLineChart(tmp, dl.series, dl.x0, dl.x1, Object.assign({}, dl.opts, { width: W, height: H, mr: undefined, onZoom: null, onPick: null }));
