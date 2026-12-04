@@ -228,27 +228,32 @@ function pfComp(P) {
   const others = (m, k) => Math.max(...Object.keys(val).filter(o => o !== m).map(o => val[o][k] || 0));
   const lead = (m, k) => { const v = val[m][k] || 0, o = others(m, k); return v >= 5 && v >= 2 * o ? o : null; };
   const out = [];
-  NL_ORDER.filter(m => m !== 'SEB' && val[m]).forEach(m => { const v = val[m], tr = []; let o;
-    if (v.idx >= 95) tr.push(`taiko pasyvią strategiją – ${pc1(v.idx)} turto investuota į indeksinius fondus ir ETF`);
-    { const ds = lcOf(m).map(x => { const ot = NL_ORDER.filter(n => n !== m).map(n => pf.cur.f[`${n}|${x.g}`]).filter(Boolean).map(y => y.eq);   // akcijų dalis grupėje vs kitų vidurkis (≥ 15 p. p.)
-        return ot.length ? { g: x.g, v: x.v.eq, o: avg(ot), d: x.v.eq - avg(ot) } : null; }).filter(x => x && Math.abs(x.d) >= 15).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
-      if (ds.length) { const x = ds[0], same = ds.filter(y => Math.sign(y.d) === Math.sign(x.d)).length - 1;
-        tr.push(`akcijų dalis labiausiai išsiskiria ${x.g.replace('-', '–')} fonde – ${pc0(x.v)}, kai kitų valdytojų vidurkis ${pc0(x.o)}` + (same ? ` (${x.d > 0 ? 'daugiau' : 'mažiau'} akcijų nei kiti – dar ${same} ${same === 1 ? 'grupėje' : 'grupėse'})` : '')); } }
-    const H = ((NL.pfx.h || {})[m] || []).filter(x => x[0] <= NL.pfx.d), sh = x => x[1] ? x[2] / x[1] * 100 : 0, ah = x => x[1] ? x[3] / x[1] * 100 : 0, mE = x => Math.round(x).toLocaleString('lt-LT') + ' mln. €';
+  // kiekvienas bruožas – atskiras trumpas sakinys; valdytojo pavadinimas – tik pirmame (savininkas 2026-12-04: „kad būtų sklandu skaityti“)
+  NL_ORDER.filter(m => m !== 'SEB' && val[m]).forEach(m => { const v = val[m], M = labelOf(m), tr = []; let o;   // tr: [sakinys su pavadinimu, sakinys be jo]
+    const H = ((NL.pfx.h || {})[m] || []).filter(x => x[0] <= NL.pfx.d), sh = x => x[1] ? x[2] / x[1] * 100 : 0, ah = x => x[1] ? x[3] / x[1] * 100 : 0;
+    const mE = x => Math.round(x).toLocaleString('lt-LT'), yr = d => `${d.slice(0, 4)} m. ${['I', 'I', 'I', 'II', 'II', 'II', 'III', 'III', 'III', 'IV', 'IV', 'IV'][+d.slice(5, 7) - 1]} ketvirtį`;
+    if (v.idx >= 95) tr.push([`${M} taiko pasyvią strategiją: ${pc1(v.idx)} turto investuota į indeksinius fondus ir ETF.`, `Taiko pasyvią strategiją: ${pc1(v.idx)} turto – indeksiniuose fonduose ir ETF.`]);
     if ((o = lead(m, 'deq')) != null) { let i = H.length - 1; while (i > 0 && sh(H[i - 1]) >= 5) i--;   // nuo kada tiesioginės akcijos ≥ 5 % turto
-      const big = H.findIndex((x, j) => j >= i && sh(x) >= v.deq * 0.8);
-      tr.push(`dalį akcijų perka tiesiogiai, ne per fondus – tiesioginės akcijos sudaro ${pc0(v.deq)} turto (kitų valdytojų – iki ${pc0(o)})`
-        + (i > 0 ? `; iki ${H[i - 1][0]} jos sudarė tik ${pc0(sh(H[i - 1]))}, ${H[i][0]} – ${pc0(sh(H[i]))}` + (big > i ? `, nuo ${H[big][0]} – ${pc0(sh(H[big]))}` : '') : '')); }
+      const big = H.findIndex((x, j) => j > i && sh(x) >= v.deq * 0.8);
+      tr.push([`${M} dalį akcijų perka tiesiogiai, ne per fondus: tokios akcijos sudaro ${pc0(v.deq)} turto, kitų valdytojų – iki ${pc0(o)}.`, `Dalį akcijų perka tiesiogiai: ${pc0(v.deq)} turto, kitų – iki ${pc0(o)}.`]);
+      if (i > 0) tr.push([null, `Taip daryti pradėjo ${yr(H[i][0])}: ${H[i - 1][0]} tiesioginių akcijų buvo ${pc0(sh(H[i - 1]))}, ${H[i][0]} – ${pc0(sh(H[i]))}` + (big > i ? `, o nuo ${H[big][0]} – ${pc0(sh(H[big]))}.` : '.')]); }
     if ((o = lead(m, 'alt')) != null) { const e = H[H.length - 1], b = H.length > 4 ? H[H.length - 5] : null;   // prieš metus
       const why = e && b && b[3] > 0 && Math.abs(e[3] / b[3] - 1) <= 0.15 && e[1] / b[1] - 1 <= -0.2;   // alternatyvų suma beveik nepakito, turtas sumažėjo ≥ 20 %
-      tr.push(`turi daugiausia alternatyvių, mažiau likvidžių investicijų – iki ${pc0(v.alt)} fondo turto (kitų – iki ${pc0(o)})`
-        + (why ? `; jų dalis per metus išaugo nuo ${pc1(ah(b))} iki ${pc1(ah(e))} viso II pakopos turto daugiausia todėl, kad alternatyvų suma eurais beveik nepakito (${mE(b[3])} → ${mE(e[3])}), o II pakopos turtas po pensijų reformos sumažėjo nuo ${mE(b[1])} iki ${mE(e[1])}` : '')); }
-    if ((o = lead(m, 'act')) != null) tr.push(`daugiausia investuoja per aktyviai valdomus fondus – ${pc0(v.act)} turto (kitų – iki ${pc0(o)})`);
-    if (v.gold >= 2 && others(m, 'gold') <= 0.5) tr.push(`vienintelis turi reikšmingą aukso sektoriaus poziciją – ${v.gn ? v.gn.replace(/ (C|I|A) Acc.*$/i, '').replace('Schroder International Selection Fund', 'Schroder ISF') : 'aukso fondas'}, ${pc0(v.gold)} turto`);
-    if (v.swap >= 2 && others(m, 'swap') <= 0.5) tr.push(`vienintelis naudoja sintetinius (swap) ETF – ${pc0(v.swap)} turto`);
-    if (v.dEq != null && Math.abs(v.dEq) >= 3) tr.push(`per ketvirtį vidutinę akcijų dalį ${v.dEq > 0 ? 'padidino' : 'sumažino'} ${pp1(Math.abs(v.dEq)).replace(/^[+−]/, '')}`);
-    if (tr.length) { const t = `${labelOf(m)} ${tr.length === 2 ? tr.join(', o ') : tr.join('; ')}`; out.push(t.endsWith('.') ? t : t + '.'); } });
-  if (out.length) out[0] = `Pagal ${NL.pfx.d} portfelius: ${out[0]}`;
+      tr.push([`${M} turi daugiausia alternatyvių, mažiau likvidžių investicijų: iki ${pc0(v.alt)} fondo turto, kitų – iki ${pc0(o)}.`, `Turi daugiausia alternatyvių, mažiau likvidžių investicijų: iki ${pc0(v.alt)} fondo turto, kitų – iki ${pc0(o)}.`]);
+      if (why) tr.push([null, `Per metus jų dalis išaugo nuo ${pc1(ah(b))} iki ${pc1(ah(e))} – daugiausia todėl, kad alternatyvų suma beveik nepakito (${mE(b[3])} → ${mE(e[3])} mln. €), o II pakopos turtas po pensijų reformos sumažėjo nuo ${mE(b[1])} iki ${mE(e[1])} mln. €.`]); }
+    if ((o = lead(m, 'act')) != null) tr.push([`${M} daugiausia investuoja per aktyviai valdomus fondus: ${pc0(v.act)} turto, kitų – iki ${pc0(o)}.`, `Daugiausia investuoja per aktyviai valdomus fondus: ${pc0(v.act)} turto, kitų – iki ${pc0(o)}.`]);
+    if (v.gold >= 2 && others(m, 'gold') <= 0.5) { const gn = v.gn ? v.gn.replace(/ (C|I|A) Acc.*$/i, '').replace('Schroder International Selection Fund', 'Schroder ISF') : 'aukso fondas';
+      tr.push([`${M} vienintelis turi reikšmingą aukso sektoriaus poziciją – ${gn} (${pc0(v.gold)} turto).`, `Tai vienintelis valdytojas su reikšminga aukso sektoriaus pozicija – ${gn} (${pc0(v.gold)} turto).`]); }
+    if (v.swap >= 2 && others(m, 'swap') <= 0.5) tr.push([`${M} vienintelis naudoja sintetinius (swap) ETF – jie sudaro ${pc0(v.swap)} turto.`, `Tai vienintelis valdytojas, naudojantis sintetinius (swap) ETF – ${pc0(v.swap)} turto.`]);
+    { const ds = lcOf(m).map(x => { const ot = NL_ORDER.filter(n => n !== m).map(n => pf.cur.f[`${n}|${x.g}`]).filter(Boolean).map(y => y.eq);   // akcijų dalis grupėje vs kitų vidurkis (≥ 15 p. p.)
+        return ot.length ? { g: x.g, v: x.v.eq, o: avg(ot), d: x.v.eq - avg(ot) } : null; }).filter(x => x && Math.abs(x.d) >= 15).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
+      if (ds.length) { const x = ds[0], n = ds.filter(y => Math.sign(y.d) === Math.sign(x.d)).length, more = x.d > 0 ? 'daugiau' : 'mažiau', g = x.g.replace('-', '–');
+        const tail = n > 1 ? `${more} nei kiti valdytojai turi ${n} gyvenimo ciklo fonduose, labiausiai – ${g} fonde (${pc0(x.v)}, kitų vidurkis ${pc0(x.o)}).` : `${more} nei kiti valdytojai turi ${g} fonde: ${pc0(x.v)}, kitų vidurkis ${pc0(x.o)}.`;
+        tr.push([`${M} akcijų ${tail}`, `Akcijų ${tail}`]); } }
+    if (v.dEq != null && Math.abs(v.dEq) >= 3) tr.push([null, `Per ketvirtį akcijų dalį fonduose vidutiniškai ${v.dEq > 0 ? 'padidino' : 'sumažino'} ${pp1(Math.abs(v.dEq)).replace(/^[+−]/, '')}`]);
+    const first = tr.findIndex(x => x[0]); if (first < 0) return;
+    out.push([tr[first][0], ...tr.filter((x, j) => j !== first).map(x => x[1])].join(' ')); });
+  if (out.length) out.unshift(`Kuo kiti valdytojai išsiskiria (pagal ${NL.pfx.d} portfelius):`);
   return out;
 }
 function letterHTML(P, inline, imgs) {
