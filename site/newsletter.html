@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Naujienlaiškis</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .nl { display: grid; gap: 14px; }
+  .nl h2 { margin: 0 0 6px; }
+  .nl .note { color: var(--text-3); font-size: 12.5px; }
+  .nlbar { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+  .nlbar .sp { flex: 1; }
+  .letter { font-family: var(--serif, Georgia, serif); font-size: 15px; line-height: 1.55; max-width: 900px; }
+  .letter p { margin: 0 0 10px; }
+  .letter .ph { background: color-mix(in srgb, var(--warn) 14%, transparent); border: 1px dashed var(--warn); border-radius: 4px; padding: 1px 4px; color: var(--text); }
+  .letter .lh { font-weight: 700; margin-top: 14px; }
+  .letter table { margin: 6px 0 12px; }
+  .nt { border-collapse: collapse; font-size: 13px; }
+  .nt th, .nt td { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  .nt td.n, .nt th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .nt td.c, .nt th.c { text-align: center; font-variant-numeric: tabular-nums; }
+  .nt tr.seb td { font-weight: 700; }
+  .nt td small { color: var(--text-3); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+  @media (max-width: 1000px) { .two { grid-template-columns: 1fr; } }
+  .chart { min-height: 260px; }
+  .nlwarn { color: var(--warn); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header id="top"></header>
+  <main class="nl">
+    <section class="card">
+      <h2 id="hTop"></h2><p class="note" id="nTop"></p>
+      <div class="nlbar"><label class="field"><span id="lMon"></span> <select id="mon"></select></label><span class="sp"></span>
+        <button class="btn" type="button" id="cpBtn"></button><button class="btn xl" type="button" id="xlBtn">Excel</button></div>
+    </section>
+    <section class="card"><h2 id="hLet"></h2><p class="note" id="nLet"></p><div class="letter" id="letter"></div></section>
+    <section class="card"><h2 id="hBond"></h2><div class="scroll"><table class="nt" id="tBond"></table></div><p class="note" id="nBond"></p>
+      <div class="two"><div><h3 id="hBondM"></h3><div class="chart" id="cBondM"></div></div><div><h3 id="hBondY"></h3><div class="chart" id="cBondY"></div></div></div></section>
+    <section class="card"><h2 id="hEq"></h2><div class="scroll"><table class="nt" id="tEq"></table></div><p class="note" id="nEq"></p>
+      <div class="two"><div><h3 id="hEqM"></h3><div class="chart" id="cEqM"></div></div><div><h3 id="hEqY"></h3><div class="chart" id="cEqY"></div></div></div></section>
+    <section class="card"><h2 id="hFm"></h2><p class="note" id="nFm"></p><div class="two"><div class="scroll"><table class="nt" id="tFmR"></table></div><div class="scroll"><table class="nt" id="tFmP"></table></div></div></section>
+    <section class="card"><h2 id="hFy"></h2><p class="note" id="nFy"></p><div class="two"><div class="scroll"><table class="nt" id="tFyR"></table></div><div class="scroll"><table class="nt" id="tFyP"></table></div></div></section>
+    <section class="card"><h2 id="hNext"></h2><p class="note" id="nNext"></p></section>
+  </main>
+  <footer id="foot"></footer>
+</div>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script src="data_nl.js"></script>
+<script src="newsletter.js"></script>
+</body>
+</html>

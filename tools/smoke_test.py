@@ -48,6 +48,7 @@ CHECKS = {
     "manager_lv.html": [], "manager_ee.html": [],
     "baltic_lv_ov.html": [], "baltic_ee_ov.html": [], "baltic_lv3_ov.html": [], "baltic_ee3_ov.html": [],
     "ops.html": [],
+    "newsletter.html": [("#tFmR tbody tr", 6), ("#tBond tbody tr", 4)],
     "how.html": [(".nd", 25)],
     "apie.html": [],
     "present.html": [("#psBar button", 15)],

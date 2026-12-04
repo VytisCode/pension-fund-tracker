@@ -173,6 +173,10 @@ def main() -> None:
         build_baltic(ver)
     except Exception as e:              # Baltijos šalių puslapis – papildomas; jo klaida neturi sustabdyti svetainės
         print("baltic: nepavyko:", e)
+    try:
+        build_newsletter(ver)
+    except Exception as e:              # naujienlaiškis – papildomas; jo klaida neturi sustabdyti svetainės
+        print("newsletter: nepavyko:", e)
     # „Kaip tai veikia“ (savininkas 2026-11-06): duomenų gijų schema – site/how.html + site/how.js
     for n in ("how.html", "how.js"):
         shutil.copyfile(SITE / n, DOCS / n)
@@ -702,6 +706,39 @@ def build_ops(inv: list, prov: list) -> None:
     (DOCS / "data_ops.js").write_text("const OPS=" + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     for n in ("ops.html", "ops.js"):
         shutil.copyfile(SITE / n, DOCS / n)
+
+
+def build_newsletter(ver: dict) -> None:
+    """„Naujienlaiškis“ (savininkas 2026-12-04; newsletter.html + newsletter.js): docs/data_nl.js – rinkų indeksai iš
+    data/market_indexes.csv (tools/fetch_market.py) nuo 2021-12-01. SOLEBLS Solactive skelbia CAD – čia SOLEBLS = CAD ÷ ECB EUR/CAD
+    tą pačią dieną (be kurso dienos – praleidžiama); pradinė CAD eilutė – SOLEBLS_CAD (Excel įrodymui).
+    JAV indeksai (SPX, NDX, RTY) – eurais pagal ECB EUR/USD, pradinės – <T>_USD."""
+    import csv as _csv
+    ser = {}
+    path = ROOT / "data" / "market_indexes.csv"
+    if path.exists():
+        for r in _csv.DictReader(path.open(encoding="utf-8")):
+            if r["date"] >= "2021-12-01":
+                ser.setdefault(r["ticker"], {})[r["date"]] = float(r["value"])
+    if "SOLEBLS" in ser:
+        cad, fx = ser.pop("SOLEBLS"), ser.get("EURCAD", {})
+        ser["SOLEBLS_CAD"] = cad
+        ser["SOLEBLS"] = {d: v / fx[d] for d, v in cad.items() if d in fx}
+    usd_fx = ser.get("EURUSD", {})
+    for t in ("SPX", "NDX", "RTY"):      # JAV indeksai eurais (kaip laiške): USD ÷ ECB EUR/USD tą pačią dieną; pradinė – <T>_USD
+        if t in ser and usd_fx:
+            usd = ser.pop(t)
+            ser[t + "_USD"] = usd
+            ser[t] = {d: v / usd_fx[d] for d, v in usd.items() if d in usd_fx}
+    ix = {t: {"d": [day_number(d) for d in sorted(m)], "v": [round(m[d], 6) for d in sorted(m)]} for t, m in ser.items()}
+    (DOCS / "data_nl.js").write_text("const NL=" + json.dumps({"ix": ix}, separators=(",", ":")) + ";\n", encoding="utf-8")
+    for n in ("newsletter.html", "newsletter.js"):
+        shutil.copyfile(SITE / n, DOCS / n)
+    text = (DOCS / "newsletter.html").read_text(encoding="utf-8")
+    for n in ("style.css", "common.js", "data.js", "data_nl.js", "newsletter.js"):
+        v = ver.get(n) or hashlib.md5((DOCS / n).read_bytes()).hexdigest()[:8]
+        text = text.replace(f'src="{n}"', f'src="{n}?v={v}"').replace(f'href="{n}"', f'href="{n}?v={v}"')
+    (DOCS / "newsletter.html").write_text(text, encoding="utf-8")
 
 
 def build_cpi() -> None:
