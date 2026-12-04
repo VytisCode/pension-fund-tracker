@@ -934,3 +934,6 @@ ts,src,ev,dd,n,msg
 2026-12-03T15:20,idx.SP500,fail,,,other: RuntimeError: nėra ECB EUR/USD kurso
 2026-12-03T15:52,idx.EURUSD,ok,,,vėl veikia
 2026-12-03T15:52,idx.SP500,ok,,,vėl veikia
+2026-12-04T06:03,idx.MSCI_ACWI,new,2026-12-03,1,
+2026-12-04T06:03,idx.MSCI_WORLD,new,2026-12-03,1,
+2026-12-04T06:03,idx.SP500,new,2026-12-03,1,
