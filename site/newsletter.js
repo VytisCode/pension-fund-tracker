@@ -146,6 +146,28 @@ function placeSent(G, k) {
   if (cnt(hi) === ps.length - 1) { const o = seb.find(x => x.o[k + 'P'] === lo); return `SEB fondai užėmė ${hi} vietą${iš}, išskyrus ${gLab(o.g)} grupę – ${lo} vieta.`; }
   return `SEB fondai užėmė ${lo}–${hi} vietas${iš}.`;
 }
+/* ---------- SEB strategijos patikra: neutralus rizikingų turto klasių svoris (strategijos PDF, 11 lentelė) vs faktinė sudėtis pro fondus ----------
+   Rizikingi = akcijos + alternatyvos (PDF 12 p.: akcijos, privatus kapitalas, NT fondai ir kt.); mažiau rizikingi = obligacijos + pinigai.
+   Nukrypimas iki 1 p. p. – nesvarbus (savininkas 2026-12-04: kasdieniai srautai, pinigai). */
+const SEB_CODE = { 'SBN-TIPF': 'turto', 'SBN-61/67': '1961-1967', 'SBN-68/74': '1968-1974', 'SBN-75/81': '1975-1981', 'SBN-82/88': '1982-1988', 'SBN-89/95': '1989-1995', 'SBN-96/02': '1996-2002', 'SBN-03/09': '2003-2009' };
+function saaOf(code, y) { const r = (NL.saa || []).find(x => x.fund_code === code && +x.year_from <= y && y <= +x.year_to); return r || null; }
+function stratRows(P) {
+  const ch = NL.chk || [], lim = iso(P.e), ds = [...new Set(ch.map(x => x.d))].filter(d => d <= lim).sort(), d = ds[ds.length - 1];
+  if (!d) return { d: null, rows: [] };
+  const rows = Object.keys(SEB_CODE).map(c => { const m = ch.find(x => x.d === d && x.c === c), s = saaOf(c, +d.slice(0, 4)); if (!m || !s) return null;
+    const risky = (m.eq || 0) + (m.alt || 0), neu = +s.SESGGMN, dev = risky - neu, cash = m.cash || 0, devX = risky / (100 - cash) * 100 - neu;
+    const st = Math.abs(dev) <= 1 ? 'ok' : Math.abs(devX) <= 1 ? 'cash' : 'dev';
+    return { c, g: SEB_CODE[c], m, s, risky, neu, dev, devX, st }; }).filter(Boolean);
+  return { d, rows };
+}
+const ST_TXT = { ok: 'iki 1 p. p.', cash: 'daugiau nei 1 p. p. tik dėl pinigų', dev: 'daugiau nei 1 p. p.' };
+const gName = g => g === 'turto' ? 'Turto išsaugojimo' : g.replace('-', '–');
+function stratTable(S) {
+  const f = v => v.toFixed(1).replace('.', ','), fd = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1).replace('.', ',');
+  return `<thead><tr><th>Fondas</th><th class="n">Neutralus rizikingų svoris</th><th class="n">Akcijos</th><th class="n">Alternatyvos</th><th class="n">Rizikingi iš viso</th><th class="n">Nukrypimas, p. p.</th><th class="n">Pinigai</th><th class="n">Nukrypimas be pinigų, p. p.</th><th>Vertinimas</th></tr></thead><tbody>`
+    + S.rows.map(r => `<tr><td>SEB ${hEsc(gName(r.g))}</td><td class="n"><a href="${hEsc(r.s.source_url)}" target="_blank" rel="noopener">${f(r.neu)} %</a></td><td class="n">${f(r.m.eq || 0)} %</td><td class="n">${f(r.m.alt || 0)} %</td><td class="n"><b>${f(r.risky)} %</b></td>`
+      + `<td class="n" style="${r.st === 'ok' ? '' : 'color:var(--warn);font-weight:700'}">${fd(r.dev)}</td><td class="n">${f(r.m.cash || 0)} %</td><td class="n">${fd(r.devX)}</td><td>${ST_TXT[r.st]}</td></tr>`).join('') + '</tbody>';
+}
 function letterHTML(P, inline, imgs) {
   const G = fundRows(P), mG = MON_G[P.m - 1], mA = MON_A[P.m - 1], tail = P.part ? ` ${ph(`mėnuo dar nesibaigė – duomenys iki ${isoLt(P.e)}`)}` : '';
   const TX = (NL.txt || {})[`${P.y}-${String(P.m).padStart(2, '0')}`] || null;   // Claude mėnesio komentaras (data/nl_text/<YYYY-MM>.json)
@@ -170,7 +192,9 @@ function letterHTML(P, inline, imgs) {
       : vs === 'bad' ? `Per ${P.y} m. ${mG} mėn. nustatyta investavimo strategijos pažeidimų: ${ph('aprašyti')}`
       : ph(`LAUKIAMA – pasirinkite dešinėje: ar per ${P.y} m. ${mG} mėn. nustatyta investavimo strategijos pažeidimų`);
     if (inline) return p(txt);
-    return `<div class="lr"><p>${txt}</p><aside class="ln"><label class="nv">Strategijos pažeidimai <select data-viol="${ym}"><option value=""${vs ? '' : ' selected'}>– pasirinkite –</option><option value="ok"${vs === 'ok' ? ' selected' : ''}>Nenustatyta</option><option value="bad"${vs === 'bad' ? ' selected' : ''}>Nustatyta</option></select></label></aside></div>`; };
+    return `<div class="lr"><p>${txt}</p><aside class="ln"><label class="nv">Strategijos pažeidimai <select data-viol="${ym}"><option value=""${vs ? '' : ' selected'}>– pasirinkite –</option><option value="ok"${vs === 'ok' ? ' selected' : ''}>Nenustatyta</option><option value="bad"${vs === 'bad' ? ' selected' : ''}>Nustatyta</option></select></label>${stratHint()}</aside></div>`; };
+  const stratHint = () => { const S = stratRows(P); if (!S.d) return ''; const bad = S.rows.filter(r => r.st === 'dev'), cash = S.rows.filter(r => r.st === 'cash');
+    return `<div class="nq">Pagal ${S.d} sudėtį pro fondus: ${S.rows.length - bad.length - cash.length} iš ${S.rows.length} fondų rizikingų aktyvų dalis nuo strategijos neutralios dalies skiriasi iki 1 p. p.${cash.length ? `; daugiau tik dėl pinigų: ${cash.map(r => gName(r.g)).join(', ')}` : ''}${bad.length ? `</div><div class="nw">⚠ Daugiau nei 1 p. p.: ${bad.map(r => `${gName(r.g)} (${(r.dev >= 0 ? '+' : '−') + Math.abs(r.dev).toFixed(1).replace('.', ',')} p. p.)`).join(', ')}` : ''}. Plačiau – lentelė „SEB strategijos patikra“ žemiau.</div>`; };
   const out = [
     p(`Laba diena, siunčiu pensijų fondų rezultatus už ${P.y} m. ${mG} mėn.${tail}`),
     violP(),
@@ -264,6 +288,15 @@ async function nlXl() {
   XL.sheet(wb, 'Santrauka', sm, { cols: [62, 12, 12, 22], freeze: { r: 3 } });
   XL.sheet(wb, 'Indeksai', ix, { cols: [12, 58, 18, 14, 15, 12, 12, 12, 12, 12, 12, 10, 10], freeze: { r: 3, c: 1 } });
   XL.sheet(wb, 'Fondai', fd, { cols: [16, 12, 46, 12, 12, 12, 12, 12, 12, 10, 10, 10, 10], freeze: { r: 3 }, filter: `A3:M${last}` });
+  { const S = stratRows(P), IN2 = (v, z) => ({ v, s: 'in', z: z || '0.00' });
+    const st = [[{ v: `SEB strategijos patikra: rizikingų aktyvų dalis vs neutralus strategijos svoris (${S.d || '–'})`, s: 'title' }],
+      [{ v: 'Šaltiniai: SEB strategijų aprašymai (https://www.seb.lt/sites/default/files/invest_reviews/…, 11 lentelė), LB ketvirčio portfeliai + Morningstar fondų sudėtis (data/lookthrough.csv). Rizikingi = akcijos + alternatyvos. Mėlyni – pradiniai duomenys, juodi – formulės.', s: 'note' }],
+      ['Fondas', 'Ketvirčio pab.', 'Neutralus rizikingų svoris, %', 'Strategijos PDF', 'Akcijos, %', 'Alternatyvos, %', 'Obligacijos, %', 'Pinigai, %', 'Kita, %', 'Rizikingi, %', 'Nukrypimas, p. p.', 'Nukrypimas be pinigų, p. p.', 'Vertinimas'].map(v => ({ v, s: 'hdr' }))];
+    S.rows.forEach(r => { const n = st.length + 1;
+      st.push([`SEB ${gName(r.g)}`, S.d, IN2(r.neu), r.s.source_url, IN2(r.m.eq || 0), IN2(r.m.alt || 0), IN2(r.m.bd || 0), IN2(r.m.cash || 0), IN2(r.m.oth || 0),
+        { f: `E${n}+F${n}`, v: r.risky, z: '0.00', s: 'calc' }, { f: `J${n}-C${n}`, v: r.dev, z: '+0.00;-0.00', s: 'res' }, { f: `J${n}/(100-H${n})*100-C${n}`, v: r.devX, z: '+0.00;-0.00', s: 'calc' },
+        { f: `IF(ABS(K${n})<=1,"iki 1 p. p.",IF(ABS(L${n})<=1,"daugiau nei 1 p. p. tik dėl pinigų","daugiau nei 1 p. p."))`, v: ST_TXT[r.st] }]); });
+    XL.sheet(wb, 'Strategija', st, { cols: [24, 12, 14, 40, 10, 10, 10, 10, 10, 11, 12, 14, 30], freeze: { r: 3 } }); }
   await XL.save(wb, `Naujienlaiskis_${P.y}-${String(P.m).padStart(2, '0')}.xlsx`);
 }
 
@@ -292,6 +325,9 @@ function render() {
   $('tBond').innerHTML = ixTable(NL_BOND, P); $('tEq').innerHTML = ixTable([...NL_EQ, ...NL_EXTRA], P);
   $('tFmR').innerHTML = fundTable(G, 'mtd', false); $('tFmP').innerHTML = fundTable(G, 'mtd', true);
   $('tFyR').innerHTML = fundTable(G, 'ytd', false); $('tFyP').innerHTML = fundTable(G, 'ytd', true);
+  { const S = stratRows(P); $('hSt').textContent = 'SEB strategijos patikra' + (S.d ? ` (${S.d})` : '');
+    $('nSt').textContent = S.d ? `Faktinė sudėtis pro fondus (LB ketvirčio portfeliai + Morningstar fondų sudėtis) ${S.d} vs neutralus rizikingų turto klasių svoris pagal fondo strategiją tais metais (SEB strategijų aprašymai, 11 lentelė; skaičius – nuoroda į PDF). Rizikingi = akcijos + alternatyvos (privatus kapitalas, NT fondai ir kt., strategijos 12 p.). Strategijoje nuokrypių ribos skaičiais nenurodytos; iki 1 p. p. laikoma nesvarbiu (kasdieniai srautai, pinigai). „Be pinigų“ – rizikingų dalis neskaičiuojant pinigų. Likusi dalis – obligacijos ir kita (išvestinės FP).` : 'Ketvirčio sudėties duomenų dar nėra.';
+    $('tSt').innerHTML = S.d ? stratTable(S) : ''; }
   chart($('cBondM'), NL_BOND, P, 'mtd'); chart($('cBondY'), NL_BOND, P, 'ytd');
   chart($('cEqM'), NL_EQ, P, 'mtd'); chart($('cEqY'), NL_EQ, P, 'ytd');
   nlImgs = null; const tok = ++nlTok;

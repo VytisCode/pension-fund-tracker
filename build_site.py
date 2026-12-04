@@ -737,7 +737,18 @@ def build_newsletter(ver: dict) -> None:
             txt[f.stem] = json.loads(f.read_text(encoding="utf-8"))
         except ValueError as e:
             print(f"nl_text {f.name}: {e}")
-    (DOCS / "data_nl.js").write_text("const NL=" + json.dumps({"ix": ix, "txt": txt}, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    # SEB strategijos patikra (savininkas 2026-12-04): neutralūs svoriai iš strategijų PDF (data/seb_strategy_saa.csv, lentelė 11)
+    # vs faktinė sudėtis pro fondus (data/lookthrough.csv mix_*, ketvirčio pabaiga); rizikingi = akcijos + alternatyvos (PDF 12 p.)
+    saa = list(_csv.DictReader((ROOT / "data" / "seb_strategy_saa.csv").open(encoding="utf-8"))) if (ROOT / "data" / "seb_strategy_saa.csv").exists() else []
+    codes = {r["fund_code"] for r in saa}
+    mix = {}
+    lt = ROOT / "data" / "lookthrough.csv"
+    if lt.exists():
+        for r in _csv.DictReader(lt.open(encoding="utf-8")):
+            if r["fund_code"] in codes and r["metric"].startswith("mix_") and r["date"] >= "2024-09-30":
+                mix.setdefault((r["date"], r["fund_code"]), {})[r["metric"][4:]] = float(r["value"])
+    chk = [dict(d=d, c=c, **m) for (d, c), m in sorted(mix.items())]
+    (DOCS / "data_nl.js").write_text("const NL=" + json.dumps({"ix": ix, "txt": txt, "saa": saa, "chk": chk}, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     for n in ("newsletter.html", "newsletter.js"):
         shutil.copyfile(SITE / n, DOCS / n)
     text = (DOCS / "newsletter.html").read_text(encoding="utf-8")
