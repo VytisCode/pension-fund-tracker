@@ -24215,6 +24215,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-11-30,GOINDEX,Goindex pasaulio akcijų,1.5937999999999999,40558832.95,
 2026-12-01,GOINDEX,Goindex pasaulio akcijų,1.6106,41050033.07,
 2026-12-02,GOINDEX,Goindex pasaulio akcijų,1.6156000000000001,41300759.61,
+2026-12-03,GOINDEX,Goindex pasaulio akcijų,1.6223999999999998,41528670.9,
 2022-08-22,GOINDEX,Goindex subalansuotas,1.0,,1.0
 2022-08-23,GOINDEX,Goindex subalansuotas,1.0,,0.9977
 2022-08-24,GOINDEX,Goindex subalansuotas,1.0,,0.9979
@@ -25293,6 +25294,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-11-30,GOINDEX,Goindex subalansuotas,1.3868,5245422.33,
 2026-12-01,GOINDEX,Goindex subalansuotas,1.3948,5296571.13,
 2026-12-02,GOINDEX,Goindex subalansuotas,1.3976,5323220.42,
+2026-12-03,GOINDEX,Goindex subalansuotas,1.4015,5346093.6,
 2007-10-01,LUMINOR,Luminor ateitis 16–50,0.28962002,,
 2007-10-02,LUMINOR,Luminor ateitis 16–50,0.28962002,,
 2007-10-03,LUMINOR,Luminor ateitis 16–50,0.28962002,,
