@@ -12,7 +12,7 @@ log = []
 
 html = _open(f"https://www.solactive.com/index/{ISIN}/").decode("utf-8", "replace")
 (out / "solactive_index.html").write_text(html, encoding="utf-8")
-scripts = sorted(set(re.findall(r'(?:src|href)="(/_astro/[^"]+\.js)"', html)))
+scripts = sorted(set(re.findall(r'(?:src|href|component-url|renderer-url|before-hydration-url)="(/_astro/[^"]+\.js)"', html)))
 log.append(f"scripts {len(scripts)}")
 names = set(re.findall(r"_actions/([A-Za-z0-9_]+)", html))
 seen, queue = set(), list(scripts)
@@ -27,9 +27,9 @@ while queue and len(seen) < 120:
         log.append(f"-- {s} {e}"); continue
     names |= set(re.findall(r"_actions/([A-Za-z0-9_]+)", js))
     names |= set(re.findall(r'["\'](get[A-Z][A-Za-z0-9]+)["\']', js))
-    for m in re.finditer(r".{120}(?:Index Weights|indexWeights|getIndexMembers|weighting).{200}", js):
+    for m in re.finditer(r".{120}(?:Weights|indexWeights|getIndexMembers|weighting|_actions).{200}", js):
         log.append(f"ctx {s}: {m.group(0)}")
-    queue += [x for x in re.findall(r'["\'](?:\./|/_astro/)([^"\']+\.js)["\']', js) for x in ["/_astro/" + x.split("/")[-1]]]
+    queue += ["/_astro/" + x.split("/")[-1] for x in re.findall(r'["\'](?:\./|/_astro/|\.\./)?([A-Za-z0-9_.-]+\.js)["\']', js)]
 log.append("names: " + ", ".join(sorted(names)))
 
 tries = [("getIndexMembers", {"isin": ISIN}), ("getIndexMembers", {"isin": ISIN, "showAll": True}), ("getIndexMembers", {"isin": ISIN, "all": True}),
