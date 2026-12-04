@@ -82,16 +82,25 @@
    "n": [
     {
      "s": 12,
-     "q": "The yield on the German 10-year bond stood at 3.278% in morning trading, down 21 basis points for November"
+     "q": "German Bunds Head for Second Monthly Rally as Yields Hold Near One-Week High",
+     "num": [
+      "antrą mėnesį"
+     ],
+     "check": "Antraštė. Puslapio dabar parsisiųsti nepavyko (429), citata – iš ankstesnio skaitymo."
     },
     {
      "s": 12,
-     "q": "German Bunds Head for Second Monthly Rally as Yields Hold Near One-Week High"
+     "q": "The yield on the German 10-year bond stood at 3.278% in morning trading, down 21 basis points for November.",
+     "num": [
+      "0,21 procentinio punkto",
+      "3,28 %"
+     ],
+     "check": "Puslapio dabar parsisiųsti nepavyko (429), citata – iš ankstesnio skaitymo."
     },
     {
      "s": 13,
-     "q": "Germany's 10-year Bund yield steadied at around 3.26% following a recent rise",
-     "check": "Vokietijos pajamingumų SEB komentaruose nėra – abu šaltiniai antriniai."
+     "q": "Germany’s 10-year Bund yield steadied at around 3.26% following a recent rise, as higher oil prices and a recovery in equity markets reduced demand for safe-haven bonds.",
+     "check": "Antras šaltinis: ~3,26 % (be datos). Vokietijos pajamingumų SEB komentaruose nėra."
     }
    ]
   },
@@ -100,20 +109,29 @@
    "n": [
     {
      "s": 2,
-     "q": "10 metų pajamingumas paaugo 11 bazinių punktų iki 5 procentų."
+     "q": "Vakar 2 metų trukmės JAV obligacijų pajamingumas, kuris yra jautresnis FED pinigų politikos pokyčiams, šoktelėjo 18 bazinių punktų iki 4,74 proc., o 10 metų pajamingumas paaugo 11 bazinių punktų iki 5 procentų.",
+     "num": [
+      "5 %"
+     ]
     },
     {
      "s": 4,
-     "q": "10 metų trukmės padidėjo 13 bazinių punktų – iki 5,12 procento"
+     "q": "Dėl kilusių energetikos kainų ir stiprėjančių lūkesčių, kad FED kels palūkanų normas, vakar buvo fiksuojamas gana stiprus JAV obligacijų pajamingumų augimas. 2 metų trukmės obligacijų pajamingumas šoktelėjo 14 bazinių punktų – iki 4,88 proc., o 10 metų trukmės padidėjo 13 bazinių punktų – iki 5,12 procento.",
+     "num": [
+      "5,12 %"
+     ]
     },
     {
-     "s": 6,
-     "q": "JAV 10 metų trukmės obligacijų pajamingumas sumažėjo 8 baziniais punktais, iki 5,01 procento"
+     "s": 15,
+     "q": "The 10-year U.S. Treasury yield reached approximately 5.15% on November 13 before easing toward 4.92% by November 30.",
+     "num": [
+      "5 %"
+     ],
+     "check": "Mėnesio pabaigos lygis (4,92 %) – tik antrinis šaltinis; SEB 2026-12-02 rašo, kad gruodžio 1 d. pajamingumas pakilo 11 b. p. iki 5,06 %, t. y. lapkričio pabaigoje buvo ~4,95 %."
     },
     {
      "s": 10,
-     "q": "JAV 10 metų obligacijų pajamingumas, pakilęs 11 bazinių punktų, peržengė psichologiškai svarbią 5 proc. ribą ir pasiekė 5,06 procento.",
-     "check": "Iš to išeina, kad lapkričio pabaigoje buvo ~4,95 %; Economic Reader nurodo 4,92 %."
+     "q": "Vakar įvyko ženklus obligacijų pajamingumų šuolis, kurio metu JAV 10 metų obligacijų pajamingumas, pakilęs 11 bazinių punktų, peržengė psichologiškai svarbią 5 proc. ribą ir pasiekė 5,06 procento."
     }
    ]
   },
@@ -122,8 +140,8 @@
    "n": [
     {
      "s": 17,
-     "q": "On Friday, S&P revised its outlook on France's credit rating to “negative,” citing growing budget pressures.",
-     "check": "Data (lapkričio 27 d., penktadienis) išvesta iš straipsnio datos."
+     "q": "On Friday, S&P revised its outlook on France’s credit rating to “negative,” citing growing budget pressures.",
+     "check": "„Penktadienis“ = lapkričio 27 d. – išvesta iš straipsnio datos (2026-11-29)."
     }
    ]
   }
@@ -134,41 +152,57 @@
    "n": [
     {
      "s": 2,
-     "q": "spalio mėnesį JAV kainų lygis, palyginti su rugsėju, paaugo 0,4 procento."
+     "q": "Vakar paskelbta, kad spalio mėnesį JAV kainų lygis, palyginti su rugsėju, paaugo 0,4 procento.",
+     "num": [
+      "0,4 %"
+     ]
     },
     {
      "s": 2,
-     "q": "Tuo tarpu grynoji infliacija, neapimanti maisto ir energetikos kainų, padidėjo 0,3 procento."
+     "q": "Tuo tarpu grynoji infliacija, neapimanti maisto ir energetikos kainų, padidėjo 0,3 procento.",
+     "num": [
+      "0,3 %"
+     ]
     },
     {
      "s": 14,
-     "q": "Consumer prices rose 0.4% for the month against the 0.3% economists expected"
+     "q": "Consumer prices rose 0.4% for the month against the 0.3% economists expected, and core CPI, which excludes food and energy, rose 0.3% against a 0.2% forecast, the third straight month at that pace.",
+     "check": "Iš šio sakinio – „abu rodikliai viršijo prognozes“."
     },
     {
      "s": 8,
-     "q": "spalį metinė infliacija paspartėjo iki 3,8 proc. ir pasiekė aukščiausią lygį nuo gegužės mėnesio."
+     "q": "Vakar paskelbtas PCE infliacijos rodiklis parodė, kad spalį metinė infliacija paspartėjo iki 3,8 proc. ir pasiekė aukščiausią lygį nuo gegužės mėnesio.",
+     "num": [
+      "3,8 %"
+     ]
     },
     {
      "s": 8,
-     "q": "Spalį šis rodiklis pakilo labiau, nei buvo prognozuota, iki 3,3 proc."
+     "q": "Spalį šis rodiklis pakilo labiau, nei buvo prognozuota, iki 3,3 proc., o tai yra aukščiausias lygis per pastaruosius trejus metus.",
+     "num": [
+      "3,3 %"
+     ]
     }
    ]
   },
   {
-   "t": "Ekonomika tuo tarpu auga sparčiai: trečiojo ketvirčio BVP augimas paspartėjo iki 4,3 %, spalį sukurta 165 tūkst. darbo vietų, o nedarbas sumažėjo iki 4,1 %. Spalio pabaigos Fed posėdžio protokolas parodė pasirengimą kelti palūkanas, tad rinka beveik neabejoja, kad gruodžio 9 d. jos bus padidintos (dabar palūkanų intervalas – 3,75–4,00 %).",
+   "t": "Ekonomika tuo tarpu auga sparčiai: trečiojo ketvirčio BVP augimas paspartėjo iki 4,3 %, spalį sukurta 165 tūkst. darbo vietų, o nedarbas sumažėjo iki 4,1 %. Spalio pabaigos Fed posėdžio protokolas parodė pasirengimą kelti palūkanas, tad rinka beveik neabejoja, kad gruodžio 8–9 d. posėdyje jos bus padidintos (dabar palūkanų intervalas – 3,75–4,00 %).",
    "n": [
     {
      "s": 8,
-     "q": "Metinis BVP augimo tempas paspartėjo nuo 2,2 proc. antrąjį ketvirtį iki 4,3 proc. trečiąjį"
+     "q": "Metinis BVP augimo tempas paspartėjo nuo 2,2 proc. antrąjį ketvirtį iki 4,3 proc. trečiąjį, t. y. 0,9 proc. punkto daugiau nei rodė pirminis įvertis.",
+     "num": [
+      "4,3 %"
+     ]
     },
     {
      "s": 14,
-     "q": "Nonfarm payrolls rose 165,000 against the roughly 59,000 economists expected",
+     "q": "Nonfarm payrolls rose 165,000 against the roughly 59,000 economists expected, and the unemployment rate edged down to 4.1% from 4.2%.",
+     "num": [
+      "165 tūkst.",
+      "4,1 %"
+     ],
      "check": "Darbo rinkos duomenys – tik iš vieno antrinio šaltinio."
-    },
-    {
-     "s": 14,
-     "q": "the unemployment rate edged down to 4.1% from 4.2%"
     },
     {
      "s": 5,
@@ -176,45 +210,80 @@
     },
     {
      "s": 8,
-     "q": "Rinka šiam scenarijui šiuo metu teikia beveik 100 proc. tikimybę"
+     "q": "Rinka šiam scenarijui šiuo metu teikia beveik 100 proc. tikimybę, be to, užtikrintai tikisi dar vieno palūkanų normų didinimo kitų metų pirmąjį ketvirtį.",
+     "check": "„Šiam scenarijui“ – palūkanų didinimui gruodį; FED posėdžio data (gruodžio 9 d.) šiame sakinyje neminima."
     },
     {
      "s": 16,
-     "q": "from the current 3.75%-4.00% policy rate range"
+     "q": "US Treasury yields fell after October inflation reached 3.8% from a year earlier, reinforcing expectations that the Federal Reserve will raise interest rates at its December 8-9 meeting.",
+     "num": [
+      "gruodžio 8–9 d."
+     ],
+     "check": "SEB 2026-11-13 įraše minimas „gruodžio 12 d. vyksiantis FED posėdis“ – datos nesutampa; 8–9 d. nurodo du antriniai šaltiniai (JournalArta, Economic Reader)."
+    },
+    {
+     "s": 16,
+     "q": "Financial markets broadly expect a quarter-percentage-point increase from the current 3.75%-4.00% policy rate range.",
+     "num": [
+      "3,75–4,00 %"
+     ]
     }
    ]
   },
   {
-   "t": "Euro zonoje kainos lapkritį per mėnesį net sumažėjo, todėl metinė infliacija sulėtėjo iki 3,7 % (spalį – 4 %), o grynoji – iki 2,4 %. Infliaciją mažino ir pigusi energija: nafta ir dujos per mėnesį atpigo beveik penktadaliu. Vis dėlto rinka maždaug 90 % tikimybe tikisi, kad gruodžio 17 d. ECB palūkanas padidins. Euras dolerio atžvilgiu per mėnesį atpigo apie 2,5 % ir nukrito žemiau 1,09 – žemiausiai nuo 2025 m. balandžio.",
+   "t": "Euro zonoje kainos lapkritį per mėnesį net sumažėjo – 0,6 %, todėl metinė infliacija sulėtėjo iki 3,7 % (spalį – 4 %), o grynoji – iki 2,4 %. Infliaciją mažino ir pigusi energija: nafta ir dujos per mėnesį atpigo beveik penktadaliu. Vis dėlto rinka maždaug 90 % tikimybe tikisi, kad gruodžio 17 d. ECB palūkanas padidins. Euras dolerio atžvilgiu per mėnesį atpigo apie 2,5 % ir nukrito žemiau 1,09 – žemiausiai nuo 2025 m. balandžio.",
    "n": [
     {
      "s": 10,
-     "q": "Lapkritį euro zonoje užfiksuota ženkli defliacija"
+     "q": "Pranešama, kad lapkritį euro zonoje kainų lygis, palyginti su spaliu, sumažėjo labiau nei tikėtasi – net 0,6 procento.",
+     "num": [
+      "0,6 %"
+     ]
     },
     {
      "s": 10,
-     "q": "Atitinkamai metinis infliacijos rodiklis sulėtėjo iki 3,7 proc., nuo 4 proc. spalį."
+     "q": "Atitinkamai metinis infliacijos rodiklis sulėtėjo iki 3,7 proc., nuo 4 proc. spalį.",
+     "num": [
+      "3,7 %",
+      "4 %"
+     ]
     },
     {
      "s": 10,
-     "q": "metinis grynosios infliacijos tempas sulėtėjo iki 2,4 procento"
+     "q": "Per mėnesį jis sumažėjo 0,7 proc., o metinis grynosios infliacijos tempas sulėtėjo iki 2,4 procento.",
+     "num": [
+      "2,4 %"
+     ]
     },
     {
      "s": 9,
-     "q": "lapkričio mėnesį beveik 20 proc. atpigusi naftos ir dujų kaina",
-     "check": "Ryšys su infliacija – mūsų formuluotė pagal SEB komentaro kontekstą."
+     "q": "Euro zonoje matomą dezinfliaciją daugiausia lemia lapkričio mėnesį beveik 20 proc. atpigusi naftos ir dujų kaina bei reikšmingai sumažėjusios naftos perdirbėjų maržos, sustiprinusios pingančios naftos poveikį galutinių produktų kainoms.",
+     "num": [
+      "beveik penktadaliu"
+     ]
     },
     {
      "s": 9,
-     "q": "rinka vis dar užtikrintai (90 proc. tikimybė) tikisi, kad gruodžio 17 d. ECB palūkanų normas padidins."
+     "q": "Mažėjanti infliacija turėtų mažinti spaudimą ECB kelti palūkanų normas, nors rinka vis dar užtikrintai (90 proc. tikimybė) tikisi, kad gruodžio 17 d. ECB palūkanų normas padidins.",
+     "num": [
+      "90 %",
+      "gruodžio 17 d."
+     ]
     },
     {
      "s": 9,
-     "q": "EUR/USD kursas vakar sumažėjo 0,5 proc. ir nukrito žemiau 1,09, t. y. iki žemiausio lygio nuo 2025 metų balandžio."
+     "q": "EUR/USD kursas vakar sumažėjo 0,5 proc. ir nukrito žemiau 1,09, t. y. iki žemiausio lygio nuo 2025 metų balandžio.",
+     "num": [
+      "1,09",
+      "2025 m."
+     ]
     },
     {
      "s": 18,
-     "q": "EUR/USD 2026-10-30 → 2026-11-30: −2,49 %"
+     "q": "EUR/USD 2026-10-30 → 2026-11-30: −2,49 % (ECB kursai, Excel lapas „Indeksai“)",
+     "num": [
+      "2,5 %"
+     ]
     }
    ]
   }
@@ -225,15 +294,24 @@
    "n": [
     {
      "s": 11,
-     "q": "posted a 3.1% monthly loss, the worst since March"
+     "q": "The S&P 500 ended up 0.64% on Monday, but posted a 3.1% monthly loss, the worst since March.",
+     "num": [
+      "3,1 %"
+     ]
     },
     {
      "s": 11,
-     "q": "lost 3.8% this month"
+     "q": "The Nasdaq Composite gained 1.45% on the day but lost 3.8% this month.",
+     "num": [
+      "3,8 %"
+     ]
     },
     {
      "s": 11,
-     "q": "posted a 3.2% drop in November, its largest monthly slide since March's 7.4% fall"
+     "q": "MSCI's All-World index was up 0.9% on Monday but posted a 3.2% drop in November, its largest monthly slide since March's 7.4% fall.",
+     "num": [
+      "3,2 %"
+     ]
     }
    ]
   },
@@ -242,28 +320,37 @@
    "n": [
     {
      "s": 1,
-     "q": "rinkimus laimėję demokratų atstovai ketina imtis griežčiau reguliuoti dirbtinio intelekto technologijas"
+     "q": "Investuotojų baimes kursto aiškūs signalai, jog rinkimus laimėję demokratų atstovai ketina imtis griežčiau reguliuoti dirbtinio intelekto technologijas bei duomenų centrų statybas."
     },
     {
      "s": 1,
-     "q": "NASDAQ smuko 5,52 proc. ir įžengė į korekcijos teritoriją"
+     "q": "NASDAQ smuko 5,52 proc. ir įžengė į korekcijos teritoriją, nuo spalio pradžioje pasiekto piko atsitraukęs daugiau nei 12 procentų.",
+     "num": [
+      "5,5 %"
+     ]
     },
     {
      "s": 6,
-     "q": "baimėmis dėl dirbtinio intelekto investicijų atsiperkamumo potencialo"
+     "q": "Pastarųjų dienų rinkų reakciją galima sieti su stiprėjančiomis baimėmis dėl dirbtinio intelekto investicijų atsiperkamumo potencialo."
     },
     {
-     "s": 3,
-     "q": "Pranešama, kad „Nvidia“ valdyba susitiko spręsti Jenseno likimo",
-     "check": "SEB lapkričio 13 d. įraše – apie J. Huango atsistatydinimą (tikslios citatos neturime)."
+     "s": 4,
+     "q": "Šios savaitės pradžioje pripažinęs, kad palaikė santykius su įtariama Kinijos šnipe, Jensenas Huangas vakar atsistatydino iš „Nvidia“ generalinio direktoriaus pareigų."
     },
     {
      "s": 7,
-     "q": "Pačios „Nvidia“ akcijų kaina pakilo 31,5 procento"
+     "q": "Pačios „Nvidia“ akcijų kaina pakilo 31,5 procento ir užfiksavo vieną geriausių dienos rezultatų istorijoje, prie įmonės rinkos kapitalizacijos pridėdama beveik 1 trln. JAV dolerių vertės.",
+     "num": [
+      "31,5 %"
+     ]
     },
     {
      "s": 11,
-     "q": "posted a 25% drop for November"
+     "q": "Governance concerns have already led S&P to place Nvidia, a central player in what critics say is the AI industry's circular financing, on downgrade watch. Its shares rallied 20% last week but posted a 25% drop for November.",
+     "num": [
+      "ketvirtadaliu"
+     ],
+     "check": "Kiti šaltiniai nurodo ~27 % kritimą (Reuters per Spokesman, Economic Reader)."
     }
    ]
   },
@@ -272,11 +359,15 @@
    "n": [
     {
      "s": 18,
-     "q": "S&P 500 eurais (USD ÷ ECB EUR/USD) 2026-10-30 → 2026-11-30: −0,63 %"
+     "q": "S&P 500 eurais (USD ÷ ECB EUR/USD) 2026-10-30 → 2026-11-30: −0,63 % (Excel lapas „Indeksai“)",
+     "num": [
+      "0,6 %"
+     ]
     },
     {
      "s": 3,
-     "q": "STOXX 600, šoktelėjęs 0,72 proc., užsidarė rekordiniame lygyje."
+     "q": "Europos akcijų biržose vakar taip pat vyravo pozityvios nuotaikos, o STOXX 600, šoktelėjęs 0,72 proc., užsidarė rekordiniame lygyje.",
+     "check": "SEB įrašas 2026-11-12 – „lapkričio viduryje“."
     },
     {
      "s": 11,

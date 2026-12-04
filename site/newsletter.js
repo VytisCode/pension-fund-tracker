@@ -168,16 +168,36 @@ function stratTable(S) {
     + S.rows.map(r => `<tr><td>SEB ${hEsc(gName(r.g))}</td><td class="n"><a href="${hEsc(r.s.source_url)}" target="_blank" rel="noopener">${f(r.neu)} %</a></td><td class="n">${f(r.m.eq || 0)} %</td><td class="n">${f(r.m.alt || 0)} %</td><td class="n"><b>${f(r.risky)} %</b></td>`
       + `<td class="n" style="${r.st === 'ok' ? '' : 'color:var(--warn);font-weight:700'}">${fd(r.dev)}</td><td class="n">${f(r.m.cash || 0)} %</td><td class="n">${fd(r.devX)}</td><td>${ST_TXT[r.st]}</td></tr>`).join('') + '</tbody>';
 }
+/* skaičiai komentaro tekste ir citatose (tikrinimui) */
+const NUM_RE = /[−-]?\d+(?:[  ]\d{3})*(?:[,.]\d+)?(?:\s?[–-]\s?\d+(?:,\d+)?)?(?:\s?(?:%|proc\.|procento|procentų|procentinio punkto|bazinių punktų|baziniais punktais|tūkst\.|mln\.|mlrd\.|USD))?/g;
+const numB = q => hEsc(q).replace(/\d+(?:[  ,.]\d+)*(?:\s?(?:%|proc\.|procento|procentų|bazinių punktų|baziniais punktais|basis points|bp))?/g, m => `<b>${m}</b>`);
+function numSpans(t, notes) {   // [pradžia, pabaiga, citatos nr arba -1]
+  const sp = [];
+  notes.forEach((n, j) => [].concat(n.num || []).forEach(v => { let i = -1; while ((i = t.indexOf(v, i + 1)) >= 0) if (!sp.some(x => i < x[1] && i + v.length > x[0])) { sp.push([i, i + v.length, j]); break; } }));
+  for (const m of t.matchAll(NUM_RE)) { const a = m.index, b = a + m[0].length; if (/(S&P|STOXX|Russell|NASDAQ-|MSCI|Nasdaq-)\s?$/.test(t.slice(Math.max(0, a - 9), a))) continue; if (!sp.some(x => a < x[1] && b > x[0])) sp.push([a, b, -1]); }
+  return sp.sort((x, y) => x[0] - y[0]);
+}
+function numMark(t, notes) {
+  let o = '', k = 0;
+  numSpans(t, notes).forEach(([a, b, j]) => { o += hEsc(t.slice(k, a)) + (j >= 0 ? `<mark class="nn" data-j="${j}">` : `<mark class="nn nx" title="Šio skaičiaus citatos nėra – patikrinkite">`) + hEsc(t.slice(a, b)) + '</mark>'; k = b; });
+  return o + hEsc(t.slice(k));
+}
+function numMiss(t, notes) {
+  const m = numSpans(t, notes).filter(x => x[2] < 0).map(x => t.slice(x[0], x[1]));
+  return m.length ? `<div class="nw">⚠ Be citatos: ${m.map(hEsc).join('; ')}</div>` : '';
+}
 function letterHTML(P, inline, imgs) {
   const G = fundRows(P), mG = MON_G[P.m - 1], mA = MON_A[P.m - 1], tail = P.part ? ` ${ph(`mėnuo dar nesibaigė – duomenys iki ${isoLt(P.e)}`)}` : '';
   const TX = (NL.txt || {})[`${P.y}-${String(P.m).padStart(2, '0')}`] || null;   // Claude mėnesio komentaras (data/nl_text/<YYYY-MM>.json)
   // Claude komentaras: laiške – tik tekstas; šaltiniai, citatos ir abejonės – dešinėje paraštėje šalia pastraipos (kopijuojant nepatenka)
   const SRC = (TX && TX.sources) || [];
-  const note = x => { const sr = SRC[x.s - 1] || { t: '?' };
-    return `<div class="nq"><div class="ns">${sr.url ? `<a href="${hEsc(sr.url)}" target="_blank" rel="noopener">${hEsc(sr.t)}</a>` : hEsc(sr.t)}</div>${x.q ? `<q>${hEsc(x.q)}</q>` : ''}${x.check ? `<div class="nw">⚠ ${hEsc(x.check)}</div>` : ''}</div>`; };
+  // savininkas 2026-12-04: kiekvienas skaičius tekste turi citatą – pilną šaltinio sakinį su tuo skaičiumi (paraštėje skaičius paryškintas);
+  // tekste: žalias pabraukimas – skaičius turi citatą (užvedus – paryškinama citata), oranžinis – citatos nėra
+  const note = (x, j) => { const sr = SRC[x.s - 1] || { t: '?' }, nums = [].concat(x.num || []);
+    return `<div class="nq" data-j="${j}"><div class="ns">${nums.length ? nums.map(n => `<span class="nnum">${hEsc(n)}</span>`).join(' ') + ' ' : ''}${sr.url ? `<a href="${hEsc(sr.url)}" target="_blank" rel="noopener">${hEsc(sr.t)}</a>` : hEsc(sr.t)}</div>${x.q ? `<q>${numB(x.q)}</q>` : ''}${x.check ? `<div class="nw">⚠ ${hEsc(x.check)}</div>` : ''}</div>`; };
   const cm = (k, lab) => { const v = TX && TX[k]; if (!v || !v.length) return p(ph(lab));
     return v.map((x, i) => inline ? `<p>${hEsc(x.t)}</p>`
-      : `<div class="lr"><p>${hEsc(x.t)}</p><aside class="ln">${i === 0 && !TX.checked ? `<div class="nh">Claude juodraštis ${hEsc(TX.drafted || '')} – patikrinkite</div>` : ''}${(x.n || []).map(note).join('')}</aside></div>`).join(''); };
+      : `<div class="lr"><p>${numMark(x.t, x.n || [])}</p><aside class="ln">${i === 0 && !TX.checked ? `<div class="nh">Claude juodraštis ${hEsc(TX.drafted || '')} – patikrinkite</div>` : ''}${(x.n || []).map(note).join('')}${numMiss(x.t, x.n || [])}</aside></div>`).join(''); };
   const p = s => `<p>${s}</p>`, gr = (k, lab) => { const g = imgs && imgs[k];   // grafikas – PNG paveikslėlis (įterpiamas ir kopijuojant)
     return g ? `<p><img src="${g.src}" width="${g.w}" height="${g.h}" alt="${hEsc(lab.replace('Grafikas: ', ''))}" style="max-width:100%;height:auto"></p>` : p(ph(lab + ' – ruošiamas…')); }, ttl = s => `<p class="lh"${inline ? ' style="font-weight:700"' : ''}>${s}</p>`;
   const tbl = (k, pl) => `<table class="nt"${inline ? ' style="border-collapse:collapse;font-size:12px"' : ''}>${fundTable(G, k, pl, inline)}</table>`;
@@ -346,6 +366,12 @@ function placeNotes() {
   L.style.minHeight = wide && y ? y + 'px' : '';
 }
 addEventListener('resize', () => placeNotes());
+document.addEventListener('mouseover', e => {   // skaičius tekste ↔ jo citata paraštėje
+  const L = $('letter'); if (!L) return; L.querySelectorAll('.hl').forEach(x => x.classList.remove('hl'));
+  const m = e.target.closest && e.target.closest('.letter mark.nn[data-j], .letter .nq[data-j]'); if (!m) return;
+  const r = m.closest('.lr'), j = m.dataset.j; if (!r) return;
+  r.querySelectorAll(`[data-j="${j}"]`).forEach(x => x.classList.add('hl'));
+});
 /* grafikai laiškui: PNG (2× raiška) iš kortelių grafikų → data: URL; tas pats ir kopijuojant, ir .eml faile */
 let nlImgs = null, nlTok = 0;
 const blobUrl = b => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); });
