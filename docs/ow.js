@@ -65,6 +65,44 @@
     const bd = benchDur(f), fd = m.bd_dur;
     return { mix, reg, sec, asM: as(mix), asR: as(reg), asS: as(sec), fd, bd, dd: fd != null && bd != null && m.mix_bd >= 5 ? fd - bd : null };
   }
+  /* Pastabos – prie savo lentelės, suskleistos (savininkas 2026-12-04: „kad negadintų bendro vaizdo“) */
+  const tip = txt => `<details class="owi"><summary>${lang === 'lt' ? 'ⓘ Ką žinoti' : 'ⓘ Good to know'}</summary><p>${txt}</p></details>`;
+  const W = () => lang === 'lt' ? {
+    ov: d => `Fondo duomenys – ketvirčio pabaigos (${d.q}), indekso akcijų dalis – ${d.a}, todėl dalis skirtumų – kainų pokytis tarp šių datų. Pramonė (OW) ir Finansai (UW) kartojasi visuose fonduose – tai gali būti ir sektorių priskyrimo efektas (žr. „Akcijos pagal sektorius“), dar nepatikrinta.`,
+    mix: 'Alternatyvios investicijos ir kitas turtas (auksas, išvestinės) indekse nenumatyti, todėl visada rodomi kaip OW, o akcijos dėl to – UW. Indekso pusė – SEB strategijos neutralūs svoriai tiems metams.',
+    dur: 'Indekso trukmė – mūsų skaičiavimas iš kiekvienos indekso obligacijos kupono ir išpirkimo datos, esant vienodam pajamingumui (vyriausybių 3 %, IG 3,5 %, HY 5,5 %, besivystančių 6 %). HY indekso trukmė pervertinta, nes daug obligacijų gali būti išpirktos anksčiau. Fondo trukmė – tiesioginių obligacijų (mūsų skaičiavimas) ir obligacijų fondų (Morningstar) svertinė. Kai obligacijos sudaro mažiau nei 5 % fondo, trukmė nelyginama.',
+    reg: d => `Fondas – „pro fondus“: kiekvieno ETF regionai (Morningstar) × jo vertė fonde. Indeksas – visų jo akcijų svoriai, šalis nustatyta pagal biržą (Honkongo biržoje kotiruojamos Kinijos bendrovės – Kinija). Korėja ir Taivanas – „Išsivysčiusi Azija“, kaip Morningstar.`,
+    sec: d => `Abi pusės – ta pačia Morningstar sektorių klasifikacija. Ji žinoma ${d.cov} indekso svorio akcijų (300 didžiausių); likusioms priskirtas jų regiono klasifikuotų akcijų sektorių mišinys – todėl pramonės ir finansų skirtumas gali būti iš dalies šio priskyrimo efektas. Indekse nėra energetikos ir komunalinių paslaugų bendrovių (ESG atranka), todėl bet kokia jų dalis fonde – OW.`,
+    gen: 'Tai ne investavimo rekomendacija. Pačios indekso sudėties svetainėje nėra – rodomos tik suminės dalys.'
+  } : {
+    ov: d => `Fund data are at the quarter end (${d.q}), index equity part – ${d.a}, so part of a difference is price moves between the dates. Industrials (OW) and Financials (UW) repeat in all funds – this may partly be a sector-assignment effect (see “Equities by sector”), not yet verified.`,
+    mix: 'Alternatives and other assets (gold, derivatives) are not in the benchmark, so they always show as OW and equities as UW. Benchmark side – SEB strategy neutral weights for the year.',
+    dur: 'Benchmark duration is our calculation from each index bond’s coupon and maturity at a flat yield (government 3 %, IG 3.5 %, HY 5.5 %, emerging 6 %). The HY index duration is overstated because many bonds are callable. Fund duration – weighted over direct bonds (our calculation) and bond funds (Morningstar). Not compared when bonds are below 5 % of the fund.',
+    reg: d => `Fund – through the funds: each ETF’s regions (Morningstar) × its value in the fund. Index – weights of all its stocks, country by exchange (Chinese companies listed in Hong Kong – China). Korea and Taiwan – “Developed Asia”, as in Morningstar.`,
+    sec: d => `Both sides use the same Morningstar sector classification. It is known for ${d.cov} of index weight (300 largest stocks); the rest get the sector mix of classified stocks in their region – so the industrials and financials gap may partly be this assignment effect. The index has no energy or utility companies (ESG screen), so any holding of them shows as OW.`,
+    gen: 'Not investment advice. The index constituents themselves are not on the site – only aggregates.'
+  };
+  /* „Ką pirkti ir parduoti, kad priartėtume prie indekso“ (savininkas 2026-12-04: rodyti ir svetainėje).
+     Taisyklės: alternatyvos ir „kita“ neliečiamos (neparduodame), tiesiogiai turimos (Baltijos) obligacijos lieka, pinigų dalis – kaip dabar;
+     likusi dalis skirstoma akcijoms ir obligacijoms strategijos proporcija; akcijų tikslas pagal regionus/sektorius – indekso dalimis. */
+  function trades(f) {
+    const m = f.m, aum = m.tot_eur || 0, A = (m.mix_alt || 0) + (m.mix_oth || 0), cashT = m.mix_cash || 0, dist = 100 - A - cashT;
+    const se = f.saa[EQ] || 0, sb = bdW(f), direct = (m.mix_bd || 0) * (m.bd_direct || 0) / 100;
+    const bdT = Math.max(dist * sb / (se + sb), direct), eqT = dist - bdT;
+    const eu = p => aum * p / 100;
+    const mix = [['eq', m.mix_eq || 0, eqT], ['bdd', direct, direct], ['bde', (m.mix_bd || 0) - direct, bdT - direct], ['cash', m.mix_cash || 0, cashT], ['alt', A, A]]
+      .map(([k, a, b]) => ({ k, a, b, t: eu(b) - eu(a) }));
+    const cut = (fv, iv, keys) => keys.map(k => ({ k, a: fv[k] || 0, b: iv[k] || 0, t: eu(eqT) * (iv[k] || 0) / 100 - eu(m.mix_eq || 0) * (fv[k] || 0) / 100 }));
+    return { aum, eqT, bdT, mix, reg: cut(f.reg, EB.region || {}, REG), sec: cut(f.sec, EB.sector || {}, SEC) };
+  }
+  const meur = v => (v > 0 ? '+' : v < 0 ? '−' : '') + num(Math.abs(v) / 1e6, 2) + (lang === 'lt' ? ' mln. €' : ' m €');
+  const act = (v, aum) => Math.abs(v) < aum * 0.001 ? '<span class="ixc owc-N">–</span>' : v > 0 ? `<span class="ixc owc-OW">${lang === 'lt' ? 'Pirkti' : 'Buy'}</span>` : `<span class="ixc owc-UW">${lang === 'lt' ? 'Parduoti' : 'Sell'}</span>`;
+  function tTable(rows, lab, aum, unit) {
+    const T_ = t(), L = lang === 'lt';
+    return `<div class="scroll"><table class="pft owt"><thead><tr><th></th><th class="num">${L ? 'Dabar' : 'Now'}, ${unit}</th><th class="num">${L ? 'Tikslas' : 'Target'}, ${unit}</th><th class="num">${L ? 'Sandoris' : 'Trade'}</th><th>${L ? 'Veiksmas' : 'Action'}</th></tr></thead><tbody>`
+      + rows.map(r => `<tr><td>${h(lab[r.k] || r.k)}</td><td class="num">${fx(r.a)}</td><td class="num">${fx(r.b)}</td><td class="num">${meur(r.t)}</td><td>${act(r.t, aum)}</td></tr>`).join('')
+      + `</tbody><tfoot><tr><th>${L ? 'Iš viso' : 'Total'}</th><th></th><th></th><th class="num">${meur(rows.reduce((a, r) => a + r.t, 0))}</th><th></th></tr></tfoot></table></div>`;
+  }
   const stat = d => Math.abs(d) < st.band ? 'N' : d > 0 ? 'OW' : 'UW';
   const chip = s => `<span class="ixc owc-${s}">${t()[s]}</span>`;
   const dBar = (d, mx) => { const w = Math.min(50, Math.abs(d) / mx * 50); return `<span class="owbar"><i style="${d >= 0 ? 'left:50%' : 'right:50%'};width:${w}%" class="${d >= 0 ? 'p' : 'n'}"></i></span>`; };
@@ -92,17 +130,35 @@
     const durTxt = c.dd == null ? `<p class="meta">${T_.noBd(fx(f.m.mix_bd) + ' %')}</p>` : `<div class="scroll"><table class="pft owt"><thead><tr><th>${T_.thK}</th><th class="num">${T_.thF}</th><th class="num">${T_.thI}</th><th class="num">${lang === 'lt' ? 'Skirtumas, m.' : 'Difference, y'}</th><th>${T_.thS}</th></tr></thead><tbody>`
       + `<tr><td>${T_.durF}</td><td class="num">${fx(c.fd, 2)}</td><td class="num">${fx(c.bd, 2)}</td><td class="num">${(c.dd > 0 ? '+' : '') + fx(c.dd, 2)}</td><td>${chip(Math.abs(c.dd) < 0.25 ? 'N' : c.dd > 0 ? 'OW' : 'UW')}</td></tr>`
       + `<tr><td>${T_.durD}</td><td class="num">${fx(f.m.bd_direct)} %</td><td class="num">–</td><td></td><td></td></tr></tbody></table></div>`
-      + `<p class="note">${T_.durI}: ${BONDS.filter(k => f.saa[k]).map(k => `${k} ${fx(f.saa[k])} % × ${fx(B[k].bond.mod_dur, 2)}`).join(' · ')}. ${T_.durN}.</p>`;
-    box.innerHTML = bar + ov
-      + `<div class="owgrid"><section class="card"><h3>${T_.mixH}</h3><p class="meta">${h(fName(f))} · ${dmy(OW.q)}</p>${table(c.mix, mixL)}</section>`
-      + `<section class="card"><h3>${T_.durH}</h3><p class="meta">${h(fName(f))} · ${dmy(OW.q)}</p>${durTxt}</section></div>`
-      + `<div class="owgrid"><section class="card"><h3>${T_.regH}</h3><p class="meta">${T_.eqOf(fx(f.m.mix_eq) + ' %', fx(f.saa[EQ]) + ' %')}</p>${table(c.reg, S.r)}</section>`
-      + `<section class="card"><h3>${T_.secH}</h3><p class="meta">${T_.eqOf(fx(f.m.mix_eq) + ' %', fx(f.saa[EQ]) + ' %')}</p>${table(c.sec, S.s)}</section></div>`
-      + `<p class="note">${T_.note(dmy(OW.q), dmy(EB.as_of), fx(EB.cov, 0) + ' %')}</p>`;
+      + `<p class="meta" style="margin-top:6px">${T_.durI}: ${BONDS.filter(k => f.saa[k]).map(k => `${k} ${fx(f.saa[k])} % × ${fx(B[k].bond.mod_dur, 2)}`).join(' · ')}. ${T_.durN}.</p>`;
+    const w = W(), wd = { q: dmy(OW.q), a: dmy(EB.as_of), cov: fx(EB.cov, 0) + ' %' };
+    box.innerHTML = bar + ov.replace(/<\/section>$/, tip(w.ov(wd)) + '</section>')
+      + `<div class="owgrid"><section class="card"><h3>${T_.mixH}</h3><p class="meta">${h(fName(f))} · ${dmy(OW.q)}</p>${table(c.mix, mixL)}${tip(w.mix)}</section>`
+      + `<section class="card"><h3>${T_.durH}</h3><p class="meta">${h(fName(f))} · ${dmy(OW.q)}</p>${durTxt}${tip(w.dur)}</section></div>`
+      + `<div class="owgrid"><section class="card"><h3>${T_.regH}</h3><p class="meta">${T_.eqOf(fx(f.m.mix_eq) + ' %', fx(f.saa[EQ]) + ' %')}</p>${table(c.reg, S.r)}${tip(w.reg(wd))}</section>`
+      + `<section class="card"><h3>${T_.secH}</h3><p class="meta">${T_.eqOf(fx(f.m.mix_eq) + ' %', fx(f.saa[EQ]) + ' %')}</p>${table(c.sec, S.s)}${tip(w.sec(wd))}</section></div>`
+      + trHtml(f)
+      + `<p class="meta" style="margin-top:10px">${w.gen}</p>`;
     box.querySelector('#owF').addEventListener('change', e => { st.f = e.target.value; save(); render(); });
     wireSegs(box, { owb: v => { st.band = +v; save(); render(); } });
     box.querySelectorAll('tr[data-owf]').forEach(tr => tr.addEventListener('click', () => { st.f = tr.dataset.owf; save(); render(); }));
     box.querySelector('#owXl').addEventListener('click', () => xl(all));
+  }
+
+  function trHtml(f) {
+    const L = lang === 'lt', T_ = t(), S = sTx(), x = trades(f);
+    const ml = L ? { eq: 'Akcijos (ETF)', bdd: 'Obligacijos – tiesioginės (nekeičiamos)', bde: 'Obligacijos – fondai / ETF', cash: 'Pinigai (paliekama kaip dabar)', alt: 'Alternatyvios ir kita (neparduodamos)' }
+      : { eq: 'Equities (ETFs)', bdd: 'Bonds – direct (kept)', bde: 'Bonds – funds / ETFs', cash: 'Cash (kept as now)', alt: 'Alternatives and other (not sold)' };
+    const head = L ? `Kaip priartėti prie indekso: ką pirkti ir parduoti` : `How to get closer to the benchmark: what to buy and sell`;
+    const meta = L ? `${h(fName(f))} · grynieji aktyvai ${num(x.aum / 1e6, 1)} mln. € (${dmy(OW.q)}) · orientacinis skaičiavimas, ne pavedimas`
+      : `${h(fName(f))} · net assets ${num(x.aum / 1e6, 1)} m € (${dmy(OW.q)}) · indicative calculation, not an order`;
+    const rule = L ? `Taisyklės: alternatyvių investicijų ir kito turto (auksas, išvestinės) neparduodame; tiesiogiai turimų (daugiausia Baltijos) obligacijų nekeičiame kitomis; pinigų dalis lieka kaip dabar. Likusi dalis padalijama akcijoms ir obligacijoms strategijos proporcija (akcijų tikslas ${fx(x.eqT)} %, obligacijų ${fx(x.bdT)} %), o akcijos – regionais ir sektoriais pagal indeksą. Regionų sandoriai realūs (SEB perka regioninius ETF), sektorių – tik orientaciniai (sektoriaus be sektorinio ETF nenupirksi). Sumos skaičiuotos nuo ketvirčio pabaigos turto; tikriems sandoriams reikia dienos pozicijų. „–“ – sandoris mažesnis nei 0,1 % fondo turto.`
+      : `Rules: alternatives and other assets (gold, derivatives) are not sold; directly held (mostly Baltic) bonds are not swapped; the cash share stays as now. The rest is split between equities and bonds in the strategy proportion (equity target ${fx(x.eqT)} %, bonds ${fx(x.bdT)} %), and equities by region and sector as in the index. Region trades are realistic (SEB buys regional ETFs), sector trades are only indicative. Amounts use quarter-end assets; real trades need daily positions. “–” – trade below 0.1 % of fund assets.`;
+    return `<section class="card" style="margin-top:12px"><h3>${head}</h3><p class="meta">${meta}</p>`
+      + `<div class="meta" style="margin-top:8px">${T_.mixH}</div>${tTable(x.mix, ml, x.aum, '%')}`
+      + `<div class="owgrid" style="margin-top:4px"><div><div class="meta">${L ? 'Akcijos pagal regionus, % akcijų' : 'Equities by region, % of equities'}</div>${tTable(x.reg, S.r, x.aum, '%')}</div>`
+      + `<div><div class="meta">${L ? 'Akcijos pagal sektorius, % akcijų (orientacinis)' : 'Equities by sector, % of equities (indicative)'}</div>${tTable(x.sec, S.s, x.aum, '%')}</div></div>`
+      + tip(rule) + '</section>';
   }
 
   /* Excel įrodymų failas: mėlyni pradiniai duomenys (lapai „Indeksas“, „Fondai“), visi skirtumai, būsenos ir active share – formulės */
@@ -124,7 +180,7 @@
     const saaRow = {};
     F.forEach(f => { ix.push([fName(f), inp(f.saa[EQ] || 0), ...BONDS.map(k => inp(f.saa[k] || 0)), { v: L ? 'SEB strategijos aprašas' : 'SEB strategy document', l: f.src, s: 'link' }]); saaRow[f.c] = ix.length; });
     // Fondai: eilutės – rodikliai, stulpeliai – fondai
-    const fk = [['mix_eq', T_.m.eq], ['mix_bd', T_.m.bd], ['mix_cash', T_.m.cash], ['mix_alt', L ? 'Alternatyvios' : 'Alternatives'], ['mix_oth', L ? 'Kita (auksas, išvestinės)' : 'Other (gold, derivatives)'], ['bd_dur', T_.durF], ['bd_direct', T_.durD]]
+    const fk = [['tot_eur', L ? 'Grynieji aktyvai, €' : 'Net assets, €'], ['mix_eq', T_.m.eq], ['mix_bd', T_.m.bd], ['mix_cash', T_.m.cash], ['mix_alt', L ? 'Alternatyvios' : 'Alternatives'], ['mix_oth', L ? 'Kita (auksas, išvestinės)' : 'Other (gold, derivatives)'], ['bd_dur', T_.durF], ['bd_direct', T_.durD]]
       .concat(REG.map(k => ['reg_' + k, (S.r[k] || k) + (L ? ', % akcijų' : ', % of equities')]), SEC.map(k => ['sec_' + k, (S.s[k] || k) + (L ? ', % akcijų' : ', % of equities')]));
     const fs = [[{ v: L ? 'Fondai – pradiniai duomenys' : 'Funds – inputs', s: 'title' }],
       [{ v: (L ? 'Tikroji sudėtis pro fondus (Morningstar ETF sudėtis × vertė fonde), ketvirčio pabaiga ' : 'True exposure through funds (Morningstar ETF holdings × value in fund), quarter end ') + OW.q + ' – data/lookthrough.csv', s: 'note' }],
@@ -160,8 +216,41 @@
       sm.push([fName(f), { f: cnt('mix'), z: '0.00', s: 'res' }, { f: cnt('reg'), z: '0.00', s: 'res' }, { f: cnt('sec'), z: '0.00', s: 'res' },
         has ? { f: fc('bd_dur', i), z: '0.00', s: 'calc' } : '–', { f: bdur, z: '0.00', s: 'calc' }, has ? { f: `E${r}-F${r}`, z: '0.00', s: 'res' } : '–']);
     });
+    // Sandoriai: ką pirkti ir parduoti (tos pačios taisyklės kaip svetainėje, viskas – formulės)
+    const tr = [[{ v: L ? 'Kaip priartėti prie indekso: sandoriai eurais (+ pirkti, − parduoti)' : 'Getting closer to the benchmark: trades in euros (+ buy, − sell)', s: 'title' }],
+      [{ v: L ? 'Alternatyvios ir kita neparduodamos; tiesioginės (Baltijos) obligacijos lieka; pinigų dalis – kaip dabar; likutis – strategijos proporcija, akcijos – pagal indekso regionus/sektorius. Sektoriai – orientaciniai. „–“ – mažiau nei 0,1 % turto.'
+        : 'Alternatives and other not sold; direct (Baltic) bonds kept; cash share as now; the rest in strategy proportion, equities by index regions/sectors. Sectors indicative. “–” – below 0.1 % of assets.', s: 'note' }]];
+    const EURZ = '#,##0;[Red]-#,##0', A2 = v => ({ f: v, z: '0.00', s: 'calc' });
+    F.forEach((f, i) => {
+      const sr = saaRow[f.c], P = {};
+      tr.push([]); tr.push([{ v: fName(f), s: 'b' }]);
+      const par = (k, n, fm, z) => { tr.push(['', n, { f: fm, z: z || '0.00', s: 'calc' }]); P[k] = `$C$${tr.length}`; };
+      par('aum', L ? 'Grynieji aktyvai, €' : 'Net assets, €', fc('tot_eur', i), EURZ);
+      par('A', L ? 'Neliečiama: alternatyvios + kita, %' : 'Kept: alternatives + other, %', `N(${fc('mix_alt', i)})+N(${fc('mix_oth', i)})`);
+      par('cash', L ? 'Pinigų tikslas (kaip dabar), %' : 'Cash target (as now), %', `N(${fc('mix_cash', i)})`);
+      par('dist', L ? 'Paskirstoma dalis, %' : 'Distributable, %', `100-${P.A}-${P.cash}`);
+      par('se', L ? 'Strategija: akcijos, %' : 'Strategy: equities, %', `Indeksas!$B$${sr}`);
+      par('sb', L ? 'Strategija: obligacijos, %' : 'Strategy: bonds, %', `SUM(Indeksas!$C$${sr}:$F$${sr})`);
+      par('dir', L ? 'Tiesioginės obligacijos (lieka), % turto' : 'Direct bonds (kept), % of assets', `N(${fc('mix_bd', i)})*N(${fc('bd_direct', i)})/100`);
+      par('bdT', L ? 'Obligacijų tikslas, %' : 'Bond target, %', `MAX(${P.dist}*${P.sb}/(${P.se}+${P.sb}),${P.dir})`);
+      par('eqT', L ? 'Akcijų tikslas, %' : 'Equity target, %', `${P.dist}-${P.bdT}`);
+      tr.push(['', { v: L ? 'Eilutė' : 'Line', s: 'hdr' }, { v: L ? 'Dabar, %' : 'Now, %', s: 'hdr' }, { v: L ? 'Tikslas, %' : 'Target, %', s: 'hdr' }, { v: L ? 'Dabar, €' : 'Now, €', s: 'hdr' }, { v: L ? 'Tikslas, €' : 'Target, €', s: 'hdr' }, { v: L ? 'Sandoris, €' : 'Trade, €', s: 'hdr' }, { v: L ? 'Veiksmas' : 'Action', s: 'hdr' }]);
+      const row = (n, a, b, eqBase) => { const r = tr.length + 1;
+        tr.push(['', n, A2(a), A2(b), { f: eqBase ? `${P.aum}*N(${fc('mix_eq', i)})/100*C${r}/100` : `${P.aum}*C${r}/100`, z: EURZ, s: 'calc' }, { f: eqBase ? `${P.aum}*${P.eqT}/100*D${r}/100` : `${P.aum}*D${r}/100`, z: EURZ, s: 'calc' },
+          { f: `F${r}-E${r}`, z: EURZ, s: 'res' }, { f: `IF(ABS(G${r})<${P.aum}*0.001,"–",IF(G${r}>0,"${L ? 'Pirkti' : 'Buy'}","${L ? 'Parduoti' : 'Sell'}"))`, s: 'calc' }]); };
+      row(L ? 'Akcijos (ETF)' : 'Equities (ETFs)', `N(${fc('mix_eq', i)})`, P.eqT);
+      row(L ? 'Obligacijos – tiesioginės (nekeičiamos)' : 'Bonds – direct (kept)', P.dir, P.dir);
+      row(L ? 'Obligacijos – fondai / ETF' : 'Bonds – funds / ETFs', `N(${fc('mix_bd', i)})-${P.dir}`, `${P.bdT}-${P.dir}`);
+      row(L ? 'Pinigai' : 'Cash', `N(${fc('mix_cash', i)})`, P.cash);
+      row(L ? 'Alternatyvios ir kita (neparduodamos)' : 'Alternatives and other (not sold)', P.A, P.A);
+      tr.push(['', { v: L ? 'Akcijos pagal regionus (% akcijų)' : 'Equities by region (% of equities)', s: 'note' }]);
+      REG.forEach(k => row(S.r[k] || k, `N(${fc('reg_' + k, i)})`, ixAt['reg_' + k], true));
+      tr.push(['', { v: L ? 'Akcijos pagal sektorius (% akcijų, orientacinis)' : 'Equities by sector (% of equities, indicative)', s: 'note' }]);
+      SEC.forEach(k => row(S.s[k] || k, `N(${fc('sec_' + k, i)})`, ixAt['sec_' + k], true));
+    });
     sm.push([]); sm.push([{ v: T_.note(OW.q, EB.as_of, fx(EB.cov, 0) + ' %'), s: 'note' }]);
     XL.sheet(wb, L ? 'Santrauka' : 'Summary', sm, { cols: [26, 16, 16, 16, 14, 14, 12], freeze: 3 });
+    XL.sheet(wb, 'Sandoriai', tr, { cols: [4, 40, 12, 12, 16, 16, 16, 12], freeze: 2 });
     XL.sheet(wb, 'Pjūviai', band, { cols: [24, 16, 28, 12, 12, 14, 12, 10], freeze: 3 });
     XL.sheet(wb, 'Fondai', fs, { cols: [22, 40, ...F.map(() => 14)], freeze: 3 });
     XL.sheet(wb, 'Indeksas', ix, { cols: [24, 40, 12, 12, 12, 12, 24], freeze: 3 });
