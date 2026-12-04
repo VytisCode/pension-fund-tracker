@@ -35,8 +35,9 @@ for g, isin in FUNDS.items():
     found = set(re.findall(rb'https?://[^"\'\s>]+\.pdf', b)) | set(re.findall(rb'/sites/default/files/[^"\'\s>]+\.pdf', b))
     log(f"{g}: {st} {len(b)} pdf={sorted(x.decode() for x in found)}")
     links |= found
+links = {x for x in links if b"invest_reviews" in x}
 # šablonas
-for y in ("2026", "2025", "2024"):
+for y in ("2026", "2025"):
     for g in ("1961-67", "1968-74", "1975-81", "1982-88", "1989-95", "1996-02", "1996-2002", "2003-09", "2003-2009", "turto-issaugojimo", "turto_issaugojimo", "TIF"):
         links.add(f"https://www.seb.lt/sites/default/files/invest_reviews/{y}_strategijos-aprasymas_{g}.pdf".encode())
 for u in sorted(links):
@@ -50,8 +51,6 @@ for u in sorted(links):
     if st == 200 and b[:4] == b"%PDF":
         name = u.rsplit("/", 1)[1]
         (out / name).write_bytes(b)
-        txt = out / (name[:-4] + ".txt")
-        subprocess.run(["pdftotext", "-layout", str(out / name), str(txt)], check=False)
         log(f"OK {u} {len(b)}")
     else:
         log(f"-- {st} {u}")
