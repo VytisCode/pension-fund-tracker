@@ -10,7 +10,7 @@
   const REG = ['us', 'canada', 'eurozone', 'uk', 'europe_ex_euro', 'japan', 'australasia', 'asia_dev', 'asia_em', 'latam', 'europe_em', 'africa_me'];
   const SEC = ['technology', 'financial', 'healthcare', 'industrials', 'consumer_cyclical', 'communication', 'consumer_defensive', 'energy', 'basic_materials', 'utilities', 'real_estate'];
   const MIX = ['eq', 'bd', 'cash', 'alt'];
-  const st = { f: 'SBN-82/88', band: 1 };
+  const st = { f: 'SBN-82/88', band: 1, cut: 'reg', key: null, sell: null, buy: null, amt: 5 };
   try { Object.assign(st, JSON.parse(localStorage.getItem('owST') || '{}')); } catch (e) { /* be atminties */ }
   if (!OW.funds.some(f => f.c === st.f)) st.f = OW.funds[0].c;
   const save = () => { try { localStorage.setItem('owST', JSON.stringify(st)); } catch (e) { /* */ } };
@@ -137,14 +137,106 @@
       + `<section class="card"><h3>${T_.durH}</h3><p class="meta">${h(fName(f))} · ${dmy(OW.q)}</p>${durTxt}${tip(w.dur)}</section></div>`
       + `<div class="owgrid"><section class="card"><h3>${T_.regH}</h3><p class="meta">${T_.eqOf(fx(f.m.mix_eq) + ' %', fx(f.saa[EQ]) + ' %')}</p>${table(c.reg, S.r)}${tip(w.reg(wd))}</section>`
       + `<section class="card"><h3>${T_.secH}</h3><p class="meta">${T_.eqOf(fx(f.m.mix_eq) + ' %', fx(f.saa[EQ]) + ' %')}</p>${table(c.sec, S.s)}${tip(w.sec(wd))}</section></div>`
+      + `<div id="owCt"></div>`
       + trHtml(f)
       + `<p class="meta" style="margin-top:10px">${w.gen}</p>`;
     box.querySelector('#owF').addEventListener('change', e => { st.f = e.target.value; save(); render(); });
     wireSegs(box, { owb: v => { st.band = +v; save(); render(); } });
     box.querySelectorAll('tr[data-owf]').forEach(tr => tr.addEventListener('click', () => { st.f = tr.dataset.owf; save(); render(); }));
     box.querySelector('#owXl').addEventListener('click', () => xl(all));
+    renderCt(f, c);
   }
 
+
+  /* Kas lemia OW/UW (savininkas 2026-12-04): kiekvienos pozicijos įnašas = jos dalis fondo akcijose × (regiono/sektoriaus dalis pozicijoje − dalis indekse).
+     Įnašų suma = fondo ir indekso skirtumas. Pozicijos – LB ketvirčio portfelis (pf.js FUNDS/S), ETF profiliai – Morningstar (PF.etf). */
+  const canPos = () => typeof FUNDS !== 'undefined' && typeof S !== 'undefined' && typeof etfOf === 'function' && typeof Q !== 'undefined';
+  function posOf(fc) {
+    const fd = canPos() && fundBy[fc]; if (!fd) return null;
+    let qi = Q.indexOf(OW.q); if (qi < 0 || !fd.q[qi]) qi = fd.last; if (qi == null || !fd.q[qi]) return null;
+    const out = [];
+    fd.q[qi].forEach((x, si) => {
+      const s = S[si]; if (!x.v) return;
+      if (s.t === 'e') { const r = (OW.cty || {})[s.cty]; out.push({ si, n: posLabel(s), v: x.v, e: 100, reg: r ? { [r]: 1 } : {}, sec: null }); return; }
+      if (s.t !== 'f') return;
+      const ep = etfOf(s, qi); if (!ep || ep.equity == null) return;
+      const e = s.a && s.a.ac === 'money_market' ? 0 : ep.equity; if (!(e > 0)) return;
+      const nz = pre => { const o = {}; let t = 0; for (const k of (pre === 'reg_' ? REG : SEC)) { const v = ep[pre + k] || 0; o[k] = v; t += v; } if (t < 50) return null; for (const k in o) o[k] /= t; return o; };
+      out.push({ si, n: posLabel(s), v: x.v, e, reg: nz('reg_') || {}, sec: nz('sec_') });
+    });
+    return { qi, pos: out };
+  }
+  const CTT = () => lang === 'lt' ? {
+    as: 'Active share', h: 'Kas lemia nukrypimą ir ką keisti', reg: 'Regionai', sec: 'Sektoriai', key: 'Pjūvis',
+    thP: 'Pozicija', thV: 'Fonde, mln. €', thW: 'Dalis fondo akcijose, %', thX: k => `${k} pozicijoje, %`, thB: 'Indekse, %', thC: 'Įnašas į skirtumą, p. p.',
+    sum: 'Iš viso (pozicijų suma)', meta: (k, d) => `Kodėl fonde ${k} ${d}: kiekvienos pozicijos įnašas = jos dalis fondo akcijose × (${k.toLowerCase()} dalis pozicijoje − dalis indekse). Teigiamas įnašas didina OW, neigiamas – UW.`,
+    wi: 'Ką būtų, jei…', sell: 'Parduoti', buy: 'Pirkti', amt: 'Suma, mln. €', none: '— nieko —', after: 'Po pakeitimo', now: 'Dabar', idx: 'Indeksas', dNow: 'Skirtumas dabar, p. p.', dAft: 'Skirtumas po, p. p.',
+    cand: (k, up) => `Kad „${k}“ dalis ${up ? 'padidėtų' : 'sumažėtų'}, pirkti tinka pozicijos su ${up ? 'didžiausia' : 'mažiausia'} jos dalimi, parduoti – su ${up ? 'mažiausia' : 'didžiausia'} (spauskite, kad pasirinktumėte):`, cB: 'pirkti', cS: 'parduoti',
+    held: 'kituose SEB II fonduose', note: 'Pozicijos – LB ketvirčio portfelis; ETF regionai ir sektoriai – Morningstar profiliai. Akcijų dalis pozicijoje (pvz. mišraus fondo) įskaičiuota. Tiesioginių akcijų sektorius nežinomas, todėl sektorių pjūvyje jos neįtraukiamos. Pozicijų suma gali šiek tiek skirtis nuo viršutinės lentelės (ten – Morningstar sudėtis su tiesioginėmis akcijomis).',
+    na: 'Pozicijų duomenų šiam fondui nėra.'
+  } : {
+    as: 'Active share', h: 'What drives the deviation and what to change', reg: 'Regions', sec: 'Sectors', key: 'Cut',
+    thP: 'Position', thV: 'In fund, m €', thW: 'Share of fund equities, %', thX: k => `${k} in position, %`, thB: 'In index, %', thC: 'Contribution to difference, pp',
+    sum: 'Total (sum of positions)', meta: (k, d) => `Why the fund is ${d} in ${k}: each position’s contribution = its share of fund equities × (${k} share in the position − share in the index). Positive adds to OW, negative to UW.`,
+    wi: 'What if…', sell: 'Sell', buy: 'Buy', amt: 'Amount, m €', none: '— nothing —', after: 'After', now: 'Now', idx: 'Index', dNow: 'Difference now, pp', dAft: 'Difference after, pp',
+    cand: (k, up) => `To ${up ? 'raise' : 'lower'} the “${k}” share, buy positions with the ${up ? 'largest' : 'smallest'} share of it and sell those with the ${up ? 'smallest' : 'largest'} (click to select):`, cB: 'buy', cS: 'sell',
+    held: 'in other SEB II funds', note: 'Positions – Bank of Lithuania quarterly portfolio; ETF regions and sectors – Morningstar profiles. The equity part of each position (e.g. a mixed fund) is taken into account. Direct stocks have no sector data, so they are left out of the sector cut. The sum of positions may differ slightly from the table above.',
+    na: 'No position data for this fund.'
+  };
+  function renderCt(f, c) {
+    const el = document.getElementById('owCt'); if (!el) return;
+    const P = posOf(f.c), T_ = CTT(), S2 = sTx(), lab = st.cut === 'reg' ? S2.r : S2.s, keys = st.cut === 'reg' ? REG : SEC, iv = st.cut === 'reg' ? (EB.region || {}) : (EB.sector || {});
+    if (!P || !P.pos.length) { el.innerHTML = `<section class="card" style="margin-top:12px"><h3>${T_.h}</h3><p class="meta">${T_.na}</p></section>`; return; }
+    const rows = st.cut === 'reg' ? c.reg : c.sec;
+    if (!keys.includes(st.key)) st.key = rows.slice().sort((a, b) => Math.abs(b.d) - Math.abs(a.d))[0].k;
+    const K = st.key, kl = lab[K] || K, b = (iv[K] || 0) / 100;
+    const pos = P.pos.filter(p => st.cut === 'reg' || p.sec);
+    const tot = pos.reduce((a, p) => a + p.v * p.e / 100, 0);
+    const xs = p => ((st.cut === 'reg' ? p.reg : p.sec) || {})[K] || 0;
+    const lst = pos.map(p => { const w = p.v * p.e / 100 / tot; return { p, w, x: xs(p), c: w * (xs(p) - b) * 100 }; }).sort((a, z) => Math.abs(z.c) - Math.abs(a.c));
+    const dSum = lst.reduce((a, r) => a + r.c, 0);
+    const mx = Math.max(0.1, ...lst.map(r => Math.abs(r.c)));
+    // „Ką būtų, jei…“: kandidatai pirkti – šio ir kitų SEB II fondų pozicijos su akcijų profiliu
+    const pool = new Map(); pos.forEach(p => pool.set(p.si, { ...p, own: true }));
+    OW.funds.forEach(o => { if (o.c === f.c) return; const q = posOf(o.c); q && q.pos.forEach(p => { if (!pool.has(p.si) && (st.cut === 'reg' || p.sec)) pool.set(p.si, { ...p, own: false }); }); });
+    const cand = [...pool.values()].filter(p => p.si != null && S[p.si].t === 'f');
+    const up = rows.find(r => r.k === K).d < 0, dir = (a, z) => up ? xs(z) - xs(a) : xs(a) - xs(z);   // UW – didinti: pirkti daugiausia turinčias; OW – mažinti: atvirkščiai
+    const buyTop = cand.slice().sort(dir).slice(0, 4), sellTop = pos.filter(p => S[p.si].t === 'f').sort((a, z) => -dir(a, z)).slice(0, 4);
+    const opt = (arr, cur) => `<option value="">${T_.none}</option>` + arr.map(p => `<option value="${p.si}"${String(p.si) === String(cur) ? ' selected' : ''}>${h(p.n.slice(0, 70))} (${fx(xs(p) * 100)} %${p.own === false ? ', ' + T_.held : ''})</option>`).join('');
+    const sellP = pos.find(p => String(p.si) === String(st.sell)), buyP = pool.get(+st.buy);
+    const amt = Math.max(0, +st.amt || 0) * 1e6;
+    const sAmt = sellP ? Math.min(amt, sellP.v) : 0, bAmt = buyP ? (sellP ? sAmt : amt) : 0;
+    const allK = keys.map(k => {
+      const dist = p => ((st.cut === 'reg' ? p.reg : p.sec) || {})[k] || 0;
+      let eqv = 0, kv = 0; pos.forEach(p => { const ev = p.v * p.e / 100; eqv += ev; kv += ev * dist(p); });
+      const now = kv / eqv * 100; let e2 = eqv, k2 = kv;
+      if (sellP) { const ev = sAmt * sellP.e / 100; e2 -= ev; k2 -= ev * dist(sellP); }
+      if (buyP) { const ev = bAmt * buyP.e / 100; e2 += ev; k2 += ev * dist(buyP); }
+      return { k, now, aft: k2 / e2 * 100, i: iv[k] || 0 };
+    });
+    const sgn = v => (v > 0 ? '+' : '') + fx(v);
+    el.innerHTML = `<section class="card" style="margin-top:12px"><h3>${T_.h}</h3>`
+      + `<div class="bar pfbar">${seg('owcut', [['reg', T_.reg], ['sec', T_.sec]], st.cut)} ${field(T_.key, `<select id="owKey">${keys.map(k => `<option value="${k}"${k === K ? ' selected' : ''}>${h(lab[k] || k)} (${sgn(rows.find(r => r.k === k).d)})</option>`).join('')}</select>`)}</div>`
+      + `<p class="meta">${T_.meta(kl, chip(stat(rows.find(r => r.k === K).d)))}</p>`
+      + `<div class="scroll" style="max-height:420px"><table class="pft owt"><thead><tr><th>${T_.thP}</th><th class="num">${T_.thV}</th><th class="num">${T_.thW}</th><th class="num">${T_.thX(kl)}</th><th class="num">${T_.thB}</th><th class="num">${T_.thC}</th><th></th></tr></thead><tbody>`
+      + lst.map(r => `<tr><td>${h(r.p.n)}</td><td class="num">${fx(r.p.v / 1e6, 2)}</td><td class="num">${fx(r.w * 100)}</td><td class="num">${fx(r.x * 100)}</td><td class="num">${fx(b * 100)}</td><td class="num">${sgn(r.c)}</td><td style="min-width:110px">${dBar(r.c, mx)}</td></tr>`).join('')
+      + `</tbody><tfoot><tr><th>${T_.sum}</th><th></th><th class="num">100,0</th><th></th><th></th><th class="num">${sgn(dSum)}</th><th></th></tr></tfoot></table></div>`
+      + `<h4 style="margin:16px 0 6px">${T_.wi}</h4>`
+      + `<p class="meta">${T_.cand(kl, up)} ${buyTop.map(p => `<a href="#" data-owbuy="${p.si}">${h(p.n.slice(0, 40))} (${fx(xs(p) * 100)} %)</a>`).join(' · ')} — ${T_.cS}: ${sellTop.map(p => `<a href="#" data-owsell="${p.si}">${h(p.n.slice(0, 40))} (${fx(xs(p) * 100)} %)</a>`).join(' · ')}</p>`
+      + `<div class="bar pfbar">${field(T_.sell, `<select id="owSell" style="max-width:340px">${opt(pos.filter(p => S[p.si].t === 'f'), st.sell)}</select>`)}${field(T_.buy, `<select id="owBuy" style="max-width:340px">${opt(cand, st.buy)}</select>`)}${field(T_.amt, `<input id="owAmt" type="number" min="0" step="0.5" value="${st.amt}" style="width:80px">`)}</div>`
+      + `<div class="scroll"><table class="pft owt"><thead><tr><th></th><th class="num">${T_.now}, %</th><th class="num">${T_.after}, %</th><th class="num">${T_.idx}, %</th><th class="num">${T_.dNow}</th><th class="num">${T_.dAft}</th><th>${T_.after}</th></tr></thead><tbody>`
+      + allK.map(r => `<tr${r.k === K ? ' class="sel"' : ''}><td>${h(lab[r.k] || r.k)}</td><td class="num">${fx(r.now)}</td><td class="num">${fx(r.aft)}</td><td class="num">${fx(r.i)}</td><td class="num">${sgn(r.now - r.i)}</td><td class="num">${sgn(r.aft - r.i)}</td><td>${chip(stat(r.aft - r.i))}</td></tr>`).join('')
+      + `<tr><th>${T_.as}</th><td></td><td></td><td></td><th class="num">${fx(allK.reduce((a, r) => a + Math.abs(r.now - r.i), 0) / 2)} %</th><th class="num">${fx(allK.reduce((a, r) => a + Math.abs(r.aft - r.i), 0) / 2)} %</th><td></td></tr></tbody></table></div>`
+      + tip(T_.note) + '</section>';
+    const go = () => { save(); renderCt(f, c); };
+    wireSegs(el, { owcut: v => { st.cut = v; st.key = null; go(); } });
+    el.querySelector('#owKey').addEventListener('change', e => { st.key = e.target.value; go(); });
+    el.querySelector('#owSell').addEventListener('change', e => { st.sell = e.target.value || null; go(); });
+    el.querySelector('#owBuy').addEventListener('change', e => { st.buy = e.target.value || null; go(); });
+    el.querySelector('#owAmt').addEventListener('change', e => { st.amt = +e.target.value || 0; go(); });
+    el.querySelectorAll('[data-owbuy]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); st.buy = a.dataset.owbuy; go(); }));
+    el.querySelectorAll('[data-owsell]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); st.sell = a.dataset.owsell; go(); }));
+  }
   function trHtml(f) {
     const L = lang === 'lt', T_ = t(), S = sTx(), x = trades(f);
     const ml = L ? { eq: 'Akcijos (ETF)', bdd: 'Obligacijos – tiesioginės (nekeičiamos)', bde: 'Obligacijos – fondai / ETF', cash: 'Pinigai (paliekama kaip dabar)', alt: 'Alternatyvios ir kita (neparduodamos)' }

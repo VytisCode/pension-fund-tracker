@@ -2548,3 +2548,28 @@ Equities are {N} % of fund assets (benchmark – {N} %).	Akcijas veido {N} % no 
 Bonds are only {N} % of fund assets, so comparing their duration with the benchmark is not meaningful.	Obligācijas veido tikai {N} % no plāna aktīviem, tāpēc to durācijas salīdzinājums ar etalonu nav jēgpilns.	Võlakirjad moodustavad vaid {N} % fondi varast, seega nende duratsiooni võrdlus võrdlusindeksiga pole sisukas.
 SEB asset preservation	SEB aktīvu saglabāšanas	SEB vara säilitamise
 neutral	neitrāls	neutraalne
+What drives the deviation and what to change	Kas nosaka novirzi un ko mainīt	Mis kõrvalekaldeid põhjustab ja mida muuta
+Regions	Reģioni	Regioonid
+Sectors	Nozares	Sektorid
+Position	Pozīcija	Positsioon
+In fund, m €	Plānā, milj. €	Fondis, mln €
+Share of fund equities, %	Daļa plāna akcijās, %	Osa fondi aktsiatest, %
+In index, %	Indeksā, %	Indeksis, %
+Contribution to difference, pp	Ieguldījums starpībā, p. p.	Panus vahesse, pp
+Total (sum of positions)	Kopā (pozīciju summa)	Kokku (positsioonide summa)
+What if…	Kas būtu, ja…	Mis oleks, kui…
+Sell	Pārdot	Müüa
+Buy	Pirkt	Osta
+Amount, m €	Summa, milj. €	Summa, mln €
+— nothing —	— nekas —	— mitte midagi —
+After	Pēc	Pärast
+Now	Tagad	Praegu
+Index	Indekss	Indeks
+Difference now, pp	Starpība tagad, p. p.	Vahe praegu, pp
+Difference after, pp	Starpība pēc, p. p.	Vahe pärast, pp
+How to get closer to the benchmark: what to buy and sell	Kā pietuvoties etalonam: ko pirkt un pārdot	Kuidas võrdlusindeksile lähemale jõuda: mida osta ja müüa
+Target	Mērķis	Siht
+Trade	Darījums	Tehing
+Action	Darbība	Tegevus
+Total	Kopā	Kokku
+ⓘ Good to know	ⓘ Der zināt	ⓘ Hea teada

@@ -1132,7 +1132,11 @@ def ow_payload() -> dict:
         f["m"] = {k: m[k] for k in keep if k in m}
         f["reg"] = {k[4:]: m[k] for k in m if k.startswith("reg_")}
         f["sec"] = {k[4:]: m[k] for k in m if k.startswith("sec_")}
-    return {"q": q, "y": year, "bench": bm, "funds": funds}
+    try:                                   # tiesioginių akcijų šalis → Morningstar regionas (pozicijų įnašams, site/ow.js)
+        sys.path.insert(0, str(ROOT / "tools")); from ms_lookthrough import CTY_REG
+    except Exception:
+        CTY_REG = {}
+    return {"q": q, "y": year, "bench": bm, "funds": funds, "cty": CTY_REG}
 
 
 def build_portfolios(ver: dict) -> None:
