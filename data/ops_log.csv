@@ -960,3 +960,4 @@ ts,src,ev,dd,n,msg
 2026-12-04T12:57,nav.LUMINOR,new,2026-12-03,8,
 2026-12-04T12:57,p3.LUMINOR,new,2026-12-03,5,
 2026-12-04T12:57,idx.EUR_GOV7Y,fail,,,network: HTTPError: HTTP Error 503: Service Temporarily Unavailable
+2026-12-04T13:21,idx.EUR_GOV7Y,ok,,,vėl veikia
