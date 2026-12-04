@@ -1,17 +1,17 @@
 {
  "2026-12-04": {
-  "GOINDEX": 1,
-  "GOINDEX@": 624,
+  "GOINDEX": 2,
+  "GOINDEX@": 694,
   "LUMINOR": 1,
   "LUMINOR@": 624,
   "P3_LUMINOR": 1,
   "P3_LUMINOR@": 625,
-  "P3_SEB": 1,
-  "P3_SEB@": 624,
+  "P3_SEB": 2,
+  "P3_SEB@": 694,
   "P3_SWEDBANK": 1,
   "P3_SWEDBANK@": 624,
-  "SEB": 1,
-  "SEB@": 622,
+  "SEB": 2,
+  "SEB@": 693,
   "SWEDBANK": 1,
   "SWEDBANK@": 623
  }

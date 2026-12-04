@@ -941,3 +941,6 @@ ts,src,ev,dd,n,msg
 2026-12-04T08:35,nav.SWEDBANK,new,2026-12-03,8,
 2026-12-04T08:35,p3.SWEDBANK,new,2026-12-03,6,
 2026-12-04T08:35,estr,fail,,,network: HTTPError: HTTP Error 503: Service Temporarily Unavailable
+2026-12-04T09:46,estr,new,2026-12-03,1,
+2026-12-04T09:46,estr,ok,,,vėl veikia
+2026-12-04T09:46,idx.EUR_GOV7Y,fail,,,network: HTTPError: HTTP Error 503: Service Temporarily Unavailable
