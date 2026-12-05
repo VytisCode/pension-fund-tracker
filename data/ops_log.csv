@@ -961,3 +961,6 @@ ts,src,ev,dd,n,msg
 2026-12-04T12:57,p3.LUMINOR,new,2026-12-03,5,
 2026-12-04T12:57,idx.EUR_GOV7Y,fail,,,network: HTTPError: HTTP Error 503: Service Temporarily Unavailable
 2026-12-04T13:21,idx.EUR_GOV7Y,ok,,,vėl veikia
+2026-12-05T13:56,idx.MSCI_ACWI,new,2026-12-04,1,
+2026-12-05T13:56,idx.MSCI_WORLD,new,2026-12-04,1,
+2026-12-05T13:56,idx.SP500,new,2026-12-04,1,
