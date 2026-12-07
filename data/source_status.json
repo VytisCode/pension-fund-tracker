@@ -38,7 +38,7 @@
  "estr": {
   "err": "2026-12-07",
   "kind": "network",
-  "msg": "HTTPError: HTTP Error 503: Service Temporarily Unavailable",
+  "msg": "TimeoutError: The read operation timed out",
   "ok": "2026-12-07",
   "since": "2026-12-07"
  },
@@ -46,7 +46,11 @@
   "ok": "2026-12-07"
  },
  "idx.EUR_GOV7Y": {
-  "ok": "2026-12-07"
+  "err": "2026-12-07",
+  "kind": "network",
+  "msg": "HTTPError: HTTP Error 503: Service Temporarily Unavailable",
+  "ok": "2026-12-07",
+  "since": "2026-12-07"
  },
  "idx.MSCI_ACWI": {
   "ok": "2026-12-07"

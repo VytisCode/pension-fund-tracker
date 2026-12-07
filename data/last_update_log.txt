@@ -1,45 +1,4 @@
-ti laukai (indeksas, aktyvai) papildyti 0 d.
-SEB SEB pensija 50+: istorijos CSV 1734 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
-SEB SEB pensija 58+: istorijos CSV 5766 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
-
-Vilnius: 2026-12-04 13:16, laukiama diena: 2026-12-03
-  ! Artea pensija 2003-2009: netinkama data 2026-11-18 – praleista
-  ! Artea pensija 2003-2009: netinkama data 2026-11-19 – praleista
-  ! Artea pensija 2003-2009: netinkama data 2026-11-20 – praleista
-  ! Artea pensija 1961-1967: netinkama data 2026-11-18 – praleista
-  ! Artea pensija 1961-1967: netinkama data 2026-11-19 – praleista
-  ! Artea pensija 1961-1967: netinkama data 2026-11-20 – praleista
-  ! Artea pensija 1968-1974: netinkama data 2026-11-18 – praleista
-  ! Artea pensija 1968-1974: netinkama data 2026-11-19 – praleista
-  ! Artea pensija 1968-1974: netinkama data 2026-11-20 – praleista
-  ! Artea pensija 1975-1981: netinkama data 2026-11-18 – praleista
-  ! Artea pensija 1975-1981: netinkama data 2026-11-19 – praleista
-  ! Artea pensija 1975-1981: netinkama data 2026-11-20 – praleista
-  ! Artea pensija 1982-1988: netinkama data 2026-11-18 – praleista
-  ! Artea pensija 1982-1988: netinkama data 2026-11-19 – praleista
-  ! Artea pensija 1982-1988: netinkama data 2026-11-20 – praleista
-  ! Artea pensija 1989-1995: netinkama data 2026-11-18 – praleista
-  ! Artea pensija 1989-1995: netinkama data 2026-11-19 – praleista
-  ! Artea pensija 1989-1995: netinkama data 2026-11-20 – praleista
-  ! Artea pensija 1996-2002: netinkama data 2026-11-18 – praleista
-  ! Artea pensija 1996-2002: netinkama data 2026-11-19 – praleista
-  ! Artea pensija 1996-2002: netinkama data 2026-11-20 – praleista
-  ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-11-18 – praleista
-  ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-11-19 – praleista
-  ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-11-20 – praleista
-ARTEA: gauta 96 eil., nauja/pakeista 8; viskas iki 2026-12-03
-ALLIANZ: gauta 32 eil., nauja/pakeista 0; dar trūksta: 8 fondų
-GOINDEX: gauta 8 eil., nauja/pakeista 1; dar trūksta: 8 fondų
-
-III pakopa – Vilnius: 2026-12-04 13:16, laukiama diena: 2026-12-03
-ARTEA: gauta 23138 eil., nauja/pakeista 5; viskas iki 2026-12-03
-GOINDEX: gauta 2 eil., nauja/pakeista 0; dar trūksta: Goindex subalansuotas, Goindex pasaulio akcijų
-
-Vilnius: 2026-12-04 13:16, laukiama diena: 2026-12-03
-SEB: gauta 8 eil., nauja/pakeista 8; viskas iki 2026-12-03
-SWEDBANK: jau atnaujinta iki 2026-12-03
-LUMINOR: gauta 8 eil., nauja/pakeista 0; dar trūksta: 8 fondų
-GOINDEX: gauta 8 eil., nauja/pakeista 1; dar trūksta: 8 fondų
+ gauta 8 eil., nauja/pakeista 1; dar trūksta: 8 fondų
 
 III pakopa – Vilnius: 2026-12-04 13:17, laukiama diena: 2026-12-03
 SEB: gauta 4 eil., nauja/pakeista 4; viskas iki 2026-12-03
@@ -239,4 +198,48 @@ GOINDEX: gauta 8 eil., nauja/pakeista 8; viskas iki 2026-12-04
 III pakopa – Vilnius: 2026-12-07 14:16, laukiama diena: 2026-12-04
 ARTEA: gauta 23138 eil., nauja/pakeista 0; dar trūksta: Artea Stabilus 58+, Artea Subalansuotas 47+, Artea Ambicingas Active 16+, Artea Ambicingas 16+, Artea Ambicingas Index 16+
 GOINDEX: gauta 2 eil., nauja/pakeista 2; viskas iki 2026-12-04
+
+Vilnius: 2026-12-07 14:45, laukiama diena: 2026-12-04
+  ! Artea pensija 2003-2009: netinkama data 2026-11-19 – praleista
+  ! Artea pensija 2003-2009: netinkama data 2026-11-20 – praleista
+  ! Artea pensija 2003-2009: netinkama data 2026-11-23 – praleista
+  ! Artea pensija 1961-1967: netinkama data 2026-11-19 – praleista
+  ! Artea pensija 1961-1967: netinkama data 2026-11-20 – praleista
+  ! Artea pensija 1961-1967: netinkama data 2026-11-23 – praleista
+  ! Artea pensija 1968-1974: netinkama data 2026-11-19 – praleista
+  ! Artea pensija 1968-1974: netinkama data 2026-11-20 – praleista
+  ! Artea pensija 1968-1974: netinkama data 2026-11-23 – praleista
+  ! Artea pensija 1975-1981: netinkama data 2026-11-19 – praleista
+  ! Artea pensija 1975-1981: netinkama data 2026-11-20 – praleista
+  ! Artea pensija 1975-1981: netinkama data 2026-11-23 – praleista
+  ! Artea pensija 1982-1988: netinkama data 2026-11-19 – praleista
+  ! Artea pensija 1982-1988: netinkama data 2026-11-20 – praleista
+  ! Artea pensija 1982-1988: netinkama data 2026-11-23 – praleista
+  ! Artea pensija 1989-1995: netinkama data 2026-11-19 – praleista
+  ! Artea pensija 1989-1995: netinkama data 2026-11-20 – praleista
+  ! Artea pensija 1989-1995: netinkama data 2026-11-23 – praleista
+  ! Artea pensija 1996-2002: netinkama data 2026-11-19 – praleista
+  ! Artea pensija 1996-2002: netinkama data 2026-11-20 – praleista
+  ! Artea pensija 1996-2002: netinkama data 2026-11-23 – praleista
+  ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-11-19 – praleista
+  ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-11-20 – praleista
+  ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-11-23 – praleista
+ARTEA: gauta 96 eil., nauja/pakeista 8; viskas iki 2026-12-04
+ALLIANZ: gauta 32 eil., nauja/pakeista 0; dar trūksta: 8 fondų
+GOINDEX: jau atnaujinta iki 2026-12-04
+
+III pakopa – Vilnius: 2026-12-07 14:46, laukiama diena: 2026-12-04
+ARTEA: gauta 23143 eil., nauja/pakeista 5; viskas iki 2026-12-04
+GOINDEX: jau atnaujinta iki 2026-12-04
+
+Vilnius: 2026-12-07 14:46, laukiama diena: 2026-12-04
+SEB: jau atnaujinta iki 2026-12-04
+SWEDBANK: jau atnaujinta iki 2026-12-04
+LUMINOR: gauta 8 eil., nauja/pakeista 8; viskas iki 2026-12-04
+GOINDEX: jau atnaujinta iki 2026-12-04
+
+III pakopa – Vilnius: 2026-12-07 14:46, laukiama diena: 2026-12-04
+SEB: jau atnaujinta iki 2026-12-04
+SWEDBANK: jau atnaujinta iki 2026-12-04
+LUMINOR: gauta 5 eil., nauja/pakeista 5; viskas iki 2026-12-04
 

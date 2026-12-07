@@ -978,3 +978,8 @@ ts,src,ev,dd,n,msg
 2026-12-07T12:25,p3.GOINDEX,new,2026-12-04,2,
 2026-12-07T12:25,estr,fail,,,network: HTTPError: HTTP Error 503: Service Temporarily Unavailable
 2026-12-07T12:25,nav.GOINDEX,ok,,,vėl veikia
+2026-12-07T13:00,nav.ARTEA,new,2026-12-04,8,
+2026-12-07T13:00,nav.LUMINOR,new,2026-12-04,8,
+2026-12-07T13:00,p3.ARTEA,new,2026-12-04,5,
+2026-12-07T13:00,p3.LUMINOR,new,2026-12-04,5,
+2026-12-07T13:00,idx.EUR_GOV7Y,fail,,,network: HTTPError: HTTP Error 503: Service Temporarily Unavailable
