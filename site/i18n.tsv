@@ -2606,3 +2606,10 @@ fund	fonds	fond
 selected fund (change by clicking a row in the table below or above) · % of equities	izvēlētais fonds (mainiet, noklikšķinot rindu tabulā zemāk vai augstāk) · % no akcijām	valitud fond (muutke, klõpsates rida all- või ülalpool olevas tabelis) · % aktsiatest
 Cell: difference	Šūnā: starpība	Lahtris: erinevus
 Cell: fund / benchmark	Šūnā: fonds / etalons	Lahtris: fond / võrdlusindeks
+Bond duration: fund and benchmark	Obligāciju durācija: fonds un etalons	Võlakirjade kestus: fond ja võrdlusindeks
+Selected fund	Izvēlētais fonds	Valitud fond
+How different is the fund from its benchmark?	Cik fonds atšķiras no etalona?	Kui palju fond võrdlusindeksist erineb?
+Is it beating the benchmark this year?	Vai šogad apsteidz etalonu?	Kas edestab sel aastal võrdlusindeksit?
+Is it riskier than the benchmark?	Vai ir riskantāks par etalonu?	Kas on riskantsem kui võrdlusindeks?
+Is it more rate-sensitive?	Vai ir jutīgāks pret procentu likmēm?	Kas on intressitundlikum?
+ · bonds < 5 % in this fund	 · obligāciju šajā fondā < 5 %	 · võlakirju selles fondis < 5 %

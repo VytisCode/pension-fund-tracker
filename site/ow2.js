@@ -62,6 +62,14 @@
     gZ: ['Gynybinė', 'Neutrali', 'Agresyvi'], gTxt: (v, z, f) => `Rizikingesnio turto (akcijos, HY, besivystančių šalių obligacijos, alternatyvios) fonde ${sg(v)} p. p. ${v >= 0 ? 'daugiau' : 'mažiau'} nei indekse – fondas laikosi <b>${z.toLowerCase()}</b> pozicijos.`,
     gDur: (d, fd, bd) => d == null ? '' : ` Obligacijų trukmė ${fx(fd, 1)} m. (indekso ${fx(bd, 1)} m.) – ${d < -0.25 ? 'trumpesnė: mažiau jautru palūkanų pokyčiams' : d > 0.25 ? 'ilgesnė: jautriau palūkanų pokyčiams' : 'panaši'}.`,
     gTip: 'Riba ±2 p. p.: daugiau nei +2 – agresyvi, mažiau nei −2 – gynybinė. Alternatyvios investicijos laikomos rizikingu turtu, nors indekse jų nėra – todėl jas turintis fondas rodomas kiek agresyvesnis. Tai paprastas rodiklis, ne rizikos modelis.',
+    dH: 'Obligacijų trukmė: fondas ir indeksas', dM: 'Visi fondai · trukmė (modifikuota), metais · palūkanų jautrumas – kiek % pakistų viso fondo vertė, palūkanoms pakilus 1 p. p.',
+    dTh: ['Obligacijos fonde / indekse, % turto', 'Trukmė: fondas, m.', 'Trukmė: indeksas, m.', 'Skirtumas, m.', 'Jautrumas: fondas, %', 'Jautrumas: indeksas, %', 'Jautrumo skirtumas, p. p.'],
+    dSel: 'indekso obligacijų dalies sudėtis', dCo: ['Indeksas', 'Dalis indekse, % turto', 'Trukmė, m.', 'Įnašas į trukmę, m.'],
+    dTip: 'Trukmė – kiek metų vidutiniškai „užrakintos“ palūkanos; modifikuota trukmė ≈ kiek % pakinta obligacijų kaina palūkanoms pakitus 1 p. p. Fondo trukmė – Morningstar pro fondus (ketvirčio pabaiga). Indekso trukmė – mūsų skaičiavimas iš Solactive obligacijų indeksų sudėties (kuponai ir išpirkimo datos, vienoda pajamingumo prielaida, iki galutinio išpirkimo) – tai ĮVERTIS: High Yield indekse daug anksčiau išperkamų (callable) obligacijų, todėl jo trukmė greičiausiai pervertinta (realiai ~3 m., ne ~5 m.). Indekso trukmė = svertinis vidurkis pagal SEB strategijos obligacijų indeksų svorius. Viso fondo jautrumas = obligacijų dalis × trukmė / 100 – parodo palūkanų riziką visam fondui, ne tik obligacijų daliai. Fondai, kuriuose obligacijų mažiau nei 5 %, nelyginami.',
+    kQ: ['Kiek fondas skiriasi nuo indekso?', 'Ar lenkia indeksą šiais metais?', 'Ar rizikingesnis už indeksą?', 'Ar jautresnis palūkanoms?'],
+    kS: ['active share, % turto', 'grąža − indeksas YTD, p. p.', 'akcijos + HY + EM + alternatyvos − indeksas, p. p.', 'obligacijų trukmė − indekso, metais'],
+    kI: ['½ · Σ |fondas − indeksas| per turto klases ir akcijų regionus. Juostos – visi fondai, paryškintas pasirinktas.', 'Fondo grąža nuo metų pradžios − lyginamojo indekso grąža (vieneto vertės ir SEB skelbiamas indeksas).', 'Rizikingo turto dalis fonde − indekse. ±2 p. p. laikoma neutralia.', 'Fondo obligacijų trukmė − indekso obligacijų trukmė (žr. bloką „Obligacijų trukmė“). Neigiama – fondas mažiau jautrus palūkanų kilimui.'],
+    kEy: 'Pasirinktas fondas',
     rgH: 'Regional Allocation – akcijos pagal regionus', rgM: 'Visi fondai · % akcijų dalies · langelyje – fondas − indeksas, p. p.',
     rgTip: 'EM – Lotynų Amerika, besivystanti Europa, Afrika ir Artimieji Rytai, besivystanti Azija (Kinija, Indija…); WE – euro zona, JK, kita Vakarų Europa; Rest – Kanada, Australija ir N. Zelandija, išsivysčiusi Azija (Korėja, Taivanas, Honkongas, Singapūras – kaip Morningstar). Užveskite pelę – fondo ir indekso dalys.',
     scH: 'Sector Allocation – akcijos pagal sektorius', scM: 'Visi fondai · % akcijų dalies · langelyje – fondas − indeksas, p. p.',
@@ -91,6 +99,14 @@
     gZ: ['Defensive', 'Neutral', 'Aggressive'], gTxt: (v, z, f) => `The fund holds ${sg(v)} pp ${v >= 0 ? 'more' : 'less'} riskier assets (equities, HY, EM debt, alternatives) than the benchmark – a <b>${z.toLowerCase()}</b> position.`,
     gDur: (d, fd, bd) => d == null ? '' : ` Bond duration ${fx(fd, 1)} y (benchmark ${fx(bd, 1)} y) – ${d < -0.25 ? 'shorter: less sensitive to rates' : d > 0.25 ? 'longer: more sensitive to rates' : 'similar'}.`,
     gTip: 'Band ±2 pp: above +2 – aggressive, below −2 – defensive. Alternatives count as risky assets although the benchmark has none, so a fund holding them shows somewhat more aggressive. A simple indicator, not a risk model.',
+    dH: 'Bond duration: fund and benchmark', dM: 'All funds · modified duration, years · rate sensitivity – how much the whole fund value would change, %, if rates rose 1 pp',
+    dTh: ['Bonds in fund / benchmark, % of assets', 'Duration: fund, y', 'Duration: benchmark, y', 'Difference, y', 'Sensitivity: fund, %', 'Sensitivity: benchmark, %', 'Sensitivity difference, pp'],
+    dSel: 'benchmark bond part by index', dCo: ['Index', 'Weight in benchmark, % of assets', 'Duration, y', 'Contribution to duration, y'],
+    dTip: 'Duration – how many years rates are “locked in” on average; modified duration ≈ % change of bond price for a 1 pp change in rates. Fund duration – Morningstar look-through (quarter end). Benchmark duration – our calculation from Solactive bond index constituents (coupons and maturities, flat yield, to final maturity) – an ESTIMATE: the High Yield index has many callable bonds, so its duration is likely overstated (~3 y in reality, not ~5 y). Benchmark duration = weighted by SEB strategy bond index weights. Whole-fund sensitivity = bond share × duration / 100 – rate risk for the whole fund, not just its bond part. Funds with less than 5 % in bonds are not compared.',
+    kQ: ['How different is the fund from its benchmark?', 'Is it beating the benchmark this year?', 'Is it riskier than the benchmark?', 'Is it more rate-sensitive?'],
+    kS: ['active share, % of assets', 'return − benchmark YTD, pp', 'equities + HY + EM + alternatives − benchmark, pp', 'bond duration − benchmark, years'],
+    kI: ['½ · Σ |fund − benchmark| over asset classes and equity regions. Bars – all funds, selected one in bold.', 'Fund return since start of year − benchmark return (unit values and SEB-published benchmark).', 'Risky assets in fund − benchmark. ±2 pp counts as neutral.', 'Fund bond duration − benchmark bond duration (see “Bond duration”). Negative – fund less sensitive to rising rates.'],
+    kEy: 'Selected fund',
     rgH: 'Regional Allocation', rgM: 'All funds · % of equities · cell – fund − benchmark, pp',
     rgTip: 'EM – Latin America, emerging Europe, Africa and Middle East, emerging Asia (China, India…); WE – eurozone, UK, other Western Europe; Rest – Canada, Australia and NZ, developed Asia (Korea, Taiwan, Hong Kong, Singapore – as Morningstar). Hover – fund and benchmark shares.',
     scH: 'Sector Allocation', scM: 'All funds · % of equities · cell – fund − benchmark, pp',
@@ -162,6 +178,29 @@
     const g = `<section class="card"><h3>${T.gH}</h3><p class="meta">${h(fName(f))} · ${T.gM}</p>${gauge(v.risk)}<p style="margin-top:6px">${T.gTxt(v.risk, z, f)}${T.gDur(v.dd, f.m.bd_dur, v.bdur)}</p>${tip(T.gTip)}</section>`;
     const sel = `<select id="ow2F">${A.map(a => `<option value="${h(a.f.c)}"${a.f.c === f.c ? ' selected' : ''}>${h(fName(a.f))}</option>`).join('')}</select>`;
     const ac = `<div class="bar pfbar" style="margin-top:14px">${field(L() ? 'Fondas' : 'Fund', sel)}</div><div class="owgrid"><section class="card"><h3>${T.acH}</h3><p class="meta">${T.acM(h(fName(f)))}</p>${acT}${tip(T.acTip)}</section>${g}</div>`;
+    // Edge kortelės (savininkas 2026-12-07): pasirinkto fondo pagrindiniai skaičiai, juostos – visi fondai
+    const sh = n => n.replace(/^SEB /, '').replace('index. ', '');
+    const kb = (fn, cf, txf) => ecBars(A.filter(a => fn(a.v) != null).map(a => [sh(fName(a.f)), cf(fn(a.v), a.f.c === f.c), fn(a.v), txf(fn(a.v)), a.f.c === f.c, +(+fn(a.v)).toFixed(4)]));
+    const pc = (x, s) => s ? (x >= 0 ? 'var(--dpos)' : 'var(--dneg)') : (x >= 0 ? 'color-mix(in srgb, var(--dpos) 45%, transparent)' : 'color-mix(in srgb, var(--dneg) 45%, transparent)');
+    const sq = (x, s) => s ? 'var(--s1)' : 'color-mix(in srgb, var(--s1) 40%, transparent)';
+    const ey = h(fName(f));
+    const kp = `<div class="hg jg" id="ow2K" style="margin:10px 0 6px">` + [
+      ecCard({ k: 'owk0', sz: 'w', ic: 'scales', ey, q: T.kQ[0], big: fx(v.as) + ' %', sub: T.kS[0], info: T.kI[0], xu: '%', vis: kb(w => w.as, sq, x => fx(x) + ' %') }),
+      ecCard({ k: 'owk1', sz: 'w', ic: 'arrow-trending', ey, q: T.kQ[1], big: sg(v.ytd, 2), cls: v.ytd >= 0 ? 'up' : 'down', sub: T.kS[1], info: T.kI[1], xu: 'p. p.', vis: kb(w => w.ytd, pc, x => sg(x, 2)) }),
+      ecCard({ k: 'owk2', sz: 'w', ic: 'gauge', ey, q: T.kQ[2], big: sg(v.risk), sub: T.kS[2], info: T.kI[2], xu: 'p. p.', vis: kb(w => w.risk, sq, x => sg(x)) }),
+      ecCard({ k: 'owk3', sz: 'w', ic: 'calendar-ltr', ey, q: T.kQ[3], big: v.dd == null ? '–' : sg(v.dd, 2), sub: T.kS[3] + (v.dd == null ? (L() ? ' · šiame fonde obligacijų < 5 %' : ' · bonds < 5 % in this fund') : ''), info: T.kI[3], xu: L() ? 'm.' : 'y', vis: kb(w => w.dd, sq, x => sg(x, 2)) })].join('') + '</div>';
+    // Obligacijų trukmė – atskiras blokas (savininkas 2026-12-07)
+    const DR = A.map(({ f: g, v: w }) => { const bb = Object.values(BONDS).reduce((a, k) => a + (g.saa[k] || 0), 0), fb = g.m.mix_bd || 0, ok = w.dd != null;
+      return { g, w, bb, fb, fd: ok ? g.m.bd_dur : null, bd: ok ? w.bdur : null, d: w.dd, sf: ok ? fb * g.m.bd_dur / 100 : null, sb: ok ? bb * w.bdur / 100 : null }; });
+    const dMx = Math.max(1, ...DR.flatMap(r => [r.fd || 0, r.bd || 0])), dC = mxOf(DR.map(r => r.d)), sC = mxOf(DR.map(r => r.sf == null ? null : r.sf - r.sb));
+    const cs = DR.find(r => r.g.c === f.c), bbS = cs.bb;
+    const dComp = cs.d == null ? '' : `<p class="meta" style="margin:12px 0 4px"><b>${h(fName(f))}</b> · ${T.dSel}</p><div class="scroll"><table class="pft owt"><thead><tr>${T.dCo.map((x, i) => `<th${i ? ' class="num"' : ''}>${x}</th>`).join('')}</tr></thead><tbody>`
+      + Object.entries(BONDS).filter(([k, t]) => f.saa[t]).map(([k, t]) => { const du = OW.bench[t].bond.mod_dur; return `<tr><td>${t}${k === 'hy' ? ' ⚠' : ''}</td><td class="num">${fx(f.saa[t])}</td><td class="num">${fx(du, 2)}</td><td class="num">${fx(f.saa[t] * du / bbS, 2)}</td></tr>`; }).join('')
+      + `</tbody><tfoot><tr><th>${L() ? 'Iš viso' : 'Total'}</th><th class="num">${fx(bbS)}</th><th></th><th class="num">${fx(cs.bd, 2)}</th></tr></tfoot></table></div>`;
+    const du = `<section class="card" style="margin-top:12px"><h3>${T.dH}</h3><p class="meta">${T.dM} · ${dmy(OW.q)}</p><div class="scroll"><table class="pft owt"><thead><tr><th>${T.thF}</th>${T.dTh.map(x => `<th class="num">${x}</th>`).join('')}<th style="min-width:180px"><span class="owlg"><i class="b"></i>${T.lgB} <i class="f"></i>${T.lgF}</span></th></tr></thead><tbody>`
+      + DR.map(r => `<tr${r.g.c === f.c ? ' class="sel"' : ''} data-ow2="${h(r.g.c)}" style="cursor:pointer"><td>${h(fName(r.g))}</td><td class="num">${fx(r.fb)} / ${fx(r.bb)}</td><td class="num">${fx(r.fd, 2)}</td><td class="num">${fx(r.bd, 2)}</td><td class="num owcell"${r.d == null ? '' : hSeq(Math.abs(r.d), dC)}><b>${r.d == null ? '–' : sg(r.d, 2)}</b></td><td class="num">${fx(r.sf, 2)}</td><td class="num">${fx(r.sb, 2)}</td><td class="num owcell"${r.sf == null ? '' : hSeq(Math.abs(r.sf - r.sb), sC)}>${r.sf == null ? '–' : sg(r.sf - r.sb, 2)}</td>`
+        + `<td>${r.fd == null ? '' : `<span class="owpb"><i class="b" style="width:${(100 * r.bd / dMx).toFixed(1)}%"></i><i class="f" style="width:${(100 * r.fd / dMx).toFixed(1)}%"></i></span>`}</td></tr>`).join('')
+      + `</tbody></table></div>${dComp}${tip(T.dTip)}</section>`;
     // 3) regionai ir sektoriai – visi fondai
     // Pasirinkto fondo lentelė: indeksas, fondas, skirtumas + juostos (savininkas 2026-12-07: matyti ir absoliučius dydžius)
     const det = key => { const R = v[key], mx = Math.max(1, ...R.flatMap(r => [r.f, r.b])), cap = mxOf(A.flatMap(a => a.v[key].map(r => r.d)));
@@ -203,7 +242,8 @@
           return `<tr><td style="text-align:left">${h(r.n)}</td><td class="num">${fx(r.a, 2)}</td><td class="num">${fx(r.b, 2)}</td><td class="num owcell"${Math.abs(r.d) < 0.25 ? '' : hDiv(r.d, mxS)}>${sg(r.d, 2)}</td><td style="min-width:110px"><span class="owbar"><i style="${r.d >= 0 ? 'left:50%' : 'right:50%'};width:${w}%" class="${r.d >= 0 ? 'p' : 'n'}"></i></span></td></tr>`; }).join('')
         + `</tbody></table></div>${tip(T.stTip)}</section>`;
     }
-    box.innerHTML = bar + all + ac + rg + sc + sk + op;
+    box.innerHTML = bar + kp + all + ac + du + rg + sc + sk + op;
+    if (typeof ecFold === 'function') ecFold(box.querySelector('#ow2K'));
     wireSegs(box, { ow2b: x => { st.band = +x; save(); render(); }, ow2s: x => { st.ss = +x; save(); render(); }, ow2m: x => { st.cm = x === '1'; save(); render(); } });
     box.querySelectorAll('tr[data-owop]').forEach(tr => tr.addEventListener('click', () => { st.op = st.op || {}; st.op[tr.dataset.owop] = !st.op[tr.dataset.owop]; save(); render(); }));
     box.querySelector('#ow2F').addEventListener('change', e => { st.f = e.target.value; save(); render(); });
@@ -228,6 +268,7 @@
       ['u1', Lt ? 'Fondo grąža 12 mėn., %' : 'Fund return 12 m, %', f => (f.r || {}).y1_f], ['b1', Lt ? 'Indekso grąža 12 mėn., %' : 'Benchmark return 12 m, %', f => (f.r || {}).y1_b],
       ['te', Lt ? 'Sekimo paklaida (36 mėn., žr. Rezultatai › Indekso sekimas), %' : 'Tracking error (36 m), %', f => (f.r || {}).te],
       ['dur', Lt ? 'Fondo obligacijų trukmė, m.' : 'Fund bond duration, y', f => (f.m.mix_bd || 0) >= 5 ? f.m.bd_dur : null], ['bdur', Lt ? 'Indekso obligacijų trukmė, m.' : 'Benchmark bond duration, y', f => { const w = vals(f); return w.dd == null ? null : w.bdur; }],
+      ['bd', Lt ? 'Fondas: obligacijos, % turto' : 'Fund: bonds, %', f => f.m.mix_bd || 0], ...Object.entries(BONDS).map(([k, t]) => ['d' + k, `${t}: ${Lt ? 'trukmė, m. (įvertis)' : 'duration, y (estimate)'}`, f => OW.bench[t].bond.mod_dur]),
       ['st', Lt ? 'Akcijų lygmeniu (didžiausios pozicijos), %' : 'Stock level (largest positions), %', f => (f.x || {}).st_as_top]];
     const C = {}; cols.forEach((c, i) => { C[c[0]] = col(i + 1); });
     const d = [[{ v: Lt ? 'Pradiniai duomenys (mėlyni)' : 'Inputs (blue)', s: 'title' }],
@@ -277,6 +318,13 @@
     const e1 = 3 + A.length, r1 = c => `${c}4:${c}${e1}`;
     XL.sheet(wb, Lt ? 'Visi fondai' : 'All funds', s1, { cols: [30, 14, 14, 14, 12, 14, 14, 12, 14], freeze: { r: 3 },
       cf: [{ ref: r1('B'), scale: SEQ }, { ref: r1('E'), scale: SEQ }, { ref: r1('I'), scale: SEQ }, ...['C', 'D', 'F', 'G', 'H'].map(c => ({ ref: r1(c), scale: DIV, mid: 0 }))] });
+    // Trukmė: indekso trukmė = Σ svoris × trukmė / Σ svoriai; jautrumas = dalis × trukmė / 100
+    const s6 = [[{ v: T.dH, s: 'title' }], [{ v: T.dTip, s: 'note' }], [{ v: T.thF, s: 'hdr' }, { v: Lt ? 'Obligacijos fonde, %' : 'Bonds in fund, %', s: 'hdr' }, { v: Lt ? 'Obligacijos indekse, %' : 'Bonds in benchmark, %', s: 'hdr' }, ...T.dTh.slice(1).map(x => ({ v: x, s: 'hdr' }))]];
+    A.forEach(({ f }, i) => { const n = s6.length + 1, K = Object.keys(BONDS), bsum = K.map(k => ref('b' + k, i)).join('+');
+      s6.push([fName(f), { f: ref('bd', i), z: '0.0', s: 'calc' }, { f: bsum, z: '0.0', s: 'calc' }, { f: `IF(B${n}<5,"–",${ref('dur', i)})`, z: '0.00', s: 'calc' },
+        { f: `IF(B${n}<5,"–",(${K.map(k => ref('b' + k, i) + '*' + ref('d' + k, i)).join('+')})/C${n})`, z: '0.00', s: 'calc' }, { f: `IF(B${n}<5,"–",D${n}-E${n})`, z: '0.00', s: 'res' },
+        { f: `IF(B${n}<5,"–",B${n}*D${n}/100)`, z: '0.00', s: 'calc' }, { f: `IF(B${n}<5,"–",C${n}*E${n}/100)`, z: '0.00', s: 'calc' }, { f: `IF(B${n}<5,"–",G${n}-H${n})`, z: '0.00', s: 'res' }]); });
+    XL.sheet(wb, Lt ? 'Trukmė' : 'Duration', s6, { cols: [30, 14, 14, 14, 14, 14, 14, 14, 16], freeze: { r: 3 }, cf: [{ ref: `F4:F${s6.length}`, scale: DIV, mid: 0 }, { ref: `I4:I${s6.length}`, scale: DIV, mid: 0 }] });
     XL.sheet(wb, 'UW N OW', s2, { cols: [30, 20, 26, 12, 12, 14, 12], freeze: { r: 3 }, cf: [{ ref: `F4:F${s2.length}`, scale: DIV, mid: 0 }, ...eqCf(`G4:G${s2.length}`)] });
     XL.sheet(wb, Lt ? 'Optimizatorius' : 'Optimizer', s3, { cols: [28, 12, 56, 16, 12, 12, 12, 16, 16], freeze: { r: 3 }, cf: [{ ref: `I4:I${s3.length}`, scale: DIV, mid: 0 }, ...eqCf(`B4:B${s3.length}`)] });
     XL.sheet(wb, Lt ? 'Akcijos' : 'Stocks', s4, { cols: [28, 10, 36, 12, 12, 14, 14], freeze: { r: 3 }, cf: [{ ref: `F4:F${s4n}`, scale: DIV, mid: 0 }] });
