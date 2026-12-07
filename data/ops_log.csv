@@ -992,3 +992,5 @@ ts,src,ev,dd,n,msg
 2026-12-07T14:25,eonia,fail,,,network: HTTPError: HTTP Error 503: Service Temporarily Unavailable
 2026-12-07T14:25,estr,ok,,,vėl veikia
 2026-12-07T15:26,eonia,ok,,,vėl veikia
+2026-12-07T15:54,idx.EURUSD,fail,,,network: HTTPError: HTTP Error 503: Service Temporarily Unavailable
+2026-12-07T15:54,idx.SP500,fail,,,other: RuntimeError: nėra ECB EUR/USD kurso
