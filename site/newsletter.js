@@ -316,7 +316,7 @@ function letterHTML(P, inline, imgs) {
     ttl(`PF rezultatai MTD (${isoLt(P.m0)} – ${isoLt(P.e)}).`), tbl('mtd', false), tbl('mtd', true),
     p(`${mA}: ${placeSent(G, 'mtd')}`),
     ...(() => { const R = pfRows(P, G); if (!R || !R.rows.length) return [p(ph('LAUKIAMA: portfelių duomenys'))];
-      return [pfNote(p(pfSent(R)), 'Kiekvienas skaičius – lentelėje žemiau ir Excel lape „Portfeliai“. Tai portfelių struktūra ketvirčio pabaigoje, ne priežasties įrodymas: kiek ji lėmė grąžų skirtumą, rodytų tik atribucija.'), pfTable(R, inline)]; })(),
+      return [pfNote(p(pfSent(R)), 'Kiekvienas skaičius – Excel lape „Portfeliai“ (lentelė iš laiško išimta, savininkas 2026-12-07). Tai portfelių struktūra ketvirčio pabaigoje, ne priežasties įrodymas: kiek ji lėmė grąžų skirtumą, rodytų tik atribucija.')]; })(),
     ttl(`PF rezultatai YTD (${isoLt(P.y0)} – ${isoLt(P.e)}).`), tbl('ytd', false), tbl('ytd', true),
     p(`Nuo metų pradžios: ${placeSent(G, 'ytd')}`),
     ...(() => { const S = pfSeb(); return S ? [pfNote(p(S), 'SFDR klasė – Morningstar (data/fund_attributes.csv). Skaičiuojama nuo viso valdytojo II pakopos turto (LB portfeliai): tiesioginės akcijos ir obligacijos SFDR klasės neturi, todėl neįskaičiuotos (svarbu Swedbank – 45 % tiesioginių akcijų); fondai be žinomos klasės (daugiausia privataus kapitalo) – neįskaičiuoti. Alternatyvos – likvidumo analizės sąrašas (data/liq_alternatives.csv), % viso II pakopos turto. Skaičiai – Excel lapas „Portfeliai“.')] : []; })(),
