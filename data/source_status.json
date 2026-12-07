@@ -33,11 +33,7 @@
   "ok": "2026-12-07"
  },
  "eonia": {
-  "err": "2026-12-07",
-  "kind": "network",
-  "msg": "HTTPError: HTTP Error 503: Service Temporarily Unavailable",
-  "ok": "2026-12-07",
-  "since": "2026-12-07"
+  "ok": "2026-12-07"
  },
  "estr": {
   "ok": "2026-12-07"
