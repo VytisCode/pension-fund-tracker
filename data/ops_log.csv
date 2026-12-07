@@ -970,3 +970,7 @@ ts,src,ev,dd,n,msg
 2026-12-07T11:39,nav.SWEDBANK,new,2026-12-04,8,
 2026-12-07T11:39,p3.SWEDBANK,new,2026-12-04,6,
 2026-12-07T11:39,seimas,fail,,,other: Traceback (most recent call last): (išėjimo kodas 1)
+2026-12-07T12:03,nav.GOINDEX,new,2026-12-03,1,
+2026-12-07T12:03,nav.SEB,new,2026-12-04,8,
+2026-12-07T12:03,p3.SEB,new,2026-12-04,4,
+2026-12-07T12:03,nav.GOINDEX,fail,,,format: skaitytuvas negavo duomenų (kodas 1)

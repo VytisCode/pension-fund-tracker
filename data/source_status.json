@@ -70,7 +70,11 @@
   "ok": "2026-12-07"
  },
  "nav.GOINDEX": {
-  "ok": "2026-12-07"
+  "err": "2026-12-07",
+  "kind": "format",
+  "msg": "skaitytuvas negavo duomenų (kodas 1)",
+  "ok": "2026-12-07",
+  "since": "2026-12-07"
  },
  "nav.LUMINOR": {
   "ok": "2026-12-07"
