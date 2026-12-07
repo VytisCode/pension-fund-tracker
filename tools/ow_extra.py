@@ -29,7 +29,8 @@ MS = Path("/mnt/project-files/morningstar")
 SOL = Path("/mnt/project-files/solactive")
 PRIV_OUT = Path("/mnt/project-files/active-share/akcijos")
 FUNDS = {"SBN-61/67": "SESGGMN", "SBN-68/74": "SESGGMN", "SBN-75/81": "SESGGMN", "SBN-82/88": "SESGGMN",
-         "SBN-89/95": "SESGGMN", "SBN-96/02": "SESGGMN", "SBN-03/09": "SESGGMN", "SBN-TIPF": "SESGGMN", "S051": "SCTBGMN"}
+         "SBN-89/95": "SESGGMN", "SBN-96/02": "SESGGMN", "SBN-03/09": "SESGGMN", "SBN-TIPF": "SESGGMN", "S051": "SCTBGMN",
+         "S018": "SESGGMN", "S049": "SESGGMN", "S017": "SESGGMN"}   # III pakopa: 18+, 50+, 58+ (savininkas 2026-12-07)
 GOV = re.compile(r"Vyriausyb|Respublik|Federacin|Government|Valstybės investicinis|ALTUM|Treasury", re.I)
 TOP = 50.0      # % akcijų dalies, kurią turi sudaryti didžiausios pozicijos (kiekvienoje pusėje)
 

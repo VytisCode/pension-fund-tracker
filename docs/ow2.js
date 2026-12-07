@@ -5,23 +5,25 @@
    Indeksas – SEB strategijos neutralūs svoriai (II) / 100 % SCTBGMN (Klimato ateitis) + indeksų suminės dalys (data/bench_mix.csv). */
 (function () {
   if (typeof OW === 'undefined' || !OW.funds || !OW.funds.length) return;
-  const F = OW.funds.concat(OW.f3 || []);
+  const FA = OW.funds.concat(OW.f3 || []), pl = f => f.pl || 'II';   // II ir III pakopa – jungiklis (savininkas 2026-12-07)
+  let F = FA;
   const BONDS = { gov: 'SOLEUSOV', ig: 'SOLEUSRC', hy: 'SOLEUHYC', em: 'SOLEBLS' };
   const REG = ['us', 'canada', 'latam', 'uk', 'eurozone', 'europe_ex_euro', 'europe_em', 'africa_me', 'japan', 'australasia', 'asia_dev', 'asia_em'];
   const RG = [['EM', ['latam', 'europe_em', 'africa_me', 'asia_em']], ['US', ['us']], ['WE', ['uk', 'eurozone', 'europe_ex_euro']], ['Japan', ['japan']], ['Rest', ['canada', 'australasia', 'asia_dev']]];
   const SG = [['Communication Services', 'communication'], ['Consumer Discretionary', 'consumer_cyclical'], ['Consumer Staples', 'consumer_defensive'], ['Finance', 'financial'],
     ['Health Care', 'healthcare'], ['Industrials', 'industrials'], ['Information Technology', 'technology'], ['Materials', 'basic_materials'], ['Utilities', 'utilities'], ['Energy', 'energy'], ['Real Estate', 'real_estate']];
   const AC = [['eq', 'Equities'], ['gov', 'Government bonds'], ['ig', 'Investment grade'], ['hy', 'High yield'], ['em', 'EM Debt'], ['cash', 'Cash'], ['alt', 'Alternatives']];
-  const st = { f: 'SBN-82/88', band: 1, ss: 0 };
+  const st = { f: 'SBN-82/88', band: 1, ss: 0, pl: 'II' };
   try { Object.assign(st, JSON.parse(localStorage.getItem('ow2') || '{}')); } catch (e) { /* */ }
-  if (!F.some(f => f.c === st.f)) st.f = F[0].c;
+  const setF = () => { F = FA.filter(f => pl(f) === st.pl); if (!F.length) { st.pl = 'II'; F = FA.filter(f => pl(f) === 'II'); } if (!F.some(f => f.c === st.f)) st.f = F[0].c; };
+  setF();
   const save = () => { try { localStorage.setItem('ow2', JSON.stringify(st)); } catch (e) { /* */ } };
   const h = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fx = (v, d = 1) => v == null || isNaN(v) ? '–' : num(v, d);
   const sg = (v, d = 1) => { if (v == null || isNaN(v)) return '–'; const r = +v.toFixed(d); return (r > 0 ? '+' : r < 0 ? '−' : '') + num(Math.abs(r), d); };
   const dmy = d => d ? d.split('-').reverse().join('.') : '–';
   const L = () => lang === 'lt';
-  const fName = f => f.c === 'S051' ? 'SEB index. Klimato ateitis' : f.c === 'SBN-TIPF' ? (L() ? 'SEB turto išsaugojimo' : 'SEB asset preservation') : 'SEB ' + f.g.replace('-', '–');
+  const fName = f => f.c === 'S051' ? 'SEB index. Klimato ateitis' : f.pl === 'III' ? 'SEB pensija ' + f.g : f.c === 'SBN-TIPF' ? (L() ? 'SEB turto išsaugojimo' : 'SEB asset preservation') : 'SEB ' + f.g.replace('-', '–');
   const BX = f => OW.bench[f.e] || {};
 
   /* ---------- skaičiavimai (tie patys – Excel formulėse) ---------- */
@@ -152,7 +154,7 @@
     const lead = document.getElementById('owLead'); if (lead) lead.textContent = T.lead;
     const os = document.getElementById('owOldSum'); if (os) os.textContent = L() ? 'Ankstesnė detali versija: pjūvių lentelės, pozicijų įnašai, „Ką būtų, jei…“' : 'Previous detailed version: cut tables, position contributions, “What if…”';
     const rd = (F.find(x => x.r) || {}).r || {};
-    const bar = `<div class="bar pfbar">${field(T.band, seg('ow2b', [['0.5', fx(0.5)], ['1', '1'], ['2', '2']], String(st.band)) + ' ' + T.pp)}<button type="button" class="btn" id="ow2Xl" style="margin-left:auto">${T.xl}</button></div>`;
+    const bar = `<div class="bar pfbar">${seg('ow2p', [['II', L() ? 'II pakopa' : 'Pillar II'], ['III', L() ? 'III pakopa' : 'Pillar III']], st.pl)} ${field(T.band, seg('ow2b', [['0.5', fx(0.5)], ['1', '1'], ['2', '2']], String(st.band)) + ' ' + T.pp)}<button type="button" class="btn" id="ow2Xl" style="margin-left:auto">${T.xl}</button></div>`;
     // 1) visi fondai
     const V = A.map(a => a.v), M = { as: mxOf(V.map(w => w.as)), ytd: mxOf(V.map(w => w.ytd)), y1: mxOf(V.map(w => w.y1)), te: mxOf(V.map(w => w.te)), eq: mxOf(V.map(w => w.fa.eq - w.ba.eq)),
       risk: Math.max(5, mxOf(V.map(w => w.risk))), dd: mxOf(V.map(w => w.dd)), st: mxOf(A.map(a => (a.f.x || {}).st_as_top)) };
@@ -162,7 +164,7 @@
         return `<tr${g.c === f.c ? ' class="sel"' : ''} data-ow2="${h(g.c)}" style="cursor:pointer"><td>${h(fName(g))}<div class="meta" style="font-size:11px">${T.ix}: ${h(Object.entries(g.saa).filter(e => e[1]).sort((x, y) => y[1] - x[1]).map(([k, w]) => `${k} ${fx(w, 0)}`).join(' + '))}</div></td><td class="num"${hSeq(w.as, M.as)}><b>${fx(w.as)}</b></td>`
           + `<td class="num"${hDiv(w.ytd, M.ytd)} title="${h(`${fx(r.ytd_f, 2)} − ${fx(r.ytd_b, 2)} (${dmy(r.ytd0)} → ${dmy(r.d)})`)}">${sg(w.ytd, 2)}</td><td class="num"${hDiv(w.y1, M.y1)} title="${h(`${fx(r.y1_f, 2)} − ${fx(r.y1_b, 2)} (${dmy(r.y10)} → ${dmy(r.d)})`)}">${sg(w.y1, 2)}</td>`
           + `<td class="num"${hSeq(w.te, M.te)} title="${h(r.te_n ? r.te_n + (L() ? ' mėn.' : ' m') : '')}">${fx(w.te, 2)}</td><td class="num"${hDiv(w.fa.eq - w.ba.eq, M.eq)}>${fx(w.fa.eq)} / ${fx(w.ba.eq)}</td>`
-          + `<td class="num"${Math.abs(w.risk) <= 2 ? '' : hDiv(w.risk, M.risk)}>${sg(w.risk)}</td><td class="num"${hDiv(w.dd, M.dd)}>${w.dd == null ? '–' : sg(w.dd, 2)}</td><td class="num"${hSeq(x.st_as_top, M.st)}>${x.st_as_top == null ? '–' : '≥ ' + fx(x.st_as_top)}</td></tr>`; }).join('')
+          + `<td class="num"${Math.abs(w.risk) <= 2 ? '' : hDiv(w.risk, M.risk)}>${sg(w.risk)}</td><td class="num"${w.dd == null ? '' : hSeq(Math.abs(w.dd), M.dd)}>${w.dd == null ? '–' : sg(w.dd, 2)}</td><td class="num"${hSeq(x.st_as_top, M.st)}>${x.st_as_top == null ? '–' : '≥ ' + fx(x.st_as_top)}</td></tr>`; }).join('')
       + `</tbody></table></div>${tip(T.allTip)}</section>`;
     // 2) turto klasės (UW / N / OW) + spidometras
     const mxA = Math.max(1, ...v.ac.map(r => Math.abs(r.d)));
@@ -244,7 +246,7 @@
     }
     box.innerHTML = bar + kp + all + ac + du + rg + sc + sk + op;
     if (typeof ecFold === 'function') ecFold(box.querySelector('#ow2K'));
-    wireSegs(box, { ow2b: x => { st.band = +x; save(); render(); }, ow2s: x => { st.ss = +x; save(); render(); }, ow2m: x => { st.cm = x === '1'; save(); render(); } });
+    wireSegs(box, { ow2b: x => { st.band = +x; save(); render(); }, ow2s: x => { st.ss = +x; save(); render(); }, ow2m: x => { st.cm = x === '1'; save(); render(); }, ow2p: x => { st.pl = x; setF(); save(); render(); } });
     box.querySelectorAll('tr[data-owop]').forEach(tr => tr.addEventListener('click', () => { st.op = st.op || {}; st.op[tr.dataset.owop] = !st.op[tr.dataset.owop]; save(); render(); }));
     box.querySelector('#ow2F').addEventListener('change', e => { st.f = e.target.value; save(); render(); });
     box.querySelectorAll('tr[data-ow2]').forEach(tr => tr.addEventListener('click', () => { st.f = tr.dataset.ow2; save(); render(); }));
@@ -337,7 +339,7 @@
     A.forEach(({ f }) => AC.forEach(([k, n]) => { if ((((f.o || {}).cp || {})[k] || []).length) s5.push([fName(f), n, '', { f: 'SUMIFS($D$4:$D$' + s5n + ',$A$4:$A$' + s5n + ',"' + fName(f) + '",$B$4:$B$' + s5n + ',"' + n + '")', z: '0.00', s: 'res' }]); }));
     XL.sheet(wb, Lt ? 'Sudėtis' : 'Composition', s5, { cols: [28, 20, 60, 14], freeze: { r: 3 } });
     XL.sheet(wb, 'Duomenys', d, { cols: [30, ...cols.map(() => 14)], freeze: { r: 3, c: 1 } });
-    XL.save(wb, `SEB_nukrypimai_santrauka_${OW.q}.xlsx`);
+    XL.save(wb, `SEB_${st.pl}_nukrypimai_santrauka_${OW.q}.xlsx`);
   }
   const old = window.renderOw;
   window.renderOw = () => { if (old) old(); render(); };

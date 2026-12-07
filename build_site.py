@@ -1087,6 +1087,10 @@ def pf_fund_label(code, provider, pillar, name):
 
 
 
+# SEB III pakopos fondai „Nukrypimai nuo indekso“ skirtuke (savininkas 2026-12-07): kodas → (pavadinimas seb3_bench.csv / pillar3, trumpas)
+P3 = {"S018": ("SEB pensija 18+", "18+"), "S049": ("SEB pensija 50+", "50+"), "S017": ("SEB pensija 58+", "58+"), "S051": ("SEB index. Klimato ateitis", "Klimato ateitis")}
+
+
 def ow_payload() -> dict:
     """Portfeliai › „Nukrypimai nuo indekso“ (savininkas 2026-12-04, SEB II): fondo struktūra (data/lookthrough.csv, Morningstar,
     ketvirčio pabaiga) vs lyginamasis indeksas – SEB strategijos neutralūs svoriai (data/seb_strategy_saa.csv) ir akcijų indekso
@@ -1109,7 +1113,7 @@ def ow_payload() -> dict:
             b["y"] = float(r["cov"])
     lt, qs = {}, set()
     for r in csv.DictReader(open(lt_p, encoding="utf-8")):
-        if (r["fund_code"].startswith("SBN-") or r["fund_code"] == "S051") and not r["metric"].startswith("top"):
+        if (r["fund_code"].startswith("SBN-") or r["fund_code"] in P3) and not r["metric"].startswith("top"):
             try:
                 lt.setdefault(r["date"], {}).setdefault(r["fund_code"], {})[r["metric"]] = float(r["value"])
                 qs.add(r["date"])
@@ -1140,12 +1144,16 @@ def ow_payload() -> dict:
     # akcijų lygmens rodikliai (data/ow_extra.csv, tools/ow_extra.py), grąžos nuokrypis ir optimizatorius (owopt.py)
     f3 = []
     sb3 = ROOT / "data" / "seb3_bench.csv"
-    if sb3.exists() and "S051" in lt.get(q, {}):
-        rows = [r for r in csv.DictReader(open(sb3, encoding="utf-8")) if r["fund"] == "SEB index. Klimato ateitis" and r["valid_from"] <= date.today().isoformat()]
-        if rows:
-            r = max(rows, key=lambda r: r["valid_from"])
-            m = lt[q]["S051"]
-            f3.append({"c": "S051", "g": "Klimato ateitis", "saa": {r["ticker"]: float(r["weight_pct"])}, "src": r["source_url"], "e": r["ticker"],
+    if sb3.exists():
+        allr = [r for r in csv.DictReader(open(sb3, encoding="utf-8")) if r["valid_from"] <= date.today().isoformat()]
+        for code, (nm, g) in P3.items():
+            m = lt[q].get(code)
+            rows = [r for r in allr if r["fund"] == nm]
+            if not m or not rows:
+                continue
+            vf = max(r["valid_from"] for r in rows)
+            saa = {r["ticker"]: float(r["weight_pct"]) for r in rows if r["valid_from"] == vf and r["ticker"]}
+            f3.append({"c": code, "g": g, "pl": "III", "saa": saa, "src": rows[0]["source_url"], "e": "SCTBGMN" if "SCTBGMN" in saa else "SESGGMN",
                        "m": {k: m[k] for k in keep if k in m}, "reg": {k[4:]: m[k] for k in m if k.startswith("reg_")},
                        "sec": {k[4:]: m[k] for k in m if k.startswith("sec_")}})
     for f in funds:
@@ -1164,7 +1172,7 @@ def ow_payload() -> dict:
                 stx.setdefault(r["fund_code"], []).append([r["company"], float(r["fund_pct_equity"]), float(r["index_pct"])])
     try:
         import owopt, navdays
-        names = {"SBN-TIPF": "SEB turto išsaugojimo fondas", "S051": "SEB index. Klimato ateitis"}
+        names = {"SBN-TIPF": "SEB turto išsaugojimo fondas", **{c: v[0] for c, v in P3.items()}}
         want = {(names.get(f["c"]) or "SEB pensija " + f["g"]): f for f in funds + f3}
         ser = {}
         for path in (ROOT / "data" / "nav_history.csv", ROOT / "data" / "pillar3_history.csv"):
