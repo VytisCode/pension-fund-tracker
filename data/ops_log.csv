@@ -964,3 +964,9 @@ ts,src,ev,dd,n,msg
 2026-12-05T13:56,idx.MSCI_ACWI,new,2026-12-04,1,
 2026-12-05T13:56,idx.MSCI_WORLD,new,2026-12-04,1,
 2026-12-05T13:56,idx.SP500,new,2026-12-04,1,
+2026-12-07T11:39,estr,new,2026-12-04,1,
+2026-12-07T11:39,idx.EUR_GOV7Y,new,2026-12-04,1,
+2026-12-07T11:39,nav.GOINDEX,new,2026-12-03,1,
+2026-12-07T11:39,nav.SWEDBANK,new,2026-12-04,8,
+2026-12-07T11:39,p3.SWEDBANK,new,2026-12-04,6,
+2026-12-07T11:39,seimas,fail,,,other: Traceback (most recent call last): (išėjimo kodas 1)
