@@ -1177,6 +1177,12 @@ def ow_payload() -> dict:
         for r in csv.DictReader(open(st_p, encoding="utf-8")):
             if r["quarter"] == q:
                 stx.setdefault(r["fund_code"], []).append([r["company"], float(r["fund_pct_equity"]), float(r["index_pct"])])
+    bdx = {}   # obligacijos pagal emitentą (tools/ow_bonds.py): [rūšis, raktas, pavadinimas, fondas % turto, indeksas % turto]
+    bd_p = ROOT / "data" / "ow_bonds.csv"
+    if bd_p.exists():
+        for r in csv.DictReader(open(bd_p, encoding="utf-8")):
+            if r["quarter"] == q:
+                bdx.setdefault(r["fund_code"], []).append([r["kind"], r["key"], r["label"], float(r["fund_pct"]), float(r["index_pct"])])
     try:
         import owopt, navdays
         names = {"SBN-TIPF": "SEB turto išsaugojimo fondas", **{c: v[0] for c, v in P3.items()}}
@@ -1193,6 +1199,7 @@ def ow_payload() -> dict:
         for n, f in want.items():
             f["x"] = ex.get(f["c"], {})
             f["st"] = stx.get(f["c"], [])
+            f["bd"] = bdx.get(f["c"], [])
             f["r"] = owopt.returns(ser.get(n, []))
             saa = {"eq": f["saa"].get(f["e"], 0), **{k: f["saa"].get(t, 0) for k, t in owopt.BIDX.items()}}
             try:
