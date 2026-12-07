@@ -1100,12 +1100,19 @@ def ow_payload() -> dict:
     if not (bm_p.exists() and saa_p.exists() and lt_p.exists()):
         return {}
     bm = {}
+    # indekso sudėtis – artimiausia fondų ketvirčio pabaigai (savininkas 2026-12-07; sudėtys renkamos kas savaitę)
+    qd = max((r["date"] for r in csv.DictReader(open(lt_p, encoding="utf-8")) if r["fund_code"].startswith("SBN-")), default="")
+    near = {}
+    for r in csv.DictReader(open(bm_p, encoding="utf-8")):
+        a = r["as_of"]; k = (abs((date.fromisoformat(a) - date.fromisoformat(qd)).days) if qd else 0, -int(a.replace("-", "")))
+        if r["index"] not in near or k < near[r["index"]]:
+            near[r["index"]] = k
     for r in csv.DictReader(open(bm_p, encoding="utf-8")):
         b = bm.setdefault(r["index"], {})
-        if r["as_of"] < b.get("as_of", ""):
+        k = (abs((date.fromisoformat(r["as_of"]) - date.fromisoformat(qd)).days) if qd else 0, -int(r["as_of"].replace("-", "")))
+        if k != near[r["index"]]:
             continue
-        if r["as_of"] > b.get("as_of", ""):
-            b.clear(); b["as_of"] = r["as_of"]
+        b["as_of"] = r["as_of"]
         b.setdefault(r["dim"], {})[r["key"]] = round(float(r["weight"]), 4)
         if r["dim"] == "sector":
             b["cov"] = float(r["cov"])

@@ -72,10 +72,10 @@ def main(q=None):
     ms_name = {h["holding_ms_id"]: company(h["holding_name"]) for hs in hold.values() for h in hs if h["holding_ms_id"]}
     # indeksų sudėtis (naujausias mėnuo) → svoris pagal bendrovę (per Morningstar ID)
     ids = {r["isin"]: r["ms_id"] for r in csv.DictReader(open(SOL / "ms" / "ids.csv", encoding="utf-8"))}
-    month = sorted(p.name for p in (SOL / "sudetis").glob("20??-??"))[-1]
+    import sol_pick   # artimiausia ketvirčio pabaigai sudėtis (savininkas 2026-12-07)
     idx, idx_cov, idx_asof = {}, {}, {}
     for t in set(FUNDS.values()):
-        rows = list(csv.DictReader(open(SOL / "sudetis" / month / f"{t}.csv", encoding="utf-8")))
+        rows = list(csv.DictReader(open(sol_pick.pick(t, q)[1], encoding="utf-8")))
         tot = sum(fl(r["weight"]) for r in rows)
         w, mapped = defaultdict(float), 0.0
         for r in rows:

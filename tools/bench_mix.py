@@ -78,8 +78,8 @@ def bond_rows(month):
     from datetime import date
     out = []
     for t, y in BD_INDEXES.items():
-        f = PRIV / "sudetis" / month / f"{t}.csv"
-        if not f.exists():
+        f = _file(month, t)
+        if not f:
             continue
         rows = list(csv.DictReader(open(f, encoding="utf-8")))
         tot = sum(float(r["weight"]) for r in rows)
@@ -89,6 +89,16 @@ def bond_rows(month):
         out.append([t, rows[0]["as_of"], "bond", "mod_dur", f"{md:.4f}", f"{y * 100:.2f}"])
         print(f"{t} {rows[0]['as_of']}: {len(rows)} obligacijų, modifikuota duration {md:.2f} m. (pajamingumas {y:.1%})")
     return out
+
+
+def _file(month, t):
+    """month = aplanko vardas (YYYY-MM) arba „q:YYYY-MM-DD“ – tada kiekvienam indeksui artimiausia tai datai sudėtis (tools/sol_pick.py)."""
+    if month.startswith("q:"):
+        import sol_pick
+        p = sol_pick.pick(t, month[2:])
+        return p[1] if p else None
+    f = PRIV / "sudetis" / month / f"{t}.csv"
+    return f if f.exists() else None
 
 
 def latest_month():
@@ -101,8 +111,8 @@ def build(month):
     sec = {r["ms_id"]: SEC_CODE.get(r["code"]) for r in csv.DictReader(open(PRIV / "ms" / "sector.csv", encoding="utf-8"))}
     out = []
     for t in EQ_INDEXES:
-        f = PRIV / "sudetis" / month / f"{t}.csv"
-        if not f.exists():
+        f = _file(month, t)
+        if not f:
             continue
         rows = list(csv.DictReader(open(f, encoding="utf-8")))
         as_of = rows[0]["as_of"]
@@ -146,7 +156,14 @@ def build(month):
 
 
 def main(argv):
-    month = argv[1] if len(argv) > 1 else latest_month()
+    month = argv[1] if len(argv) > 1 else None
+    if not month:
+        try:
+            import sol_pick
+            q = sol_pick.last_quarter()
+            month = "q:" + q if q else latest_month()
+        except Exception:
+            month = latest_month()
     if not month:
         print("Privačios indeksų sudėties nėra – data/bench_mix.csv nekeičiamas")
         return 0
