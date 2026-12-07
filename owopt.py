@@ -82,6 +82,7 @@ def build(code, q, saa, ebench, attrs=None, kis=None):
     tot = sum(fl(p["value"]) or 0 for p in pos)
     fixed_a, fixed_r, fixed_s = dict.fromkeys(ASSET, 0.0), dict.fromkeys(REG, 0.0), dict.fromkeys(SEC, 0.0)
     inst = []                                     # [isin, pavadinimas, dabartinė dalis %, (a, r, s) vienam %]
+    comp = defaultdict(lambda: defaultdict(float))   # turto klasė → pozicija → % fondo turto (svetainės išskleidžiamoms eilutėms)
     for p in pos:
         v = (fl(p["value"]) or 0) / tot * 100
         if not v:
@@ -89,10 +90,13 @@ def build(code, q, saa, ebench, attrs=None, kis=None):
         t, pid = p["type"], p["pos_id"]
         if t == "equity":
             fixed_a["eq"] += v           # tiesioginės akcijos (Baltijos) – neliečiamos; regionas/sektorius nežinomas → neskaičiuojamas
+            comp["eq"][p["name"] + " *"] += v
         elif t == "bond":
             fixed_a["gov" if GOV.search(p["name"]) else "ig"] += v
+            comp["gov" if GOV.search(p["name"]) else "ig"][p["name"] + " *"] += v
         elif t == "cash":
             fixed_a["cash"] += v
+            comp["cash"][p["name"]] += v
         elif t == "fund":
             ac = (attrs.get(pid) or {}).get("asset_class") or {"1": "bond", "3": "equity", "4": "money_market"}.get(p["kis_type"], "alt")
             pr = prof.get(pid)
@@ -103,12 +107,18 @@ def build(code, q, saa, ebench, attrs=None, kis=None):
                 # apytikslės (±1 p. p.), o pirkimas būtų koncentruotas statymas, ne artėjimas prie plataus indekso
                 sect = e > 0 and max(s.values()) > 0.6 * e
                 inst.append([pid, p["name"], v, (a, r, s), sect])
+                for k in ASSET:
+                    if a[k]:
+                        comp[k][p["name"]] += v * a[k] / 100
             elif ac == "money_market":
                 fixed_a["cash"] += v
+                comp["cash"][p["name"]] += v
             else:
                 fixed_a["alt"] += v
+                comp["alt"][p["name"]] += v
         else:
             fixed_a["alt"] += v
+            comp["alt"][p["name"]] += v
     if not inst:
         return None
     # tikslas: indekso svoriai tai daliai, kurią galima keisti (be alternatyvų ir pinigų – jie lieka)
@@ -165,7 +175,8 @@ def build(code, q, saa, ebench, attrs=None, kis=None):
             tr.append({"isin": pid, "n": nm, "now": round(v0, 3), "new": round(x[k], 3), "d": round(dv, 3), "eur": round(dv / 100 * tot)})
     tr.sort(key=lambda t: t["d"])
     r2 = lambda c: {"m": round(c["m"], 2), "r": round(c["r"], 2), "s": round(c["s"], 2)}
-    return {"tr": tr, "b": r2(before), "a": r2(after), "n": len(steps), "tot": round(tot), "turn": round(sum(t["d"] for t in tr if t["d"] > 0), 2),
+    cp = {k: [[n, round(x, 3)] for n, x in sorted(d.items(), key=lambda kv: -kv[1]) if x >= 0.005] for k, d in comp.items()}
+    return {"cp": cp, "tr": tr, "b": r2(before), "a": r2(after), "n": len(steps), "tot": round(tot), "turn": round(sum(t["d"] for t in tr if t["d"] > 0), 2),
             "A0": {k: round(v, 3) for k, v in before["A"].items()}, "A1": {k: round(v, 3) for k, v in after["A"].items()}}
 
 

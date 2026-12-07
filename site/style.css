@@ -1246,6 +1246,8 @@ table.myt.yrs td.l { width: 18%; } table.myt.yrs { font-size: 12.5px; } table.my
 .owt td.owcell { font-variant-numeric: tabular-nums; border-left: 2px solid var(--bg, #fff); }
 .owt td.owcell.owc-N { background: transparent; color: var(--text-2); }
 .owac .owcol { text-align: center; width: 72px; }
+.owt tr.owsub td { font-size: 12.5px; color: var(--text-2); padding-top: 3px; padding-bottom: 3px; } .owt tr.owsub td:first-child { padding-left: 26px; }
+.owtw { display: inline-block; width: 12px; color: var(--text-2); }
 .owold { margin-top: 18px; } .owold > summary { cursor: pointer; font-weight: 600; padding: 8px 0; color: var(--text-2); }
 .owbar i { position: absolute; top: 1px; height: 8px; border-radius: 2px; } .owbar i.p { background: #3d8b5f; } .owbar i.n { background: #c0603f; }
 [data-design="v2"] .ixc-und { background: #eee; color: #555; }
@@ -1441,3 +1443,6 @@ tr.gsep + tr.gstart td { border-top: 0; }
 #gtTable .gtb { position: absolute; top: 1px; height: 10px; border-radius: 2px; }
 #gtTable .gtb.neg { right: 41px; background: color-mix(in srgb, #c9765a 70%, transparent); }
 #gtTable .gtb.pos { left: 41px; background: color-mix(in srgb, #5e9c76 70%, transparent); }
+[data-design="v2"] .owpb, .owpb { display: block; position: relative; height: 14px; }
+.owpb i { position: absolute; left: 0; height: 6px; border-radius: 2px; } .owpb i.b { top: 0; background: #b9b2a6; } .owpb i.f { top: 7px; background: #2f6b5a; }
+.owlg { font-weight: 400; font-size: 11px; white-space: nowrap; } .owlg i { display: inline-block; width: 10px; height: 6px; border-radius: 2px; margin: 0 3px 1px 6px; } .owlg i.b { background: #b9b2a6; } .owlg i.f { background: #2f6b5a; }

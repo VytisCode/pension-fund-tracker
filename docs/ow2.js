@@ -55,8 +55,9 @@
     thR: 'Rizika vs indeksas, p. p.', thD: 'Trukmė − indekso, m.', thSt: 'Akcijų lygmeniu*, %',
     allTip: 'Active share – kiek procentų fondo turto reikėtų perstumti, kad jo struktūra sutaptų su indeksu: ½ · Σ |fondas − indeksas| per akcijas 5 regionuose (EM, US, WE, Japan, Rest), valstybių, IG, HY ir besivystančių šalių obligacijas, pinigus ir alternatyvias investicijas. Grąža − indeksas – fondo grąža (po mokesčių) minus indekso grąža (be mokesčių), todėl net idealiai indeksą sekančio fondo skirtumas būna neigiamas maždaug tiek, kiek mokesčiai; YTD bazė – paskutinė praėjusių metų diena. Sekimo paklaida – 36 pilnų mėnesių skirtumų standartinis nuokrypis × √12. Rizika vs indeksas = (akcijos + HY + besivystančių šalių obligacijos + alternatyvios) fonde − indekse. *Akcijų lygmeniu – fondo ir indekso bendrovių skirtumas tik didžiausiose pozicijose (kurios kartu sudaro pusę indekso ir pusę fondo akcijų): ½ · Σ |fondo − indekso svoris|, % akcijų dalies; tai apatinė riba – smulkesnės akcijos skirtumą tik didina. Fondas – 100 didžiausių kiekvieno ETF pozicijų (Morningstar). Bendrovių sąrašas su indekso svoriais (pvz. NVIDIA) – tik vidiniame faile, nes indekso sudėties skelbti negalima.',
     acH: 'Asset Allocation – turto klasės', acM: f => `${f} · % fondo turto · indeksas – SEB strategijos neutralūs svoriai`,
-    thFund: 'Fondas, %', thIdx: 'Indeksas, %',
-    acTip: 'Obligacijos suskirstytos kaip indekse: tiesioginės – pagal emitentą (vyriausybės ir valstybės agentūros – Government bonds; įmonės – Investment grade, nes Baltijos įmonių obligacijos dažniausiai be reitingo – tai prielaida), obligacijų fondai – pagal pavadinimą (Emerging – EM Debt, Government – Government bonds, High Yield ir Hybrid – High yield, kiti – Investment grade). Alternatyvių investicijų ir pinigų indekse nėra, todėl jos visada OW.',
+    thFund: 'Fondas, %', thIdx: 'Indeksas, %', thDf: 'Skirtumas, p. p.', lgB: 'indeksas', lgF: 'fondas', dtM: 'pasirinktas fondas (keiskite paspaudę eilutę lentelėje apačioje ar viršuje) · % akcijų dalies', cm0: 'Langelyje: skirtumas', cm1: 'Langelyje: fondas / indeksas',
+    cpT: 'Spauskite – pamatysite, kas sudaro šią eilutę', cpSum: 'Pozicijų suma (gali šiek tiek skirtis nuo eilutės – žr. „Ką žinoti“)',
+    acTip: 'Spauskite eilutę (▸) – pamatysite, kurios pozicijos ją sudaro: ETF ir fondai – jų vertė fonde × atitinkamos turto klasės dalis jame (Morningstar), * – tiesiogiai turimos obligacijos ar akcijos (LB portfelis). Eilutės skaičius – iš Morningstar „pro fondus“ sudėties, todėl pozicijų suma gali skirtis keliomis dešimtosiomis. Obligacijos suskirstytos kaip indekse: tiesioginės – pagal emitentą (vyriausybės ir valstybės agentūros – Government bonds; įmonės – Investment grade, nes Baltijos įmonių obligacijos dažniausiai be reitingo – tai prielaida), obligacijų fondai – pagal pavadinimą (Emerging – EM Debt, Government – Government bonds, High Yield ir Hybrid – High yield, kiti – Investment grade). Alternatyvių investicijų ir pinigų indekse nėra, todėl jos visada OW.',
     gH: 'Kokioje stadijoje fondas', gM: 'Rizikos pozicija pagal dabartines pozicijas, palyginti su indeksu',
     gZ: ['Gynybinė', 'Neutrali', 'Agresyvi'], gTxt: (v, z, f) => `Rizikingesnio turto (akcijos, HY, besivystančių šalių obligacijos, alternatyvios) fonde ${sg(v)} p. p. ${v >= 0 ? 'daugiau' : 'mažiau'} nei indekse – fondas laikosi <b>${z.toLowerCase()}</b> pozicijos.`,
     gDur: (d, fd, bd) => d == null ? '' : ` Obligacijų trukmė ${fx(fd, 1)} m. (indekso ${fx(bd, 1)} m.) – ${d < -0.25 ? 'trumpesnė: mažiau jautru palūkanų pokyčiams' : d > 0.25 ? 'ilgesnė: jautriau palūkanų pokyčiams' : 'panaši'}.`,
@@ -83,8 +84,9 @@
     thR: 'Risk vs benchmark, pp', thD: 'Duration − benchmark, y', thSt: 'Stock level*, %',
     allTip: 'Active share – the share of fund assets that would have to move for its structure to match the benchmark: ½ · Σ |fund − benchmark| over equities in 5 regions (EM, US, WE, Japan, Rest), government, IG, HY and emerging-market bonds, cash and alternatives. Return − benchmark – fund return (after fees) minus benchmark return (before fees), so even a perfect tracker shows a negative gap of about the fees; YTD base – last day of the previous year. Tracking error – standard deviation of 36 full-month differences × √12. Risk vs benchmark = (equities + HY + EM debt + alternatives) in the fund − in the benchmark. *Stock level – fund vs index company difference only in the largest positions (together half of the index and half of the fund’s equities): ½ · Σ |fund − index weight|, % of equities; a lower bound – smaller stocks only add to it. Fund – top 100 holdings of each ETF (Morningstar). The company list with index weights (e.g. NVIDIA) is in an internal file only, as index constituents may not be published.',
     acH: 'Asset Allocation', acM: f => `${f} · % of fund assets · benchmark – SEB strategy neutral weights`,
-    thFund: 'Fund, %', thIdx: 'Benchmark, %',
-    acTip: 'Bonds are split like the benchmark: direct bonds by issuer (governments and state agencies – Government bonds; companies – Investment grade, as Baltic corporate bonds are mostly unrated – an assumption), bond funds by name (Emerging – EM Debt, Government – Government bonds, High Yield and Hybrid – High yield, others – Investment grade). Alternatives and cash are not in the benchmark, so they always show OW.',
+    thFund: 'Fund, %', thIdx: 'Benchmark, %', thDf: 'Difference, pp', lgB: 'benchmark', lgF: 'fund', dtM: 'selected fund (change by clicking a row in the table below or above) · % of equities', cm0: 'Cell: difference', cm1: 'Cell: fund / benchmark',
+    cpT: 'Click to see what this row is made of', cpSum: 'Sum of positions (may differ slightly from the row – see “Good to know”)',
+    acTip: 'Click a row (▸) to see which positions make it up: ETFs and funds – their value in the fund × the asset-class share inside (Morningstar), * – directly held bonds or stocks (LB portfolio). The row figure comes from the Morningstar look-through, so the sum of positions may differ by a few tenths. Bonds are split like the benchmark: direct bonds by issuer (governments and state agencies – Government bonds; companies – Investment grade, as Baltic corporate bonds are mostly unrated – an assumption), bond funds by name (Emerging – EM Debt, Government – Government bonds, High Yield and Hybrid – High yield, others – Investment grade). Alternatives and cash are not in the benchmark, so they always show OW.',
     gH: 'What stage the fund is in', gM: 'Risk position from current holdings, vs the benchmark',
     gZ: ['Defensive', 'Neutral', 'Aggressive'], gTxt: (v, z, f) => `The fund holds ${sg(v)} pp ${v >= 0 ? 'more' : 'less'} riskier assets (equities, HY, EM debt, alternatives) than the benchmark – a <b>${z.toLowerCase()}</b> position.`,
     gDur: (d, fd, bd) => d == null ? '' : ` Bond duration ${fx(fd, 1)} y (benchmark ${fx(bd, 1)} y) – ${d < -0.25 ? 'shorter: less sensitive to rates' : d > 0.25 ? 'longer: more sensitive to rates' : 'similar'}.`,
@@ -118,7 +120,15 @@
       + `<text x="100" y="148" font-size="15" font-weight="600" text-anchor="middle" fill="currentColor">${sg(v)} ${TX().pp}</text></svg>`;
   }
   const tip = txt => `<details class="owi"><summary>${L() ? 'ⓘ Ką žinoti' : 'ⓘ Good to know'}</summary><p>${txt}</p></details>`;
-  const cell = (d, title) => `<td class="num owcell owc-${stat(d)}" title="${h(title)}">${sg(d)}</td>`;
+  /* sąlyginis formatavimas (savininkas 2026-12-07): spalvos intensyvumas pagal dydį.
+     hDiv – žalia (+) / raudona (−), cap – pilnos spalvos riba; hSeq – oranžinė, kuo daugiau, tuo ryškiau (nukrypimo dydis). */
+  const dk = () => typeof isDarkUI === 'function' && isDarkUI();
+  const hDiv = (v, cap) => { if (v == null || isNaN(v) || !cap) return ''; const t = Math.min(1, Math.abs(v) / cap); if (t < 0.03) return '';
+    return ` style="background:${dk() ? (v >= 0 ? `hsl(145,30%,${14 + 17 * t}%)` : `hsl(12,42%,${15 + 18 * t}%)`) : (v >= 0 ? `hsl(142,38%,${96 - 32 * t}%)` : `hsl(12,62%,${96 - 28 * t}%)`)}"`; };
+  const hSeq = (v, max) => { if (v == null || isNaN(v) || !max) return ''; const t = Math.min(1, Math.max(0, v) / max);
+    return ` style="background:${dk() ? `hsl(30,38%,${12 + 18 * t}%)` : `hsl(32,75%,${97 - 30 * t}%)`}"`; };
+  const mxOf = a => Math.max(0, ...a.filter(x => x != null && !isNaN(x)).map(Math.abs));
+  const cell = (d, title, cap) => `<td class="num owcell"${Math.abs(d) < st.band ? '' : hDiv(d, cap)} title="${h(title)}">${sg(d)}</td>`;
 
   function render() {
     const box = document.getElementById('ow2Box'); if (!box) return;
@@ -128,29 +138,41 @@
     const rd = (F.find(x => x.r) || {}).r || {};
     const bar = `<div class="bar pfbar">${field(T.band, seg('ow2b', [['0.5', fx(0.5)], ['1', '1'], ['2', '2']], String(st.band)) + ' ' + T.pp)}<button type="button" class="btn" id="ow2Xl" style="margin-left:auto">${T.xl}</button></div>`;
     // 1) visi fondai
-    const rcol = x => x > 2 ? 'OW' : x < -2 ? 'UW' : 'N';
+    const V = A.map(a => a.v), M = { as: mxOf(V.map(w => w.as)), ytd: mxOf(V.map(w => w.ytd)), y1: mxOf(V.map(w => w.y1)), te: mxOf(V.map(w => w.te)), eq: mxOf(V.map(w => w.fa.eq - w.ba.eq)),
+      risk: Math.max(5, mxOf(V.map(w => w.risk))), dd: mxOf(V.map(w => w.dd)), st: mxOf(A.map(a => (a.f.x || {}).st_as_top)) };
     const all = `<section class="card"><h3>${T.allH}</h3><p class="meta">${T.allM(dmy(OW.q), dmy((OW.bench.SESGGMN || {}).as_of), dmy(rd.d))}</p><div class="scroll"><table class="pft owt"><thead><tr>`
       + [T.thF, T.thAS, T.thY, T.th1, T.thTE, T.thEq, T.thR, T.thD, T.thSt].map((x, i) => `<th${i ? ' class="num"' : ''}>${x}</th>`).join('') + '</tr></thead><tbody>'
       + A.map(({ f: g, v: w }) => { const r = g.r || {}, x = g.x || {};
-        return `<tr${g.c === f.c ? ' class="sel"' : ''} data-ow2="${h(g.c)}" style="cursor:pointer"><td>${h(fName(g))}<div class="meta" style="font-size:11px">${T.ix}: ${h(g.e)}</div></td><td class="num"><b>${fx(w.as)}</b></td>`
-          + `<td class="num" title="${h(`${fx(r.ytd_f, 2)} − ${fx(r.ytd_b, 2)} (${dmy(r.ytd0)} → ${dmy(r.d)})`)}">${sg(w.ytd, 2)}</td><td class="num" title="${h(`${fx(r.y1_f, 2)} − ${fx(r.y1_b, 2)} (${dmy(r.y10)} → ${dmy(r.d)})`)}">${sg(w.y1, 2)}</td>`
-          + `<td class="num" title="${h(r.te_n ? r.te_n + (L() ? ' mėn.' : ' m') : '')}">${fx(w.te, 2)}</td><td class="num">${fx(w.fa.eq)} / ${fx(w.ba.eq)}</td>`
-          + `<td class="num">${chip(rcol(w.risk), sg(w.risk))}</td><td class="num">${w.dd == null ? '–' : sg(w.dd, 2)}</td><td class="num">${x.st_as_top == null ? '–' : '≥ ' + fx(x.st_as_top)}</td></tr>`; }).join('')
+        return `<tr${g.c === f.c ? ' class="sel"' : ''} data-ow2="${h(g.c)}" style="cursor:pointer"><td>${h(fName(g))}<div class="meta" style="font-size:11px">${T.ix}: ${h(g.e)}</div></td><td class="num"${hSeq(w.as, M.as)}><b>${fx(w.as)}</b></td>`
+          + `<td class="num"${hDiv(w.ytd, M.ytd)} title="${h(`${fx(r.ytd_f, 2)} − ${fx(r.ytd_b, 2)} (${dmy(r.ytd0)} → ${dmy(r.d)})`)}">${sg(w.ytd, 2)}</td><td class="num"${hDiv(w.y1, M.y1)} title="${h(`${fx(r.y1_f, 2)} − ${fx(r.y1_b, 2)} (${dmy(r.y10)} → ${dmy(r.d)})`)}">${sg(w.y1, 2)}</td>`
+          + `<td class="num"${hSeq(w.te, M.te)} title="${h(r.te_n ? r.te_n + (L() ? ' mėn.' : ' m') : '')}">${fx(w.te, 2)}</td><td class="num"${hDiv(w.fa.eq - w.ba.eq, M.eq)}>${fx(w.fa.eq)} / ${fx(w.ba.eq)}</td>`
+          + `<td class="num"${Math.abs(w.risk) <= 2 ? '' : hDiv(w.risk, M.risk)}>${sg(w.risk)}</td><td class="num"${hDiv(w.dd, M.dd)}>${w.dd == null ? '–' : sg(w.dd, 2)}</td><td class="num"${hSeq(x.st_as_top, M.st)}>${x.st_as_top == null ? '–' : '≥ ' + fx(x.st_as_top)}</td></tr>`; }).join('')
       + `</tbody></table></div>${tip(T.allTip)}</section>`;
     // 2) turto klasės (UW / N / OW) + spidometras
     const mxA = Math.max(1, ...v.ac.map(r => Math.abs(r.d)));
     const acT = `<div class="scroll"><table class="pft owt owac"><thead><tr><th></th><th class="num">${T.thFund}</th><th class="num">${T.thIdx}</th><th class="owcol">UW</th><th class="owcol">N</th><th class="owcol">OW</th></tr></thead><tbody>`
-      + v.ac.map(r => { const s = stat(r.d), mk = c => s === c ? `<td class="owcol"><span class="ixc owc-${c}">${sg(r.d)}</span></td>` : '<td class="owcol"></td>';
-        return `<tr><td>${r.n}</td><td class="num">${fx(r.f)}</td><td class="num">${fx(r.b)}</td>${mk('UW')}${mk('N')}${mk('OW')}</tr>`; }).join('')
+      + v.ac.map(r => { const s = stat(r.d), mk = c => s === c ? `<td class="owcol"${c === 'N' ? '' : hDiv(r.d, mxA)}><b>${sg(r.d)}</b></td>` : '<td class="owcol"></td>';
+        // išskleidžiama eilutė (savininkas 2026-12-07): kas sudaro turto klasę – pozicijos, % fondo turto
+        const cp = ((f.o || {}).cp || {})[r.k] || [], open = !!(st.op || {})[r.k] && cp.length;
+        const sub = open ? cp.map(([n, x]) => `<tr class="owsub"><td>${h(n)}</td><td class="num">${fx(x, 2)}</td><td></td><td colspan="3"></td></tr>`).join('')
+          + `<tr class="owsub"><td class="meta">${T.cpSum}</td><td class="num"><b>${fx(cp.reduce((a, c) => a + c[1], 0), 2)}</b></td><td></td><td colspan="3"></td></tr>` : '';
+        return `<tr${cp.length ? ` data-owop="${r.k}" style="cursor:pointer" title="${h(T.cpT)}"` : ''}><td>${cp.length ? `<span class="owtw">${open ? '▾' : '▸'}</span> ` : ''}${r.n}</td><td class="num">${fx(r.f)}</td><td class="num">${fx(r.b)}</td>${mk('UW')}${mk('N')}${mk('OW')}</tr>${sub}`; }).join('')
       + `</tbody><tfoot><tr><th>Active share</th><th></th><th></th><th colspan="3" class="num">${fx(v.ac.reduce((a, r) => a + Math.abs(r.d), 0) / 2)} %</th></tr></tfoot></table></div>`;
     const z = T.gZ[v.risk < -2 ? 0 : v.risk > 2 ? 2 : 1];
     const g = `<section class="card"><h3>${T.gH}</h3><p class="meta">${h(fName(f))} · ${T.gM}</p>${gauge(v.risk)}<p style="margin-top:6px">${T.gTxt(v.risk, z, f)}${T.gDur(v.dd, f.m.bd_dur, v.bdur)}</p>${tip(T.gTip)}</section>`;
     const sel = `<select id="ow2F">${A.map(a => `<option value="${h(a.f.c)}"${a.f.c === f.c ? ' selected' : ''}>${h(fName(a.f))}</option>`).join('')}</select>`;
     const ac = `<div class="bar pfbar" style="margin-top:14px">${field(L() ? 'Fondas' : 'Fund', sel)}</div><div class="owgrid"><section class="card"><h3>${T.acH}</h3><p class="meta">${T.acM(h(fName(f)))}</p>${acT}${tip(T.acTip)}</section>${g}</div>`;
     // 3) regionai ir sektoriai – visi fondai
-    const mtx = (head, rows, key, title, meta, tp) => `<section class="card" style="margin-top:12px"><h3>${title}</h3><p class="meta">${meta}</p><div class="scroll"><table class="pft owt owmx"><thead><tr><th></th>${head.map(x => `<th class="num">${x}</th>`).join('')}<th class="num">AS, %</th></tr></thead><tbody>`
-      + A.map(({ f: g, v: w }) => `<tr${g.c === f.c ? ' class="sel"' : ''} data-ow2="${h(g.c)}" style="cursor:pointer"><td>${h(fName(g))}</td>${w[key].map(r => cell(r.d, `${r.n}: ${fx(r.f)} % / ${fx(r.b)} %`)).join('')}<td class="num">${fx(w[key].reduce((a, r) => a + Math.abs(r.d), 0) / 2)}</td></tr>`).join('')
-      + `</tbody></table></div><p class="meta" style="margin-top:4px">${chip('UW')} &lt; −${fx(st.band)} ${T.pp} · ${chip('N')} · ${chip('OW')} &gt; +${fx(st.band)} ${T.pp}</p>${tip(tp)}</section>`;
+    // Pasirinkto fondo lentelė: indeksas, fondas, skirtumas + juostos (savininkas 2026-12-07: matyti ir absoliučius dydžius)
+    const det = key => { const R = v[key], mx = Math.max(1, ...R.flatMap(r => [r.f, r.b])), cap = mxOf(A.flatMap(a => a.v[key].map(r => r.d)));
+      return `<p class="meta" style="margin:8px 0 4px"><b>${h(fName(f))}</b> · ${T.dtM}</p><div class="scroll"><table class="pft owt owdt"><thead><tr><th></th><th class="num">${T.thIdx}</th><th class="num">${T.thFund}</th><th class="num">${T.thDf}</th><th style="min-width:200px"><span class="owlg"><i class="b"></i>${T.lgB} <i class="f"></i>${T.lgF}</span></th></tr></thead><tbody>`
+        + R.map(r => `<tr><td>${h(r.n)}</td><td class="num">${fx(r.b)}</td><td class="num">${fx(r.f)}</td><td class="num owcell"${Math.abs(r.d) < st.band ? '' : hDiv(r.d, cap)}><b>${sg(r.d)}</b></td><td><span class="owpb"><i class="b" style="width:${(100 * r.b / mx).toFixed(1)}%"></i><i class="f" style="width:${(100 * r.f / mx).toFixed(1)}%"></i></span></td></tr>`).join('')
+        + `</tbody></table></div>`; };
+    const mcell = (r, cap) => st.cm ? `<td class="num owcell"${Math.abs(r.d) < st.band ? '' : hDiv(r.d, cap)} title="${h(`${r.n}: ${fx(r.f)} % / ${fx(r.b)} %`)}">${fx(r.f)}<span class="meta"> / ${fx(r.b)}</span></td>` : cell(r.d, `${r.n}: ${fx(r.f)} % / ${fx(r.b)} %`, cap);
+    const mtx = (head, rows, key, title, meta, tp) => `<section class="card" style="margin-top:12px"><h3>${title}</h3>${det(key)}<p class="meta" style="margin-top:14px">${meta}</p><div class="bar pfbar">${seg('ow2m', [['0', T.cm0], ['1', T.cm1]], String(st.cm ? 1 : 0))}</div><div class="scroll"><table class="pft owt owmx"><thead><tr><th></th>${head.map(x => `<th class="num">${x}</th>`).join('')}<th class="num">AS, %</th></tr></thead><tbody>`
+      + (cap => { const asM = mxOf(A.map(a => a.v[key].reduce((p, r) => p + Math.abs(r.d), 0) / 2)); return A.map(({ f: g, v: w }) => { const as = w[key].reduce((a, r) => a + Math.abs(r.d), 0) / 2;
+        return `<tr${g.c === f.c ? ' class="sel"' : ''} data-ow2="${h(g.c)}" style="cursor:pointer"><td>${h(fName(g))}</td>${w[key].map(r => mcell(r, cap)).join('')}<td class="num"${hSeq(as, asM)}>${fx(as)}</td></tr>`; }).join(''); })(mxOf(A.flatMap(a => a.v[key].map(r => r.d))))
+      + `</tbody></table></div><p class="meta" style="margin-top:4px">${L() ? 'Raudona – UW, žalia – OW; kuo ryškesnė, tuo didesnis nukrypimas. Be spalvos – N (mažiau nei ' : 'Red – UW, green – OW; the stronger, the larger the gap. No colour – N (less than '}${fx(st.band)} ${T.pp}).</p>${tip(tp)}</section>`;
     const rg = mtx(RG.map(r => r[0]), null, 'reg', T.rgH, T.rgM, T.rgTip);
     const covs = [...new Set(F.map(g => g.e))].map(e => `${e} ${fx((OW.bench[e] || {}).cov, 0)} %`).join(', ');
     const sc = mtx(SG.map(r => r[0]), null, 'sec', T.scH, T.scM, T.scTip(covs));
@@ -162,7 +184,7 @@
       op += `<p class="meta">${T.opM(h(fName(f)), fx(o.tot / 1e6, 1), dmy(OW.q))}</p>`;
       const tr = o.tr.filter(r => Math.abs(r.d) >= 0.05);
       op += !tr.length ? `<p>${T.opNone}</p>` : `<div class="scroll"><table class="pft owt"><thead><tr><th>${T.thAct}</th><th style="text-align:left">${T.thIns}</th><th class="num">${T.thNow}</th><th class="num">${T.thNew}</th><th class="num">${T.thEur}</th></tr></thead><tbody>`
-        + tr.map(r => `<tr><td>${chip(r.d < 0 ? 'UW' : 'OW', r.d < 0 ? T.sell : T.buy)}</td><td style="text-align:left">${h(r.n)}</td><td class="num">${fx(r.now, 2)}</td><td class="num">${fx(r.new, 2)}</td><td class="num">${sg(r.eur / 1e6, 2)}</td></tr>`).join('')
+        + tr.map(r => `<tr><td>${chip(r.d < 0 ? 'UW' : 'OW', r.d < 0 ? T.sell : T.buy)}</td><td style="text-align:left">${h(r.n)}</td><td class="num">${fx(r.now, 2)}</td><td class="num">${fx(r.new, 2)}</td><td class="num"${hDiv(r.eur, mxOf(tr.map(x => x.eur)))}>${sg(r.eur / 1e6, 2)}</td></tr>`).join('')
         + '</tbody></table></div>';
       op += `<p class="meta" style="margin-top:8px"><b>${T.opAS}:</b> ${['m', 'r', 's'].map((k, i) => `${T.opC[i]} ${fx(o.b[k])} → <b>${fx(o.a[k])}</b> %`).join(' · ')}. ${tr.length ? T.opTurn(fx(o.turn)) : ''}</p>`;
     }
@@ -178,11 +200,12 @@
         + `<p>${T.stSum(fx((f.x || {}).st_as_top), SL.length)}</p><div class="bar pfbar">${seg('ow2s', T.stSort.map((x, i) => [String(i), x]), String(st.ss))}</div>`
         + `<div class="scroll" style="max-height:460px"><table class="pft owt"><thead><tr><th style="text-align:left">${T.thCo}</th><th class="num">${T.thFS}</th><th class="num">${T.thIS}</th><th class="num">${T.thDS}</th><th></th></tr></thead><tbody>`
         + SL.slice().sort(ord).map(r => { const w = Math.min(50, Math.abs(r.d) / mxS * 50);
-          return `<tr><td style="text-align:left">${h(r.n)}</td><td class="num">${fx(r.a, 2)}</td><td class="num">${fx(r.b, 2)}</td><td class="num owcell owc-${Math.abs(r.d) < 0.25 ? 'N' : r.d > 0 ? 'OW' : 'UW'}">${sg(r.d, 2)}</td><td style="min-width:110px"><span class="owbar"><i style="${r.d >= 0 ? 'left:50%' : 'right:50%'};width:${w}%" class="${r.d >= 0 ? 'p' : 'n'}"></i></span></td></tr>`; }).join('')
+          return `<tr><td style="text-align:left">${h(r.n)}</td><td class="num">${fx(r.a, 2)}</td><td class="num">${fx(r.b, 2)}</td><td class="num owcell"${Math.abs(r.d) < 0.25 ? '' : hDiv(r.d, mxS)}>${sg(r.d, 2)}</td><td style="min-width:110px"><span class="owbar"><i style="${r.d >= 0 ? 'left:50%' : 'right:50%'};width:${w}%" class="${r.d >= 0 ? 'p' : 'n'}"></i></span></td></tr>`; }).join('')
         + `</tbody></table></div>${tip(T.stTip)}</section>`;
     }
     box.innerHTML = bar + all + ac + rg + sc + sk + op;
-    wireSegs(box, { ow2b: x => { st.band = +x; save(); render(); }, ow2s: x => { st.ss = +x; save(); render(); } });
+    wireSegs(box, { ow2b: x => { st.band = +x; save(); render(); }, ow2s: x => { st.ss = +x; save(); render(); }, ow2m: x => { st.cm = x === '1'; save(); render(); } });
+    box.querySelectorAll('tr[data-owop]').forEach(tr => tr.addEventListener('click', () => { st.op = st.op || {}; st.op[tr.dataset.owop] = !st.op[tr.dataset.owop]; save(); render(); }));
     box.querySelector('#ow2F').addEventListener('change', e => { st.f = e.target.value; save(); render(); });
     box.querySelectorAll('tr[data-ow2]').forEach(tr => tr.addEventListener('click', () => { st.f = tr.dataset.ow2; save(); render(); }));
     box.querySelector('#ow2Xl').addEventListener('click', () => xl(A));
@@ -247,11 +270,25 @@
     const s4n = s4.length;
     s4.push([]); s4.push([{ v: Lt ? 'Active share didžiausiose pozicijose (½ · Σ |skirtumas|), %' : 'Active share in the largest positions (½ · Σ |difference|), %', s: 'b' }]);
     A.forEach(({ f }) => { if ((f.st || []).length) s4.push([fName(f), '', '', '', '', '', { f: 'SUMIFS($G$4:$G$' + s4n + ',$A$4:$A$' + s4n + ',"' + fName(f) + '")/2', z: '0.00', s: 'res' }]); });
-    XL.sheet(wb, Lt ? 'Visi fondai' : 'All funds', s1, { cols: [30, 14, 14, 14, 12, 14, 14, 12, 14], freeze: 3 });
-    XL.sheet(wb, 'UW N OW', s2, { cols: [30, 20, 26, 12, 12, 14, 12], freeze: 3 });
-    XL.sheet(wb, Lt ? 'Optimizatorius' : 'Optimizer', s3, { cols: [28, 12, 56, 16, 12, 12, 12, 16, 16], freeze: 3 });
-    XL.sheet(wb, Lt ? 'Akcijos' : 'Stocks', s4, { cols: [28, 10, 36, 12, 12, 14, 14], freeze: 3 });
-    XL.sheet(wb, 'Duomenys', d, { cols: [30, ...cols.map(() => 14)], freeze: 3 });
+    // sąlyginis formatavimas Excel'yje – tos pačios spalvos kaip svetainėje, persiskaičiuoja pakeitus duomenis
+    const SEQ = ['FFFFFF', 'F2B880'], DIV = ['E8907A', 'FFFFFF', '7FC59A'];
+    const okR = ['OW', 'Buy', 'Pirkti'], badR = ['UW', 'Sell', 'Parduoti'];
+    const eqCf = ref => [...okR.map(x => ({ ref, eq: '"' + x + '"', fill: 'DCEFE4', font: '1F6B43' })), ...badR.map(x => ({ ref, eq: '"' + x + '"', fill: 'F6E0D8', font: '9A3B22' }))];
+    const e1 = 3 + A.length, r1 = c => `${c}4:${c}${e1}`;
+    XL.sheet(wb, Lt ? 'Visi fondai' : 'All funds', s1, { cols: [30, 14, 14, 14, 12, 14, 14, 12, 14], freeze: { r: 3 },
+      cf: [{ ref: r1('B'), scale: SEQ }, { ref: r1('E'), scale: SEQ }, { ref: r1('I'), scale: SEQ }, ...['C', 'D', 'F', 'G', 'H'].map(c => ({ ref: r1(c), scale: DIV, mid: 0 }))] });
+    XL.sheet(wb, 'UW N OW', s2, { cols: [30, 20, 26, 12, 12, 14, 12], freeze: { r: 3 }, cf: [{ ref: `F4:F${s2.length}`, scale: DIV, mid: 0 }, ...eqCf(`G4:G${s2.length}`)] });
+    XL.sheet(wb, Lt ? 'Optimizatorius' : 'Optimizer', s3, { cols: [28, 12, 56, 16, 12, 12, 12, 16, 16], freeze: { r: 3 }, cf: [{ ref: `I4:I${s3.length}`, scale: DIV, mid: 0 }, ...eqCf(`B4:B${s3.length}`)] });
+    XL.sheet(wb, Lt ? 'Akcijos' : 'Stocks', s4, { cols: [28, 10, 36, 12, 12, 14, 14], freeze: { r: 3 }, cf: [{ ref: `F4:F${s4n}`, scale: DIV, mid: 0 }] });
+    const s5 = [[{ v: Lt ? 'Kas sudaro turto klases (pozicijos, % fondo turto)' : 'What makes up the asset classes (positions, % of fund assets)', s: 'title' }],
+      [{ v: (Lt ? 'Šaltinis: LB ketvirčio portfelis ' : 'Source: Bank of Lithuania quarterly portfolio ') + OW.q + (Lt ? ' × Morningstar turto klasių dalys ETF/fonduose; * – tiesioginės pozicijos.' : ' × Morningstar asset-class shares in ETFs/funds; * – direct holdings.'), s: 'note' }],
+      [{ v: T.thF, s: 'hdr' }, { v: 'Asset Allocation', s: 'hdr' }, { v: T.thIns, s: 'hdr' }, { v: Lt ? '% fondo turto' : '% of fund assets', s: 'hdr' }]];
+    A.forEach(({ f }) => AC.forEach(([k, n]) => (((f.o || {}).cp || {})[k] || []).forEach(([nm, x]) => s5.push([fName(f), n, nm, inp(x)]))));
+    const s5n = s5.length;
+    s5.push([]); s5.push([{ v: Lt ? 'Sumos (SUMIFS)' : 'Totals (SUMIFS)', s: 'b' }]);
+    A.forEach(({ f }) => AC.forEach(([k, n]) => { if ((((f.o || {}).cp || {})[k] || []).length) s5.push([fName(f), n, '', { f: 'SUMIFS($D$4:$D$' + s5n + ',$A$4:$A$' + s5n + ',"' + fName(f) + '",$B$4:$B$' + s5n + ',"' + n + '")', z: '0.00', s: 'res' }]); }));
+    XL.sheet(wb, Lt ? 'Sudėtis' : 'Composition', s5, { cols: [28, 20, 60, 14], freeze: { r: 3 } });
+    XL.sheet(wb, 'Duomenys', d, { cols: [30, ...cols.map(() => 14)], freeze: { r: 3, c: 1 } });
     XL.save(wb, `SEB_nukrypimai_santrauka_${OW.q}.xlsx`);
   }
   const old = window.renderOw;

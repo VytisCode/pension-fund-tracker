@@ -2598,3 +2598,11 @@ Active share before → after	Aktīvā daļa pirms → pēc	Aktiivne osa enne �
 Neutral band (N)	Neitrālā robeža (N)	Neutraalne vahemik (N)
 Excel (formulas)	Excel (formulas)	Excel (valemid)
 Previous detailed version: cut tables, position contributions, “What if…”	Iepriekšējā detalizētā versija: griezumu tabulas, pozīciju ieguldījums, “Kas būtu, ja…”	Eelmine detailne versioon: lõigete tabelid, positsioonide panus, “Mis oleks, kui…”
+Click to see what this row is made of	Noklikšķiniet, lai redzētu, no kā sastāv šī rinda	Klõpsake, et näha, millest see rida koosneb
+Sum of positions (may differ slightly from the row – see “Good to know”)	Pozīciju summa (var nedaudz atšķirties no rindas – sk. “Der zināt”)	Positsioonide summa (võib reast veidi erineda – vt “Hea teada”)
+Difference, pp	Starpība, p. p.	Erinevus, pp
+benchmark	etalons	võrdlusindeks
+fund	fonds	fond
+selected fund (change by clicking a row in the table below or above) · % of equities	izvēlētais fonds (mainiet, noklikšķinot rindu tabulā zemāk vai augstāk) · % no akcijām	valitud fond (muutke, klõpsates rida all- või ülalpool olevas tabelis) · % aktsiatest
+Cell: difference	Šūnā: starpība	Lahtris: erinevus
+Cell: fund / benchmark	Šūnā: fonds / etalons	Lahtris: fond / võrdlusindeks

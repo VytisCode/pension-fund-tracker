@@ -1,4 +1,4 @@
-var TR3V = {"lv": "b02438bf", "et": "a0c608e1"};
+var TR3V = {"lv": "9531360c", "et": "e47a0c73"};
 /* Bendras kodas visiems puslapiams: kalba, tema, antraštė, pagalbinės funkcijos, linijinė diagrama. */
 const DAY = 86400000;
 const hEsc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -2812,6 +2812,7 @@ const XL = (() => {
     return c;
   }
   function bytes(wb) {
+    const dxfs = [];   // sąlyginio formatavimo stiliai (o.cf eq taisyklės)
     const fmts = [], xfs = [], xfKey = {}, fmtId = z => { if (!z) return 0; if (BUILTIN[z] > 0) return BUILTIN[z]; let i = fmts.indexOf(z); if (i < 0) { fmts.push(z); i = fmts.length - 1; } return 164 + i; };
     const xf = (s, z) => { const k = (s || '') + '|' + (z || ''); if (xfKey[k] !== undefined) return xfKey[k];
       const [fo, fi, bo, wrap] = STY[s] || STY['']; const nf = fmtId(z);
@@ -2844,12 +2845,24 @@ const XL = (() => {
         + `<selection pane="${fr.r && fr.c ? 'bottomRight' : fr.r ? 'bottomLeft' : 'topRight'}" activeCell="${col(fr.c || 0)}${(fr.r || 0) + 1}" sqref="${col(fr.c || 0)}${(fr.r || 0) + 1}"/>` : '<selection activeCell="A1" sqref="A1"/>';
       const cols = (sh.o.cols || []).map((w, i) => w ? `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>` : '').join('');
       const merges = (sh.o.merges || []);
+      // sąlyginis formatavimas (2026-12-07): o.cf = [{ ref, scale: [min, max] } | { ref, scale: [min, vid, max], mid } | { ref, eq: '"OW"', fill, font }]
+      let prio = 0;
+      const cfX = (sh.o.cf || []).map(r => {
+        prio++;
+        if (r.scale) {
+          const c3 = r.scale.length === 3, mid = c3 ? (r.mid == null ? '<cfvo type="percentile" val="50"/>' : `<cfvo type="num" val="${r.mid}"/>`) : '';
+          return `<conditionalFormatting sqref="${r.ref}"><cfRule type="colorScale" priority="${prio}"><colorScale><cfvo type="min"/>${mid}<cfvo type="max"/>${r.scale.map(c => `<color rgb="FF${c}"/>`).join('')}</colorScale></cfRule></conditionalFormatting>`;
+        }
+        dxfs.push(`<dxf>${r.font ? `<font><color rgb="FF${r.font}"/></font>` : ''}<fill><patternFill patternType="solid"><bgColor rgb="FF${r.fill}"/></patternFill></fill></dxf>`);
+        return `<conditionalFormatting sqref="${r.ref}"><cfRule type="cellIs" dxfId="${dxfs.length - 1}" priority="${prio}" operator="equal"><formula>${esc(r.eq)}</formula></cfRule></conditionalFormatting>`;
+      }).join('');
       files[`xl/worksheets/sheet${si + 1}.xml`] = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         + '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
         + `<sheetViews><sheetView workbookViewId="0"${si === 0 ? ' tabSelected="1"' : ''}${sh.o.grid === false ? ' showGridLines="0"' : ''}>${pane}</sheetView></sheetViews>`
         + (cols ? `<cols>${cols}</cols>` : '') + `<sheetData>${rowsX}</sheetData>`
         + (sh.o.filter && maxC ? `<autoFilter ref="${sh.o.filter}"/>` : '')
         + (merges.length ? `<mergeCells count="${merges.length}">${merges.map(m => `<mergeCell ref="${m}"/>`).join('')}</mergeCells>` : '')
+        + cfX
         + (links.length ? `<hyperlinks>${links.map((l, i) => `<hyperlink ref="${l.ref}" r:id="rId${i + 1}"/>`).join('')}</hyperlinks>` : '')
         + '</worksheet>';
       if (links.length) files[`xl/worksheets/_rels/sheet${si + 1}.xml.rels`] = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
@@ -2861,7 +2874,7 @@ const XL = (() => {
       + (fmts.length ? `<numFmts count="${fmts.length}">${fmts.map((z, i) => `<numFmt numFmtId="${164 + i}" formatCode="${esc(z)}"/>`).join('')}</numFmts>` : '')
       + `<fonts count="${FONTS.length}">${FONTS.join('')}</fonts><fills count="${FILLS.length}">${FILLS.join('')}</fills><borders count="${BORDERS.length}">${BORDERS.join('')}</borders>`
       + '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
-      + `<cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+      + `<cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>${dxfs.length ? `<dxfs count="${dxfs.length}">${dxfs.join('')}</dxfs>` : ''}</styleSheet>`;
     files['xl/workbook.xml'] = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
       + '<bookViews><workbookView activeTab="0"/></bookViews>' + `<sheets>${wb.sheets.map((s, i) => `<sheet name="${esc(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`;
     files['xl/_rels/workbook.xml.rels'] = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
