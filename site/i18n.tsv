@@ -2414,14 +2414,14 @@ Year ends	Gadu beigas	Aastalõpud
 Last {N}	Pēdējie {N}	Viimased {N}
 Managers and funds	Pārvaldītāji un fondi	Fondivalitsejad ja fondid
 Age groups	Vecuma grupas	Vanuserühmad
-Strategy thresholds (active share of funds): passive up to	Stratēģijas robežas (aktīvo fondu daļa): pasīva līdz	Strateegia piirid (aktiivsete fondide osa): passiivne kuni
+Strategy thresholds (share of active funds): passive up to	Stratēģijas robežas (aktīvo fondu daļa): pasīva līdz	Strateegia piirid (aktiivsete fondide osa): passiivne kuni
 %, enhanced up to	%, enhanced līdz	%, enhanced kuni
 %, active from	%, aktīva no	%, aktiivne alates
 Market average (all managers)	Tirgus vidējais (visi pārvaldītāji)	Turu keskmine (kõik fondivalitsejad)
 Market average (all manag…	Tirgus vidējais (visi pārv…	Turu keskmine (kõik fondi…
 Group average (all managers)	Grupas vidējais (visi pārvaldītāji)	Rühma keskmine (kõik fondivalitsejad)
 Manager / fund	Pārvaldītājs / fonds	Fondivalitseja / fond
-Active share of funds, Q{N} {N}	Aktīvo fondu daļa, {N}. cet. {N}	Aktiivsete fondide osa, {N}. kv {N}
+Share of active funds, Q{N} {N}	Aktīvo fondu daļa, {N}. cet. {N}	Aktiivsete fondide osa, {N}. kv {N}
 Strategy	Stratēģija	Strateegia
 Passive	Pasīva	Passiivne
 Enhanced	Enhanced	Enhanced
