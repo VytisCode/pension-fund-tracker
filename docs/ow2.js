@@ -13,9 +13,10 @@
   const SG = [['Communication Services', 'communication'], ['Consumer Discretionary', 'consumer_cyclical'], ['Consumer Staples', 'consumer_defensive'], ['Finance', 'financial'],
     ['Health Care', 'healthcare'], ['Industrials', 'industrials'], ['Information Technology', 'technology'], ['Materials', 'basic_materials'], ['Utilities', 'utilities'], ['Energy', 'energy'], ['Real Estate', 'real_estate']];
   const AC = [['eq', 'Equities'], ['gov', 'Government bonds'], ['ig', 'Investment grade'], ['hy', 'High yield'], ['em', 'EM Debt'], ['cash', 'Cash'], ['alt', 'Alternatives']];
-  const st = { f: 'SBN-82/88', band: 1, ss: 0, pl: 'II' };
+  const st = { f: 'SBN-82/88', band: 1, ss: 0, pl: 'II', v3: true };
   try { Object.assign(st, JSON.parse(localStorage.getItem('ow2') || '{}')); } catch (e) { /* */ }
   const setF = () => { F = FA.filter(f => pl(f) === st.pl); if (!F.length) { st.pl = 'II'; F = FA.filter(f => pl(f) === 'II'); } if (!F.some(f => f.c === st.f)) st.f = F[0].c; };
+  if (/[?&]ow3=1/.test(location.search)) st.v3 = true; else if (/[?&]ow3=0/.test(location.search)) st.v3 = false;
   setF();
   const save = () => { try { localStorage.setItem('ow2', JSON.stringify(st)); } catch (e) { /* */ } };
   const h = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -244,13 +245,78 @@
           return `<tr><td style="text-align:left">${h(r.n)}</td><td class="num">${fx(r.a, 2)}</td><td class="num">${fx(r.b, 2)}</td><td class="num owcell"${Math.abs(r.d) < 0.25 ? '' : hDiv(r.d, mxS)}>${sg(r.d, 2)}</td><td style="min-width:110px"><span class="owbar"><i style="${r.d >= 0 ? 'left:50%' : 'right:50%'};width:${w}%" class="${r.d >= 0 ? 'p' : 'n'}"></i></span></td></tr>`; }).join('')
         + `</tbody></table></div>${tip(T.stTip)}</section>`;
     }
-    box.innerHTML = bar + kp + all + ac + du + rg + sc + sk + op;
+    // ===== Nauja paprastesnė išvaizda (savininkas 2026-12-07: „sunku įsigilinti“) – vienas fondas, 3 klausimai, viena lentelių forma =====
+    if (st.v3) {
+      const Lt = L(), cp0 = (f.o || {}).cp || {};
+      // vienoda lentelė: eilutė | indeksas | fondas | juostos | skirtumas (žodžiu)
+      const say = (d, u, dec, nt) => { const a = Math.abs(d) < st.band; const t = a ? (Lt ? 'panašiai' : 'similar') : (d > 0 ? (Lt ? 'daugiau' : 'more') : (Lt ? 'mažiau' : 'less'));
+        return `<span class="ow3d ${a ? 'z' : nt ? 'q' : d > 0 ? 'p' : 'n'}">${a ? '' : sg(d, dec) + ' ' + u + ' '}${t}</span>`; };
+      const tbl = (rows, o = {}) => { const mx = Math.max(1, ...rows.flatMap(r => [r.f || 0, r.b || 0])), dec = o.dec || 1, u = o.u ?? (Lt ? 'p. p.' : 'pp');
+        return `<table class="pft ow3t"><thead><tr><th>${o.h || ''}</th><th class="num">${o.hb || (Lt ? 'Indeksas' : 'Benchmark')}</th><th class="num">${o.hf || (Lt ? 'Fondas' : 'Fund')}</th><th class="ow3bc"><span class="owlg"><i class="b"></i>${T.lgB} <i class="f"></i>${T.lgF}</span></th><th>${Lt ? 'Fondas, palyginti su indeksu' : 'Fund vs benchmark'}</th></tr></thead><tbody>`
+          + rows.map(r => { const cp = r.k && cp0[r.k] || [], open = cp.length && (st.op || {})[r.k];
+            return `<tr${cp.length ? ` data-owop="${r.k}" class="ow3x" title="${h(T.cpT)}"` : ''}><td>${cp.length ? `<span class="owtw">${open ? '▾' : '▸'}</span> ` : ''}${h(r.n)}</td><td class="num">${fx(r.b, dec)}</td><td class="num"><b>${fx(r.f, dec)}</b></td>`
+              + `<td class="ow3bc"><span class="owpb"><i class="b" style="width:${(100 * (r.b || 0) / mx).toFixed(1)}%"></i><i class="f" style="width:${(100 * (r.f || 0) / mx).toFixed(1)}%"></i></span></td><td>${r.d == null ? '–' : say(r.d, r.u ?? u, dec, r.nt)}</td></tr>`
+              + (open ? cp.map(([n, x]) => `<tr class="owsub"><td>${h(n)}</td><td></td><td class="num">${fx(x, 2)}</td><td colspan="2"></td></tr>`).join('') : ''); }).join('') + '</tbody></table>'; };
+      // fondų pasirinkimas – mygtukai (vienintelis valdiklis)
+      const pick = `<div class="ow3pick">${['II', 'III'].map(p => `<div><span class="meta">${p === 'II' ? (Lt ? 'II pakopa' : 'Pillar II') : (Lt ? 'III pakopa' : 'Pillar III')}</span>${FA.filter(g => pl(g) === p).map(g => `<button type="button" class="ow3f${g.c === f.c ? ' on' : ''}" data-ow3f="${h(g.c)}">${h(fName(g).replace(/^SEB (pensija )?/, '').replace('index. ', ''))}</button>`).join('')}</div>`).join('')}</div>`;
+      // 1) trumpai: sakiniai + 4 skaičiai
+      const top = [...v.ac.map(r => ({ ...r, c: Lt ? 'turto klasė' : 'asset class' })), ...v.reg.map(r => ({ ...r, d: r.d * v.fa.eq / 100, c: Lt ? 'akcijų regionas' : 'equity region' }))].sort((a, b) => Math.abs(b.d) - Math.abs(a.d))[0];
+      const yv = v.ytd, sent = [
+        Lt ? `Fondo struktūra nuo indekso skiriasi <b>${fx(v.as)} %</b> turto (active share). Didžiausias skirtumas – ${h(top.n)} (${top.c}): ${sg(top.d)} p. p. ${top.d > 0 ? 'daugiau' : 'mažiau'} nei indekse.`
+           : `The fund's structure differs from the benchmark by <b>${fx(v.as)} %</b> of assets (active share). Largest gap – ${h(top.n)} (${top.c}): ${sg(top.d)} pp ${top.d > 0 ? 'more' : 'less'} than the benchmark.`,
+        yv == null ? '' : Lt ? `Šiais metais fondas ${yv >= 0 ? 'lenkia indeksą' : 'atsilieka nuo indekso'} <b>${fx(Math.abs(yv), 2)} p. p.</b>${v.y1 != null ? ` Per 12 mėn. skirtumas ${sg(v.y1, 2)} p. p.` : ''}`
+           : `This year the fund is ${yv >= 0 ? 'ahead of' : 'behind'} the benchmark by <b>${fx(Math.abs(yv), 2)} pp</b>${v.y1 != null ? `. Over 12 m the gap is ${sg(v.y1, 2)} pp` : ''}.`,
+        Lt ? `Rizikingo turto (akcijos, HY, EM, alternatyvios) ${Math.abs(v.risk) <= 2 ? `beveik tiek pat kaip indekse (${sg(v.risk)} p. p.)` : `${fx(Math.abs(v.risk))} p. p. ${v.risk > 0 ? 'daugiau' : 'mažiau'} nei indekse`}.`
+           : `Risky assets (equities, HY, EM, alternatives) ${Math.abs(v.risk) <= 2 ? `about the same as the benchmark (${sg(v.risk)} pp)` : `${fx(Math.abs(v.risk))} pp ${v.risk > 0 ? 'more' : 'less'} than the benchmark`}.`,
+        v.dd == null ? '' : Lt ? `Obligacijų trukmė ${fx(Math.abs(v.dd), 1)} m. ${v.dd < 0 ? 'trumpesnė – fondas mažiau jautrus palūkanų kilimui' : 'ilgesnė – fondas jautresnis palūkanų kilimui'}.`
+           : `Bond duration is ${fx(Math.abs(v.dd), 1)} y ${v.dd < 0 ? 'shorter – less sensitive to rising rates' : 'longer – more sensitive to rising rates'}.`].filter(Boolean);
+      const kpi = (q, big, sub, cls) => `<div class="ow3k"><div class="meta">${q}</div><div class="ow3kb${cls ? ' ' + cls : ''}">${big}</div><div class="meta">${sub}</div></div>`;
+      const s1 = `<section class="card ow3s"><h3><span class="ow3n">1</span>${Lt ? 'Trumpai: ar fondas seka indeksą?' : 'In short: does the fund track its benchmark?'}</h3><p class="meta">${h(fName(f))} · ${T.ix}: ${h(Object.entries(f.saa).filter(e => e[1]).sort((x, y) => y[1] - x[1]).map(([k, w]) => `${k} ${fx(w, 0)}`).join(' + '))}</p>`
+        + `<div class="ow3kr">${kpi(Lt ? 'Skiriasi nuo indekso' : 'Differs from benchmark', fx(v.as) + ' %', 'active share')}${kpi(Lt ? 'Grąža − indeksas, šiais metais' : 'Return − benchmark, YTD', sg(v.ytd, 2), Lt ? 'p. p.' : 'pp', v.ytd == null ? '' : v.ytd >= 0 ? 'up' : 'down')}`
+        + `${kpi(Lt ? 'Rizikingo turto daugiau / mažiau' : 'Risky assets more / less', sg(v.risk), Lt ? 'p. p., ±2 – neutralu' : 'pp, ±2 – neutral')}${kpi(Lt ? 'Obligacijų trukmės skirtumas' : 'Bond duration gap', v.dd == null ? '–' : sg(v.dd, 2), v.dd == null ? (Lt ? 'obligacijų < 5 %' : 'bonds < 5 %') : (Lt ? 'metais' : 'years'))}</div>`
+        + `<ul class="ow3ul">${sent.map(x => `<li>${x}</li>`).join('')}</ul></section>`;
+      // 2) kur skiriasi – skirtukai, visur ta pati lentelė
+      const tabs = [['ac', Lt ? 'Turto klasės' : 'Asset classes'], ['reg', Lt ? 'Akcijos pagal regioną' : 'Equities by region'], ['sec', Lt ? 'Akcijos pagal sektorių' : 'Equities by sector'], ['st', Lt ? 'Didžiausios akcijos' : 'Largest stocks'], ['dur', Lt ? 'Obligacijų trukmė' : 'Bond duration']];
+      const t3 = tabs.some(t => t[0] === st.t3) ? st.t3 : 'ac';
+      let body = '';
+      if (t3 === 'ac') body = `<p class="meta">${Lt ? '% viso fondo turto. Paspauskite eilutę su ▸ – pamatysite, kas ją sudaro.' : '% of total fund assets. Click a row with ▸ to see what it is made of.'}</p>` + tbl(v.ac.map(r => ({ n: r.n, b: r.b, f: r.f, d: r.d, k: r.k })));
+      if (t3 === 'reg') body = `<p class="meta">${Lt ? '% fondo akcijų dalies (ne viso turto).' : '% of the equity part (not total assets).'}</p>` + tbl(v.reg.slice().sort((a, b) => b.b - a.b)) + tip(T.rgTip);
+      if (t3 === 'sec') body = `<p class="meta">${Lt ? '% fondo akcijų dalies.' : '% of the equity part.'}</p>` + tbl(v.sec.slice().sort((a, b) => b.b - a.b));
+      if (t3 === 'st') body = SL.length ? `<p class="meta">${T.stSum(fx((f.x || {}).st_as_top), SL.length)}</p><div class="scroll" style="max-height:520px">` + tbl(SL.slice().sort((a, b) => b.b - a.b).map(r => ({ n: r.n, b: r.b, f: r.a, d: r.d })), { dec: 2, h: Lt ? 'Bendrovė' : 'Company' }) + `</div>${tip(T.stTip)}` : `<p>${T.na}</p>`;
+      if (t3 === 'dur') { const r = DR.find(x => x.g.c === f.c);
+        body = r.d == null ? `<p>${Lt ? 'Šiame fonde obligacijų mažiau nei 5 % – trukmė nelyginama.' : 'Bonds are below 5 % in this fund – duration not compared.'}</p>`
+          : tbl([{ n: Lt ? 'Obligacijų dalis, % turto' : 'Bonds, % of assets', b: r.bb, f: r.fb, d: r.fb - r.bb }], { u: Lt ? 'p. p.' : 'pp' }) + tbl([{ n: Lt ? 'Trukmė, metais' : 'Duration, years', b: r.bd, f: r.fd, d: r.d, u: Lt ? 'm.' : 'y', nt: 1 }, { n: Lt ? 'Viso fondo jautrumas: −% vertės, palūkanoms pakilus 1 p. p.' : 'Whole-fund sensitivity: −% value if rates rise 1 pp', b: r.sb, f: r.sf, d: r.sf - r.sb, nt: 1 }], { dec: 2 }) + dComp + tip(T.dTip); }
+      const s2 = `<section class="card ow3s"><h3><span class="ow3n">2</span>${Lt ? 'Kur fondas skiriasi nuo indekso?' : 'Where does the fund differ?'}</h3><div class="ow3tabs">${tabs.map(([k, n]) => `<button type="button" class="${k === t3 ? 'on' : ''}" data-ow3t="${k}">${n}</button>`).join('')}</div>${body}</section>`;
+      // 3) ką keisti
+      const o = f.o, trs = o ? o.tr.filter(r => Math.abs(r.d) >= 0.05) : [];
+      const sells = trs.filter(r => r.d < 0), buys = trs.filter(r => r.d > 0);
+      const s3 = `<section class="card ow3s"><h3><span class="ow3n">3</span>${Lt ? 'Ką keisti, kad fondas būtų arčiau indekso?' : 'What to change to get closer to the benchmark?'}</h3>`
+        + (!o || !trs.length ? `<p>${T.opNone || ''}</p>` : `<p class="meta">${Lt ? 'Tik iš jau turimų ETF; alternatyvios, tiesioginės obligacijos ir pinigai nekeičiami. Orientacinis skaičiavimas, ne pavedimas.' : 'Only held ETFs; alternatives, direct bonds and cash fixed. Indicative, not an order.'}</p>`
+          + `<div class="ow3tr"><div><h4>${Lt ? 'Parduoti' : 'Sell'}</h4>${sells.map(r => `<div class="ow3i n"><span>${h(r.n)}</span><b>${sg(r.d, 1)} %</b><span class="meta">≈ ${fx(Math.abs(r.eur) / 1e6, 2)} mln. €</span></div>`).join('')}</div>`
+          + `<div><h4>${Lt ? 'Pirkti' : 'Buy'}</h4>${buys.map(r => `<div class="ow3i p"><span>${h(r.n)}</span><b>${sg(r.d, 1)} %</b><span class="meta">≈ ${fx(Math.abs(r.eur) / 1e6, 2)} mln. €</span></div>`).join('')}</div></div>`
+          + `<p style="margin-top:10px">${Lt ? 'Po pakeitimų skirtumas nuo indekso' : 'After the change, gap to benchmark'}: ${['m', 'r', 's'].map((k, i) => `${T.opC[i]} ${fx(o.b[k])} → <b>${fx(o.a[k])}</b> %`).join(' · ')}</p>`) + tip(T.opTip) + '</section>';
+      // 4) visi fondai – suskleista
+      const s4 = `<details class="ow3all"><summary><span class="ow3n">4</span>${Lt ? 'Palyginti visus fondus vienoje lentelėje' : 'Compare all funds in one table'}</summary>${all}${rg}${sc}${du}</details>`;
+      const xb = `<div class="bar pfbar"><span class="meta">${Lt ? 'Duomenys: fondų sudėtis' : 'Data: holdings'} ${dmy(OW.q)}, ${Lt ? 'grąžos iki' : 'returns to'} ${dmy(rd.d)}</span><button type="button" class="btn" id="ow3Old" style="margin-left:auto">${Lt ? 'Senasis vaizdas' : 'Old view'}</button><button type="button" class="btn" id="ow2Xl">${T.xl}</button></div>`;
+      box.innerHTML = xb + pick + s1 + s2 + s3 + s4;
+      box.querySelectorAll('[data-ow3f]').forEach(b => b.addEventListener('click', () => { st.f = b.dataset.ow3f; const g = FA.find(x => x.c === st.f); st.pl = pl(g); setF(); save(); render(); }));
+      box.querySelectorAll('[data-ow3t]').forEach(b => b.addEventListener('click', () => { st.t3 = b.dataset.ow3t; save(); render(); }));
+      box.querySelectorAll('tr[data-owop]').forEach(tr => tr.addEventListener('click', () => { st.op = st.op || {}; st.op[tr.dataset.owop] = !st.op[tr.dataset.owop]; save(); render(); }));
+      box.querySelectorAll('tr[data-ow2]').forEach(tr => tr.addEventListener('click', () => { st.f = tr.dataset.ow2; save(); render(); }));
+      wireSegs(box, { ow2m: x => { st.cm = x === '1'; save(); render(); } });
+      box.querySelector('#ow3Old').addEventListener('click', () => { st.v3 = false; save(); render(); });
+      box.querySelector('#ow2Xl').addEventListener('click', () => xl(A));
+      return;
+    }
+    const nb = `<button type="button" class="btn" id="ow3New">${L() ? 'Nauja paprastesnė išvaizda' : 'New simpler view'}</button>`;
+    box.innerHTML = bar.replace('</div>', nb + '</div>') + kp + all + ac + du + rg + sc + sk + op;
     if (typeof ecFold === 'function') ecFold(box.querySelector('#ow2K'));
     wireSegs(box, { ow2b: x => { st.band = +x; save(); render(); }, ow2s: x => { st.ss = +x; save(); render(); }, ow2m: x => { st.cm = x === '1'; save(); render(); }, ow2p: x => { st.pl = x; setF(); save(); render(); } });
     box.querySelectorAll('tr[data-owop]').forEach(tr => tr.addEventListener('click', () => { st.op = st.op || {}; st.op[tr.dataset.owop] = !st.op[tr.dataset.owop]; save(); render(); }));
     box.querySelector('#ow2F').addEventListener('change', e => { st.f = e.target.value; save(); render(); });
     box.querySelectorAll('tr[data-ow2]').forEach(tr => tr.addEventListener('click', () => { st.f = tr.dataset.ow2; save(); render(); }));
     box.querySelector('#ow2Xl').addEventListener('click', () => xl(A));
+    box.querySelector('#ow3New').addEventListener('click', () => { st.v3 = true; save(); render(); });
   }
 
   /* ---------- Excel įrodymų failas: mėlyni pradiniai duomenys, visi rodikliai – formulės ---------- */
