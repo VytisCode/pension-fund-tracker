@@ -739,19 +739,19 @@ async function au3Xl() {   // įrodymų failas: mėnesių pabaigų turtas (mėly
    valdytojų dalių juosta, mėnesių pabaigų slankiklis). Turtas – valdytojų skelbiami fondų grynieji aktyvai (kaip grafike); tik datos, kai yra visų valdytojų duomenys.
    Teiginyje – tik turto dydis ir pokytis (be priežasčių: įmokų / išmokų duomenų Lietuvoje nėra). Excel – įrodymų failas (mėlyni duomenys → formulės). ---------- */
 const AUH = { pl: 'II', i: null }, AUHT = {
-  lt: { ey: 'Turtas', pl: p => `${p} pakopa`, t: (d, p, v, ch, d0, up) => `${d} Lietuvos ${p} pakopos pensijų fonduose buvo ${v}${ch ? `; nuo ${d0} turtas ${up ? 'padidėjo' : 'sumažėjo'} ${ch}` : ''}`, fr: d => `Pokytis nuo ${d}`,
+  lt: { qo: (m, d) => `${m} šios pakopos fondų kasdienio turto neturime – tik Lietuvos banko ketvirčių pabaigų sumas, todėl rodoma paskutinė diena su visų valdytojų duomenimis (${d}).`, ey: 'Turtas', pl: p => `${p} pakopa`, t: (d, p, v, ch, d0, up) => `${d} Lietuvos ${p} pakopos pensijų fonduose buvo ${v}${ch ? `; nuo ${d0} turtas ${up ? 'padidėjo' : 'sumažėjo'} ${ch}` : ''}`, fr: d => `Pokytis nuo ${d}`,
     st: ['Pokytis per 12 mėn.', 'Nuo metų pradžios', 'Didžiausia dalis', 'Valdytojų'], sl: 'Mėnesio pabaiga',
     say: 'Juosta – valdytojų dalys pagal grynuosius aktyvus. Turto pokytis apima ir investicijų grąžą, ir pinigų srautus (įmokas, išmokas, perėjimus) – jų atskirai Lietuvoje neskelbiama.',
     info: 'Šaltinis: valdytojų kasdien skelbiami fondų grynieji aktyvai (iki kasdienių duomenų – Lietuvos banko ketvirčių pabaigų sumos); neapdoroti duomenys – „Įrankiai“ › „Duomenys“. Rodomos tik dienos, kai turime visų valdytojų duomenis. Pokytis – turto skirtumas tarp dviejų datų; jis neparodo, kiek lėmė grąža, o kiek įmokos, išmokos ar fondų keitimas. Excel – visi skaičiai formulėmis iš mėlynų pradinių duomenų.' },
-  en: { ey: 'Assets', pl: p => `pillar ${p}`, t: (d, p, v, ch, d0, up) => `On ${d}, Lithuanian pillar ${p} pension funds held ${v}${ch ? `; assets ${up ? 'grew' : 'fell'} by ${ch} since ${d0}` : ''}`, fr: d => `Change since ${d}`,
+  en: { qo: (m, d) => `We have no daily fund assets for ${m} in this pillar – only Bank of Lithuania quarter-end totals, so the latest day with data from all managers is shown (${d}).`, ey: 'Assets', pl: p => `pillar ${p}`, t: (d, p, v, ch, d0, up) => `On ${d}, Lithuanian pillar ${p} pension funds held ${v}${ch ? `; assets ${up ? 'grew' : 'fell'} by ${ch} since ${d0}` : ''}`, fr: d => `Change since ${d}`,
     st: ['Change over 12 months', 'Year to date', 'Largest share', 'Managers'], sl: 'Month end',
     say: 'The bar shows managers’ shares of net assets. The change in assets includes both investment returns and money flows (contributions, payouts, switches) – these are not published separately in Lithuania.',
     info: 'Source: net fund assets published daily by managers (before daily data – Bank of Lithuania quarter-end totals); raw data – “Tools” › “Data”. Only days with data from all managers are shown. Change – difference in assets between two dates; it does not show how much came from returns versus contributions, payouts or switches. Excel – every number is a formula from blue inputs.' },
-  lv: { ey: 'Aktīvi', pl: p => `${p} līmenis`, t: (d, p, v, ch, d0, up) => `${d} Lietuvas ${p} līmeņa pensiju fondos bija ${v}${ch ? `; kopš ${d0} aktīvi ${up ? 'pieauga' : 'samazinājās'} par ${ch}` : ''}`, fr: d => `Izmaiņa kopš ${d}`,
+  lv: { qo: (m, d) => `${m} šī līmeņa fondu ikdienas aktīvu mums nav – ir tikai Lietuvas Bankas ceturkšņu beigu summas, tāpēc rādīta pēdējā diena ar visu pārvaldītāju datiem (${d}).`, ey: 'Aktīvi', pl: p => `${p} līmenis`, t: (d, p, v, ch, d0, up) => `${d} Lietuvas ${p} līmeņa pensiju fondos bija ${v}${ch ? `; kopš ${d0} aktīvi ${up ? 'pieauga' : 'samazinājās'} par ${ch}` : ''}`, fr: d => `Izmaiņa kopš ${d}`,
     st: ['Izmaiņa 12 mēnešos', 'Kopš gada sākuma', 'Lielākā daļa', 'Pārvaldītāji'], sl: 'Mēneša beigas',
     say: 'Josla – pārvaldītāju daļas pēc neto aktīviem. Aktīvu izmaiņa ietver gan ienesīgumu, gan naudas plūsmas (iemaksas, izmaksas, pārejas) – Lietuvā tās atsevišķi netiek publicētas.',
     info: 'Avots: pārvaldītāju katru dienu publicētie fondu neto aktīvi (pirms tam – Lietuvas Bankas ceturkšņu beigu summas). Rādītas tikai dienas ar visu pārvaldītāju datiem. Izmaiņa neparāda, cik nāk no ienesīguma un cik no iemaksām, izmaksām vai pārejām. Excel – visi skaitļi ar formulām.' },
-  et: { ey: 'Varad', pl: p => `${p} sammas`, t: (d, p, v, ch, d0, up) => `${d} oli Leedu ${p} samba pensionifondides ${v}${ch ? `; alates ${d0} ${up ? 'kasvasid' : 'vähenesid'} varad ${ch}` : ''}`, fr: d => `Muutus alates ${d}`,
+  et: { qo: (m, d) => `${m} selle samba fondide igapäevaseid varasid meil ei ole – on ainult Leedu Panga kvartali lõpu summad, seega näidatakse viimast päeva, mil on kõigi fondivalitsejate andmed (${d}).`, ey: 'Varad', pl: p => `${p} sammas`, t: (d, p, v, ch, d0, up) => `${d} oli Leedu ${p} samba pensionifondides ${v}${ch ? `; alates ${d0} ${up ? 'kasvasid' : 'vähenesid'} varad ${ch}` : ''}`, fr: d => `Muutus alates ${d}`,
     st: ['Muutus 12 kuuga', 'Aasta algusest', 'Suurim osa', 'Fondivalitsejaid'], sl: 'Kuu lõpp',
     say: 'Riba – fondivalitsejate osad puhasvara järgi. Varade muutus sisaldab nii tootlust kui ka rahavoogusid (sissemaksed, väljamaksed, vahetused) – Leedus neid eraldi ei avaldata.',
     info: 'Allikas: fondivalitsejate iga päev avaldatud fondide puhasvara (enne seda – Leedu Panga kvartali lõpu summad). Näidatakse ainult päevi, mil on kõigi fondivalitsejate andmed. Muutus ei näita, kui palju tuli tootlusest ja kui palju sissemaksetest, väljamaksetest või vahetustest. Excel – kõik arvud valemitega.' } };
@@ -764,6 +764,10 @@ function auHero(last) {
   const full = day => ms.every(m => { const fs = AUM.funds.filter(f => f.pl === pl && f.p === m); return Math.min(...fs.map(f => f.d[0])) > day || at(m, day) > 0; });
   const stops = [last];
   for (let k = 1; k <= 180; k++) { const t = new Date(last * DAY), e = Math.round(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() - k + 1, 0) / DAY); if (e < last && at(null, e) > 0 && full(e)) stops.unshift(e); }
+  // savininkas 2026-12-07: kai kuris valdytojas turtą skelbia tik ketvirčiais (Swedbank III pakopa – tik LB ketvirčių pabaigos),
+  // šiandienos dienos nerodome: be jo suma būtų per maža, o kitų dalys – išpūstos. Rodoma paskutinė diena su visų valdytojų duomenimis.
+  const qOnly = ms.filter(m => AUM.funds.some(f => f.pl === pl && f.p === m && f.q > 0 && f.q === f.d.length));
+  if (!full(last) && stops.length > 1) stops.pop();
   const i = AUH.i == null || AUH.i >= stops.length ? stops.length - 1 : AUH.i, d = stops[i];
   const rows = ms.map(m => ({ m, v: at(m, d) })).filter(x => x.v > 0).sort((a, b) => b.v - a.v), tot = rows.reduce((s, x) => s + x.v, 0); if (!tot) return;
   const D0 = new Date(d * DAY), dy = Math.round(Date.UTC(D0.getUTCFullYear() - 1, D0.getUTCMonth(), D0.getUTCDate()) / DAY), y0 = Math.round(Date.UTC(D0.getUTCFullYear() - 1, 11, 31) / DAY);
@@ -772,7 +776,7 @@ function auHero(last) {
   AUHX = { pl, d, rows, dy: v1 ? b1 : null, v1, y0: v0 ? b0 : null, v0 };
   const bn = tot >= 1000;
   heroMount(host, { id: 'au', tone: 'dusk', ey: `${H.ey} · ${H.pl(pl)} · ${iso(d)}`, title: H.t(dLong3(iso(d)), pl, mn(tot), v1 ? `${num(Math.abs((tot / v1 - 1) * 100), 1)} %` : '', b1 && dLong3(iso(b1)), v1 && tot >= v1), big: bn ? tot / 1000 : tot, dec: bn ? 2 : 1, unit: bn ? T().kpBn : T().kpMn,
-    badge: `${MLABEL[top.m]}: ${sh(top)}`, say: H.say,
+    badge: `${MLABEL[top.m]}: ${sh(top)}`, say: H.say + (qOnly.length ? ' ' + H.qo(qOnly.map(m => MLABEL[m]).join(', '), iso(d)) : ''),
     stack: rows.map(x => [MLABEL[x.m], colorOf(x.m), x.v, sh(x)]),
     stats: [[b1 ? H.fr(iso(b1)) : H.st[0], chT(tot, v1)], [H.st[1], chT(tot, v0)], [H.st[2], `${MLABEL[top.m]} ${sh(top)}`], [H.st[3], String(rows.length)]],
     segs: [['pl', [['II', H.pl('II')], ['III', H.pl('III')]], pl]], on: (n, v) => { AUH.pl = v; AUH.i = null; auHero(last); },

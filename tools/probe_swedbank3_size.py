@@ -67,5 +67,14 @@ def main():
     print(json.dumps({"res": res, "log": log}, ensure_ascii=False, indent=1)[:6000])
 
 
+def via_pillar3():
+    """Antra patikra: tikrasis rinkiklis pillar3.fetch_swedbank (vieneto vertės + grynieji aktyvai)."""
+    import pillar3
+    rows = pillar3.fetch_swedbank()
+    txt = json.dumps({"rows": rows, "diag": pillar3.DIAG}, ensure_ascii=False, indent=1, default=str)
+    (OUT / "swedbank3_fetch.json").write_text(txt, encoding="utf-8")
+    print(txt[:6000])
+
+
 if __name__ == "__main__":
-    main()
+    via_pillar3() if "fetch" in sys.argv[1:] else main()

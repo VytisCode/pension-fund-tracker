@@ -329,10 +329,65 @@ def fetch_swedbank() -> list:
             day = u.iso_date(cells[3])
             if fund and day:
                 rows.append(row(day, fund, u.number(cells[4])))
+        for b in page.query_selector_all("ui-cookie-consent button"):   # slapukų langas kitaip uždengia nuorodas
+            try:
+                b.click(force=True)
+            except Exception:  # noqa: BLE001
+                pass
+        try:                                  # grynieji aktyvai – tik fondų puslapiuose („Fondo dydis“), klaida netrukdo vieneto vertėms
+            rows = swedbank_sizes(page, rows)
+        except Exception as exc:  # noqa: BLE001
+            DIAG.append(f"Swedbank: fondo dydis nenuskaitytas: {str(exc)[:150]}")
         return rows
     finally:
         browser.close()
         pw.stop()
+
+
+SWED_SIZE = re.compile(r"Fondo\s+dydis\s*\((\d{4}-\d\d-\d\d)\):?\s*([0-9\s\u00A0.,]+?)\s*EUR", re.I)
+SWED_GAV = re.compile(r"GAV\s+(\d{4})\s+(\d\d)\s+(\d\d)\s+([0-9.,]+)\s*EUR")
+
+
+def swedbank_sizes(page, rows: list) -> list:
+    """Swedbank III pakopos fondų puslapiai: „Fondo dydis (data): N EUR“ (2026-12-07 patikra probe_swedbank3_size.py).
+    Turtas priskiriamas tik tai dienai, kurią rodo ir puslapio GAV data; vieneto vertė – iš to paties puslapio."""
+    by_key = {(r["date"], r["fund"]): r for r in rows}
+    names = [" ".join(tr.query_selector_all("td")[1].inner_text().split())
+             for tr in page.query_selector_all("tbody tr") if len(tr.query_selector_all("td")) >= 2]
+    got = 0
+    for i, name in enumerate(names):
+        fund = fund_for("Swedbank " + name)
+        if not fund:
+            continue
+        try:
+            page.wait_for_selector("tbody tr", timeout=60000)
+            a = page.query_selector_all("tbody tr")[i].query_selector("a")
+            if not a:
+                continue
+            a.click(force=True, timeout=15000)
+            page.wait_for_url("**/details", timeout=30000)
+            page.wait_for_load_state("networkidle", timeout=30000)
+            body = page.inner_text("body")
+            m, g = SWED_SIZE.search(body), SWED_GAV.search(body)
+            if m and g and m.group(1) == f"{g.group(1)}-{g.group(2)}-{g.group(3)}":
+                day, assets = m.group(1), float(re.sub(r"[\s\u00A0]", "", m.group(2)).replace(",", "."))
+                uv = float(g.group(4).replace(",", "."))
+                if assets > 0:
+                    old = by_key.get((day, fund))
+                    if old:
+                        old["net_assets"] = u.clean_assets(assets)
+                    else:
+                        by_key[(day, fund)] = row(day, fund, uv, assets)
+                    got += 1
+            page.go_back(timeout=30000)
+            page.wait_for_load_state("networkidle", timeout=30000)
+        except Exception as exc:  # noqa: BLE001
+            DIAG.append(f"Swedbank {name}: fondo dydis – {str(exc)[:120]}")
+            page.goto(fund_links.SWEDBANK_III, wait_until="networkidle", timeout=90000)
+            page.wait_for_timeout(2000)
+    DIAG.append(f"Swedbank: fondo dydis nuskaitytas {got} iš {len(names)}")
+    return list(by_key.values())
+
 
 
 def luminor_scraper(history: bool = False):
