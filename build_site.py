@@ -1109,7 +1109,7 @@ def ow_payload() -> dict:
             b["y"] = float(r["cov"])
     lt, qs = {}, set()
     for r in csv.DictReader(open(lt_p, encoding="utf-8")):
-        if r["fund_code"].startswith("SBN-") and not r["metric"].startswith("top"):
+        if (r["fund_code"].startswith("SBN-") or r["fund_code"] == "S051") and not r["metric"].startswith("top"):
             try:
                 lt.setdefault(r["date"], {}).setdefault(r["fund_code"], {})[r["metric"]] = float(r["value"])
                 qs.add(r["date"])
@@ -1136,7 +1136,57 @@ def ow_payload() -> dict:
         sys.path.insert(0, str(ROOT / "tools")); from ms_lookthrough import CTY_REG
     except Exception:
         CTY_REG = {}
-    return {"q": q, "y": year, "bench": bm, "funds": funds, "cty": CTY_REG}
+    # 2026-12-07 nauja santrauka (site/ow2.js): + „SEB index. Klimato ateitis“ (III, indeksas SCTBGMN), obligacijų klasės ir
+    # akcijų lygmens rodikliai (data/ow_extra.csv, tools/ow_extra.py), grąžos nuokrypis ir optimizatorius (owopt.py)
+    f3 = []
+    sb3 = ROOT / "data" / "seb3_bench.csv"
+    if sb3.exists() and "S051" in lt.get(q, {}):
+        rows = [r for r in csv.DictReader(open(sb3, encoding="utf-8")) if r["fund"] == "SEB index. Klimato ateitis" and r["valid_from"] <= date.today().isoformat()]
+        if rows:
+            r = max(rows, key=lambda r: r["valid_from"])
+            m = lt[q]["S051"]
+            f3.append({"c": "S051", "g": "Klimato ateitis", "saa": {r["ticker"]: float(r["weight_pct"])}, "src": r["source_url"], "e": r["ticker"],
+                       "m": {k: m[k] for k in keep if k in m}, "reg": {k[4:]: m[k] for k in m if k.startswith("reg_")},
+                       "sec": {k[4:]: m[k] for k in m if k.startswith("sec_")}})
+    for f in funds:
+        f["e"] = "SESGGMN"
+    ex = {}
+    ex_p = ROOT / "data" / "ow_extra.csv"
+    if ex_p.exists():
+        for r in csv.DictReader(open(ex_p, encoding="utf-8")):
+            if r["date"] == q:
+                ex.setdefault(r["fund_code"], {})[r["metric"]] = float(r["value"])
+    stx = {}
+    st_p = ROOT / "data" / "ow_stocks.csv"
+    if st_p.exists():
+        for r in csv.DictReader(open(st_p, encoding="utf-8")):
+            if r["quarter"] == q:
+                stx.setdefault(r["fund_code"], []).append([r["company"], float(r["fund_pct_equity"]), float(r["index_pct"])])
+    try:
+        import owopt, navdays
+        names = {"SBN-TIPF": "SEB turto išsaugojimo fondas", "S051": "SEB index. Klimato ateitis"}
+        want = {(names.get(f["c"]) or "SEB pensija " + f["g"]): f for f in funds + f3}
+        ser = {}
+        for path in (ROOT / "data" / "nav_history.csv", ROOT / "data" / "pillar3_history.csv"):
+            for r in navdays.read(path):
+                if r["fund"] in want and r["provider"].upper().startswith("SEB"):
+                    try:
+                        ser.setdefault(r["fund"], []).append((r["date"], float(r["unit_value"]), float(r["benchmark_index"])))
+                    except ValueError:
+                        pass
+        attrs = {r["isin"]: r for r in csv.DictReader(open(ROOT / "data" / "fund_attributes.csv", encoding="utf-8"))}
+        for n, f in want.items():
+            f["x"] = ex.get(f["c"], {})
+            f["st"] = stx.get(f["c"], [])
+            f["r"] = owopt.returns(ser.get(n, []))
+            saa = {"eq": f["saa"].get(f["e"], 0), **{k: f["saa"].get(t, 0) for k, t in owopt.BIDX.items()}}
+            try:
+                f["o"] = owopt.build(f["c"], q, saa, bm.get(f["e"], {}), attrs)
+            except Exception as e:  # noqa: BLE001
+                print("  optimizatorius", f["c"], "nepavyko:", e)
+    except Exception as e:  # noqa: BLE001
+        print("nukrypimai: papildomi rodikliai nepavyko:", e)
+    return {"q": q, "y": year, "bench": bm, "funds": funds, "f3": f3, "cty": CTY_REG}
 
 
 def build_portfolios(ver: dict) -> None:
@@ -1242,7 +1292,8 @@ def build_portfolios(ver: dict) -> None:
     shutil.copyfile(SITE / "liq.js", DOCS / "liq.js")
     (DOCS / "data_ow.js").write_text("const OW=" + json.dumps(ow_payload(), ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     shutil.copyfile(SITE / "ow.js", DOCS / "ow.js")
-    ver = {**ver, **{n: hashlib.md5((DOCS / n).read_bytes()).hexdigest()[:8] for n in ("data_pf.js", "pf.js", "data_liq.js", "liq.js", "data_ow.js", "ow.js")}}
+    shutil.copyfile(SITE / "ow2.js", DOCS / "ow2.js")
+    ver = {**ver, **{n: hashlib.md5((DOCS / n).read_bytes()).hexdigest()[:8] for n in ("data_pf.js", "pf.js", "data_liq.js", "liq.js", "data_ow.js", "ow.js", "ow2.js")}}
     text = (DOCS / "portfolios.html").read_text(encoding="utf-8")
     # valdymo mokesčiai „Bendroms metinėms išlaidoms“ (mokestis + investicinių fondų TER): II – data_fee.js, III – data_rep.js
     try:
@@ -1267,7 +1318,7 @@ def build_portfolios(ver: dict) -> None:
         text = text.replace('<script src="pf.js"></script>', '<script>var PFEE = ' + json.dumps(pfee) + ';</script>\n<script src="pf.js"></script>')
     except Exception as e:
         print("portfeliai: mokesčių nepavyko pridėti:", e)
-    for n in ("style.css", "common.js", "data_pf.js", "pf.js", "data_liq.js", "liq.js", "data_ow.js", "ow.js"):
+    for n in ("style.css", "common.js", "data_pf.js", "pf.js", "data_liq.js", "liq.js", "data_ow.js", "ow.js", "ow2.js"):
         text = text.replace(f'src="{n}"', f'src="{n}?v={ver[n]}"').replace(f'href="{n}"', f'href="{n}?v={ver[n]}"')
     (DOCS / "portfolios.html").write_text(text, encoding="utf-8")
     print(f"docs/data_pf.js: {len(data_js) / 1024:.0f} KB, ketvirčių: {len(quarters)}, fondų: {len(out)}, pozicijų: {len(secs)}")

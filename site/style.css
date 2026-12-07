@@ -1242,6 +1242,11 @@ table.myt.yrs td.l { width: 18%; } table.myt.yrs { font-size: 12.5px; } table.my
 .owbar { position: relative; display: block; height: 10px; background: linear-gradient(var(--grid), var(--grid)) 50% 0 / 1px 100% no-repeat; }
 .owi { margin-top: 8px; font-size: 13px; color: var(--text-2); } .owi summary { cursor: pointer; display: inline-block; padding: 2px 8px; border-radius: 10px; background: var(--hover); list-style: none; }
 .owi summary::-webkit-details-marker { display: none; } .owi p { margin: 6px 0 0; line-height: 1.45; }
+/* Nukrypimai nuo indekso – nauja santrauka (site/ow2.js, 2026-12-07) */
+.owt td.owcell { font-variant-numeric: tabular-nums; border-left: 2px solid var(--bg, #fff); }
+.owt td.owcell.owc-N { background: transparent; color: var(--text-2); }
+.owac .owcol { text-align: center; width: 72px; }
+.owold { margin-top: 18px; } .owold > summary { cursor: pointer; font-weight: 600; padding: 8px 0; color: var(--text-2); }
 .owbar i { position: absolute; top: 1px; height: 8px; border-radius: 2px; } .owbar i.p { background: #3d8b5f; } .owbar i.n { background: #c0603f; }
 [data-design="v2"] .ixc-und { background: #eee; color: #555; }
 [data-design="v2"] .ixc-dir { background: #e3e8f2; color: #2f4a7a; }

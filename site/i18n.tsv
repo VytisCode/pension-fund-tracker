@@ -2573,3 +2573,28 @@ Trade	Darījums	Tehing
 Action	Darbība	Tegevus
 Total	Kopā	Kokku
 ⓘ Good to know	ⓘ Der zināt	ⓘ Hea teada
+All funds in one table	Visi fondi vienā tabulā	Kõik fondid ühes tabelis
+Active share, %	Aktīvā daļa (active share), %	Aktiivne osa (active share), %
+Return − benchmark, YTD, pp	Ienesīgums − etalons, YTD, p. p.	Tootlus − võrdlusindeks, YTD, p.p.
+Return − benchmark, 12 m, pp	Ienesīgums − etalons, 12 mēn., p. p.	Tootlus − võrdlusindeks, 12 k, p.p.
+Tracking error, %	Izsekošanas kļūda, %	Jälgimisviga, %
+Equities: fund / benchmark, %	Akcijas: fonds / etalons, %	Aktsiad: fond / võrdlusindeks, %
+Risk vs benchmark, pp	Risks pret etalonu, p. p.	Risk võrdlusindeksi suhtes, p.p.
+Duration − benchmark, y	Durācija − etalons, g.	Kestus − võrdlusindeks, a
+Stock level*, %	Akciju līmenī*, %	Aktsiate tasemel*, %
+Fund, %	Fonds, %	Fond, %
+Benchmark, %	Etalons, %	Võrdlusindeks, %
+What stage the fund is in	Kādā stadijā ir fonds	Mis etapis fond on
+Risk position from current holdings, vs the benchmark	Riska pozīcija pēc pašreizējiem ieguldījumiem salīdzinājumā ar etalonu	Riskipositsioon praeguste osaluste järgi võrreldes võrdlusindeksiga
+Defensive	Aizsardzības	Kaitsev
+Neutral	Neitrāla	Neutraalne
+Aggressive	Agresīva	Agressiivne
+Optimizer: what to sell and buy from current holdings	Optimizētājs: ko pārdot un pirkt no esošajiem ieguldījumiem	Optimeerija: mida olemasolevatest müüa ja osta
+Instrument	Instruments	Instrument
+Now, % of assets	Tagad, % no aktīviem	Praegu, % varadest
+After, % of assets	Pēc, % no aktīviem	Pärast, % varadest
+Amount, m €	Summa, milj. €	Summa, mln €
+Active share before → after	Aktīvā daļa pirms → pēc	Aktiivne osa enne → pärast
+Neutral band (N)	Neitrālā robeža (N)	Neutraalne vahemik (N)
+Excel (formulas)	Excel (formulas)	Excel (valemid)
+Previous detailed version: cut tables, position contributions, “What if…”	Iepriekšējā detalizētā versija: griezumu tabulas, pozīciju ieguldījums, “Kas būtu, ja…”	Eelmine detailne versioon: lõigete tabelid, positsioonide panus, “Mis oleks, kui…”
