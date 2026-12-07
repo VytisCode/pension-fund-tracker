@@ -974,3 +974,7 @@ ts,src,ev,dd,n,msg
 2026-12-07T12:03,nav.SEB,new,2026-12-04,8,
 2026-12-07T12:03,p3.SEB,new,2026-12-04,4,
 2026-12-07T12:03,nav.GOINDEX,fail,,,format: skaitytuvas negavo duomenų (kodas 1)
+2026-12-07T12:25,nav.GOINDEX,new,2026-12-04,8,
+2026-12-07T12:25,p3.GOINDEX,new,2026-12-04,2,
+2026-12-07T12:25,estr,fail,,,network: HTTPError: HTTP Error 503: Service Temporarily Unavailable
+2026-12-07T12:25,nav.GOINDEX,ok,,,vėl veikia
