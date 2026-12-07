@@ -354,10 +354,10 @@ def swedbank_sizes(page, rows: list) -> list:
     by_key = {(r["date"], r["fund"]): r for r in rows}
     names = [" ".join(tr.query_selector_all("td")[1].inner_text().split())
              for tr in page.query_selector_all("tbody tr") if len(tr.query_selector_all("td")) >= 2]
-    got = 0
-    for i, name in enumerate(names):
+    got, done = 0, set()
+    for i, name in [(i, n) for i, n in enumerate(names)] * 2:      # antras ratas – nepavykusiems (pirmas paspaudimas kartais neatidaro)
         fund = fund_for("Swedbank " + name)
-        if not fund:
+        if not fund or i in done:
             continue
         try:
             page.wait_for_selector("tbody tr", timeout=60000)
@@ -379,6 +379,7 @@ def swedbank_sizes(page, rows: list) -> list:
                     else:
                         by_key[(day, fund)] = row(day, fund, uv, assets)
                     got += 1
+            done.add(i)
             page.go_back(timeout=30000)
             page.wait_for_load_state("networkidle", timeout=30000)
         except Exception as exc:  # noqa: BLE001
