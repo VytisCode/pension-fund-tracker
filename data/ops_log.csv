@@ -1004,3 +1004,9 @@ ts,src,ev,dd,n,msg
 2026-12-08T00:51,p3.SWEDBANK,new,2026-12-04,6,
 2026-12-08T00:51,idx.EUR_GOV7Y,ok,,,vėl veikia
 2026-12-08T00:51,seimas,fail,,,other: Traceback (most recent call last): (išėjimo kodas 1)
+2026-12-08T11:35,cpi,new,2026-11,1,
+2026-12-08T11:35,idx.EUR_GOV7Y,new,2026-12-07,1,
+2026-12-08T11:35,idx.SP500,new,2026-12-07,1,
+2026-12-08T11:35,nav.SWEDBANK,new,2026-12-07,8,
+2026-12-08T11:35,p3.SWEDBANK,new,2026-12-07,6,
+2026-12-08T11:35,estr,fail,,,network: HTTPError: HTTP Error 503: Service Temporarily Unavailable
