@@ -1031,3 +1031,4 @@ ts,src,ev,dd,n,msg
 2026-12-08T16:05,idx.SP500,ok,,,vėl veikia
 2026-12-08T16:23,idx.EURUSD,fail,,,network: HTTPError: HTTP Error 503: Service Temporarily Unavailable
 2026-12-08T16:23,idx.SP500,fail,,,other: RuntimeError: nėra ECB EUR/USD kurso
+2026-12-08T16:53,idx.EUR_GOV7Y,ok,,,vėl veikia

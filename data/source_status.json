@@ -50,11 +50,7 @@
   "since": "2026-12-08"
  },
  "idx.EUR_GOV7Y": {
-  "err": "2026-12-08",
-  "kind": "network",
-  "msg": "HTTPError: HTTP Error 503: Service Temporarily Unavailable",
-  "ok": "2026-12-08",
-  "since": "2026-12-08"
+  "ok": "2026-12-08"
  },
  "idx.MSCI_ACWI": {
   "ok": "2026-12-08"
