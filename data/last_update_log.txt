@@ -1,6 +1,4 @@
-ondas: netinkama data 2026-11-24 – praleista
-  ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-11-25 – praleista
-  ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-11-26 – praleista
+ta
 ARTEA: gauta 96 eil., nauja/pakeista 0; dar trūksta: 8 fondų
 ALLIANZ: gauta 32 eil., nauja/pakeista 0; dar trūksta: 8 fondų
 GOINDEX: gauta 8 eil., nauja/pakeista 2; dar trūksta: 8 fondų
@@ -234,4 +232,9 @@ III pakopa – Vilnius: 2026-12-08 14:46, laukiama diena: 2026-12-07
 SEB: jau atnaujinta iki 2026-12-07
 SWEDBANK: jau atnaujinta iki 2026-12-07
 LUMINOR: gauta 5 eil., nauja/pakeista 5; viskas iki 2026-12-07
+
+Vilnius: 2026-12-08 15:15, laukiama diena: 2026-12-07
+ARTEA: jau atnaujinta iki 2026-12-07
+ALLIANZ: gauta 40 eil., nauja/pakeista 8; viskas iki 2026-12-07
+GOINDEX: jau atnaujinta iki 2026-12-07
 
