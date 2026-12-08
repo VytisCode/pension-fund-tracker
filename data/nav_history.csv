@@ -30219,6 +30219,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-02,GOINDEX,Goindex pensija 1961-1967,1.275,9489286.84,
 2026-12-03,GOINDEX,Goindex pensija 1961-1967,1.2767,9500571.21,
 2026-12-04,GOINDEX,Goindex pensija 1961-1967,1.2754,9505790.43,
+2026-12-07,GOINDEX,Goindex pensija 1961-1967,1.2718,9464387.84,
 2022-08-22,GOINDEX,Goindex pensija 1968-1974,1.0,,1.0
 2022-08-23,GOINDEX,Goindex pensija 1968-1974,1.0,,1.0
 2022-08-24,GOINDEX,Goindex pensija 1968-1974,1.0,,1.0
@@ -31299,6 +31300,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-02,GOINDEX,Goindex pensija 1968-1974,1.6129,33257727.06,
 2026-12-03,GOINDEX,Goindex pensija 1968-1974,1.6193,33382905.69,
 2026-12-04,GOINDEX,Goindex pensija 1968-1974,1.6065,33120276.74,
+2026-12-07,GOINDEX,Goindex pensija 1968-1974,1.584,32663171.51,
 2022-08-22,GOINDEX,Goindex pensija 1975-1981,1.0,,1.0
 2022-08-23,GOINDEX,Goindex pensija 1975-1981,1.0,,1.0
 2022-08-24,GOINDEX,Goindex pensija 1975-1981,1.0,,1.0
@@ -32379,6 +32381,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-02,GOINDEX,Goindex pensija 1975-1981,1.6358,51286650.59,
 2026-12-03,GOINDEX,Goindex pensija 1975-1981,1.643,51511512.23,
 2026-12-04,GOINDEX,Goindex pensija 1975-1981,1.628,51040075.86,
+2026-12-07,GOINDEX,Goindex pensija 1975-1981,1.6024,50286734.32,
 2022-08-22,GOINDEX,Goindex pensija 1982-1988,1.0,,1.0
 2022-08-23,GOINDEX,Goindex pensija 1982-1988,1.0,,1.0
 2022-08-24,GOINDEX,Goindex pensija 1982-1988,1.0,,1.0
@@ -33459,6 +33462,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-02,GOINDEX,Goindex pensija 1982-1988,1.6434,54528781.21,
 2026-12-03,GOINDEX,Goindex pensija 1982-1988,1.6505999999999998,54767326.4,
 2026-12-04,GOINDEX,Goindex pensija 1982-1988,1.6353,54283004.93,
+2026-12-07,GOINDEX,Goindex pensija 1982-1988,1.6096,53437510.63,
 2022-08-22,GOINDEX,Goindex pensija 1989-1995,1.0,,1.0
 2022-08-23,GOINDEX,Goindex pensija 1989-1995,1.0,,1.0
 2022-08-24,GOINDEX,Goindex pensija 1989-1995,1.0,,1.0
@@ -34539,6 +34543,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-02,GOINDEX,Goindex pensija 1989-1995,1.6341,42398611.52,
 2026-12-03,GOINDEX,Goindex pensija 1989-1995,1.6412,42609139.01,
 2026-12-04,GOINDEX,Goindex pensija 1989-1995,1.626,42231325.95,
+2026-12-07,GOINDEX,Goindex pensija 1989-1995,1.6005,41566794.51,
 2022-08-22,GOINDEX,Goindex pensija 1996-2002,1.0,,1.0
 2022-08-23,GOINDEX,Goindex pensija 1996-2002,1.0,,1.0
 2022-08-24,GOINDEX,Goindex pensija 1996-2002,1.0,,1.0
@@ -35619,6 +35624,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-02,GOINDEX,Goindex pensija 1996-2002,1.6378,23704034.1,
 2026-12-03,GOINDEX,Goindex pensija 1996-2002,1.6449,23815395.88,
 2026-12-04,GOINDEX,Goindex pensija 1996-2002,1.6298,23602207.3,
+2026-12-07,GOINDEX,Goindex pensija 1996-2002,1.6042,23238568.19,
 2025-01-02,GOINDEX,Goindex pensija 2003-2009,1.0,1093916,1.0
 2025-01-03,GOINDEX,Goindex pensija 2003-2009,1.0,1095326,1.0072
 2025-01-06,GOINDEX,Goindex pensija 2003-2009,1.0022,1097778,1.0032
@@ -36105,6 +36111,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-02,GOINDEX,Goindex pensija 2003-2009,1.2449,4684239.37,
 2026-12-03,GOINDEX,Goindex pensija 2003-2009,1.2502,4721268.82,
 2026-12-04,GOINDEX,Goindex pensija 2003-2009,1.2386,4677442.21,
+2026-12-07,GOINDEX,Goindex pensija 2003-2009,1.2192,4604236.27,
 2022-08-22,GOINDEX,Goindex pensijų turto išsaugojimo fondas,1.0,,1.0
 2022-08-23,GOINDEX,Goindex pensijų turto išsaugojimo fondas,1.0,,1.0
 2022-08-24,GOINDEX,Goindex pensijų turto išsaugojimo fondas,1.0,,1.0
@@ -37185,6 +37192,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-02,GOINDEX,Goindex pensijų turto išsaugojimo fondas,1.0921,1401367.57,
 2026-12-03,GOINDEX,Goindex pensijų turto išsaugojimo fondas,1.0924,1401808.21,
 2026-12-04,GOINDEX,Goindex pensijų turto išsaugojimo fondas,1.0943,1419444.46,
+2026-12-07,GOINDEX,Goindex pensijų turto išsaugojimo fondas,1.0948,1440278.38,
 2019-01-02,LUMINOR,Luminor 1961-1967 tikslinės grupės pensijų fondas,1.0,,
 2019-01-03,LUMINOR,Luminor 1961-1967 tikslinės grupės pensijų fondas,1.0,,
 2019-01-04,LUMINOR,Luminor 1961-1967 tikslinės grupės pensijų fondas,1.0,,
