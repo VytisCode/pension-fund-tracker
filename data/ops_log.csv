@@ -1015,3 +1015,9 @@ ts,src,ev,dd,n,msg
 2026-12-08T12:31,nav.SEB,new,2026-12-07,8,
 2026-12-08T12:31,p3.SEB,new,2026-12-07,4,
 2026-12-08T12:31,idx.EUR_GOV7Y,fail,,,network: HTTPError: HTTP Error 503: Service Temporarily Unavailable
+2026-12-08T12:59,estr,new,2026-12-07,1,
+2026-12-08T12:59,nav.ARTEA,new,2026-12-07,8,
+2026-12-08T12:59,nav.LUMINOR,new,2026-12-07,8,
+2026-12-08T12:59,p3.ARTEA,new,2026-12-07,5,
+2026-12-08T12:59,p3.LUMINOR,new,2026-12-07,5,
+2026-12-08T12:59,estr,ok,,,vėl veikia
