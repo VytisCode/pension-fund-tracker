@@ -78,12 +78,20 @@ addStrings({
   ogMgr: 'By manager', ogMkt: 'Whole market', ogFunds: 'Funds of one manager', ogPP: 'Pillar II vs III',
   vMkt: 'Whole market – all managers in one line', mktName: 'Whole market', vPP: m => `${m}: Pillar II vs III`, plName: pl => `Pillar ${pl}`,
   sumH: 'Change in net assets:', sumLim: 'The change in net assets includes both the investment return and money flows (contributions, payouts, switches); the split is in the tab “Asset change”.',
+  fxH: 'How it is calculated:', fxBr: 'of which', fxRet: 'return', fxPay: 'reform payouts', fxOth: 'other change',
+  fxNote: 'Change, % = assets at end ÷ assets at start − 1. It includes the return, reform payouts and other change together (contributions, switches and the like are not published separately).',
+  riFxH: 'How it is calculated:', riFxEst: 'quarter estimate, date unknown', riFxAll: 'Whole market (weighted)',
+  riFxNote: (d) => `Share = paid out ÷ assets just before the first payout${d ? ` (${d})` : ''}, at that day’s unit values. The investment return and other flows are not included, so this is not the same as the change in assets in the chart “Net assets”; “Cumulative” covers every payout so far, also those after the quarter end.`,
   mktFrom: (d) => `The whole-market sum starts on ${d}: earlier we do not have data for all managers.`,
   mktLag: (l, d, w) => `${l}: up to ${d} – later data not yet available for ${w}.`,
 }, {
   ogMgr: 'Pagal valdytoją', ogMkt: 'Visa rinka', ogFunds: 'Vieno valdytojo fondai', ogPP: 'II ir III pakopa',
   vMkt: 'Visa rinka – visi valdytojai viena linija', mktName: 'Visa rinka', vPP: m => `${m}: II ir III pakopa`, plName: pl => `${pl} pakopa`,
   sumH: 'Turto pokytis:', sumLim: 'Grynųjų aktyvų pokytis apima ir investicijų grąžą, ir pinigų srautus (įmokas, išmokas, perėjimus); jų išskaidymas – skirtuke „Turto pokytis“.',
+  fxH: 'Kaip skaičiuojama:', fxBr: 'iš jo', fxRet: 'grąža', fxPay: 'reformos išmokos', fxOth: 'kitas pokytis',
+  fxNote: 'Pokytis, % = turtas pabaigoje ÷ turtas pradžioje − 1. Jis apima kartu grąžą, reformos išmokas ir kitą pokytį (įmokos, perėjimai ir pan. atskirai neskelbiami).',
+  riFxH: 'Kaip skaičiuojama:', riFxEst: 'ketvirčio įvertis, data nežinoma', riFxAll: 'Visa rinka (svertinis)',
+  riFxNote: (d) => `Dalis = išmokėta ÷ turtas prieš pat pirmą išmoką${d ? ` (${d})` : ''}, tos dienos vieneto vertėmis. Investicijų grąža ir kiti srautai neįskaičiuoti, todėl tai nėra tas pats, kas turto pokytis grafike „Grynieji aktyvai“; „Kaupiamai“ apima visas iki šiol įvykusias išmokas, ir po ketvirčio pabaigos.`,
   mktFrom: (d) => `Visos rinkos suma skaičiuojama nuo ${d}: anksčiau neturime visų valdytojų duomenų.`,
   mktLag: (l, d, w) => `${l}: iki ${d} – naujesnių duomenų dar nėra (${w}).`,
 });
@@ -91,12 +99,20 @@ addStrings3({
   ogMgr: 'Pa pārvaldītājiem', ogMkt: 'Viss tirgus', ogFunds: 'Viena pārvaldītāja plāni', ogPP: 'II un III līmenis',
   vMkt: 'Viss tirgus – visi pārvaldītāji vienā līnijā', mktName: 'Viss tirgus', vPP: m => `${m}: II un III līmenis`, plName: pl => `${pl} līmenis`,
   sumH: 'Aktīvu izmaiņa:', sumLim: 'Neto aktīvu izmaiņa ietver gan ieguldījumu ienesīgumu, gan naudas plūsmas (iemaksas, izmaksas, pārejas); to sadalījums – cilnē “Aktīvu izmaiņa”.',
+  fxH: 'Kā aprēķināts:', fxBr: 'no tā', fxRet: 'ienesīgums', fxPay: 'reformas izmaksas', fxOth: 'cita izmaiņa',
+  fxNote: 'Izmaiņa, % = aktīvi beigās ÷ aktīvi sākumā − 1. Tā kopā ietver ienesīgumu, reformas izmaksas un citu izmaiņu (iemaksas, pārejas u. c. atsevišķi netiek publicētas).',
+  riFxH: 'Kā aprēķināts:', riFxEst: 'ceturkšņa novērtējums, datums nav zināms', riFxAll: 'Viss tirgus (svērtais)',
+  riFxNote: (d) => `Daļa = izmaksāts ÷ aktīvi tieši pirms pirmās izmaksas${d ? ` (${d})` : ''}, tās dienas daļas vērtībās. Ieguldījumu ienesīgums un citas plūsmas nav iekļautas, tāpēc tas nav tas pats, kas aktīvu izmaiņa grafikā “Neto aktīvi”; “Kopā” ietver visas līdz šim veiktās izmaksas, arī pēc ceturkšņa beigām.`,
   mktFrom: (d) => `Visa tirgus summa tiek rēķināta no ${d}: agrāk mums nav visu pārvaldītāju datu.`,
   mktLag: (l, d, w) => `${l}: līdz ${d} – jaunāku datu vēl nav (${w}).`,
 }, {
   ogMgr: 'Fondivalitsejate kaupa', ogMkt: 'Kogu turg', ogFunds: 'Ühe fondivalitseja fondid', ogPP: 'II ja III sammas',
   vMkt: 'Kogu turg – kõik fondivalitsejad ühe joonena', mktName: 'Kogu turg', vPP: m => `${m}: II ja III sammas`, plName: pl => `${pl} sammas`,
   sumH: 'Varade muutus:', sumLim: 'Puhasvara muutus sisaldab nii investeeringute tootlust kui ka rahavooge (sissemaksed, väljamaksed, vahetused); nende jaotus – vahelehel „Varade muutus“.',
+  fxH: 'Kuidas arvutatud:', fxBr: 'sellest', fxRet: 'tootlus', fxPay: 'reformi väljamaksed', fxOth: 'muu muutus',
+  fxNote: 'Muutus, % = varad lõpus ÷ varad alguses − 1. See sisaldab koos tootlust, reformi väljamakseid ja muud muutust (sissemakseid, vahetusi jms eraldi ei avaldata).',
+  riFxH: 'Kuidas arvutatud:', riFxEst: 'kvartali hinnang, kuupäev teadmata', riFxAll: 'Kogu turg (kaalutud)',
+  riFxNote: (d) => `Osa = välja makstud ÷ varad vahetult enne esimest väljamakset${d ? ` (${d})` : ''}, selle päeva osakuväärtustes. Investeeringute tootlus ja muud rahavood pole arvestatud, seega pole see sama mis varade muutus graafikul „Puhasvara“; „Kokku“ hõlmab kõiki seniseid väljamakseid, ka pärast kvartali lõppu.`,
   mktFrom: (d) => `Kogu turu summa arvutatakse alates ${d}: varem pole meil kõigi fondivalitsejate andmeid.`,
   mktLag: (l, d, w) => `${l}: kuni ${d} – uuemaid andmeid veel pole (${w}).`,
 });
@@ -284,9 +300,17 @@ function renderChart() {
   document.getElementById('chNote').textContent = [T().chNote(qOnly.join(', ')), ...ex].filter(Boolean).join(' ');
   // Visa rinka / II ir III pakopa: pokytis mln. € ir % per pasirinktą laikotarpį (kiekvienai linijai – jos pirmoji ir paskutinė diena)
   const U = lang === 'lt' ? 'mln. €' : '€ m', sm = document.getElementById('chSum');
-  sm.innerHTML = !sumMode ? '' : `<b>${T().sumH}</b> ` + raw.map(r => { const i0 = Math.max(0, lastOnOrBefore(r.s, x0)), i1 = lastOnOrBefore(r.s, end); if (i1 <= i0) return '';
-    const a0 = r.s.a[i0], a1 = r.s.a[i1], ch = a1 - a0, pc = (a1 / a0 - 1) * 100;
-    return `<span><span class="sw" style="background:${r.color || colorOf(r.m)}"></span><b>${r.label}</b>: ${mEur(a0)} → ${mEur(a1)} ${U} <b class="${pc >= 0 ? 'pos' : 'neg'}">${signed(pc, x => num(x, 2))}${pctSfx()}</b> (${signed(ch, mEur)} ${U}) <small>${iso(r.s.d[i0])} – ${iso(r.s.d[i1])}</small></span>`; }).filter(Boolean).join(' · ');
+  // savininkas 2026-12-09: prie kiekvieno skaičiaus – formulė su tikrais skaičiais (turtas pabaigoje ÷ pradžioje − 1 = grąža + išmokos + kita)
+  const f1 = v => num(v, 1), mEnd = d => { const x = new Date((d + 1) * DAY); return x.getUTCDate() === 1; };
+  const dc = renderDecomp.rows && (mEnd(x0) && (mEnd(end) || end === dataEnd)) ? renderDecomp.rows : null;
+  const fx = raw.map((r, k) => { const i0 = Math.max(0, lastOnOrBefore(r.s, x0)), i1 = lastOnOrBefore(r.s, end); if (i1 <= i0) return '';
+    const a0 = r.s.a[i0], a1 = r.s.a[i1], ch = a1 - a0, pc = (a1 / a0 - 1) * 100, b = dc && dc[k], t = T();
+    const br = b && b.a0 != null && Math.abs(b.a0 - a0) < 1e-6 && Math.abs(b.ret + b.fl + b.pay - ch) < 0.05
+      ? ` = ${t.fxRet} ${signed(b.ret, f1)}${b.pay ? ` · ${t.fxPay} ${signed(b.pay, f1)}` : ''} · ${t.fxOth} ${signed(b.fl, f1)}` : '';
+    return `<span><span class="sw" style="background:${r.color || colorOf(r.m)}"></span><b>${r.label || MLABEL[r.m]}</b>: ${f1(a1)} ÷ ${f1(a0)} − 1 = <b class="${pc >= 0 ? 'pos' : 'neg'}">${signed(pc, x => num(x, 2))}${pctSfx()}</b> (${signed(ch, f1)} ${U}${br})<small>${iso(r.s.d[i0])} – ${iso(r.s.d[i1])}</small></span>`; }).filter(Boolean);
+  const rg = fx.map(x => x.match(/<small>([^<]*)<\/small><\/span>$/)[1]), one = rg.every(x => x === rg[0]);   // vienodas laikotarpis – rodomas vieną kartą antraštėje
+  const fxs = fx.map(x => one ? x.replace(/<small>[^<]*<\/small><\/span>$/, '</span>') : x.replace(/<small>/, ' <small>'));
+  sm.innerHTML = fx.length ? `<b>${sumMode ? T().sumH : T().fxH}</b>${one ? ` <small>${rg[0]}</small>` : ''}<br>${fxs.join('<br>')}<br><small>${T().fxNote}</small>` : '';
   el._pngCtx = () => { const o = bar.querySelector('#chG'); return [ST.mode === 'pp' ? '' : T().plName(ST.pl), o ? o.options[o.selectedIndex].textContent.replace('…', '') : '', ST.mode === 'sel' ? raw.map(r => r.label).join(', ') : ''].filter(Boolean).join(' · '); };
 }
 
@@ -298,6 +322,7 @@ function renderDecomp(raw, x0, end) {
   const k0 = mk(x0) + 1, k1 = mk(end), mName = k => `${Math.floor(k / 12)}-${String(k % 12 + 1).padStart(2, '0')}`;
   document.getElementById('dcTitle').textContent = t.dcTitle; document.getElementById('dcLead').textContent = t.dcLead;
   const box = document.getElementById('dcChart'), tbl = document.getElementById('dcTable');
+  renderDecomp.rows = null;
   if (k1 < k0) { box.innerHTML = `<p class="na">${t.dcShort}</p>`; tbl.innerHTML = ''; document.getElementById('dcMeta').textContent = ''; return; }
   const monthEnd = k => Math.round(Date.UTC(Math.floor(k / 12), k % 12 + 1, 0) / DAY);
   const rows = raw.map(r => {
@@ -305,6 +330,7 @@ function renderDecomp(raw, x0, end) {
     const i0 = lastOnOrBefore(r.s, monthEnd(k0 - 1)), i1 = lastOnOrBefore(r.s, end);
     return { l: r.label || MLABEL[r.m] || r.m, c: r.color || colorOf(r.m), ret: s[0], fl: s[1], pay: s[2], a0: i0 >= 0 ? r.s.a[i0] : null, a1: i1 >= 0 ? r.s.a[i1] : null };
   });
+  renderDecomp.rows = rows;
   document.getElementById('dcMeta').textContent = `${mName(k0)} – ${mName(k1)} · ${lang === 'lt' ? 'mln. €' : '€ m'}`;
   const COL = { ret: 'var(--accent)', fl: 'var(--text-3)', pay: 'var(--dneg)' };
   const W = box.clientWidth || 800, lw = Math.min(240, Math.max(90, W * 0.22)), rh = 30, H = rows.length * rh + 30;
@@ -487,6 +513,15 @@ function renderImpact() {
   box.innerHTML = svg; box._xl = () => payXls();
   document.getElementById('riCap').textContent = S.riSub(bn(d.P), bn(d.B), ST.ri === 'cum' ? S.riCumWhen(payMonth(qs[0])) : payMonth(ST.ri), num(d.w, 1) + pctSfx());
   document.getElementById('riNote').textContent = S.riNote;
+  // savininkas 2026-12-09: formulė su tikrais skaičiais kiekvienam valdytojui (SEB pirmas), išmokų datos – kad būtų aišku, kas įskaičiuota
+  const fx = document.getElementById('riFx'); if (!fx) return;
+  const f1 = v => num(v, 1), evOf = m => AUM.payouts.filter(e => e.p === m && (ST.ri === 'cum' || e.q === ST.ri));
+  const first = m => (ST.ri === 'cum' ? AUM.payouts.find(e => e.p === m && e.q === qs[0]) : evOf(m)[0]) || {};
+  const line = r => { const es = evOf(r.m), ds = es.map(e => e.dates.length ? e.dates.join(', ') : S.riFxEst).join('; ');
+    return `<span>${r.m === 'SEB' ? '<b>' : ''}${MLABEL[r.m]}${r.m === 'SEB' ? '</b>' : ''}: ${es.length > 1 ? '(' : ''}${es.map(e => f1(-e.flow)).join(' + ')}${es.length > 1 ? ')' : ''} ÷ ${f1(r.base)} = <b class="neg">−${num(r.v, 1)}${pctSfx()}</b> <small>${ds}</small></span>`; };
+  const rs = d.rows.slice().sort((a, b) => (b.m === 'SEB') - (a.m === 'SEB') || a.v - b.v);
+  const d0 = (first('SEB').dates || [])[0] || '';
+  fx.innerHTML = `<b>${S.riFxH}</b><br>${rs.map(line).join('<br>')}<br>${S.riFxAll}: ${f1(d.P)} ÷ ${f1(d.B)} = <b class="neg">−${num(d.w, 1)}${pctSfx()}</b><br><small>${S.riFxNote(d0 ? 'SEB – ' + d0 : '')}</small>`;
 }
 
 /* ---------- išmokėjimų Excel: langeliai – formulės, kad būtų galima patikrinti ---------- */
