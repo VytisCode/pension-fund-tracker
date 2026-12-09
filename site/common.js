@@ -1219,6 +1219,20 @@ function seriesOf(f, anchor, end) {
 }
 
 
+/* Formulė su tos situacijos skaičiais (savininkas 2026-12-09: „greitai patikrai viskas aišku vos pamačius formulę su skaičiais“) –
+   užvedus pelę ant grąžos langelio: pabaigos vieneto vertė (data) ÷ pradžios vieneto vertė (data) − 1 = grąža. Tie patys indeksai kaip seriesOf. */
+const RT_T = { lt: ['Vieneto vertė', 'Grąža'], en: ['Unit value', 'Return'], lv: ['Daļas vērtība', 'Ienesīgums'], et: ['Osakuväärtus', 'Tootlus'] };
+function retTip(f, anchor, end) {
+  if (!f || !f.d) return '';
+  const R = REAL; REAL = false;
+  try {
+    const s = seriesOf(f, anchor, end); if (!s) return '';
+    const L = (typeof ulang !== 'undefined' && RT_T[ulang]) || RT_T[lang] || RT_T.en, v0 = f.v[s.ia], v1 = f.v[s.ie], dp = Math.max(4, ...[v0, v1].map(v => (String(v).split('.')[1] || '').length));
+    return `${L[0]}: ${num(v0, dp)} (${iso(f.d[s.ia])}) → ${num(v1, dp)} (${iso(f.d[s.ie])})\n${L[1]} = ${num(v1, dp)} ÷ ${num(v0, dp)} − 1 = ${pct(s.ret, 2)}`;
+  } finally { REAL = R; }
+}
+const rtAttr = t => t ? ` title="${hEsc(t)}"` : '';
+
 /* ---------- bendra laikotarpių logika (rezultatų ir apžvalgos puslapiai) ---------- */
 const PRESET_IDS = ['1d', '1w', '1m', '3m', '6m', 'ytd', 'Q', '1y', 'Y', '3y', '5y', '10y', 'max'];   // Q ir Y – išskleidžiami sąrašai (ketvirtis „q:2026-3“, metai „y:2025“)
 const isCalPeriod = id => /^q:\d{4}-[1-4]$/.test(id) || /^y:\d{4}$/.test(id);

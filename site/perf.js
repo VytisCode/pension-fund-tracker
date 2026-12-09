@@ -558,11 +558,12 @@ function renderMarket() {
   const na = '<td class="na">–</td>', gap = c => `<tr class="gap"><td colspan="${c}"></td></tr>`;
   const pmCell = v => v === null ? na : `<td class="pm">${pc2(v)}</td>`;
   const relCell = v => v === null || v === undefined ? na : `<td style="${relStyle(v)}">${num(v, 2)}</td>`;
-  const rkCell = (v, rank, n, f) => v === null ? na : `<td class="${rkClass(rank, n)}">${f(v)}</td>`;
+  const rkCell = (v, rank, n, f, tip) => v === null ? na : `<td class="${rkClass(rank, n)}"${rtAttr(tip)}>${f(v)}</td>`;
+  const hmTip = (g, pid) => MK_ON && MK.mode === 'all' ? '' : retTip(g.funds.find(x => x.provider === pid), g.rngM.anchor, g.rngM.end);
   const dF = RMd === 'd' ? v => num(v, 2) : pc2, avgD = {}; provs.forEach(p => { avgD[p.id] = avgOf(x => x.disp[p.id]); }); const adRank = rankOf(provs.map(p => ({ key: p.id, v: avgD[p.id] })));
   const retBody = RMd !== 'f' ? rows.map(r => `<tr><td>${gLbl(r)}</td>${provs.map(p => rkCell(r.disp[p.id], r.dr.map.get(p.id), r.dr.n, dF)).join('')}${r.dmed == null ? na : `<td class="pm">${dF(r.dmed)}</td>`}</tr>`).join('')
     + gap(provs.length + 2) + `<tr class="avg"><td>${T().avg}</td>${provs.map(p => rkCell(avgD[p.id], adRank.map.get(p.id), adRank.n, dF)).join('')}${na}</tr>`
-    : rows.map(r => `<tr><td>${gLbl(r)}</td>${provs.map(p => rkCell(r.vals[p.id], r.ranks.get(p.id), r.n, pc2)).join('')}${pmCell(r.med)}</tr>`).join('')
+    : rows.map(r => `<tr><td>${gLbl(r)}</td>${provs.map(p => rkCell(r.vals[p.id], r.ranks.get(p.id), r.n, pc2, hmTip(r.g, p.id))).join('')}${pmCell(r.med)}</tr>`).join('')
     + gap(provs.length + 2) + `<tr class="avg"><td>${T().avg}</td>${provs.map(p => rkCell(avgRet[p.id], arRank.map.get(p.id), arRank.n, pc2)).join('')}${pmCell(avgMed)}</tr>`
     + `<tr class="avg"><td title="${T().avgWt}">${T().avgW} <span class="info" aria-hidden="true">i</span></td>${provs.map(p => rkCell(avgW[p.id], awRank.map.get(p.id), awRank.n, pc2)).join('')}${na}</tr>`;
   const relKeys = ref ? [...peers.map(p => p.id), 'avg'] : provs.map(p => p.id);
@@ -681,7 +682,7 @@ function renderFundM() {
   const RMd = fsRm(), rmSeg = !fsRbOn() ? '' : ` <span class="seg sm rmseg" role="group">${['f', 'b', 'd'].map(k => `<button type="button" data-rm="${k}" aria-pressed="${(fsRbOn() && (P.rm === 'b' || P.rm === 'd') ? P.rm : 'f') === k}">${hEsc(rmT(k))}</button>`).join('')}</span>`;
   $('hMarket').textContent = T().hMarket; $('mMarket').textContent = FS_LAY === 'c' ? T().mMarketC(periodText()) : T().mMarket(periodText());
   const pc2 = v => num(v, 2) + pctSfx(), na = '<td class="na">–</td>', box = $('mFund'), per = periodText() + (P.gx ? ' · ' + T().gxBtn : '');
-  const rkCell = (v, rank, n, f) => v === null || v === undefined ? na : `<td class="${rkClass(rank, n)}">${f(v)}</td>`;
+  const rkCell = (v, rank, n, f, tip) => v === null || v === undefined ? na : `<td class="${rkClass(rank, n)}"${rtAttr(tip)}>${f(v)}</td>`;
   box.innerHTML = DATA.groups.filter(g => g.id !== 'zz').map(g => {
     const D = fsData(g), id = k => `tFS_${g.id}_${k}`, nC = D.cols.length;
     const head = (x = '') => `<thead><tr><th></th>${D.cols.map(c => `<th><span class="sw-top" style="background:${colorOf(c.id)}"></span>${hEsc(c.label)}</th>`).join('')}${x}</tr></thead>`;
@@ -690,7 +691,8 @@ function renderFundM() {
     const gap = n => `<tr class="gap"><td colspan="${n}"></td></tr>`;
     const avgRow = (lbl, o, r, f, extra = '') => `<tr class="avg"><td>${lbl}</td>${D.cols.map(c => rkCell(o[c.id], r ? r.map.get(c.id) : null, r ? r.n : 0, f)).join('')}${extra}</tr>`;
     const X = fsDisp(D, RMd), xf = RMd === 'd' ? v => num(v, 2) : pc2;
-    const ret = D.fs.map(f => row(f, f => rkCell(X.v[f.provider], X.rk.map.get(f.provider), X.rk.n, xf)) + (X.med[f.provider] === null ? na : `<td class="pm">${xf(X.med[f.provider])}</td>`) + '</tr>').join('')
+    const fTip = f => RMd === 'f' ? retTip(f, D.anc[f.provider], D.rng.end) : '';
+    const ret = D.fs.map(f => row(f, f => rkCell(X.v[f.provider], X.rk.map.get(f.provider), X.rk.n, xf, fTip(f))) + (X.med[f.provider] === null ? na : `<td class="pm">${xf(X.med[f.provider])}</td>`) + '</tr>').join('')
       + gap(nC + 2) + avgRow(T().avg, X.avg, X.rAvg, xf, na)
       + `<tr class="avg"><td title="${T().avgWt}">${T().avgW} <span class="info" aria-hidden="true">i</span></td>${D.cols.map(c => rkCell(X.avgW[c.id], X.rAvgW.map.get(c.id), X.rAvgW.n, xf)).join('')}${na}</tr>`;
     const bEnd = Math.max(0, ...Object.values(X.bx).filter(Boolean).map(x => x[2])), who = [...new Set(D.fs.filter(f => X.bx[f.provider]).map(f => D.cols.find(c => c.k === fsMgr(f.provider)).label))].join(', ');
@@ -718,10 +720,10 @@ function renderFundM() {
       // spalva – pagal skirtumą nuo kategorijos medianos, ne pagal vietą (savininkas 2026-12-03, Power BI variantas D): kai fondų grąžos arti, spalvos blyškios;
       // pilna spalva – ±dvCap p. p. (3 p. p. per metus, didėja su √trukmės; metinei grąžai – 3 p. p.)
       const yrs = Math.max(1 / 52, (D.rng.end - D.rng.anchor) / 365.25), cap = Math.max(0.5, 3 * Math.sqrt(yrs));
-      const dvCell = (v, m, cp, fm, cls = '') => v === null || v === undefined ? na : m === null ? `<td class="${cls}">${fm(v)}</td>`
-        : `<td class="${cls}" style="background:${heatColor((v - m) / cp * 6)}" title="${hEsc(T().fsDvT(num(v - m, 2), num(cp, 1)))}">${fm(v)}</td>`;
+      const dvCell = (v, m, cp, fm, cls = '', tip = '') => v === null || v === undefined ? na : m === null ? `<td class="${cls}"${rtAttr(tip)}>${fm(v)}</td>`
+        : `<td class="${cls}" style="background:${heatColor((v - m) / cp * 6)}" title="${hEsc((tip ? tip + '\n\n' : '') + T().fsDvT(num(v - m, 2), num(cp, 1)))}">${fm(v)}</td>`;
       const body = fsOrd(D, X).map(f => { const k = D.rk.map.get(f.provider);
-        return `<tr>${mc(f)}<td title="${hEsc(labelOf(f.provider))}">${hEsc(fsShort(labelOf(f.provider)))}</td>${D.INC && RMd === 'f' ? (X.v[f.provider] === null ? na : `<td class="inc" title="${hEsc(T().fsFrom(iso(f.d[0])))}">${xf(X.v[f.provider])}</td>`) : dvCell(X.v[f.provider], xmed, cap, xf)}${k ? `<td class="rkn">${k}</td>` : na}${AL ? dvCell(D.ann[f.provider], amed, 3, pc2) : ''}${fxC(f)}</tr>`; }).join('');
+        return `<tr>${mc(f)}<td title="${hEsc(labelOf(f.provider))}">${hEsc(fsShort(labelOf(f.provider)))}</td>${D.INC && RMd === 'f' ? (X.v[f.provider] === null ? na : `<td class="inc" title="${hEsc(T().fsFrom(iso(f.d[0])) + '\n' + fTip(f))}">${xf(X.v[f.provider])}</td>`) : dvCell(X.v[f.provider], xmed, cap, xf, '', fTip(f))}${k ? `<td class="rkn">${k}</td>` : na}${AL ? dvCell(D.ann[f.provider], amed, 3, pc2) : ''}${fxC(f)}</tr>`; }).join('');
       const medRow = `<tr class="avg"><td colspan="2">${T().fsCatMed}</td>${xmed === null ? na : `<td class="pm">${xf(xmed)}</td>`}${na}${!AL ? '' : amed === null ? na : `<td class="pm">${pc2(amed)}</td>`}${fx.map((c, i) => `<td class="fx${i ? '' : ' fx1'}"></td>`).join('')}</tr>`
         + (fx.some(c => c.sum) ? `<tr class="avg"><td colspan="2" title="${hEsc(T().fxSumT)}">${T().fxSum} <span class="info" aria-hidden="true">i</span></td><td></td><td></td>${AL ? '<td></td>' : ''}${fx.map((c, i) => { const xs = D.fs.map(f => c.v(f)).filter(v => typeof v === 'number');
             return `<td class="fx${i ? '' : ' fx1'}">${c.sum && xs.length ? hEsc(c.d(xs.reduce((a, b) => a + b, 0))) : ''}</td>`; }).join('')}</tr>` : '');   // „Iš viso“ (savininkas 2026-11-19): grynieji aktyvai ir dalyviai
@@ -1304,7 +1306,7 @@ function renderFunds() {
     + parts.map(pt => {
       const rk = rankOf(pt.all.map(s => ({ key: s.f.provider, v: s.ret })));
       const bestOf = (key, dir) => { const vs = pt.all.map(s => s[key]).filter(v => v !== null); return vs.length ? (dir > 0 ? Math.max(...vs) : Math.min(...vs)) : null; };
-      return gh(pt.g) + pt.all.map((s, i) => tr(i === 0, `<td class="n">${rk.map.get(s.f.provider) || ''}</td>${nm(s)}${cell(s.ret, v => pct(v), bestOf('ret', 1))}${cell(s.vol, v => num(v, 2) + pctSfx(), bestOf('vol', -1))}${cell(s.mdd, v => num(v, 2) + pctSfx(), bestOf('mdd', 1))}<td>${iso(s.inception)}</td>${cell(s.cagr, v => pct(v), bestOf('cagr', 1))}${cell(s.volAll, v => num(v, 2) + pctSfx(), bestOf('volAll', -1))}${cell(s.mddAll, v => num(v, 2) + pctSfx(), bestOf('mddAll', 1))}`)).join('')
+      return gh(pt.g) + pt.all.map((s, i) => tr(i === 0, `<td class="n">${rk.map.get(s.f.provider) || ''}</td>${nm(s)}${s.ret === null ? '<td class="na">–</td>' : `<td class="${s.ret === bestOf('ret', 1) ? 'best' : ''}"${rtAttr(retTip(s.f, pt.rng.anchor, pt.rng.end))}>${pct(s.ret)}</td>`}${cell(s.vol, v => num(v, 2) + pctSfx(), bestOf('vol', -1))}${cell(s.mdd, v => num(v, 2) + pctSfx(), bestOf('mdd', 1))}<td>${iso(s.inception)}</td>${cell(s.cagr, v => pct(v), bestOf('cagr', 1))}${cell(s.volAll, v => num(v, 2) + pctSfx(), bestOf('volAll', -1))}${cell(s.mddAll, v => num(v, 2) + pctSfx(), bestOf('mddAll', 1))}`)).join('')
         + idxOf(pt).map(f => { const s = idxStats(f, pt.rng, grpStart(pt.g)); return `<tr class="idxrow"><td class="n"></td>${idxName(f)}${cell(s.ret, v => pct(v), null)}${cell(s.vol, v => num(v, 2) + pctSfx(), null)}${cell(s.mdd, v => num(v, 2) + pctSfx(), null)}<td>${iso(s.inception)}</td>${cell(s.cagr, v => pct(v), null)}${cell(s.volAll, v => num(v, 2) + pctSfx(), null)}${cell(s.mddAll, v => num(v, 2) + pctSfx(), null)}</tr>`; }).join('');
     }).join('') + '</tbody>';
   pillQ($('tMetrics'), [2, 4, 6, 8]);   // grąža, kritimas, metinė grąža, kritimas nuo pradžios (svyravimas nespalvinamas – „mažiau“ ne visada „geriau“)
@@ -1372,7 +1374,7 @@ function fgRender(ALL) {   // vaizdas (P.fgv) nepriklauso nuo grupės pasirinkim
       $('fgm' + i).textContent = `${periodText()}: ${iso(pt.rng.anchor)} → ${iso(pt.rng.end)}${P.real ? ' · ' + T().realOn : ''}${late.length ? ' ' + T().notShown(late.join(', ')) : ''}`;
       const rk = series.map(r => ({ r, v: r.points.length ? r.points[r.points.length - 1][1] : null })).filter(o => o.v != null).sort((x, y) => y.v - x.v);   // reitingas – kaip grafiko galutinės reikšmės
       $('fgt' + i).innerHTML = `<thead><tr><th>${T().thRank}</th><th style="text-align:left">${T().thFund}</th><th>${P.real ? T().realOn : T().ret}</th></tr></thead><tbody>`
-        + rk.map((o, k) => `<tr><td class="n">${k + 1}</td><td class="name"><span class="sw" style="background:${colorOf(o.r.provider)}"></span>${labelOf(o.r.provider)}</td><td class="${k === 0 ? 'best ' : ''}${o.v >= 0 ? 'pos' : 'neg'}">${pct(o.v, 2)}</td></tr>`).join('') + '</tbody>';
+        + rk.map((o, k) => `<tr><td class="n">${k + 1}</td><td class="name"><span class="sw" style="background:${colorOf(o.r.provider)}"></span>${labelOf(o.r.provider)}</td><td class="${k === 0 ? 'best ' : ''}${o.v >= 0 ? 'pos' : 'neg'}"${P.real ? '' : rtAttr(retTip(pt.g.funds.find(f => f.provider === o.r.provider), pt.rng.anchor, pt.rng.end))}>${pct(o.v, 2)}</td></tr>`).join('') + '</tbody>';
             return { el: $('fgc' + i), series, a: pt.rng.anchor, e: pt.rng.end }; });
   } finally { REAL = false; }
   fgPaint();
