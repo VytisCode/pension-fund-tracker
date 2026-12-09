@@ -13,7 +13,7 @@ addStrings({
   cpiBtn: 'Inflation line', cpiLine: 'Inflation (HICP, Lithuania)',
   hRelM: 'Relative to the peers, pp', hAnnM: 'Annualized return, %', mrefNone: 'each vs. median of the other five', mrefPick: r => `${r} minus each peer`,
   peerMed: r => r ? `Median ex ${r}` : 'Median', peerAvg: 'Peers’ avg.',
-  hOv: 'Overall ranking across all groups and periods', ovAll: 'All periods', realOff: 'Nominal', realOn: 'Real (after inflation)', realTip: m => `Real return = nominal return adjusted for Lithuanian inflation (consumer price index, State Data Agency; latest month ${m}). Applies to period returns, rankings and charts; volatility and calendar-year tables stay nominal.`, ovCommonOff: 'All comparisons', ovCommonOn: 'Only where all 6 take part', ovCommonNote: 'Younger funds (e.g. Goindex) take part in fewer comparisons than the others, so their shares are based on a different set. “Only where all 6 take part” keeps just the comparisons in which every manager has a result, so all are compared on the same basis.', ovLong: '1 yr and longer', ovPick: 'Periods included:',
+  hOv: 'Overall ranking across all groups and periods', ovAll: 'All periods', realOff: 'Nominal', realOn: 'Real (after inflation)', realTip: m => `Real return = nominal return adjusted for Lithuanian inflation (consumer price index, State Data Agency; latest month ${m}). Applies only to the return line charts and their tables; the return tables (heatmap), risk and year tables stay nominal. Switched off again on each visit.`, ovCommonOff: 'All comparisons', ovCommonOn: 'Only where all 6 take part', ovCommonNote: 'Younger funds (e.g. Goindex) take part in fewer comparisons than the others, so their shares are based on a different set. “Only where all 6 take part” keeps just the comparisons in which every manager has a result, so all are compared on the same basis.', ovLong: '1 yr and longer', ovPick: 'Periods included:',
   hBar: 'Return over the period', mxlTip2: 'The metrics with the daily unit values used and Excel formulas', mxl: 'Excel with formulas', mxlTip: 'The four tables with the unit values used and Excel formulas, so every number can be checked', gxBtn: 'Since Goindex start', gxNote: d => `“Since Goindex start” is on: in each age group every fund is measured from the start of the Goindex fund (${d}) or from the period start, whichever is later, so all six providers are compared over the same dates.`,
   nOv: (pers, ng) => `How to read: for each of the ${ng} age groups and each selected period (${pers}) the providers are ranked by return – each such ranking is one comparison. “Comparisons” = how many rankings the provider took part in (it is left out where its fund did not exist at the period start or has no fresh data; rankings with fewer than 3 providers are skipped), so the maximum is ${ng} × the number of periods. “1st places” = how many of them it won; “% 1st” and “% 1st–2nd” = share of its comparisons; “Avg. rank” = average position (1 = best). Each period ends on its group’s latest date.`,
   mMarket: p => `Period: ${p}. Colours show the rank within each row (green = best, red = worst).`,
@@ -100,7 +100,7 @@ addStrings({
   cpiBtn: 'Infliacijos linija', cpiLine: 'Infliacija (SVKI, Lietuva)',
   hRelM: 'Palyginimas su konkurentais, p. p.', hAnnM: 'Metinė grąža, %', mrefNone: 'kiekvienas – su kitų penkių mediana', mrefPick: r => `${r} minus kiekvienas konkurentas`,
   peerMed: r => r ? `Mediana be ${r}` : 'Mediana', peerAvg: 'Konkurentų vid.',
-  hOv: 'Bendra reitingų lentelė (visos grupės ir laikotarpiai)', ovAll: 'Visi laikotarpiai', realOff: 'Nominali', realOn: 'Reali (po infliacijos)', realTip: m => `Reali grąža = nominali grąža, atėmus Lietuvos infliaciją (vartotojų kainų indeksas, Valstybės duomenų agentūra; paskutinis mėnuo ${m}). Taikoma laikotarpio grąžai, reitingams ir grafikams; svyravimas ir kalendorinių metų lentelės lieka nominalios.`, ovCommonOff: 'Visi palyginimai', ovCommonOn: 'Tik kur dalyvauja visi 6', ovCommonNote: 'Jaunesni fondai (pvz. Goindex) dalyvauja mažiau palyginimų nei kiti, todėl jų dalys skaičiuojamos iš kitokio rinkinio. „Tik kur dalyvauja visi 6“ palieka tik tuos palyginimus, kuriuose rezultatą turi visi valdytojai – tada visi lyginami vienodai.', ovLong: '1 metai ir ilgesni', ovPick: 'Įtraukti laikotarpiai:',
+  hOv: 'Bendra reitingų lentelė (visos grupės ir laikotarpiai)', ovAll: 'Visi laikotarpiai', realOff: 'Nominali', realOn: 'Reali (po infliacijos)', realTip: m => `Reali grąža = nominali grąža, atėmus Lietuvos infliaciją (vartotojų kainų indeksas, Valstybės duomenų agentūra; paskutinis mėnuo ${m}). Taikoma tik linijinėms grąžų diagramoms ir jų lentelėms; grąžų lentelės (heatmap), rizika ir metų lentelės lieka nominalios. Kiekvieną apsilankymą vėl išjungiama.`, ovCommonOff: 'Visi palyginimai', ovCommonOn: 'Tik kur dalyvauja visi 6', ovCommonNote: 'Jaunesni fondai (pvz. Goindex) dalyvauja mažiau palyginimų nei kiti, todėl jų dalys skaičiuojamos iš kitokio rinkinio. „Tik kur dalyvauja visi 6“ palieka tik tuos palyginimus, kuriuose rezultatą turi visi valdytojai – tada visi lyginami vienodai.', ovLong: '1 metai ir ilgesni', ovPick: 'Įtraukti laikotarpiai:',
   hBar: 'Laikotarpio grąža', mxlTip2: 'Rodikliai su naudotomis dienų vieneto vertėmis ir Excel formulėmis', mxl: 'Excel su formulėmis', mxlTip: 'Keturios lentelės su naudotomis vieneto vertėmis ir Excel formulėmis – kiekvieną skaičių galima patikrinti', gxBtn: 'Nuo Goindex pradžios', gxNote: d => `Įjungta „Nuo Goindex pradžios“: kiekvienoje amžiaus grupėje visi fondai skaičiuojami nuo Goindex fondo pradžios (${d}) arba nuo laikotarpio pradžios, jei ji vėlesnė, todėl visi šeši tiekėjai lyginami per tas pačias datas.`,
   nOv: (pers, ng) => `Kaip skaityti: kiekvienoje iš ${ng} amžiaus grupių ir kiekvienu pažymėtu laikotarpiu (${pers}) tiekėjai surikiuojami pagal grąžą – kiekvienas toks rikiavimas yra vienas palyginimas. „Palyginimų“ = kiek rikiavimų tiekėjas dalyvavo (jis neįtraukiamas, jei laikotarpio pradžioje jo fondo dar nebuvo arba nėra naujų duomenų; rikiavimai, kuriuose mažiau nei 3 tiekėjai, praleidžiami), todėl daugiausia gali būti ${ng} × laikotarpių skaičius. „1 vietų“ = kiek kartų buvo pirmas; „% 1 vietų“ ir „% 1–2 vietų“ = dalis nuo jo palyginimų; „Vid. vieta“ = vidutinė vieta (1 = geriausia). Kiekvienas laikotarpis baigiasi savo grupės paskutine diena.`,
   mMarket: p => `Laikotarpis: ${p}. Spalvos rodo vietą kiekvienoje eilutėje (žalia – geriausia, raudona – prasčiausia).`,
@@ -195,12 +195,13 @@ const byId = id => DATA.groups.find(g => g.id === id);
 
 /* ---------- būsenos išsaugojimas (naršyklėje) ir dalijimosi nuoroda ---------- */
 function saveState() {
-  try { localStorage.setItem(STKEY, JSON.stringify({ fgv: P.fgv, real: !!P.real, period: P.period, from: P.from, to: P.to, group: P.group, provs: [...P.provs], adv: P.adv, rfUser: P.rf, view: P.view, diffRef: P.diffRef, hmProv: P.hmProv, hmGroup: P.hmGroup, mref: P.mref, cpi: !!P.cpi, sumWin: P.sumWin, ovP: [...P.ovP], gx: P.gx, idx: [...P.idx] })); } catch (e) {}
+  try { localStorage.setItem(STKEY, JSON.stringify({ fgv: P.fgv, period: P.period, from: P.from, to: P.to, group: P.group, provs: [...P.provs], adv: P.adv, rfUser: P.rf, view: P.view, diffRef: P.diffRef, hmProv: P.hmProv, hmGroup: P.hmGroup, mref: P.mref, cpi: !!P.cpi, sumWin: P.sumWin, ovP: [...P.ovP], gx: P.gx, idx: [...P.idx] })); } catch (e) {}
 }
 function applyState(s) {
   if (!s) return;
   if (PRESET_IDS.includes(s.period) || s.period === 'custom' || isCalPeriod(s.period)) P.period = s.period;
-  P.real = s.real === true && typeof CPI !== 'undefined';   // reali grąža – tik „Fondų palyginimo“ grafikui (savininkas 2026-10-16)
+  // reali grąža NEatkuriama iš išsaugotos būsenos (savininkas 2026-12-09: likęs įjungtas „Reali“ rodė −3,02 % vietoj +3,55 % ir atrodė kaip klaida) – kiekvienas apsilankymas prasideda nominalia
+  if (s.fromUrl && s.real === true && typeof CPI !== 'undefined') P.real = true;
   if (typeof s.from === 'string') P.from = s.from; if (typeof s.to === 'string') P.to = s.to;
   if (s.group === 'all' || byId(s.group)) P.group = s.group;
   if (s.fgv === 'one' || s.fgv === 'all') P.fgv = s.fgv;
@@ -225,7 +226,7 @@ function loadHash() {
   const s = {};
   if (q.get('p')) s.period = q.get('p'); if (q.get('f')) s.from = q.get('f'); if (q.get('t')) s.to = q.get('t'); if (q.get('g')) s.group = q.get('g');
   if (q.get('v')) s.provs = q.get('v').split(','); if (q.get('rf')) { s.rf = parseFloat(q.get('rf')); s.fromUrl = true; } if (q.get('adv')) s.adv = q.get('adv') === '1';
-  if (q.get('vw')) s.view = q.get('vw'); if (q.get('dr')) s.diffRef = q.get('dr'); if (q.get('hm')) s.hmProv = q.get('hm'); if (q.get('sw')) s.sumWin = q.get('sw'); if (q.get('oh')) s.ovH = q.get('oh'); if (q.get('op')) s.ovP = q.get('op').split(','); if (q.get('gx')) s.gx = q.get('gx') === '1'; if (q.has('ix')) s.idx = q.get('ix') ? q.get('ix').split(',') : [];
+  if (q.get('vw')) s.view = q.get('vw'); if (q.get('dr')) s.diffRef = q.get('dr'); if (q.get('hm')) s.hmProv = q.get('hm'); if (q.get('sw')) s.sumWin = q.get('sw'); if (q.get('oh')) s.ovH = q.get('oh'); if (q.get('op')) s.ovP = q.get('op').split(','); if (q.get('gx')) s.gx = q.get('gx') === '1'; if (q.has('ix')) s.idx = q.get('ix') ? q.get('ix').split(',') : []; if (q.get('rl') === '1') { s.real = true; s.fromUrl = true; }
   applyState(s);
   if (q.get('l') === 'en' || q.get('l') === 'lt') lang = q.get('l');
   if (q.get('ev') === '1') P.events = true;
@@ -235,7 +236,7 @@ function shareUrl() {
   const q = new URLSearchParams();
   q.set('p', P.period); if (P.period === 'custom') { q.set('f', P.from); q.set('t', P.to); }
   q.set('g', P.group); q.set('v', [...P.provs].join(',')); q.set('l', lang);
-  if (P.events) q.set('ev', '1'); if (P.zoom) q.set('z', iso(P.zoom[0]) + '_' + iso(P.zoom[1]));
+  if (P.events) q.set('ev', '1'); if (P.real) q.set('rl', '1'); if (P.zoom) q.set('z', iso(P.zoom[0]) + '_' + iso(P.zoom[1]));
   if (P.adv) { q.set('adv', '1'); if (P.rf !== null) q.set('rf', P.rf); }
   if (P.view !== 'ret') { q.set('vw', P.view); q.set('dr', P.diffRef); }
   q.set('sw', P.sumWin); q.set('op', [...P.ovP].join(',')); if (P.gx) q.set('gx', '1'); if (P.hmProv) q.set('hm', P.hmProv); q.set('ix', [...P.idx].join(','));
@@ -1218,7 +1219,7 @@ function drawChart0() {
     const s = seriesOf(f, x0, x1); if (s && s.points.length > 1) series.push({ provider: f.provider, label: f.label, color: f.color, dash: f.dash, points: s.points });
   });
   const evs = P.events ? sortedEv.filter(e => e.day >= x0 && e.day <= x1) : [];
-  $('mChart').textContent = (P.zoom ? T().mZoom(groupLabel(g), iso(x0), iso(x1)) : T().mChart(groupLabel(g), `${cs !== null ? $('csSel').selectedOptions[0].textContent.replace(/ \(.*\)$/, '') : periodText()} (${iso(a0)} → ${iso(rng.end)})`)) + (P.view === 'diff' ? ' ' + T().mDiff(chartRef) : '');
+  $('mChart').textContent = (P.zoom ? T().mZoom(groupLabel(g), iso(x0), iso(x1)) : T().mChart(groupLabel(g), `${cs !== null ? $('csSel').selectedOptions[0].textContent.replace(/ \(.*\)$/, '') : periodText()} (${iso(a0)} → ${iso(rng.end)})`)) + (P.view === 'diff' ? ' ' + T().mDiff(chartRef) : '') + (P.real ? ' · ' + T().realOn : '');
   const late = series.hidden.map(h => `${labelOf(h.provider)} (${iso(h.start)})`);
   if (late.length) $('mChart').textContent += ' ' + T().notShown(late.join(', '));
   $('resetZoom').hidden = !P.zoom;
@@ -1370,7 +1371,7 @@ function fgRender(ALL) {   // vaizdas (P.fgv) nepriklauso nuo grupės pasirinkim
       const series = buildSeries(fs, pt.rng.anchor, pt.rng.end), late = (series.hidden || []).map(h => `${labelOf(h.provider)} (${iso(h.start)})`);
       $('fgm' + i).textContent = `${periodText()}: ${iso(pt.rng.anchor)} → ${iso(pt.rng.end)}${P.real ? ' · ' + T().realOn : ''}${late.length ? ' ' + T().notShown(late.join(', ')) : ''}`;
       const rk = series.map(r => ({ r, v: r.points.length ? r.points[r.points.length - 1][1] : null })).filter(o => o.v != null).sort((x, y) => y.v - x.v);   // reitingas – kaip grafiko galutinės reikšmės
-      $('fgt' + i).innerHTML = `<thead><tr><th>${T().thRank}</th><th style="text-align:left">${T().thFund}</th><th>${T().ret}</th></tr></thead><tbody>`
+      $('fgt' + i).innerHTML = `<thead><tr><th>${T().thRank}</th><th style="text-align:left">${T().thFund}</th><th>${P.real ? T().realOn : T().ret}</th></tr></thead><tbody>`
         + rk.map((o, k) => `<tr><td class="n">${k + 1}</td><td class="name"><span class="sw" style="background:${colorOf(o.r.provider)}"></span>${labelOf(o.r.provider)}</td><td class="${k === 0 ? 'best ' : ''}${o.v >= 0 ? 'pos' : 'neg'}">${pct(o.v, 2)}</td></tr>`).join('') + '</tbody>';
             return { el: $('fgc' + i), series, a: pt.rng.anchor, e: pt.rng.end }; });
   } finally { REAL = false; }
@@ -2134,13 +2135,13 @@ function syncAll() {
   if (!rs && typeof CPI !== 'undefined') {
     rs = document.createElement('div'); rs.className = 'seg'; rs.id = 'realSeg'; rs.setAttribute('role', 'group');
     rs.innerHTML = '<button type="button" data-v="0"></button><button type="button" data-v="1"></button>';
-    $('viewSeg').before(rs);
+    $('fgSeg').after(rs);   // matomas abiem vaizdais (anksčiau – paslėptoje „Viena grupė“ kortelėje)
     rs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; P.real = b.dataset.v === '1'; saveState(); syncAll(); });
   }
   if (rs) {
     rs.querySelectorAll('button').forEach(b => { b.textContent = b.dataset.v === '1' ? T().realOn : T().realOff; b.setAttribute('aria-pressed', String(!!P.real === (b.dataset.v === '1'))); });
     const ks = Object.keys(CPI); rs.title = T().realTip(ks[ks.length - 1]);
-    let rn = $('realNote'); if (!rn) { rn = document.createElement('p'); rn.className = 'note'; rn.id = 'realNote'; rn.style.margin = '6px 0 0'; $('chartCard').append(rn); }
+    let rn = $('realNote'); if (!rn) { rn = document.createElement('p'); rn.className = 'note'; rn.id = 'realNote'; rn.style.cssText = 'margin:0 0 10px;padding:8px 12px;border-left:4px solid #b45309;background:rgba(180,83,9,.10);font-weight:600'; $('fgSeg').closest('.tools').after(rn); }
     rn.hidden = !P.real; rn.textContent = P.real ? T().realTip(ks[ks.length - 1]) : '';
   }
   $('periods').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === P.period));
@@ -2239,7 +2240,7 @@ let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() 
 /* paaiškinimai naujiems rodikliams */
 /* LV/EE kopijose infliacija – tos šalies Eurostat SVKI (build_baltic_perf: cpi[šalis]), ne Lietuvos (savininkas 2026-11-11) */
 if (PX && PX.c !== 'LT') { const N = { LV: ['Latvia', 'Latvian', 'Latvija', 'Latvijos'], EE: ['Estonia', 'Estonian', 'Estija', 'Estijos'] }[PX.c];
-  if (N) { Object.assign(I18N.en, { cpiLine: `Inflation (HICP, ${N[0]})`, realTip: m => `Real return = nominal return adjusted for ${N[1]} inflation (harmonised index of consumer prices, Eurostat; latest month ${m}). Applies to period returns, rankings and charts; volatility and calendar-year tables stay nominal.` });
-    Object.assign(I18N.lt, { cpiLine: `Infliacija (SVKI, ${N[2]})`, realTip: m => `Reali grąža = nominali grąža, atėmus ${N[3]} infliaciją (suderintas vartotojų kainų indeksas, Eurostat; paskutinis mėnuo ${m}). Taikoma laikotarpio grąžai, reitingams ir grafikams; svyravimas ir kalendorinių metų lentelės lieka nominalios.` }); } }
+  if (N) { Object.assign(I18N.en, { cpiLine: `Inflation (HICP, ${N[0]})`, realTip: m => `Real return = nominal return adjusted for ${N[1]} inflation (harmonised index of consumer prices, Eurostat; latest month ${m}). Applies only to the return line charts and their tables; the return tables (heatmap), risk and year tables stay nominal. Switched off again on each visit.` });
+    Object.assign(I18N.lt, { cpiLine: `Infliacija (SVKI, ${N[2]})`, realTip: m => `Reali grąža = nominali grąža, atėmus ${N[3]} infliaciją (suderintas vartotojų kainų indeksas, Eurostat; paskutinis mėnuo ${m}). Taikoma tik linijinėms grąžų diagramoms ir jų lentelėms; grąžų lentelės (heatmap), rizika ir metų lentelės lieka nominalios. Kiekvieną apsilankymą vėl išjungiama.` }); } }
 Object.assign(I18N.lt.info, { gross: 'Metinė grąža + dabartinis valdymo mokestis (Lietuvos banko sąrašas). Parodo, kaip sekėsi investuoti prieš mokestį – kiek skirtumą tarp fondų lemia mokestis, o kiek investavimas. Apytikslė: mokestis laikomas pastoviu visą laikotarpį.', calmar: 'Metinė grąža ÷ didžiausio kritimo laikotarpyje dydis (Calmar koeficientas). Kuo didesnis, tuo daugiau grąžos gauta už patirtą didžiausią nuosmukį.' });
 Object.assign(I18N.en.info, { gross: 'Annualised return + current management fee (Bank of Lithuania list). Shows investment results before the fee – how much of the gap between funds comes from the fee and how much from investing. Approximate: the fee is assumed constant over the period.', calmar: 'Annualised return ÷ size of the largest fall in the period (Calmar ratio). Higher = more return for the worst drawdown suffered.' });

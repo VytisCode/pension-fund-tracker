@@ -103,6 +103,53 @@ def check_slides(browser, base: str) -> list:
     return out
 
 
+# Linijinių grąžų diagramų galutinės reikšmės = vieneto verčių grąža (savininkas 2026-12-09: grafikai rodė −3,02 % vietoj +3,55 %,
+# nes naršyklėje buvo likęs įjungtas „Reali grąža“ ir jungiklis nesimatė). Tikrinama: 1) išsaugota būsena „real: true“
+# nebeįjungia realios grąžos; 2) kiekvieno grafiko ir jo lentelės galutinė reikšmė = v(pabaiga) / v(pradžia) − 1,
+# skaičiuojant nepriklausomai tiesiai iš DATA (tas pats, ką rodo heatmap lentelės).
+LINE_PAGES = ["performance.html", "performance3.html", "baltic_lt.html", "baltic_lv.html", "baltic_ee.html"]
+LINE_JS = r"""() => {
+  const out = []; if (P.real) out.push('reali grąža įsijungė iš išsaugotos būsenos');
+  const lob = (f, d) => { let a = -1; for (let i = 0; i < f.d.length; i++) { if (f.d[i] <= d) a = i; else break; } return a; };
+  for (const per of ['ytd', '1y', '3y', 'max']) {
+    P.period = per; P.fgv = 'all'; renderFunds();
+    DATA.groups.forEach((g, i) => {
+      const c = FG[i]; if (!c) return; const rng = rangeFor(g, true);
+      const rows = [...document.querySelectorAll('#fgt' + i + ' tbody tr')].map(t => t.cells[2].textContent);
+      c.series.forEach((r, k) => {
+        const f = g.funds.find(x => x.provider === r.provider); let ia = lob(f, rng.anchor); const ie = lob(f, rng.end);
+        if (ia < 0 && f.d[0] - rng.anchor <= 7 && Math.abs(f.v[0] - 1) < 0.005) ia = 0;
+        const want = (f.v[ie] / f.v[ia] - 1) * 100, got = r.points[r.points.length - 1][1];
+        if (Math.abs(want - got) > 1e-9) out.push(`${per} ${g.id} ${r.provider}: grafikas ${got.toFixed(2)} ≠ ${want.toFixed(2)}`);
+      });
+      const vals = c.series.map(r => r.points[r.points.length - 1][1]).sort((a, b) => b - a);
+      rows.forEach((t, k) => { const v = parseFloat(t.replace(/[^0-9,.\-−]/g, '').replace('−', '-').replace(',', '.'));
+        if (vals[k] === undefined || Math.abs(v - vals[k]) > 0.006) out.push(`${per} ${g.id}: lentelė ${t} ≠ grafikas ${vals[k]}`); });
+    });
+  }
+  return out.slice(0, 5);
+}"""
+
+
+def check_lines(browser, base: str) -> list:
+    out = []
+    keys = ["perfState", "perfState3"] + [f"perfStateX{c}{p}" for c in ("LT", "LV", "EE") for p in ("II", "III")]
+    init = "try{" + "".join(f"localStorage.setItem('{k}',JSON.stringify({{real:true,fgv:'all'}}));" for k in keys) + "}catch(e){}"
+    for name in LINE_PAGES:
+        if not (DOCS / name).exists():
+            continue
+        pg = browser.new_page(viewport={"width": 1300, "height": 900})
+        pg.add_init_script(init)
+        try:
+            pg.goto(base + name, wait_until="load", timeout=60000)
+            pg.wait_for_timeout(2500)
+            out += [f"{name} linijiniai grafikai: {x}" for x in pg.evaluate(LINE_JS)]
+        except Exception as e:  # noqa: BLE001
+            out.append(f"{name} linijiniai grafikai: patikra nepavyko ({e.__class__.__name__}: {str(e)[:120]})")
+        pg.close()
+    return out
+
+
 def main() -> int:
     try:
         from playwright.sync_api import sync_playwright
@@ -148,6 +195,7 @@ def main() -> int:
                 problems += [f"{page_name_l}: JS klaida – {x}" for x in errs[:3]]
                 pg.close()
             problems += check_slides(browser, base)
+            problems += check_lines(browser, base)
             browser.close()
     finally:
         srv.shutdown()
