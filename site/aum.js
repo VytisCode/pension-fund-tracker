@@ -198,6 +198,9 @@ function periodStart(per, end, first) {
 const FUND_COLORS = ['#2f6f4f', '#d9822b', '#3b5bdb', '#c2255c', '#0c8599', '#7048e8', '#8d6e2f', '#e8590c', '#5c940d', '#495057', '#1098ad', '#a61e4d'];
 const fundKey = f => `${f.pl}|${f.p}|${f.n}`;
 const fundShort = f => f.n.replace(' tikslinės grupės pensijų fondas', '').replace(' gimusiems', '').replace(/ m\.$/, '').replace('–', '-');
+// formulių blokai suskleisti (savininkas 2026-12-09: „kad neužimtų ekrano vietos“); atidarytas lieka atidarytas perpiešiant
+const FX_OPEN = {};
+const fxFold = (id, head, body) => `<details class="fxd"${FX_OPEN[id] ? ' open' : ''} ontoggle="FX_OPEN['${id}']=this.open"><summary>${head}</summary>${body}</details>`;
 let hc = null;
 function renderChart() {
   const bar = document.getElementById('chBar');
@@ -310,7 +313,7 @@ function renderChart() {
     return `<span><span class="sw" style="background:${r.color || colorOf(r.m)}"></span><b>${r.label || MLABEL[r.m]}</b>: ${f1(a1)} ÷ ${f1(a0)} − 1 = <b class="${pc >= 0 ? 'pos' : 'neg'}">${signed(pc, x => num(x, 2))}${pctSfx()}</b> (${signed(ch, f1)} ${U}${br})<small>${iso(r.s.d[i0])} – ${iso(r.s.d[i1])}</small></span>`; }).filter(Boolean);
   const rg = fx.map(x => x.match(/<small>([^<]*)<\/small><\/span>$/)[1]), one = rg.every(x => x === rg[0]);   // vienodas laikotarpis – rodomas vieną kartą antraštėje
   const fxs = fx.map(x => one ? x.replace(/<small>[^<]*<\/small><\/span>$/, '</span>') : x.replace(/<small>/, ' <small>'));
-  sm.innerHTML = fx.length ? `<b>${sumMode ? T().sumH : T().fxH}</b>${one ? ` <small>${rg[0]}</small>` : ''}<br>${fxs.join('<br>')}<br><small>${T().fxNote}</small>` : '';
+  sm.innerHTML = fx.length ? fxFold('chSum', `<b>${sumMode ? T().sumH : T().fxH}</b>${one ? ` <small>${rg[0]}</small>` : ''}`, `${fxs.join('<br>')}<br><small>${T().fxNote}</small>`) : '';
   el._pngCtx = () => { const o = bar.querySelector('#chG'); return [ST.mode === 'pp' ? '' : T().plName(ST.pl), o ? o.options[o.selectedIndex].textContent.replace('…', '') : '', ST.mode === 'sel' ? raw.map(r => r.label).join(', ') : ''].filter(Boolean).join(' · '); };
 }
 
@@ -521,7 +524,7 @@ function renderImpact() {
     return `<span>${r.m === 'SEB' ? '<b>' : ''}${MLABEL[r.m]}${r.m === 'SEB' ? '</b>' : ''}: ${es.length > 1 ? '(' : ''}${es.map(e => f1(-e.flow)).join(' + ')}${es.length > 1 ? ')' : ''} ÷ ${f1(r.base)} = <b class="neg">−${num(r.v, 1)}${pctSfx()}</b> <small>${ds}</small></span>`; };
   const rs = d.rows.slice().sort((a, b) => (b.m === 'SEB') - (a.m === 'SEB') || a.v - b.v);
   const d0 = (first('SEB').dates || [])[0] || '';
-  fx.innerHTML = `<b>${S.riFxH}</b><br>${rs.map(line).join('<br>')}<br>${S.riFxAll}: ${f1(d.P)} ÷ ${f1(d.B)} = <b class="neg">−${num(d.w, 1)}${pctSfx()}</b><br><small>${S.riFxNote(d0 ? 'SEB – ' + d0 : '')}</small>`;
+  fx.innerHTML = fxFold('riFx', `<b>${S.riFxH}</b>`, `${rs.map(line).join('<br>')}<br>${S.riFxAll}: ${f1(d.P)} ÷ ${f1(d.B)} = <b class="neg">−${num(d.w, 1)}${pctSfx()}</b><br><small>${S.riFxNote(d0 ? 'SEB – ' + d0 : '')}</small>`);
 }
 
 /* ---------- išmokėjimų Excel: langeliai – formulės, kad būtų galima patikrinti ---------- */

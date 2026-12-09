@@ -1280,6 +1280,7 @@ table.myt.yrs td.l { width: 18%; } table.myt.yrs { font-size: 12.5px; } table.my
 [data-design="v2"] .ctop > .ctools { position: static; margin: 0 0 4px auto; }
 .aumsum { font-size: 13.5px; color: var(--text-2); margin-top: 8px; line-height: 1.7; }
 .aumsum:empty { display: none; }
+.aumsum details.fxd > summary { cursor: pointer; width: fit-content; } .aumsum details.fxd > summary b { font-weight: 600; }
 .aumsum b.pos { color: var(--dpos, var(--accent)); } .aumsum b.neg { color: var(--dneg); }
 /* „Baltija ir pasaulis“ (OECD, site/oecd.js, 2026-12-01): didelis skaičius, šalių juosta, metų slankiklis */
 [data-design="v2"] .wdhero { position: relative; overflow: hidden; border-radius: 22px; padding: 22px 24px 18px; margin: 6px 0 18px; color: #fff;
