@@ -1,0 +1,241 @@
+https://www.eia.gov/todayinenergy/detail.php?id=68245
+
+Crude oil prices and refinery margins generally increased throughout the third quarter -
+U.S. Energy Information Administration (EIA)
+Skip to sub-navigation
+U.S. Energy Information Administration - EIA - Independent Statistics and Analysis
+Menu
+Statistics
+Analysis
+Tools
+Education
+News
+Enter Search Term(s):
+Search
+Today in Energy
+Skip to page content
+Recent articles
+Browse by tag
+liquid fuels
+natural gas
+electricity
+oil/petroleum
+production/supply
+crude oil
+consumption/demand
+generation
+prices
+map
+states
+exports/imports
+international
+coal
+renewables
+weather
+forecasts/projections
+gasoline
+capacity
+steo (short-term energy outlook)
+Prices
+Archive
+About
+Glossary
+FAQS
+In-brief analysis
+October 5, 2026
+Crude oil prices and refinery margins generally increased throughout the third quarter
+Data source: Bloomberg L.P.
+Note: 3Q26=third quarter of 2026
+Petroleum markets in the third quarter of 2026 (3Q26) were characterized by increasing prices for crude oil and petroleum products amid persistent conflict in the Middle East.
+Crude oil prices
+Crude oil prices steadily climbed in 3Q26 as markets adjusted to renewed military strikes in the Middle East. The front-month futures price of a barrel of Brent crude oil began the quarter at $72 per barrel (b) on July 1, the lowest since February 26, two days before the start of the war. The low prices at the start of the quarter reflected increased flows through the Strait of Hormuz in June following the June 17 Memorandum of Understanding (MOU).
+Following the resumption of military strikes on July 7 , crude oil prices increased, with the futures price passing $100/b on July 23 and then trading between $79/b and $98/b until September 8. Daily price volatility in this period generally reflected:
+Market responses to public statements by U.S., Iranian, and other regional leaders on military plans and the likelihood of a peace deal
+Flows and disruptions to flows through the Strait of Hormuz
+Other supply risks and disruptions, such as attacks on oil export infrastructure in Russia
+Crude oil futures prices passed $100/b again on September 9 following an escalation of military action against energy infrastructure in the Middle East and Russia, including:
+U.S. and Iranian attacks on crude oil tankers
+U.S. blockade on Iranian oil exports
+Attacks on pumping stations along Saudi Arabia’s East-West pipeline
+Attacks on Saudi Arabian oil tankers around the Bab el-Mandeb Strait
+Ukraine’s drone attacks on Novorossiysk , one of Russia’s major oil terminals on the Black Sea
+Prices also increased because some of the measures that had helped to mitigate the price effects of reduced global supplies earlier in the year began to unwind. Since April, reduced crude oil imports to China lowered global oil demand, absorbing some of the shock of reduced supply from the Middle East. In 3Q26, China continued to import far less crude oil than it did before the war. However, China’s 3Q26 crude oil imports were up from May and June, adding some demand back into the market. Additionally, releases from the U.S. Strategic Petroleum Reserve slowed significantly in September, limiting additional sources of supply as the disruption has continued.
+The futures price for Brent crude oil peaked on September 15 at $109/b while spot prices reached as high as $132/b around the same time. Like in April, disruptions of supply— particularly out of Saudi Arabia —put more pressure on Brent crude oil spot prices as buyers struggled to find short-term supply amid the escalating military action. Crude oil prices averaged around $104/b in the final two weeks of the quarter as markets balanced peace discussions with the possibility of a wider scale war.
+Refinery margins
+Like in the previous quarter, U.S. refineries ran at unseasonally high levels in 3Q26 with utilization averaging 95%, processing the most crude oil for the third quarter since 2019, when refining capacity was 4% higher. High refinery inputs reflected strong margins for transportation fuels. Motor gasoline , distillate , and jet fuel crack spreads —measures of the refinery margins for these fuels—were all elevated. The quarterly average gasoline crack spread more than doubled the year-ago level despite declining in the second half of the quarter, and the distillate and jet fuel crack spreads almost tripled their year-ago levels as a result of tight global supply.
+Data source: Bloomberg L.P.
+Note: The crack spreads reflect the New York Harbor spot prices for RBOB, ultra-low sulfur diesel, and jet fuel minus the Dated Brent spot price. 3Q26=third quarter of 2026
+Crack spreads were highest for distillate fuel oil and second highest for jet fuel because the disrupted refining activities in Russia, China, and the Middle East supplied large shares of these fuels to global markets. U.S. distillate fuel supplies have become tight because of high exports to markets in short supply, as well as higher costs for importing regions, such as the U.S. East Coast. As of the week ending September 25, U.S. distillate fuel inventories were 13% below the five-year (2021–2025) average while U.S. gasoline inventories and jet fuel inventories were 7% below and 3% above their five-year averages, respectively.
+Principal contributor: Jimmy Troderman
+Tags:
+Saudi Arabia , Brent , crude oil , oil/petroleum , China
+More recent articles ›
+About EIA
+Open Data
+Legacy
+Contact Us
+U.S. Energy Information Administration
+1000 Independence Ave., SW
+Washington, DC 20585
+Policies
+Privacy/Security
+Copyright & Reuse
+Accessibility
+Information Quality
+Freedom of Information Act (FOIA)
+Related Sites
+usa.gov
+U.S. Department of Energy
+Stay Connected
+Facebook
+X
+Youtube
+LinkedIn
+Email Updates
+RSS Feeds
+Statistics
+Analysis
+Tools
+Education
+News
+Petroleum & Other Liquids
+Crude oil, gasoline, heating oil, diesel, propane, and other liquids including biofuels and natural gas liquids.
+Natural Gas
+Exploration and reserves, storage, imports and exports, production, prices, sales.
+Electricity
+Sales, revenue and prices, power plants, fuel use, stocks, generation, trade, demand & emissions.
+Coal
+Reserves, production, prices, employment and productivity, distribution, stocks, imports and exports.
+Nuclear & Uranium
+Uranium fuel, nuclear reactors, generation, spent fuel.
+Renewable & Alternative Fuels
+Includes hydropower, solar, wind, geothermal, biomass and ethanol.
+EIA Survey Forms
+Forms EIA uses to collect energy data including descriptions, links to survey instructions, and additional information.
+Total Energy
+Comprehensive data summaries, comparisons, analysis, and projections integrated across all energy sources.
+Monthly Energy Review
+Annual Energy Review
+Consumption & Efficiency
+Energy use in homes, commercial buildings, manufacturing, and transportation.
+Residential Energy Consumption Survey (RECS)
+Commercial Buildings Energy Consumption Survey (CBECS)
+Manufacturing Energy Consumption Survey (MECS)
+U.S. States
+State energy information, including overviews, rankings, data, and analyses.
+State Energy Data System (SEDS)
+International
+International energy information, including overviews, rankings, data, and analyses.
+International Energy Statistics
+Environment
+Greenhouse gas data, voluntary reporting, electric power plant emissions.
+U.S. Energy-Related Carbon Dioxide Emissions
+Energy-Related Carbon Dioxide Emissions at the State Level, 2005-2016
+Energy-Related Carbon Dioxide Emissions at the State Level
+Analysis and Projections
+Monthly and yearly energy forecasts, analysis of energy topics, financial analysis, congressional reports.
+Short-Term Energy Outlook
+Annual Energy Outlook
+Special Reports
+Special market analysis and/or data requests.
+EIA-112 Residential Utility Disconnections
+SHIP Act
+Energy & Financial Markets: What Drives Crude Oil Prices?
+International
+International energy analyses.
+Regional Analysis Briefs
+Country Analysis Briefs
+World Oil Transit Chokepoints
+OPEC Revenue
+Global Energy Security Data
+Glossary
+Data Tools, Apps, & Maps
+Tools to customize searches, view specific data sets, study detailed documentation, and access time-series data.
+Open Data
+EIA's free and open data available as API, Excel add-in, bulk files, and widgets
+EIA Beta
+Come test out some of the products still in development and let us know what you think!
+Open Source Code
+EIA's open source code, available on GitHub.
+All Reports & Products
+EIA Survey Forms
+Forms EIA uses to collect energy data including descriptions, links to survey instructions, and additional information.
+Email Updates
+Sign up for email subscriptions to receive messages about specific EIA products
+RSS Feeds
+Subscribe to feeds for updates on EIA products including Today in Energy and What's New.
+Follow us. . .
+A-Z Index
+A |
+B |
+C |
+D |
+E |
+F |
+G |
+H |
+I |
+J |
+K |
+L |
+M |
+N |
+O |
+P |
+Q |
+R |
+S |
+T |
+U |
+V |
+W |
+XYZ
+Today in Energy
+Short, timely articles with graphics on energy, facts, issues, and trends.
+Energy Explained
+What is Energy?
+Units & Calculators
+U.S. Energy Facts
+Use of Energy
+Energy & Environment
+Petroleum
+Hydrocarbon Gas Liquids
+Natural Gas
+Coal
+Nuclear
+Electricity
+Hydrogen
+Hydropower
+Biofuels
+Biomass
+Wind
+Geothermal
+Solar
+For Teachers
+Lesson plans, science fair experiments, field trips, teacher guide, and career corner.
+Glossary
+FAQs
+Coal
+Conversion & Equivalents
+Oil/Petroleum
+Diesel
+Electricity
+Environment
+Gasoline
+General Energy
+Natural Gas
+Nuclear
+Prices
+Renewables
+What's New?
+Short-Term Energy Outlook
+Dec 08, 2026
+Petroleum Marketing Monthly
+Dec 01, 2026
+West Coast Transportation Fuels Markets
+Nov 30, 2026
+Press Room
+Press Releases
+Congressional Testimony
+Presentations
+Events

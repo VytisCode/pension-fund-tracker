@@ -1,0 +1,22 @@
+OK 2026-11 1 11115 https://www.seb.lt/infobankas/seb-birzos-laikmatis/birzos-laikmatis-stiprus-technologiju-imoniu-ispardavimas-pasiunte
+OK 2026-11 2 11246 https://www.seb.lt/infobankas/seb-birzos-laikmatis/birzos-laikmatis-aukstesne-nei-tiketasi-jav-infliacija-stabdo-birzu
+OK 2026-11 3 10557 https://www.seb.lt/infobankas/seb-birzos-laikmatis/birzos-laikmatis-europos-birzos-fiksuoja-naujus-rekordus-2026-11-12
+OK 2026-11 4 11290 https://www.seb.lt/infobankas/seb-birzos-laikmatis/birzos-laikmatis-aukso-kainos-nuosmukis-tesiasi-2026-11-13
+OK 2026-11 5 11570 https://www.seb.lt/infobankas/seb-birzos-laikmatis/birzos-laikmatis-po-rekordinio-ipo-siandien-birzoje-laukiama
+OK 2026-11 6 10600 https://www.seb.lt/infobankas/seb-birzos-laikmatis/birzos-laikmatis-akciju-birzose-isibegejo-ispardavimas-2026-11-20
+OK 2026-11 7 11757 https://www.seb.lt/infobankas/seb-birzos-laikmatis/birzos-laikmatis-huango-sugrizimas-i-nvidia-rinkoms-ipute-optimizmo
+OK 2026-11 8 10963 https://www.seb.lt/infobankas/seb-birzos-laikmatis/birzos-laikmatis-rinku-demesio-centre-di-imoniu-ispardavimas-fed-ir
+OK 2026-11 9 11445 https://www.seb.lt/infobankas/seb-birzos-laikmatis/birzos-laikmatis-jav-administracija-perspeja-apie-reiksmingai
+OK 2026-11 10 11755 https://www.seb.lt/infobankas/seb-birzos-laikmatis/birzos-laikmatis-lapkriti-euro-zonoje-uzfiksuota-zenkli-defliacija
+OK 2026-11 11 18538 https://www.globalbankingandfinance.com/stocks-end-rough-november-positive-note-20261130/
+-- 2026-11 12 HTTP Error 429: Too Many Requests https://www.newsminimalist.com/articles/german-bunds-head-for-second-monthly-rally-as-yields-hold-near-one-week-high-bf9d6347
+OK 2026-11 13 11602 https://tradingeconomics.com/germany/government-bond-yield/news/515063
+OK 2026-11 14 17327 https://www.hbcapitalre.com/cre-macro-watch-november-2026-jobs-treasury-yields-financing-2/
+OK 2026-11 15 19442 https://economicreader.com/u-s-stock-market-monthly-review-november-2026/
+OK 2026-11 16 9423 https://journalarta.com/en/2026/11/26/fed-inflation-treasury-yields-december-rate-vote/
+OK 2026-11 17 7915 https://www.spokesman.com/stories/2026/nov/29/stocks-set-to-end-rough-november-on-a-high-note/
+OK 2026-Q3 1 16990 https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html
+OK 2026-Q3 2 4469 https://stockanalysis.com/news/fed-raises-rates-by-quarter-point/
+OK 2026-Q3 3 9603 https://www.eia.gov/todayinenergy/detail.php?id=68245
+OK 2026-Q3 4 8761 https://www.euronews.com/2026/09/15/us-10-year-treasury-yield-breaches-5-as-global-bond-sell-off-deepens
+OK 2026-Q3 5 7083 https://cryptobriefing.com/sp-500-q3-big-tech-carries-index/

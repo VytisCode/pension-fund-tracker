@@ -1,0 +1,584 @@
+https://tradingeconomics.com/germany/government-bond-yield/news/515063
+
+German Bund Yields Slide to One-Month Low
+Calendar
+News
+Markets
+Commodities
+Indexes
+Shares
+Currencies
+Crypto
+Bonds
+Earnings
+Indicators
+Countries
+Forecasts
+Commodities
+Indexes
+Currencies
+Crypto
+Bonds
+Countries
+Indicators
+DATA PLANS
+Download historical data for 20 million indicators using your browser.
+Subscription Plans | Features
+API GATEWAY
+Direct access to our data from your apps using any programing language.
+Features | Docs | Developer
+Already a user? Login
+Light
+Dark
+System
+Notifications
+Alerts for major calendar releases, even when this tab is minimised or in the background.
+Calendar
+News
+Markets
+Commodities
+Indexes
+Shares
+Currencies
+Crypto
+Bonds
+Earnings
+Holidays
+Countries
+United States
+United Kingdom
+Euro Area
+Australia
+Canada
+Japan
+China
+Brazil
+Russia
+India
+More Countries
+Indicators
+Interest Rate
+Inflation Rate
+Unemployment Rate
+GDP Growth
+GDP per Capita
+Current Account
+Gold Reserves
+Government Debt
+Crude Oil Production
+Gasoline Prices
+Credit Rating
+More Indicators
+Forecasts
+Markets & Indicators
+Countries
+Countries
+Indicators
+Commodities
+Indexes
+Currencies
+Crypto
+Bonds
+Solutions
+Data Subscriptions
+API Access
+Pricing
+Apps
+App Store
+Google Play
+Twitter
+About
+Customers
+Investors
+Careers
+About us
+Contact
+German Bund Yields Slide to One-Month Low
+2026-01-07 08:24
+By
+Joana Ferreira
+1 min. read
+Germany’s 10-year Bund yield declined further toward 2.8%, reaching its lowest level since early December, after a run of weaker-than-expected economic data and ahead of Eurozone inflation figures due later today.
+German retail sales fell by 0.6% in November, the sharpest drop since May, defying market expectations for a 0.2% increase.
+The move followed earlier data showing annual inflation in Europe’s largest economy eased to 1.8% in December from 2.3% in November, undershooting forecasts and falling below the ECB’s 2% target for the first time since September 2024.
+Meanwhile, French consumer prices also rose less than expected, adding to the broader signs of easing inflation in the eurozone.
+As a result, money markets are now pricing in an almost zero probability of an ECB rate hike by December 2026.
+Germany 10-Year Bond Yield Germany Government Bond 10Y
+News Stream
+Bund Yields Fall to Four-Month Low
+Germany’s 10-year Bund yield fell to 3.15%, its lowest level since mid-August, tracking declines in US Treasury yields following the Fed’s widely expected 25bp rate hike. While Fed Chair Kevin Warsh signaled the possibility of further tightening in 2027, with projections pointing to two additional hikes, markets viewed his comments as less hawkish than anticipated. Investors consequently began pricing in a potential rate cut in the second half of 2027, amid slowing economic growth and rising unemployment. Meanwhile, in Europe, traders have also scaled back expectations for further ECB tightening. Euro short-term rate forwards now imply a deposit rate of 3.03% by late 2027, down from 3.16% earlier this month and 3.23% in mid-November. Equities have increasingly set the tone for government bond markets, with shifts in risk sentiment emerging as a key driver of safe-haven demand for Bunds and movements in euro area sovereign spreads.
+2026-12-10
+Bund Yields Hit Four-Month Low
+Germany’s 10-year Bund yield slipped below 3.2%, reaching its lowest level since mid-August, as investors awaited the Federal Reserve’s final policy meeting of the year. While another rate hike is expected, weaker-than-expected employment data has eased expectations for further tightening in 2027. Bond demand has also benefited from renewed concerns over the sustainability of the AI investment boom, prompting a rotation out of US technology stocks. In Europe, the European Central Bank is also expected to raise interest rates next week as it assesses the inflationary impact of the Middle East conflict and rising energy prices. ECB Chief Economist Philip Lane said on Tuesday that a 25-basis-point increase “would be prudent”. However, a weaker Eurozone growth outlook, elevated public debt levels and uncertainty surrounding France’s presidential election could limit the ECB’s room for further monetary tightening next year.
+2026-12-09
+Bund Yields Fall to Lowest Since August
+Germany’s 10-year Bund yield extended its recent decline to 3.2%, touching its lowest level since late August, supported by falling oil prices and increased demand for safe-haven assets ahead of the Federal Reserve’s final policy meeting of the year. While a US rate hike is fully priced in, expectations for further tightening in 2027 have eased following weaker-than-expected employment data. Bond demand has also benefited from renewed doubts over the sustainability of the AI investment boom, prompting investors to rotate out of US tech stocks. Meanwhile, a weaker Eurozone growth outlook and elevated public debt could constrain the European Central Bank’s scope for further tightening next year. In France, bonds have also found support from the emergence of free-market conservative David Lisnard as a potential presidential contender and expectations that Prime Minister Sébastien Lecornu will attempt to push through a deficit-reducing 2027 budget this week.
+2026-12-08
+Germany
+United States
+United Kingdom
+Euro area
+China
+Afghanistan
+Albania
+Algeria
+Andorra
+Angola
+Antigua and Barbuda
+Argentina
+Armenia
+Aruba
+Australia
+Austria
+Azerbaijan
+Bahamas
+Bahrain
+Bangladesh
+Barbados
+Belarus
+Belgium
+Belize
+Benin
+Bermuda
+Bhutan
+Bolivia
+Bosnia
+Botswana
+Brazil
+Brunei
+Bulgaria
+Burkina Faso
+Burundi
+Cambodia
+Cameroon
+Canada
+Cape Verde
+Cayman Islands
+Central African Republic
+Chad
+Channel Islands
+Chile
+China
+Colombia
+Comoros
+Congo
+Costa Rica
+Cote d Ivoire
+Croatia
+Cuba
+Cyprus
+Czech Republic
+Denmark
+Djibouti
+Dominica
+Dominican Republic
+East Asia and Pacific
+East Timor
+Ecuador
+Egypt
+El Salvador
+Equatorial Guinea
+Eritrea
+Estonia
+Ethiopia
+Euro area
+European Union
+Europe and Central Asia
+Faeroe Islands
+Fiji
+Finland
+France
+French Polynesia
+Gabon
+Gambia
+Georgia
+Germany
+Ghana
+Greece
+Greenland
+Grenada
+Guam
+Guatemala
+Guinea
+Guinea Bissau
+Guyana
+Haiti
+Honduras
+Hong Kong
+Hungary
+Iceland
+India
+Indonesia
+Iran
+Iraq
+Ireland
+Isle of Man
+Israel
+Italy
+Ivory Coast
+Jamaica
+Japan
+Jordan
+Kazakhstan
+Kenya
+Kiribati
+Kosovo
+Kuwait
+Kyrgyzstan
+Laos
+Latvia
+Lebanon
+Lesotho
+Liberia
+Libya
+Liechtenstein
+Lithuania
+Luxembourg
+Macau
+Macedonia
+Madagascar
+Malawi
+Malaysia
+Maldives
+Mali
+Malta
+Marshall Islands
+Mauritania
+Mauritius
+Mayotte
+Mexico
+Micronesia
+Moldova
+Monaco
+Mongolia
+Montenegro
+Morocco
+Mozambique
+Myanmar
+Namibia
+Nepal
+Netherlands
+Netherlands Antilles
+New Caledonia
+New Zealand
+Nicaragua
+Niger
+Nigeria
+North Korea
+Norway
+Oman
+Pakistan
+Palau
+Panama
+Palestine
+Papua New Guinea
+Paraguay
+Peru
+Philippines
+Poland
+Portugal
+Puerto Rico
+Qatar
+Republic of the Congo
+Romania
+Russia
+Rwanda
+Samoa
+Sao Tome and Principe
+Saudi Arabia
+Senegal
+Serbia
+Seychelles
+Sierra Leone
+Singapore
+Slovakia
+Slovenia
+Solomon Islands
+Somalia
+South Africa
+South Asia
+South Korea
+South Sudan
+Spain
+Sri Lanka
+Sudan
+Suriname
+Swaziland
+Sweden
+Switzerland
+Syria
+Taiwan
+Tajikistan
+Tanzania
+Thailand
+Timor Leste
+Togo
+Tonga
+Trinidad and Tobago
+Tunisia
+Turkey
+Turkmenistan
+Uganda
+Ukraine
+United Arab Emirates
+United Kingdom
+United States
+Uruguay
+Uzbekistan
+Vanuatu
+Venezuela
+Vietnam
+Virgin Islands
+Yemen
+Zambia
+Zimbabwe
+Calendar
+Forecast
+Indicators
+News
+Markets
+10-Year Bond Yield
+Currency
+Stock Market
+GDP
+Full Year GDP Growth
+GDP
+GDP Constant Prices
+GDP External Demand Contribution
+GDP from Agriculture
+GDP from Construction
+GDP from Manufacturing
+GDP from Public Administration
+GDP from Services
+GDP Growth Rate
+GDP Growth Rate YoY
+GDP per Capita
+GDP per Capita PPP
+Gross Fixed Capital Formation
+Gross National Product
+Labour
+Average Annual Wages
+Employed Persons
+Employment Change
+Employment Change YoY
+Employment Rate
+Full Time Employment
+Gross Average Monthly Wages
+Job Vacancies
+Job Vacancy Rate
+Labor Force Participation Rate
+Labour Costs
+Long Term Unemployment Rate
+Minimum Wages
+Negotiated Wage Growth
+Part Time Employment
+Population
+Productivity
+Real Wage Growth
+Retirement Age Men
+Retirement Age Women
+Unemployed Persons
+Unemployment Change
+Unemployment Rate
+Unemployment Rate Harmonised
+Wages
+Wages in Manufacturing
+Youth Unemployment Rate
+Prices
+Baden Wuerttemberg CPI YoY
+Bavaria CPI MoM
+Brandenburg CPI YoY
+Core Consumer Prices
+Core Inflation Rate
+CPI
+CPI Clothing and Footwear
+CPI Education
+CPI Food and Non-Alcoholic Beverages
+CPI Housing Utilities
+CPI Recreation, Entertainment and Culture
+CPI Restaurant and Accommodation Services
+CPI Transportation
+Energy Inflation
+Export Prices
+Food Inflation
+Harmonised Consumer Prices
+Harmonised Inflation Rate MoM
+Harmonised Inflation Rate YoY
+Hesse CPI YoY
+Import Prices
+Import Prices MoM
+Import Prices YoY
+Inflation Rate MoM
+Inflation Rate YoY
+North Rhine Westphalia CPI YoY
+PPI MoM
+PPI YoY
+Producer Prices
+Rent Inflation
+Saxony CPI YoY
+Services Inflation
+Wholesale Prices
+Wholesale Prices MoM
+Wholesale Prices YoY
+Money
+Banks Balance Sheet
+Central Bank Balance Sheet
+ECB Interest Rate
+Foreign Exchange Reserves
+Interbank Rate
+Loans to Private Sector
+Money Supply M1
+Money Supply M2
+Money Supply M3
+Private Debt to GDP
+Trade
+Auto Exports
+Balance of Trade
+Capital Flows
+Crude Oil Production
+Current Account
+Current Account Goods
+Current Account Services
+Current Account to GDP
+Exports
+Exports by Category
+Exports by Country
+External Debt
+External Debt to GDP
+Gold Reserves
+Imports
+Imports by Category
+Imports by Country
+Natural Gas Imports
+Net Foreign Direct Investment
+Remittances
+Terms of Trade
+Terrorism Index
+Tourist Arrivals
+Weapons Sales
+Government
+Asylum Applications
+Corruption Index
+Corruption Rank
+Credit Rating
+Fiscal Expenditure
+Government Budget
+Government Budget Value
+Government Debt
+Government Debt to GDP
+Government Revenues
+Government Spending
+Government Spending to GDP
+Holidays
+Military Expenditure
+Business
+Bankruptcies
+Battery Electric Vehicle Registrations
+Capacity Utilization
+Car Production
+Car Registrations
+Changes in Inventories
+Composite Leading Indicator
+Corporate Profits
+Electricity Price
+Factory Orders MoM
+Ifo Business Climate
+Ifo Current Conditions
+Ifo Expectations
+Industrial Production
+Industrial Production MoM
+Manufacturing Production
+Mining Production
+New Car Registrations YoY
+New Orders
+Steel Production
+ZEW Current Conditions
+ZEW Economic Sentiment Index
+Consumer
+Bank Interest Rate
+Consumer Credit
+Consumer Spending
+Disposable Personal Income
+Economic Sentiment
+Gasoline Prices
+GfK Consumer Confidence
+Households Debt to GDP
+Households Debt to Income
+Personal Savings
+Private Sector Credit
+Retail Sales MoM
+Retail Sales YoY
+Housing
+Building Permits
+Construction Orders
+Construction Output
+Home Ownership Rate
+House Price Index YoY
+Housing Index
+Price to Rent Ratio
+Residential Property Prices
+Taxes
+Corporate Tax Rate
+Personal Income Tax Rate
+Sales Tax Rate
+Social Security Rate
+Social Security Rate For Companies
+Social Security Rate For Employees
+Withholding Tax Rate
+Energy
+Natural Gas Stocks Capacity
+Natural Gas Stocks Injection
+Natural Gas Stocks Inventory
+Natural Gas Stocks Withdrawal
+Health
+Hospital Beds
+Hospitals
+ICU Beds
+Medical Doctors
+Nurses
+Climate
+CO2 Emissions
+Precipitation
+Temperature
+More Indicators
+National Statistics
+EUROSTAT
+World Bank
+Indicators
+Homepage
+Countries
+Indicators
+Calendar
+Forecasts
+Ratings
+Solutions
+Data Subscriptions
+API Access
+Excel Add-In
+Developer Account
+Documentation
+Pricing
+About Us
+Customers
+Careers
+Investors
+Advertisers
+About us
+Privacy
+English
+Español
+Português
+Français
+Deutsch
+Italiano
+Polski
+Indonesian
+Русский
+Türkçe
+العربية
+简体中文
+日本語
+한국어
+Copyright ©2026 TRADING ECONOMICS
+All Rights Reserved
+×
