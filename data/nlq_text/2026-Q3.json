@@ -78,12 +78,12 @@
     },
     {
      "s": 5,
-     "q": "Microsoft, Nvidia, Apple and Meta added about 300 points to the index … Around 311 of the index's roughly 500 companies posted declines over the quarter.",
+     "q": "Four stocks, Microsoft, Nvidia, Apple and Meta Platforms, added about 300 points to the index during the quarter. Around 311 of the index’s roughly 500 companies posted declines over the quarter.",
      "num": [
       "311",
       "500"
      ],
-     "check": "Citata sutrumpinta; šaltinis – kriptovaliutų portalas, prieš skelbiant klientams verta patvirtinti stipresniu šaltiniu (Morningstar, Reuters)."
+     "check": "Šaltinis – kriptovaliutų naujienų portalas; prieš skelbiant klientams verta patvirtinti stipresniu šaltiniu (Morningstar, Reuters)."
     },
     {
      "m": "rty",
@@ -136,11 +136,10 @@
     },
     {
      "s": 1,
-     "q": "… the interest rates on the deposit facility … will be increased to 2.50% … The conflict in the Middle East continues to generate inflation pressures …",
+     "q": "The Governing Council decided to raise the three key ECB interest rates by 25 basis points. Accordingly, the interest rates on the deposit facility, the main refinancing operations and the marginal lending facility will be increased to 2.50%, 2.65% and 2.90% respectively, with effect from 16 September 2026. The conflict in the Middle East continues to generate inflation pressures, and inflation is set to remain well above target for an extended period.",
      "num": [
       "2,50 %"
-     ],
-     "check": "Citata sutrumpinta – pilnas sakinys bus po šaltinių patikros."
+     ]
     },
     {
      "s": 2,
@@ -153,7 +152,7 @@
     {
      "s": 2,
      "q": "The Fed's projections, however, suggest that another rate hike could be coming yet this year.",
-     "check": "„Pirmą kartą per daugiau nei trejus metus“ – iš šaltinio antraštės „Fed returns to rate hikes after 3-year pause“."
+     "check": "„Pirmą kartą per daugiau nei trejus metus“ – iš šaltinio antraštės „Fed returns to rate hikes after 3-year pause, raising its key interest rate by 0.25 percentage points“."
     }
    ]
   },
@@ -163,15 +162,14 @@
    "n": [
     {
      "s": 4,
-     "q": "… briefly touched 5.011% on Monday … Germany's 10-year Bund yield reached 3.538%, its highest in 15 years.",
+     "q": "The benchmark 10-year US Treasury yield briefly touched 5.011% on Monday, according to Dow Jones Market Data, before falling back below 5%. Germany’s benchmark 10-year Bund yield climbed as high as 3.538%, according to Dow Jones Market Data, its highest level in 15 years.",
      "num": [
       "10 metų",
       "5 %",
       "10 metų",
       "3,54 %",
       "15 metų"
-     ],
-     "check": "Citata sutrumpinta – pilnas sakinys bus po šaltinių patikros."
+     ]
     },
     {
      "m": "gov",
@@ -205,22 +203,22 @@
    "n": [
     {
      "s": 3,
-     "q": "The front-month futures price of a barrel of Brent crude oil began the quarter at $72 per barrel (b) on July 1 …",
+     "q": "The front-month futures price of a barrel of Brent crude oil began the quarter at $72 per barrel (b) on July 1, the lowest since February 26, two days before the start of the war.",
      "num": [
       "72 JAV dolerių"
-     ],
-     "check": "Citata sutrumpinta – pilnas sakinys bus po šaltinių patikros."
-    },
-    {
-     "s": 3,
-     "q": "The futures price for Brent crude oil peaked on September 15 at $109/b … following an escalation of military action against energy infrastructure in the Middle East and Russia …",
-     "num": [
-      "109 dolerių"
      ]
     },
     {
      "s": 3,
-     "q": "Crude oil prices averaged around $104/b in the final two weeks of the quarter …",
+     "q": "The futures price for Brent crude oil peaked on September 15 at $109/b while spot prices reached as high as $132/b around the same time. Crude oil futures prices passed $100/b again on September 9 following an escalation of military action against energy infrastructure in the Middle East and Russia.",
+     "num": [
+      "109 dolerių"
+     ],
+     "check": "Du šaltinio sakiniai; antrasis – apie kainų kėlimo priežastį."
+    },
+    {
+     "s": 3,
+     "q": "Crude oil prices averaged around $104/b in the final two weeks of the quarter as markets balanced peace discussions with the possibility of a wider scale war.",
      "num": [
       "104 dolerius"
      ]
