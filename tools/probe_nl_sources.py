@@ -17,7 +17,7 @@ def text(b):
     return "\n".join(x for x in (re.sub(r"[ \t\xa0]+", " ", l).strip() for l in t.splitlines()) if x)
 
 
-for f in sorted(pathlib.Path("data/nl_text").glob("*.json")):
+for f in sorted(pathlib.Path("data/nl_text").glob("*.json")) + sorted(pathlib.Path("data/nlq_text").glob("*.json")):   # + ketvirtinis komentaras (2026-12-10)
     d = json.loads(f.read_text(encoding="utf-8"))
     for i, s in enumerate(d.get("sources", []), 1):
         u = s.get("url")

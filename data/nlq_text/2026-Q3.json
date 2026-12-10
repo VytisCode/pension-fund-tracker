@@ -1,0 +1,243 @@
+{
+ "period": "2026-Q3",
+ "drafted": "2026-12-10",
+ "checked": false,
+ "trial": true,
+ "note": "Bandomasis juodraštis (Claude 2026-12-10) – palyginimui su jau paskelbtu 2026 m. III ketvirčio komentaru.",
+ "title": {
+  "lt": "2026 m. III ketvirčio rinkų apžvalga",
+  "en": "Market review: Q3 2026"
+ },
+ "sources": [
+  {
+   "t": "ECB pranešimas spaudai, 2026-09-10",
+   "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html"
+  },
+  {
+   "t": "StockAnalysis, 2026-09-17",
+   "url": "https://stockanalysis.com/news/fed-raises-rates-by-quarter-point/"
+  },
+  {
+   "t": "JAV energetikos informacijos administracija (EIA), 2026-10-05",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68245"
+  },
+  {
+   "t": "Euronews, 2026-09-15",
+   "url": "https://www.euronews.com/2026/09/15/us-10-year-treasury-yield-breaches-5-as-global-bond-sell-off-deepens"
+  },
+  {
+   "t": "Crypto Briefing, 2026-10-02",
+   "url": "https://cryptobriefing.com/sp-500-q3-big-tech-carries-index/"
+  }
+ ],
+ "p": [
+  {
+   "lt": "Trečiąjį 2026 m. ketvirtį akcijų rinkų rezultatai skirtinguose regionuose buvo nevienodi, o obligacijų kainos krito, kylant palūkanų normoms ir energijos kainoms. Šeši iš aštuonių UAB „SEB investicijų valdymas“ valdomų II pakopos pensijų fondų per ketvirtį uždirbo teigiamą grąžą – nuo 0,6 iki 2,6 %. Konservatyviausių fondų, kuriuose obligacijos sudaro 72–80 % turto, vertė sumažėjo 1,1–1,6 %. Nuo metų pradžios visų aštuonių fondų grąža teigiama – nuo 1,5 iki 16,2 %.",
+   "en": "In the third quarter of 2026, equity market results varied across regions, while bond prices fell as interest rates and energy prices rose. Six of the eight pillar II pension funds managed by UAB SEB investicijų valdymas earned a positive return for the quarter, ranging from 0.6% to 2.6%. The most conservative funds, where bonds make up 72–80% of assets, lost 1.1–1.6% in value. Since the start of the year, all eight funds have delivered positive returns, ranging from 1.5% to 16.2%.",
+   "n": [
+    {
+     "seb": "q",
+     "num": [
+      "0,6 iki 2,6 %",
+      "1,1–1,6 %"
+     ]
+    },
+    {
+     "mix": "bd",
+     "funds": [
+      "SBN-TIPF",
+      "SBN-61/67"
+     ],
+     "num": [
+      "72–80 %"
+     ]
+    },
+    {
+     "seb": "ytd",
+     "num": [
+      "1,5 iki 16,2 %"
+     ]
+    }
+   ]
+  },
+  {
+   "lt": "JAV akcijų indeksas S&P 500 eurais per ketvirtį pakilo 2,9 %, technologijų bendrovių NASDAQ 100 – 1,1 %. Augimas buvo siauras: indeksą į viršų kėlė kelios didžiausios technologijų bendrovės, o maždaug 311 iš beveik 500 S&P 500 įmonių akcijų per ketvirtį atpigo. Mažesnių JAV įmonių akcijos (Russell 2000) eurais smuko 6,7 %.",
+   "en": "The US S&P 500 index rose 2.9% in euro terms over the quarter, and the technology-heavy NASDAQ 100 gained 1.1%. The rally was narrow: a handful of the largest technology companies lifted the index, while shares of around 311 of the almost 500 S&P 500 companies fell over the quarter. US small caps (Russell 2000) dropped 6.7% in euro terms.",
+   "n": [
+    {
+     "m": "spx",
+     "num": [
+      "2,9 %"
+     ]
+    },
+    {
+     "m": "ndx",
+     "num": [
+      "1,1 %"
+     ]
+    },
+    {
+     "s": 5,
+     "q": "Microsoft, Nvidia, Apple and Meta added about 300 points to the index … Around 311 of the index's roughly 500 companies posted declines over the quarter.",
+     "num": [
+      "311",
+      "500"
+     ],
+     "check": "Citata sutrumpinta; šaltinis – kriptovaliutų portalas, prieš skelbiant klientams verta patvirtinti stipresniu šaltiniu (Morningstar, Reuters)."
+    },
+    {
+     "m": "rty",
+     "num": [
+      "6,7 %"
+     ]
+    }
+   ]
+  },
+  {
+   "lt": "Europos akcijos (STOXX Europe 600) per ketvirtį neteko 0,7 %, Vokietijos DAX pakilo 0,8 %. Geriausiai sekėsi Japonijos akcijoms – eurais jos pabrango 6,4 %, o besivystančių šalių akcijos ūgtelėjo 0,4 %.",
+   "en": "European equities (STOXX Europe 600) lost 0.7% over the quarter, while Germany's DAX rose 0.8%. Japanese equities performed best, gaining 6.4% in euro terms, and emerging-market equities edged up 0.4%.",
+   "n": [
+    {
+     "m": "sxxp",
+     "num": [
+      "0,7 %"
+     ]
+    },
+    {
+     "m": "dax",
+     "num": [
+      "0,8 %"
+     ]
+    },
+    {
+     "m": "jpn",
+     "num": [
+      "6,4 %"
+     ]
+    },
+    {
+     "m": "em",
+     "num": [
+      "0,4 %"
+     ]
+    }
+   ]
+  },
+  {
+   "lt": "Didėjant infliacijos spaudimui, centriniai bankai griežtino pinigų politiką. ECB rugsėjo 10 d. pakėlė palūkanų normas 25 baziniais punktais – indėlių palūkanų norma padidėjo iki 2,50 %. JAV federalinis rezervų bankas rugsėjo 16 d. palūkanas padidino pirmą kartą per daugiau nei trejus metus – 0,25 procentinio punkto, iki 3,75–4,00 % intervalo, ir signalizavo, kad iki metų pabaigos gali sekti dar vienas didinimas.",
+   "en": "With inflation pressures building, central banks tightened monetary policy. On 10 September the ECB raised its interest rates by 25 basis points, lifting the deposit facility rate to 2.50%. On 16 September the US Federal Reserve raised rates for the first time in more than three years, by 0.25 percentage points to a range of 3.75–4.00%, and signalled that another hike could follow before the end of the year.",
+   "n": [
+    {
+     "s": 1,
+     "q": "The Governing Council today decided to raise the three key ECB interest rates by 25 basis points.",
+     "num": [
+      "25 baziniais punktais"
+     ]
+    },
+    {
+     "s": 1,
+     "q": "… the interest rates on the deposit facility … will be increased to 2.50% … The conflict in the Middle East continues to generate inflation pressures …",
+     "num": [
+      "2,50 %"
+     ],
+     "check": "Citata sutrumpinta – pilnas sakinys bus po šaltinių patikros."
+    },
+    {
+     "s": 2,
+     "q": "On Wednesday, September 16th, the Federal Reserve raised its key interest rate by 0.25 percentage points, bringing its target range to 3.75%–4.00%.",
+     "num": [
+      "0,25 procentinio punkto",
+      "3,75–4,00 %"
+     ]
+    },
+    {
+     "s": 2,
+     "q": "The Fed's projections, however, suggest that another rate hike could be coming yet this year.",
+     "check": "„Pirmą kartą per daugiau nei trejus metus“ – iš šaltinio antraštės „Fed returns to rate hikes after 3-year pause“."
+    }
+   ]
+  },
+  {
+   "lt": "Obligacijų pajamingumai kilo visame pasaulyje: rugsėjo viduryje JAV 10 metų obligacijų pajamingumas trumpam pasiekė 5 %, o Vokietijos 10 metų – 3,54 %, aukščiausią lygį per 15 metų. Euro zonos vyriausybių obligacijos per ketvirtį atpigo 4,4 %, ilgosios (15–30 m.) – net 9,7 %. Euro investicinio reitingo įmonių obligacijos neteko 2,5 %, aukšto pajamingumo – 1,1 %.",
+   "en": "Bond yields rose worldwide: in mid-September the US 10-year Treasury yield briefly reached 5%, and Germany's 10-year yield climbed to 3.54%, its highest level in 15 years. Euro area government bonds lost 4.4% over the quarter, and long-dated (15–30 y) bonds as much as 9.7%. Euro investment-grade corporate bonds fell 2.5%, high-yield bonds 1.1%.",
+   "n": [
+    {
+     "s": 4,
+     "q": "… briefly touched 5.011% on Monday … Germany's 10-year Bund yield reached 3.538%, its highest in 15 years.",
+     "num": [
+      "10 metų",
+      "5 %",
+      "10 metų",
+      "3,54 %",
+      "15 metų"
+     ],
+     "check": "Citata sutrumpinta – pilnas sakinys bus po šaltinių patikros."
+    },
+    {
+     "m": "gov",
+     "num": [
+      "4,4 %"
+     ]
+    },
+    {
+     "m": "gov1530",
+     "num": [
+      "9,7 %"
+     ]
+    },
+    {
+     "m": "ig",
+     "num": [
+      "2,5 %"
+     ]
+    },
+    {
+     "m": "hy",
+     "num": [
+      "1,1 %"
+     ]
+    }
+   ]
+  },
+  {
+   "lt": "Energijos kainos išliko vienu svarbiausių rinkų veiksnių. „Brent“ naftos ateities sandorių kaina ketvirtį pradėjo nuo 72 JAV dolerių už barelį, rugsėjo 15 d. pasiekė 109 dolerių piką, o paskutines dvi ketvirčio savaites vidutiniškai siekė apie 104 dolerius. Kainas kėlė eskaluoti kariniai veiksmai prieš energetikos infrastruktūrą Artimuosiuose Rytuose ir Rusijoje.",
+   "en": "Energy prices remained one of the main market drivers. Brent crude futures began the quarter at USD 72 per barrel, peaked at USD 109 on 15 September and averaged about USD 104 in the final two weeks of the quarter. Prices were pushed up by escalating military action against energy infrastructure in the Middle East and Russia.",
+   "n": [
+    {
+     "s": 3,
+     "q": "The front-month futures price of a barrel of Brent crude oil began the quarter at $72 per barrel (b) on July 1 …",
+     "num": [
+      "72 JAV dolerių"
+     ],
+     "check": "Citata sutrumpinta – pilnas sakinys bus po šaltinių patikros."
+    },
+    {
+     "s": 3,
+     "q": "The futures price for Brent crude oil peaked on September 15 at $109/b … following an escalation of military action against energy infrastructure in the Middle East and Russia …",
+     "num": [
+      "109 dolerių"
+     ]
+    },
+    {
+     "s": 3,
+     "q": "Crude oil prices averaged around $104/b in the final two weeks of the quarter …",
+     "num": [
+      "104 dolerius"
+     ]
+    }
+   ]
+  },
+  {
+   "lt": "Pagrindinės rizikos – tolesnė konflikto Artimuosiuose Rytuose eskalacija, aukštų energijos kainų poveikis infliacijai, brangstantis skolinimasis ir akcijų rinkų priklausomybė nuo nedidelio didžiųjų technologijų bendrovių rato. Todėl ir toliau svarbu išlaikyti subalansuotą ir diversifikuotą investicijų portfelį.",
+   "en": "The main risks are a further escalation of the conflict in the Middle East, the impact of high energy prices on inflation, rising borrowing costs and the equity market's dependence on a small group of large technology companies. It therefore remains important to maintain a balanced and diversified investment portfolio.",
+   "n": [
+    {
+     "check": "Vertinimas (ne faktas) – SEB komandos nuomonė, patvirtinkite."
+    }
+   ]
+  },
+  {
+   "fixed": true
+  }
+ ]
+}

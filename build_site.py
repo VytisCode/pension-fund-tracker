@@ -177,6 +177,10 @@ def main() -> None:
         build_newsletter(ver)
     except Exception as e:              # naujienlaiškis – papildomas; jo klaida neturi sustabdyti svetainės
         print("newsletter: nepavyko:", e)
+    try:
+        build_newsletter_q(ver)
+    except Exception as e:              # ketvirtinis komentaras – papildomas
+        print("newsletter_q: nepavyko:", e)
     # „Kaip tai veikia“ (savininkas 2026-11-06): duomenų gijų schema – site/how.html + site/how.js
     for n in ("how.html", "how.js"):
         shutil.copyfile(SITE / n, DOCS / n)
@@ -813,6 +817,31 @@ def build_newsletter(ver: dict) -> None:
         v = ver.get(n) or hashlib.md5((DOCS / n).read_bytes()).hexdigest()[:8]
         text = text.replace(f'src="{n}"', f'src="{n}?v={v}"').replace(f'href="{n}"', f'href="{n}?v={v}"')
     (DOCS / "newsletter.html").write_text(text, encoding="utf-8")
+
+
+def build_newsletter_q(ver: dict) -> None:
+    """Ketvirtinis „Rinkų komentaras“ klientams (savininkas 2026-12-10; newsletter_q.html + nlq.js, LT + EN, tik SEB II pakopos fondai,
+    jokio lyginimo su konkurentais). docs/data_nlq.js: rinkų ETF mėnesio grąžos eurais iš Morningstar (data/nlq_instruments.csv,
+    data/nlq_monthly.csv – papildo Claude kas ketvirtį), tekstai data/nlq_text/<YYYY-Qn>.json (checked:false, kol Vytis nepatvirtina)."""
+    import csv as _csv
+    ins = list(_csv.DictReader((ROOT / "data" / "nlq_instruments.csv").open(encoding="utf-8")))
+    mon = {}
+    for r in _csv.DictReader((ROOT / "data" / "nlq_monthly.csv").open(encoding="utf-8")):
+        mon.setdefault(r["key"], {})[r["month"]] = float(r["ret_eur_pct"])
+    txt = {}
+    for f in sorted((ROOT / "data" / "nlq_text").glob("*.json")):
+        try:
+            txt[f.stem] = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError as e:
+            print(f"nlq_text {f.name}: {e}")
+    (DOCS / "data_nlq.js").write_text("const NLQ=" + json.dumps({"ins": ins, "m": mon, "txt": txt}, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    for n in ("newsletter_q.html", "nlq.js"):
+        shutil.copyfile(SITE / n, DOCS / n)
+    text = (DOCS / "newsletter_q.html").read_text(encoding="utf-8")
+    for n in ("style.css", "common.js", "data.js", "data_nl.js", "data_nlq.js", "nlq.js"):
+        v = ver.get(n) or hashlib.md5((DOCS / n).read_bytes()).hexdigest()[:8]
+        text = text.replace(f'src="{n}"', f'src="{n}?v={v}"').replace(f'href="{n}"', f'href="{n}?v={v}"')
+    (DOCS / "newsletter_q.html").write_text(text, encoding="utf-8")
 
 
 def build_cpi() -> None:

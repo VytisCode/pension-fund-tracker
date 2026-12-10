@@ -47,6 +47,9 @@
   .nlhow { float: right; max-width: 330px; margin: 0 0 8px 14px; font-size: 12.5px; color: var(--text-2); border: 1px solid var(--line, #ddd); border-radius: 8px; padding: 6px 10px; background: var(--bg-2, transparent); }
   .nlhow summary { cursor: pointer; font-weight: 600; color: var(--text); }
   .nlhow ul { margin: 6px 0 0; padding-left: 16px; } .nlhow li { margin: 3px 0; }
+  .nlsw { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 10px; }
+  .nlsw a, .nlsw b { padding: 5px 12px; font-size: 13px; text-decoration: none; color: var(--text-2); }
+  .nlsw b { background: color-mix(in srgb, var(--accent, #2f6b5a) 16%, transparent); color: var(--text); }
   @media (max-width: 700px) { .nlhow { float: none; max-width: none; margin: 0 0 8px; } }
 </style>
 </head>
@@ -55,6 +58,7 @@
   <header id="top"></header>
   <main class="nl">
     <section class="card">
+      <div class="nlsw"><b>Mėnesio (vidinis)</b><a href="newsletter_q.html">Ketvirtinis (klientams)</a></div>
       <details class="nlhow" id="nlHow"><summary>Kaip atsinaujina?</summary><ul>
         <li><b>Indeksai ir fondų grąžos</b> – automatiškai kiekvieną darbo dieną.</li>
         <li><b>Mėnesio komentaras</b> (obligacijos, makro, akcijos) – Claude parašo kiekvieno mėnesio 3 d. rytą. Prie kiekvieno skaičiaus – šaltinio sakinys; žalias – rastas citatoje, oranžinis – patikrinkite.</li>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Ketvirtinis rinkų komentaras</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .nl { display: grid; gap: 14px; }
+  .nl h2 { margin: 0 0 6px; }
+  .nl .note { color: var(--text-3); font-size: 12.5px; }
+  .nlbar { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+  .nlbar .sp { flex: 1; }
+  .letter { font-family: var(--serif, Georgia, serif); font-size: 15px; line-height: 1.55; position: relative; }
+  .letter > *, .letter > .lr > p { max-width: 820px; }
+  .letter .ln { position: absolute; left: 850px; right: 0; font-family: var(--sans, system-ui, sans-serif); font-size: 12px; line-height: 1.4; color: var(--text-2); border-left: 2px solid var(--line); padding: 0 0 2px 10px; }
+  .ln .nh { font-weight: 700; color: var(--warn); margin-bottom: 4px; }
+  .ln .nq { margin-bottom: 6px; } .ln .ns a { color: var(--text-2); font-weight: 600; } .ln q { display: block; font-style: italic; color: var(--text-3); }
+  .ln .nw { color: var(--warn); font-weight: 600; }
+  .letter mark.nn { background: none; color: inherit; border-bottom: 2px solid color-mix(in srgb, var(--accent, #2f6b5a) 55%, transparent); }
+  .letter mark.nn.nx { border-bottom: 2px dashed var(--warn); }
+  .letter mark.nn.hl, .ln .nq.hl { background: color-mix(in srgb, var(--accent, #2f6b5a) 16%, transparent); border-radius: 3px; }
+  .ln .nnum { display: inline-block; font-weight: 700; color: var(--text); background: color-mix(in srgb, var(--accent, #2f6b5a) 12%, transparent); border-radius: 3px; padding: 0 4px; margin-right: 2px; }
+  .ln q b { color: var(--text); font-style: normal; }
+  .ln .nv { display: flex; gap: 8px; align-items: center; font-weight: 600; color: var(--text); } .ln .nv select { font: inherit; }
+  .letter .lr:hover > p { background: color-mix(in srgb, var(--accent, #2f6b5a) 8%, transparent); border-radius: 4px; }
+  .letter .lr:hover > .ln { border-left-color: var(--accent, #2f6b5a); }
+  @media (max-width: 1180px) { .letter .ln { position: static; margin: 0 0 12px; } }
+  .letter p { margin: 0 0 10px; }
+  .letter .ph { background: color-mix(in srgb, var(--warn) 14%, transparent); border: 1px dashed var(--warn); border-radius: 4px; padding: 1px 4px; color: var(--text); }
+  .letter .lh { font-weight: 700; margin-top: 14px; }
+  .letter table { margin: 6px 0 12px; }
+  .nt { border-collapse: collapse; font-size: 13px; }
+  .nt th, .nt td { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  .nt td.n, .nt th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .nt td.c, .nt th.c { text-align: center; font-variant-numeric: tabular-nums; }
+  .nt tr.seb td { font-weight: 700; }
+  .nt td small { color: var(--text-3); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+  @media (max-width: 1000px) { .two { grid-template-columns: 1fr; } }
+  .chart { min-height: 260px; }
+  .nllg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--text-2); margin-top: 4px; }
+  .nllg i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+  .nlwarn { color: var(--warn); font-weight: 600; }
+  .nlhow { float: right; max-width: 330px; margin: 0 0 8px 14px; font-size: 12.5px; color: var(--text-2); border: 1px solid var(--line, #ddd); border-radius: 8px; padding: 6px 10px; background: var(--bg-2, transparent); }
+  .nlhow summary { cursor: pointer; font-weight: 600; color: var(--text); }
+  .nlhow ul { margin: 6px 0 0; padding-left: 16px; } .nlhow li { margin: 3px 0; }
+  @media (max-width: 700px) { .nlhow { float: none; max-width: none; margin: 0 0 8px; } }
+  .nlsw { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 10px; }
+  .nlsw a, .nlsw b { padding: 5px 12px; font-size: 13px; text-decoration: none; color: var(--text-2); }
+  .nlsw b { background: color-mix(in srgb, var(--accent, #2f6b5a) 16%, transparent); color: var(--text); }
+  .wc { font-size: 12.5px; color: var(--text-2); } .wc.over { color: var(--warn); font-weight: 700; }
+  .ln .nok { color: var(--accent, #2f6b5a); font-weight: 600; } .ln .nbad { color: #c0392b; font-weight: 700; }
+  .ln .nf { font-family: ui-monospace, monospace; font-size: 11px; color: var(--text-3); white-space: normal; }
+  .letter .fx p { color: var(--text-2); }
+  details.fxd { font-size: 12px; color: var(--text-3); } details.fxd summary { cursor: pointer; }
+  .nt td.neg { color: #c0392b; }
+  .lbtn { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; } .lbtn button { border: 0; background: none; padding: 5px 12px; cursor: pointer; font: inherit; color: var(--text-2); }
+  .lbtn button.on { background: color-mix(in srgb, var(--accent, #2f6b5a) 16%, transparent); color: var(--text); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header id="top"></header>
+  <main class="nl">
+    <section class="card">
+      <div class="nlsw"><a href="newsletter.html" id="swM"></a><b id="swQ"></b></div>
+      <details class="nlhow" id="nlHow"><summary id="howS"></summary><ul id="howL"></ul></details>
+      <h2 id="hTop"></h2><p class="note" id="nTop"></p>
+      <div class="nlbar"><label class="field"><span id="lPer"></span> <select id="per"></select></label>
+        <span class="lbtn" id="lng"><button type="button" data-l="lt">LT</button><button type="button" data-l="en">EN</button></span>
+        <span class="wc" id="wc"></span><span class="sp"></span>
+        <button class="btn" type="button" id="cpBtn"></button></div>
+    </section>
+    <section class="card"><h2 id="hLet"></h2><p class="note" id="nLet"></p><div class="letter" id="letter"></div></section>
+    <section class="card"><h2 id="hMk"></h2><p class="note" id="nMk"></p><div class="scroll"><table class="nt" id="tMk"></table></div><div id="fxMk"></div></section>
+    <section class="card"><h2 id="hSeb"></h2><p class="note" id="nSeb"></p><div class="scroll"><table class="nt" id="tSeb"></table></div><div id="fxSeb"></div></section>
+    <section class="card"><h2 id="hRul"></h2><ul class="note" id="lRul"></ul></section>
+  </main>
+  <footer id="foot"></footer>
+</div>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script src="data_nl.js"></script>
+<script src="data_nlq.js"></script>
+<script src="nlq.js"></script>
+</body>
+</html>
