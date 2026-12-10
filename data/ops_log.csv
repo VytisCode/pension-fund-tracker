@@ -1070,3 +1070,9 @@ ts,src,ev,dd,n,msg
 2026-12-10T12:22,nav.GOINDEX,new,2026-12-09,8,
 2026-12-10T12:22,p3.GOINDEX,new,2026-12-09,2,
 2026-12-10T12:22,estr,fail,,,network: TimeoutError: The read operation timed out
+2026-12-10T12:59,nav.ALLIANZ,new,2026-12-09,8,
+2026-12-10T12:59,nav.LUMINOR,new,2026-12-09,8,
+2026-12-10T12:59,p3.LUMINOR,new,2026-12-09,5,
+2026-12-10T12:59,idx.EURUSD,fail,,,network: TimeoutError: The read operation timed out
+2026-12-10T12:59,idx.EUR_GOV7Y,fail,,,network: TimeoutError: The read operation timed out
+2026-12-10T12:59,idx.SP500,fail,,,other: RuntimeError: nėra ECB EUR/USD kurso
