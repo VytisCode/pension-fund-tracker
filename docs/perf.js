@@ -677,6 +677,64 @@ addStrings({ gxInc: '“Full history” always counts each fund from its own inc
     fxLimT: (v, r) => `Faktinė akcijų dalis ${v} %; riba fondo taisyklėse (Lietuvos bankas): ${r} %. Šviesi juosta – leidžiamas intervalas, brūkšnys – viršutinė riba.` });
 const fxD = c => T().fxAt(DATA[c.dt] ? DATA[c.dt].d : '–');   // stulpelio duomenų data – ketvirčio pabaiga, ne laikotarpio pabaiga (savininkas 2026-11-19)
 const fxNote = () => DATA.lb || DATA.eq ? T().fxNote(DATA.lb ? DATA.lb.d : '–', DATA.eq ? DATA.eq.d : '–') : '';
+/* „▸ Kaip skaičiuojama“ (savininkas 2026-12-11: kiekvienas rezultatas su formule ir tikrais skaičiais, suskleista) – „Kiekvienas fondas pagal kategoriją“.
+   Tie patys indeksai ir dienų skaičius kaip fsData/seriesOf, todėl formulės rezultatas = langelio reikšmė. Vieneto vertės – tik tikros GAV dienos (navdays.read). */
+addStrings({ fsFxH: 'How it is calculated', fsFxRet: 'Return = unit value at the end ÷ unit value before the period − 1', fsFxAnn: 'Annual return = (end value ÷ start value)^(365.25 ÷ days) − 1',
+  fsFxRank: inc => `Rank – by ${inc ? 'annual return' : 'return'}, highest = 1.`, fsFxMed: n => `Category median – the middle of ${n} returns sorted from lowest to highest`, fsFxMed2: 'average of the two middle values',
+  fsFxSum: 'Total', fsFxLb: 'Operating period, risky assets share, net assets and participants are copied from the Bank of Lithuania file without calculation.',
+  fsFxReal: 'Real return = (1 + nominal return) ÷ (CPI end ÷ CPI start) − 1', fsFxDays: 'days', fsFxDn: 'Days', fsFxStale: 'no new unit value – not shown' },
+{ fsFxH: 'Kaip skaičiuojama', fsFxRet: 'Grąža = vieneto vertė pabaigoje ÷ vieneto vertė prieš laikotarpį − 1', fsFxAnn: 'Metinė grąža = (pabaigos vertė ÷ pradžios vertė)^(365,25 ÷ dienos) − 1',
+  fsFxRank: inc => `Vieta – pagal ${inc ? 'metinę grąžą' : 'grąžą'}, didžiausia = 1.`, fsFxMed: n => `Kategorijos mediana – vidurinė iš ${n} grąžų, surikiuotų nuo mažiausios`, fsFxMed2: 'dviejų vidurinių vidurkis',
+  fsFxSum: 'Iš viso', fsFxLb: 'Veiklos laikotarpis, rizikingų aktyvų dalis, grynieji aktyvai ir dalyviai perkelti iš Lietuvos banko failo be skaičiavimų.',
+  fsFxReal: 'Reali grąža = (1 + nominali grąža) ÷ (VKI pabaigoje ÷ VKI pradžioje) − 1', fsFxDays: 'd.', fsFxDn: 'Dienos', fsFxStale: 'naujos vieneto vertės nėra – nerodoma' });
+addStrings3({ fsFxH: 'Kā tiek aprēķināts', fsFxRet: 'Ienesīgums = daļas vērtība beigās ÷ daļas vērtība pirms perioda − 1', fsFxAnn: 'Gada ienesīgums = (beigu vērtība ÷ sākuma vērtība)^(365,25 ÷ dienas) − 1',
+  fsFxRank: inc => `Vieta – pēc ${inc ? 'gada ienesīguma' : 'ienesīguma'}, augstākais = 1.`, fsFxMed: n => `Kategorijas mediāna – vidējā no ${n} ienesīgumiem, sakārtotiem no mazākā`, fsFxMed2: 'divu vidējo vērtību vidējais',
+  fsFxSum: 'Kopā', fsFxLb: 'Darbības periods, riskanto aktīvu daļa, neto aktīvi un dalībnieki ņemti no Lietuvas Bankas faila bez aprēķiniem.',
+  fsFxReal: 'Reālais ienesīgums = (1 + nominālais ienesīgums) ÷ (PCI beigās ÷ PCI sākumā) − 1', fsFxDays: 'd.', fsFxDn: 'Dienas', fsFxStale: 'nav jaunas daļas vērtības – nerāda' },
+  { fsFxH: 'Kuidas arvutatakse', fsFxRet: 'Tootlus = osakuväärtus lõpus ÷ osakuväärtus enne perioodi − 1', fsFxAnn: 'Aastane tootlus = (lõppväärtus ÷ algväärtus)^(365,25 ÷ päevad) − 1',
+  fsFxRank: inc => `Koht – ${inc ? 'aastase tootluse' : 'tootluse'} järgi, suurim = 1.`, fsFxMed: n => `Kategooria mediaan – ${n} tootluse keskmine, järjestatud väikseimast`, fsFxMed2: 'kahe keskmise väärtuse keskmine',
+  fsFxSum: 'Kokku', fsFxLb: 'Tegevusaeg, riskantsete varade osa, puhasvara ja osalejad on võetud Leedu Panga failist ilma arvutusteta.',
+  fsFxReal: 'Reaaltootlus = (1 + nominaaltootlus) ÷ (THI lõpus ÷ THI alguses) − 1', fsFxDays: 'p', fsFxDn: 'Päevad', fsFxStale: 'uut osakuväärtust pole – ei näidata' });
+const FS_FX_OPEN = {};
+const uvDp = (...vs) => Math.max(4, ...vs.map(v => (String(v).split('.')[1] || '').length));
+function fsParts(D, f) {                                 // vieneto vertės, datos ir dienos – tiksliai kaip fsData (anc, rng.end, seriesOf)
+  const anc = D.anc[f.provider], R = REAL; REAL = false;
+  try { const s = seriesOf(f, anc, D.rng.end); if (!s) return null;
+    const v0 = f.v[s.ia], v1 = f.v[s.ie], dp = uvDp(v0, v1), days = D.rng.end - Math.max(anc, f.d[0]);
+    return { v0, v1, d0: f.d[s.ia], d1: f.d[s.ie], dp, days, nom: s.ret, anc };
+  } finally { REAL = R; }
+}
+function fsAnnTip(D, f) {
+  const p = fsParts(D, f), a = D.ann[f.provider]; if (!p || a === null || a === undefined) return '';
+  return `${T().fsFxAnn}\n(${num(p.v1, p.dp)} ÷ ${num(p.v0, p.dp)})^(${num(365.25, 2)} ÷ ${p.days}) − 1 = ${pct(a, 2)}\n${T().fsFxDn}: ${iso(D.rng.end)} − ${iso(Math.max(p.anc, f.d[0]))} = ${p.days}`;
+}
+function fsFold(D, X, ord, AL, fx, gid) {
+  const L = [], pc = v => pct(v, 2), rl = x => `<span class="nw">${x}</span>`;
+  L.push(`<i>${hEsc(T().fsFxRet)}</i>` + (AL ? `<br><i>${hEsc(T().fsFxAnn)}</i>` : '') + (REAL ? `<br><i>${hEsc(T().fsFxReal)}</i>` : ''));
+  ord.forEach(f => {
+    const nm = `<b>${hEsc(fsShort(labelOf(f.provider)))}</b>`, v = X.v[f.provider];
+    if (v === null || v === undefined) { L.push(`${nm}: ${hEsc(T().fsFxStale)}`); return; }
+    const p = fsParts(D, f); if (!p) return;
+    let t = `${nm} (${D.rk.map.get(f.provider) || '–'}): ${rl(`${num(p.v1, p.dp)} (${iso(p.d1)}) ÷ ${num(p.v0, p.dp)} (${iso(p.d0)}) − 1 = ${REAL ? pc(p.nom) : `<b>${pc(v)}</b>`}`)}`;
+    if (REAL) { const c0 = cpiAt(p.anc), c1 = cpiAt(p.d1); if (c0 && c1) t += `; ${rl(`(1 + ${pc(p.nom)}) ÷ (${num(c1, 2)} ÷ ${num(c0, 2)}) − 1 = <b>${pc(v)}</b>`)}`; }
+    const a = D.ann[f.provider];
+    if (AL && a !== null && a !== undefined) t += `; ${rl(`(${num(p.v1, p.dp)} ÷ ${num(p.v0, p.dp)})^(${num(365.25, 2)} ÷ ${p.days}) − 1 = <b>${pc(a)}</b>`)}`;
+    L.push(t);
+  });
+  L.push(hEsc(T().fsFxRank(D.INC)));
+  const med = (vals, lbl) => { const a = vals.filter(x => x !== null && x !== undefined).sort((x, y) => x - y); if (!a.length) return;
+    const k = a.length >> 1, odd = a.length % 2, m = odd ? a[k] : (a[k - 1] + a[k]) / 2;
+    const ls = a.map((x, i) => i === k || (!odd && i === k - 1) ? `<b>${pc(x)}</b>` : pc(x)).join('; ');
+    L.push(`${hEsc(lbl(a.length))}: ${ls}${odd ? '' : ` → ${hEsc(T().fsFxMed2)} (${pc(a[k - 1])} + ${pc(a[k])}) ÷ 2`} = <b>${pc(m)}</b>`); };
+  med(D.fs.map(f => X.v[f.provider]), T().fsFxMed);
+  if (AL) med(D.fs.map(f => D.ann[f.provider]), n => T().fsFxMed(n) + ` (${fsAnnL(D.rng)})`);
+  fx.filter(c => c.sum).forEach(c => { const xs = ord.map(f => c.v(f)).filter(v => typeof v === 'number'); if (!xs.length) return;
+    const dd = /0\.0/.test(c.z || '') ? x => num(x, 3) : c.d, S = xs.reduce((a, b) => a + b, 0);   // GA – 3 skaitm., kad suma sutaptų (langelyje – 1)
+    L.push(`${hEsc(T().fsFxSum)} – ${hEsc(c.h())}: ${xs.map(x => hEsc(dd(x))).join(' + ')} = <b>${hEsc(dd(S))}</b>${dd === c.d ? '' : ` ≈ ${hEsc(c.d(S))}`}`); });
+  if (fx.length) L.push(hEsc(T().fsFxLb));
+  const k = 'fs_' + gid;
+  return `<div class="aumsum"><details class="fxd"${FS_FX_OPEN[k] ? ' open' : ''} ontoggle="FS_FX_OPEN['${k}']=this.open"><summary><b>${hEsc(T().fsFxH)}</b></summary>${L.join('<br>')}</details></div>`;
+}
 function renderFundM() {
   pcRender();
   const RMd = fsRm(), rmSeg = !fsRbOn() ? '' : ` <span class="seg sm rmseg" role="group">${['f', 'b', 'd'].map(k => `<button type="button" data-rm="${k}" aria-pressed="${(fsRbOn() && (P.rm === 'b' || P.rm === 'd') ? P.rm : 'f') === k}">${hEsc(rmT(k))}</button>`).join('')}</span>`;
@@ -719,11 +777,11 @@ function renderFundM() {
       const xmed = medianOf(D.fs.map(f => X.v[f.provider])), amed = medianOf(D.fs.map(f => D.ann[f.provider]));
       // spalva – pagal skirtumą nuo kategorijos medianos, ne pagal vietą (savininkas 2026-12-03, Power BI variantas D): kai fondų grąžos arti, spalvos blyškios;
       // pilna spalva – ±dvCap p. p. (3 p. p. per metus, didėja su √trukmės; metinei grąžai – 3 p. p.)
-      const yrs = Math.max(1 / 52, (D.rng.end - D.rng.anchor) / 365.25), cap = Math.max(0.5, 3 * Math.sqrt(yrs));
+      const yrs = Math.max(1 / 52, (D.rng.end - D.rng.anchor) / 365.25), hcap = Math.max(0.5, 3 * Math.sqrt(yrs));   // ne „cap“ – tai antraštės tekstas (2026-12-11 klaida: virš lentelės rodė 5.196745150983551)
       const dvCell = (v, m, cp, fm, cls = '', tip = '') => v === null || v === undefined ? na : m === null ? `<td class="${cls}"${rtAttr(tip)}>${fm(v)}</td>`
         : `<td class="${cls}" style="background:${heatColor((v - m) / cp * 6)}" title="${hEsc((tip ? tip + '\n\n' : '') + T().fsDvT(num(v - m, 2), num(cp, 1)))}">${fm(v)}</td>`;
       const body = fsOrd(D, X).map(f => { const k = D.rk.map.get(f.provider);
-        return `<tr>${mc(f)}<td title="${hEsc(labelOf(f.provider))}">${hEsc(fsShort(labelOf(f.provider)))}</td>${D.INC && RMd === 'f' ? (X.v[f.provider] === null ? na : `<td class="inc" title="${hEsc(T().fsFrom(iso(f.d[0])) + '\n' + fTip(f))}">${xf(X.v[f.provider])}</td>`) : dvCell(X.v[f.provider], xmed, cap, xf, '', fTip(f))}${k ? `<td class="rkn">${k}</td>` : na}${AL ? dvCell(D.ann[f.provider], amed, 3, pc2) : ''}${fxC(f)}</tr>`; }).join('');
+        return `<tr>${mc(f)}<td title="${hEsc(labelOf(f.provider))}">${hEsc(fsShort(labelOf(f.provider)))}</td>${D.INC && RMd === 'f' ? (X.v[f.provider] === null ? na : `<td class="inc" title="${hEsc(T().fsFrom(iso(f.d[0])) + '\n' + fTip(f))}">${xf(X.v[f.provider])}</td>`) : dvCell(X.v[f.provider], xmed, hcap, xf, '', fTip(f))}${k ? `<td class="rkn">${k}</td>` : na}${AL ? dvCell(D.ann[f.provider], amed, 3, pc2, '', RMd === 'f' ? fsAnnTip(D, f) : '') : ''}${fxC(f)}</tr>`; }).join('');
       const medRow = `<tr class="avg"><td colspan="2">${T().fsCatMed}</td>${xmed === null ? na : `<td class="pm">${xf(xmed)}</td>`}${na}${!AL ? '' : amed === null ? na : `<td class="pm">${pc2(amed)}</td>`}${fx.map((c, i) => `<td class="fx${i ? '' : ' fx1'}"></td>`).join('')}</tr>`
         + (fx.some(c => c.sum) ? `<tr class="avg"><td colspan="2" title="${hEsc(T().fxSumT)}">${T().fxSum} <span class="info" aria-hidden="true">i</span></td><td></td><td></td>${AL ? '<td></td>' : ''}${fx.map((c, i) => { const xs = D.fs.map(f => c.v(f)).filter(v => typeof v === 'number');
             return `<td class="fx${i ? '' : ' fx1'}">${c.sum && xs.length ? hEsc(c.d(xs.reduce((a, b) => a + b, 0))) : ''}</td>`; }).join('')}</tr>` : '');   // „Iš viso“ (savininkas 2026-11-19): grynieji aktyvai ir dalyviai
@@ -733,7 +791,7 @@ function renderFundM() {
       const rd = `<br><small class="fxd">${hEsc(T().fxTo('§')).replace('§', `<span class="nw">${iso(D.rng.end)}</span>`)}</small>`;   // grąžos – iki laikotarpio pabaigos (nauji duomenys), LB stulpeliai – ketvirčio pabaigos
       const th = `${cg}<thead><tr><th>${T().thMgr}</th><th>${T().thFund}</th><th>${RMd === 'f' ? (D.INC ? T().fsRetInc : T().fsRetC) : rmT(RMd)}${rd}</th><th>${D.INC ? T().fsRankInc : T().fsRankC}${rd}</th>${AL ? `<th>${AL}${rd}</th>` : ''}${fx.map((c, i) => `<th class="fx${i ? '' : ' fx1'}"${c.t ? ` title="${hEsc(c.t())}"` : ''}>${hEsc(c.h())}${c.t ? ' <span class="info" aria-hidden="true">i</span>' : ''}<br><small class="fxd">${hEsc(T().fxAt('§')).replace('§', `<span class="nw">${DATA[c.dt] ? DATA[c.dt].d : '–'}</span>`)}</small></th>`).join('')}</tr></thead>`;
       return `<div class="fsset"><div class="group-h"><span class="fsh">${hEsc(groupLabel(g))}</span> <small>· ${D.fs.length} ${T().fsN}</small>${ik('ret')}${rmSeg}</div><div class="cap" id="c_${id('c')}">${cap}</div>`
-        + `<div class="scroll"><table class="mx fs fc" id="${id('c')}" style="width:${cw.reduce((a, b) => a + b, 0)}px">${th}<tbody>${body}${medRow}</tbody></table></div>${rmNote}</div>`;
+        + `<div class="scroll"><table class="mx fs fc" id="${id('c')}" style="width:${cw.reduce((a, b) => a + b, 0)}px">${th}<tbody>${body}${medRow}</tbody></table></div>${rmNote}${RMd === 'f' ? fsFold(D, X, fsOrd(D, X), !!AL, fx, g.id) : ''}</div>`;
     }
     const blk = (k, h, ik_, th, body, x = '', nt = '') => `<div><div class="group-h">${h}${ik(ik_)}${x}</div><div class="cap" id="c_${id(k)}">${cap}</div><div class="scroll"><table class="mx fs" id="${id(k)}">${th}<tbody>${body}</tbody></table></div>${nt}</div>`;
     return `<div class="fsset"><h3 class="fsh">${hEsc(groupLabel(g))} <small>· ${D.fs.length} ${T().fsN}</small></h3><div class="two">`

@@ -13,6 +13,7 @@ Jei naršyklė neįdiegta (tą dieną jos nereikėjo duomenims), patikra praleid
 import functools
 import http.server
 import os
+import re
 import socketserver
 import sys
 import threading
@@ -188,7 +189,12 @@ def main() -> int:
                         got = pg.locator(sel).count()
                         if got < n:
                             problems.append(f"{page_name_l}: {sel} – {got} (laukta ≥ {n})")
-                    txt = len(pg.inner_text("body"))
+                    body = pg.inner_text("body")
+                    txt = len(body)
+                    # neapvalinti skaičiai ekrane (2026-12-11: III pakopos lentelėje rodė 5.196745150983551) – ≥ 8 skaitmenų po kablelio
+                    raw = re.findall(r"\d[.,]\d{8,}", body)
+                    if raw:
+                        problems.append(f"{page_name_l}: neapvalinti skaičiai – {', '.join(raw[:3])}")
                     if txt < 400:
                         problems.append(f"{page_name_l}: puslapis beveik tuščias ({txt} simb.)")
                 except Exception as e:  # noqa: BLE001
