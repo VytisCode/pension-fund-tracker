@@ -1086,3 +1086,8 @@ ts,src,ev,dd,n,msg
 2026-12-11T04:46,nav.SWEDBANK,new,2026-12-09,8,
 2026-12-11T04:46,p3.SWEDBANK,new,2026-12-09,6,
 2026-12-11T04:46,bx.macro,fail,,,network: lv_rows nepavyko: <urlopen error timed out> (išėjimo kodas 0)
+2026-12-11T11:30,estr,new,2026-12-10,1,
+2026-12-11T11:30,idx.EUR_GOV7Y,new,2026-12-10,1,
+2026-12-11T11:30,nav.SWEDBANK,new,2026-12-10,8,
+2026-12-11T11:30,p3.SWEDBANK,new,2026-12-10,6,
+2026-12-11T11:30,bx.macro,ok,,,vėl veikia

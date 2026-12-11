@@ -15,11 +15,7 @@
   "ok": "2026-12-11"
  },
  "bx.macro": {
-  "err": "2026-12-11",
-  "kind": "network",
-  "msg": "lv_rows nepavyko: <urlopen error timed out> (išėjimo kodas 0)",
-  "ok": "2026-12-10",
-  "since": "2026-12-11"
+  "ok": "2026-12-11"
  },
  "bx.main": {
   "ok": "2026-12-11"
