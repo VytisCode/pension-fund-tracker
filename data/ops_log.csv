@@ -1080,3 +1080,9 @@ ts,src,ev,dd,n,msg
 2026-12-10T13:51,estr,ok,,,vėl veikia
 2026-12-10T13:51,idx.EURUSD,ok,,,vėl veikia
 2026-12-10T13:51,idx.SP500,ok,,,vėl veikia
+2026-12-11T04:46,idx.MSCI_ACWI,new,2026-12-10,1,
+2026-12-11T04:46,idx.MSCI_WORLD,new,2026-12-10,1,
+2026-12-11T04:46,nav.GOINDEX,new,2026-12-09,1,
+2026-12-11T04:46,nav.SWEDBANK,new,2026-12-09,8,
+2026-12-11T04:46,p3.SWEDBANK,new,2026-12-09,6,
+2026-12-11T04:46,bx.macro,fail,,,network: lv_rows nepavyko: <urlopen error timed out> (išėjimo kodas 0)
