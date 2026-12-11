@@ -134,6 +134,8 @@
 
   <!-- Indekso sekimas (savininkas 2026-11-19): SEB II pakopos fondų grąža − lyginamojo indekso grąža (site/bm.js); tik LT II pakopa -->
   <section class="sec" id="bmSec" data-src="nav" data-tab="bm"><h2 class="sec" id="bmTitle"></h2><p class="lead" id="bmLead"></p><div class="hg jg" id="bmCards"></div><div id="bmBody"></div></section>
+  <!-- Komunikacijai (savininkas 2026-12-11): fondų ir indeksų grąža viešai komunikacijai (site/cm.js); tik Lietuva -->
+  <section class="sec" id="cmSec" data-src="nav" data-tab="cm"><h2 class="sec" id="cmTitle"></h2><p class="lead" id="cmLead"></p><div id="cmBody"></div></section>
 
   <!-- Rinkos įžvalgos (perkelta iš „Kelio į pensiją“, savininko patvirtinta struktūra 2026-10-16); duomenys kraunami tik priartėjus prie skilties -->
   <section class="sec" id="insSec" data-src="aum" data-tab="ins"><h2 class="sec" id="insTitle"></h2><p class="lead" id="insLead"></p><div id="insBody"></div></section>
@@ -159,6 +161,8 @@ if (typeof PLX !== 'undefined' && PLX.c !== 'LT') { MGRS = [...new Set(DATA.prov
 <script src="insights.js"></script>
 <script>if (typeof window.PL3 !== 'undefined' || (typeof PLX !== 'undefined' && (PLX.c !== 'LT' || PLX.pl !== 'II'))) document.getElementById('bmSec').remove();   // indekso sekimas – tik LT II pakopa (SEB)</script>
 <script src="bm.js"></script>
+<script>if (typeof PLX !== 'undefined' && PLX.c !== 'LT') document.getElementById('cmSec').remove();   // komunikacijai – tik Lietuva</script>
+<script src="cm.js"></script>
 <script src="feecalc.js"></script>
 </body>
 </html>

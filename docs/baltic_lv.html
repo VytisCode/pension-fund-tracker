@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Latvija · II pakopa · Pensijų fondų sekimas</title>
 <meta name="description" content="Performance analysis and peer comparison of Lithuanian second-pillar pension funds">
-<link rel="stylesheet" href="style.css?v=c16635db">
+<link rel="stylesheet" href="style.css?v=0c74c6b5">
 </head>
 <body>
 <div class="wrap">
@@ -134,6 +134,8 @@
 
   <!-- Indekso sekimas (savininkas 2026-11-19): SEB II pakopos fondų grąža − lyginamojo indekso grąža (site/bm.js); tik LT II pakopa -->
   <section class="sec" id="bmSec" data-src="nav" data-tab="bm"><h2 class="sec" id="bmTitle"></h2><p class="lead" id="bmLead"></p><div class="hg jg" id="bmCards"></div><div id="bmBody"></div></section>
+  <!-- Komunikacijai (savininkas 2026-12-11): fondų ir indeksų grąža viešai komunikacijai (site/cm.js); tik Lietuva -->
+  <section class="sec" id="cmSec" data-src="nav" data-tab="cm"><h2 class="sec" id="cmTitle"></h2><p class="lead" id="cmLead"></p><div id="cmBody"></div></section>
 
   <!-- Rinkos įžvalgos (perkelta iš „Kelio į pensiją“, savininko patvirtinta struktūra 2026-10-16); duomenys kraunami tik priartėjus prie skilties -->
   <section class="sec" id="insSec" data-src="aum" data-tab="ins"><h2 class="sec" id="insTitle"></h2><p class="lead" id="insLead"></p><div id="insBody"></div></section>
@@ -145,8 +147,8 @@
 <script src="data_fee.js?v=0e639ac4"></script>
 
 <script src="events.js?v=37e94529"></script>
-<script src="common.js?v=a656745e"></script>
-<script>p3Colors(); if (typeof FEES !== "undefined") { for (const k in FEES) delete FEES[k]; Object.assign(FEES, {}); }</script><script src="perf.js?v=af545209"></script>
+<script src="common.js?v=f65bea97"></script>
+<script>p3Colors(); if (typeof FEES !== "undefined") { for (const k in FEES) delete FEES[k]; Object.assign(FEES, {}); }</script><script src="perf.js?v=99eb1a71"></script>
 <script>/* Rinkos įžvalgoms reikalingi bendri pavadinimai (Kelio į pensiją puslapyje jie – journey.js) */
 var JDATA = { generated: DATA.generated }, MGRS = ['SEB', 'SWEDBANK', 'ARTEA', 'LUMINOR', 'ALLIANZ', 'GOINDEX'], MLABEL = { ALLIANZ: 'Allianz', ARTEA: 'Artea', GOINDEX: 'Goindex', LUMINOR: 'Luminor', SEB: 'SEB', SWEDBANK: 'Swedbank' };
 var LAST = Math.max(...DATA.groups.flatMap(g => g.funds.map(f => f.d[f.d.length - 1]))), yearOf = d => new Date(d * DAY).getUTCFullYear(), dots = d => iso(d).replace(/-/g, '.');
@@ -159,6 +161,8 @@ if (typeof PLX !== 'undefined' && PLX.c !== 'LT') { MGRS = [...new Set(DATA.prov
 <script src="insights.js?v=af1d6994"></script>
 <script>if (typeof window.PL3 !== 'undefined' || (typeof PLX !== 'undefined' && (PLX.c !== 'LT' || PLX.pl !== 'II'))) document.getElementById('bmSec').remove();   // indekso sekimas – tik LT II pakopa (SEB)</script>
 <script src="bm.js?v=90661631"></script>
+<script>if (typeof PLX !== 'undefined' && PLX.c !== 'LT') document.getElementById('cmSec').remove();   // komunikacijai – tik Lietuva</script>
+<script src="cm.js?v=06378e5c"></script>
 <script src="feecalc.js?v=b116ce2d"></script>
 </body>
 </html>

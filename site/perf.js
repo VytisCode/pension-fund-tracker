@@ -776,71 +776,7 @@ function fsBxFold(D, X, ord, AL, RMd, gid) {
   const k = 'fsb_' + gid;
   return `<div class="aumsum"><details class="fxd"${FS_FX_OPEN[k] ? ' open' : ''} ontoggle="FS_FX_OPEN['${k}']=this.open"><summary><b>${hEsc(T().fsFxH)}</b></summary>${H.join('<br>')}</details></div>`;
 }
-/* Fondo ir lyginamojo indekso grąža komunikacijai (savininkas 2026-12-11): kiekvienam fondui, turinčiam indeksą – pasirinktas laikotarpis ir nuo veiklos pradžios
-   iki tos pačios pabaigos; tos pačios taisyklės kaip lentelėse (fsData/fsDisp): fondo dienos = pabaiga − pradžia, indekso – paskutinė indekso diena − pradžia. */
-addStrings({ cmH: 'Fund and benchmark return for communication', cmSub: e => `Each fund with a benchmark: the chosen period and since inception, both ending ${e}. Values – unit values and benchmark values on real publication days; Excel – formulas.`,
-  cmLoad: 'Calculate fund and benchmark returns', cmFund: 'Fund', cmInd: 'Indicator', cmSel: 'chosen period', cmInc: 'since inception', cmF: 'Fund', cmB: 'Benchmark',
-  cmCols: ['Period from', 'to', 'Start value date', 'Start value', 'End value date', 'End value', 'Days', 'Return for the period', 'Average annual return'],
-  cmNone: 'no benchmark data', cmNo: 'No fund on this page has benchmark data.', cmShort: 'Average annual return is shown only for periods of at least 360 days.',
-  cmSrc: 'Source: unit values and benchmark values published by the managers.' },
-{ cmH: 'Fondo ir lyginamojo indekso grąža komunikacijai', cmSub: e => `Kiekvienas fondas, turintis lyginamąjį indeksą: pasirinktas laikotarpis ir nuo veiklos pradžios, abu iki ${e}. Reikšmės – vieneto ir indekso vertės tikromis skelbimo dienomis; Excel – formulės.`,
-  cmLoad: 'Skaičiuoti fondo ir indekso grąžas', cmFund: 'Fondas', cmInd: 'Rodiklis', cmSel: 'pasirinktas laikotarpis', cmInc: 'nuo veiklos pradžios', cmF: 'Fondas', cmB: 'Indeksas',
-  cmCols: ['Laikotarpis nuo', 'iki', 'Pradžios vertės data', 'Pradžios reikšmė', 'Pabaigos vertės data', 'Pabaigos reikšmė', 'Dienos', 'Grąža per laikotarpį', 'Vid. metinė grąža'],
-  cmNone: 'indekso duomenų nėra', cmNo: 'Šiame puslapyje nė vienas fondas neturi indekso duomenų.', cmShort: 'Vidutinė metinė grąža rodoma tik ne trumpesniam nei 360 dienų laikotarpiui.',
-  cmSrc: 'Šaltinis: valdytojų skelbiamos vieneto vertės ir lyginamojo indekso vertės.' });
-addStrings3({ cmH: 'Fonda un etalonindeksa ienesīgums komunikācijai', cmSub: e => `Katrs fonds ar etalonindeksu: izvēlētais periods un kopš darbības sākuma, abi līdz ${e}. Vērtības – daļu un indeksa vērtības faktiskajās publicēšanas dienās; Excel – formulas.`,
-  cmLoad: 'Aprēķināt fonda un indeksa ienesīgumu', cmFund: 'Fonds', cmInd: 'Rādītājs', cmSel: 'izvēlētais periods', cmInc: 'kopš darbības sākuma', cmF: 'Fonds', cmB: 'Indekss',
-  cmCols: ['Periods no', 'līdz', 'Sākuma vērtības datums', 'Sākuma vērtība', 'Beigu vērtības datums', 'Beigu vērtība', 'Dienas', 'Ienesīgums periodā', 'Vidējais gada ienesīgums'],
-  cmNone: 'nav indeksa datu', cmNo: 'Nevienam fondam šajā lapā nav indeksa datu.', cmShort: 'Vidējais gada ienesīgums tiek rādīts tikai vismaz 360 dienu periodam.', cmSrc: 'Avots: pārvaldītāju publicētās daļu un etalonindeksa vērtības.' },
-  { cmH: 'Fondi ja võrdlusindeksi tootlus kommunikatsiooniks', cmSub: e => `Iga võrdlusindeksiga fond: valitud periood ja algusest, mõlemad kuni ${e}. Väärtused – osakuväärtused ja indeksi väärtused tegelikel avaldamispäevadel; Excel – valemid.`,
-  cmLoad: 'Arvuta fondi ja indeksi tootlus', cmFund: 'Fond', cmInd: 'Näitaja', cmSel: 'valitud periood', cmInc: 'algusest', cmF: 'Fond', cmB: 'Indeks',
-  cmCols: ['Periood alates', 'kuni', 'Algväärtuse kuupäev', 'Algväärtus', 'Lõppväärtuse kuupäev', 'Lõppväärtus', 'Päevad', 'Perioodi tootlus', 'Keskmine aastane tootlus'],
-  cmNone: 'indeksi andmed puuduvad', cmNo: 'Ühelgi selle lehe fondil pole indeksi andmeid.', cmShort: 'Keskmist aastast tootlust näidatakse ainult vähemalt 360-päevase perioodi kohta.', cmSrc: 'Allikas: fondivalitsejate avaldatud osakuväärtused ja võrdlusindeksi väärtused.' });
-function cmFundRow(f, A, E) {                            // fondas: kaip fsData (seriesOf, dienos = pabaiga − max(pradžia, 1-a vertė))
-  const R = REAL; REAL = false; let s; try { s = seriesOf(f, A, E); } finally { REAL = R; } if (!s) return null;
-  const a0 = Math.max(A, f.d[0]); return { p0: a0, p1: E, d0: f.d[s.ia], v0: f.v[s.ia], d1: f.d[s.ie], v1: f.v[s.ie], dp: uvDp(f.v[s.ia], f.v[s.ie]) };
-}
-function cmBenchRow(f, A, E) {                           // indeksas: kaip benchRet (pradžia ≤ 7 d. iki A, pabaiga ≤ 60 d. iki E), dienos = paskutinė indekso diena − pradžia
-  const b = typeof BENCH !== 'undefined' && BENCH[f.name]; if (!b || !b.d.length) return null;
-  const at = day => { let lo = 0, hi = b.d.length - 1, r = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (b.d[m] <= day) { r = m; lo = m + 1; } else hi = m - 1; } return r; };
-  const ia = at(A), ie = at(E); if (ia < 0 || ie <= ia || A - b.d[ia] > 7 || E - b.d[ie] > 60) return null;
-  return { p0: A, p1: b.d[ie], d0: b.d[ia], v0: b.b[ia], d1: b.d[ie], v1: b.b[ie], dp: uvDp(b.b[ia], b.b[ie]) };
-}
-let CM_ROWS = [];
-function cmBlock() {
-  if (typeof BENCH === 'undefined') return `<div class="cmwrap"><div class="group-h"><span class="fsh">${hEsc(T().cmH)}</span></div><p><button type="button" class="btn" id="cmLoad">${hEsc(T().cmLoad)}</button></p></div>`;
-  const rows = []; let endD = null;
-  DATA.groups.filter(g => g.id !== 'zz').forEach(g => { const D = fsData(g); endD = D.rng.end;
-    D.fs.filter(f => BENCH[f.name]).forEach(f => {
-      const nm = labelOf(f.provider), per = [];
-      if (!D.INC) per.push([T().cmSel, D.rng.anchor]);
-      per.push([T().cmInc, f.d[0]]);
-      per.forEach(([pl, A]) => { rows.push({ nm, ind: `${T().cmF} · ${pl}`, o: cmFundRow(f, A, D.rng.end) }); rows.push({ nm, ind: `${T().cmB} · ${pl}`, o: cmBenchRow(f, A, D.rng.end), b: 1 }); });
-    }); });
-  CM_ROWS = rows;
-  if (!rows.length) return `<div class="cmwrap"><div class="group-h"><span class="fsh">${hEsc(T().cmH)}</span></div><p class="note">${hEsc(T().cmNo)}</p></div>`;
-  const c = T().cmCols, pc = v => pct(v, 2), dash = '<td class="na">–</td>';
-  const body = rows.map((r, i) => { const o = r.o, sep = i && rows[i - 1].nm !== r.nm ? ' class="cmsep"' : '';
-    if (!o) return `<tr${sep}><td>${hEsc(r.nm)}</td><td>${hEsc(r.ind)}</td><td colspan="9" class="na">${hEsc(T().cmNone)}</td></tr>`;
-    const days = o.p1 - o.p0, ret = (o.v1 / o.v0 - 1) * 100, ann = days >= 360 ? (Math.pow(o.v1 / o.v0, 365.25 / days) - 1) * 100 : null;
-    const tip = `${num(o.v1, o.dp)} ÷ ${num(o.v0, o.dp)} − 1 = ${pc(ret)}` + (ann === null ? '' : `\n(${num(o.v1, o.dp)} ÷ ${num(o.v0, o.dp)})^(${num(365.25, 2)} ÷ ${days}) − 1 = ${pc(ann)}\n${T().fsFxDn}: ${iso(o.p1)} − ${iso(o.p0)} = ${days}`);
-    return `<tr${sep}><td>${hEsc(r.nm)}</td><td>${hEsc(r.ind)}</td><td>${iso(o.p0)}</td><td>${iso(o.p1)}</td><td>${iso(o.d0)}</td><td class="num">${num(o.v0, o.dp)}</td><td>${iso(o.d1)}</td><td class="num">${num(o.v1, o.dp)}</td><td class="num">${days}</td>`
-      + `<td class="num"${rtAttr(tip)}>${pc(ret)}</td>${ann === null ? dash : `<td class="num"${rtAttr(tip)}><b>${pc(ann)}</b></td>`}</tr>`; }).join('');
-  return `<div class="cmwrap"><div class="group-h"><span class="fsh">${hEsc(T().cmH)}</span></div><div class="cap">${hEsc(T().cmSub(endD ? iso(endD) : '–'))}</div>`
-    + `<div class="scroll"><table class="mx cmt" id="tFS_cmp"><thead><tr><th>${hEsc(T().cmFund)}</th><th>${hEsc(T().cmInd)}</th>${c.map(x => `<th>${hEsc(x)}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`
-    + `<p class="note">${hEsc(T().cmShort)} ${hEsc(T().cmSrc)}</p></div>`;
-}
-document.addEventListener('click', e => { if (e.target.closest('#cmLoad')) loadBench().then(renderMarket); });
-XLB.set('tFS_cmp', async () => {                          // Excel: mėlynos pradinės reikšmės, juodos formulės (dienos, grąža, metinė)
-  const L = lang === 'lt', c = T().cmCols, rows = [[{ v: T().cmH, s: 'title' }], [{ v: T().cmSrc, s: 'sub' }], [T().cmFund, T().cmInd, ...c].map(v => ({ v, s: 'hdr' }))];
-  CM_ROWS.forEach(r => { const o = r.o, R = rows.length + 1;
-    if (!o) { rows.push([r.nm, r.ind, { v: T().cmNone, s: 'note' }]); return; }
-    rows.push([r.nm, r.ind, { v: xlDate(o.p0).v, z: 'yyyy-mm-dd', s: 'in' }, { v: xlDate(o.p1).v, z: 'yyyy-mm-dd', s: 'in' }, { v: xlDate(o.d0).v, z: 'yyyy-mm-dd', s: 'in' }, { v: o.v0, z: '0.0000', s: 'in' },
-      { v: xlDate(o.d1).v, z: 'yyyy-mm-dd', s: 'in' }, { v: o.v1, z: '0.0000', s: 'in' }, { f: `D${R}-C${R}`, v: o.p1 - o.p0, z: '0', s: 'calc' }, { f: `H${R}/F${R}-1`, v: o.v1 / o.v0 - 1, z: '0.00%', s: 'res' },
-      { f: `IF(I${R}>=360,(H${R}/F${R})^(365.25/I${R})-1,"–")`, v: o.p1 - o.p0 >= 360 ? Math.pow(o.v1 / o.v0, 365.25 / (o.p1 - o.p0)) - 1 : '–', z: '0.00%', s: 'res' }]); });
-  rows.push([], [{ v: L ? 'Dienos = iki − nuo; grąža = pabaigos reikšmė ÷ pradžios reikšmė − 1; vid. metinė = (pabaigos ÷ pradžios)^(365,25 ÷ dienos) − 1 (tik ≥ 360 d.).' : 'Days = to − from; return = end value ÷ start value − 1; average annual = (end ÷ start)^(365.25 ÷ days) − 1 (only ≥ 360 days).', s: 'note' }]);
-  return { own: true, sheets: [{ name: L ? 'Rezultatas' : 'Result', rows, o: { cols: [36, 34, 12, 12, 14, 12, 14, 12, 8, 14, 16], freeze: { r: 3, c: 2 } } }] };
-});
+
 function renderFundM() {
   pcRender();
   const RMd = fsRm(), rmSeg = !fsRbOn() ? '' : ` <span class="seg sm rmseg" role="group">${['f', 'b', 'd'].map(k => `<button type="button" data-rm="${k}" aria-pressed="${(fsRbOn() && (P.rm === 'b' || P.rm === 'd') ? P.rm : 'f') === k}">${hEsc(rmT(k))}</button>`).join('')}</span>`;
@@ -909,7 +845,6 @@ function renderFundM() {
   $('fsLay').onclick = e => { const b = e.target.closest('button'); if (!b) return; FS_LAY = b.dataset.fl; try { localStorage.setItem('fsLay', FS_LAY); } catch (er) {} renderMarket(); };
   $('nMarket').textContent = FS_LAY === 'c' ? T().fsNoteC + ' ' + T().fsDvN : T().fsNote;
   if (FS_LAY === 'c' && fxNote()) box.insertAdjacentHTML('beforeend', `<p class="note">${hEsc(fxNote())}</p><p class="note">${hEsc(T().fxBarN)}</p>`);
-  if (fsRbOn()) box.insertAdjacentHTML('beforeend', cmBlock());   // fondo ir indekso grąžos komunikacijai (savininkas 2026-12-11)
   $('btnGx').textContent = T().gxBtn; $('btnMxl').textContent = '⤓ ' + T().mxl;
   { const gd = (MK.gxD || {})[MK.gxm], inc = fsInc(); $('nGx').hidden = !P.gx || gd == null || inc; $('nGx').textContent = P.gx && gd != null && !inc ? T().gxNote(iso(gd)) : '';
     const gs = $('gxSel'); if (gs) { gs.disabled = inc; gs.title = inc ? T().gxInc : ''; } }
@@ -1080,87 +1015,7 @@ async function fourPng(o = { fs: 12, fw: '400', ff: 'Arial, Helvetica, sans-seri
 /* „Bendras reitingas“ + „Vieta pagal laikotarpį“ – viena kortelė (savininko patvirtinta struktūra 2026-10-16):
    „Visos grupės“ – kiek kartų kiekvienas valdytojas buvo 1-as ar 2-as; pasirinkus grupę – tos grupės vietos kiekvienu laikotarpiu */
 addStrings({ ovG: 'Group:', ovGAll: 'All groups (summary)' }, { ovG: 'Grupė:', ovGAll: 'Visos grupės (suvestinė)' });
-/* ---------- Matrica „Grupė → fondai pagal laikotarpius“ (savininkas 2026-12-03, Power BI variantas B): grupės eilutė – grupės fondų mediana
-   (turtas – suma), paspaudus išsiskleidžia grupės fondai; stulpeliai – 1 mėn., Šie metai, 1 metai, 3 metai, kelias nuo metų pradžios, grynieji aktyvai.
-   Fondai lyginami tik savo grupėje (peer grupės); tarpinių sumų pagal valdytoją nėra – jos sumaišytų skirtingos rizikos fondus. Grąža – nominali. ---------- */
-addStrings({ pmxH: 'Every group and its funds over several periods', pmxSub: e => `Data until ${e} · return over the period (not annualised) · group row = median of the group’s funds, net assets = sum · click a group to show its funds · cell colour = distance from the group median in the same column`,
-  pmxG: 'Group / fund', pmxPath: 'This year, path', pmxA: 'Net assets, € m', pmxMed: 'median', pmxN: n => `${n} funds`, pmxOpen: 'Show all', pmxClose: 'Hide all',
-  pmxI: 'Return = end unit value ÷ start unit value − 1 (fees already deducted). Start value – last value on or before the period start. Group row – MEDIAN of the group’s funds; net assets – latest published, summed. Funds are compared only within their own group.' },
-{ pmxH: 'Kiekviena grupė ir jos fondai per kelis laikotarpius', pmxSub: e => `Duomenys iki ${e} · grąža laikotarpyje (ne metinė) · grupės eilutė – grupės fondų mediana, grynieji aktyvai – suma · paspaudus grupę matyti jos fondai · langelio spalva – atstumas nuo grupės medianos tame stulpelyje`,
-  pmxG: 'Grupė / fondas', pmxPath: 'Šiemet, kelias', pmxA: 'Grynieji aktyvai, mln. €', pmxMed: 'mediana', pmxN: n => `${n} fond.`, pmxOpen: 'Išskleisti visas', pmxClose: 'Suskleisti visas',
-  pmxI: 'Grąža = pabaigos vieneto vertė ÷ pradžios vieneto vertė − 1 (mokesčiai jau atskaityti). Pradžios vertė – paskutinė vertė laikotarpio pradžios dieną arba prieš ją. Grupės eilutė – grupės fondų MEDIAN; grynieji aktyvai – naujausi paskelbti, sudėti. Fondai lyginami tik savo grupėje.' });
-addStrings3({ pmxH: 'Katra grupa un tās plāni vairākos periodos', pmxSub: e => `Dati līdz ${e} · ienesīgums periodā (nevis gada) · grupas rinda = grupas plānu mediāna, neto aktīvi = summa · noklikšķiniet uz grupas, lai redzētu tās plānus · šūnas krāsa = attālums no grupas mediānas tajā pašā kolonnā`, pmxI: 'Ienesīgums = daļas vērtība perioda beigās ÷ daļas vērtība sākumā − 1 (komisijas jau atskaitītas). Grupas rinda – grupas plānu MEDIAN; neto aktīvi – jaunākie publicētie, summēti. Plāni tiek salīdzināti tikai savā grupā.', pmxG: 'Grupa / plāns', pmxPath: 'Šogad, ceļš', pmxA: 'Neto aktīvi, milj. €', pmxMed: 'mediāna', pmxN: n => `${n} plāni`, pmxOpen: 'Izvērst visas', pmxClose: 'Sakļaut visas' },
-  { pmxH: 'Iga grupp ja selle fondid mitmel perioodil', pmxSub: e => `Andmed kuni ${e} · tootlus perioodil (mitte aastane) · grupi rida = grupi fondide mediaan, puhasvara = summa · klõpsake grupil, et näha selle fonde · lahtri värv = kaugus grupi mediaanist samas veerus`, pmxI: 'Tootlus = osakuväärtus perioodi lõpus ÷ osakuväärtus alguses − 1 (tasud juba maha arvatud). Grupi rida – grupi fondide MEDIAN; puhasvara – viimane avaldatud, summeeritud. Fonde võrreldakse ainult oma grupis.', pmxG: 'Grupp / fond', pmxPath: 'Sel aastal, teekond', pmxA: 'Puhasvara, mln €', pmxMed: 'mediaan', pmxN: n => `${n} fondi`, pmxOpen: 'Ava kõik', pmxClose: 'Sulge kõik' });
-const PMX_PER = ['1m', 'ytd', '1y', '3y'];
-let PMX_OPEN = null;                                     // išskleistos grupės (Set); null – pirmą kartą: pasirinkta grupė arba pirmoji
-function pmxData() {
-  return DATA.groups.filter(g => g.id !== 'zz').map(g => {
-    const R = PMX_PER.map(p => rangeAt(g, p));
-    const fs = g.funds.map(f => {
-      if (isStale(f, R[0].overallLast)) return null;
-      const r = R.map(rng => { const s = seriesOf(f, rng.anchor, rng.end); return s && f.d[s.ia] <= rng.anchor + 7 ? { v: (f.v[s.ie] / f.v[s.ia] - 1) * 100, ia: s.ia, ie: s.ie, a: rng.anchor, e: rng.end } : null; });
-      const y = r[1], path = y ? f.v.slice(y.ia, y.ie + 1).map(x => x / f.v[y.ia]) : [];
-      return { f, r, path, a: f.assets > 0 ? f.assets : (f._a > 0 ? f._a : null) };
-    }).filter(Boolean);
-    const med = PMX_PER.map((p, i) => medianOf(fs.map(x => x.r[i] ? x.r[i].v : null)));
-    const n = Math.min(...fs.filter(x => x.path.length).map(x => x.path.length)), mpath = isFinite(n) ? Array.from({ length: n }, (_, i) => medianOf(fs.map(x => x.path[i] ?? null))) : [];
-    const A = fs.some(x => x.a) ? fs.reduce((s, x) => s + (x.a || 0), 0) : null;
-    return { g, R, fs: fs.sort((a, b) => (b.r[1] ? b.r[1].v : -1e9) - (a.r[1] ? a.r[1].v : -1e9)), med, mpath, A };
-  });
-}
-function pmxSpark(a, col, w = 120, h = 22) {
-  if (a.length < 2) return '';
-  const st = Math.max(1, Math.floor(a.length / 80)), b = a.filter((_, i) => i % st === 0 || i === a.length - 1), mn = Math.min(...b), mx = Math.max(...b);
-  const p = b.map((v, i) => (i / (b.length - 1) * w).toFixed(1) + ',' + (h - 2 - (v - mn) / ((mx - mn) || 1) * (h - 4)).toFixed(1)).join(' ');
-  return `<svg class="pmxs" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${p}" fill="none" stroke="${col}" stroke-width="1.5"/></svg>`;
-}
-function renderPmx() {
-  let box = $('pmxBox');
-  if (!box) { const n = $('nMarket'); if (!n) return; box = document.createElement('div'); box.id = 'pmxBox'; box.className = 'pmx card'; n.before(box);
-    box.addEventListener('click', e => { const t = e.target.closest('[data-pg]'); const all = e.target.closest('[data-pa]');
-      if (all) { PMX_OPEN = all.dataset.pa === '1' ? new Set(DATA.groups.map(g => g.id)) : new Set(); renderPmx(); return; }
-      if (!t) return; const id = t.dataset.pg; PMX_OPEN.has(id) ? PMX_OPEN.delete(id) : PMX_OPEN.add(id); renderPmx(); });
-    box.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('[data-pg]')) { e.preventDefault(); e.target.closest('[data-pg]').click(); } }); }
-  const Ds = pmxData(); if (!Ds.length) { box.innerHTML = ''; return; }
-  if (!PMX_OPEN) PMX_OPEN = new Set([DATA.groups.some(g => g.id === P.group) ? P.group : Ds[0].g.id]);
-  const hasA = Ds.some(D => D.A), maxA = Math.max(1, ...Ds.flatMap(D => D.fs.map(x => x.a || 0))), maxG = Math.max(1, ...Ds.map(D => D.A || 0));
-  const end = Math.max(...Ds.map(D => D.R[0].end)), pc2 = v => v === null || v === undefined ? '–' : num(v, 2) + pctSfx();
-  const caps = Ds[0].R.map(r => Math.max(0.5, 3 * Math.sqrt(Math.max(1 / 52, (r.end - r.anchor) / 365.25))));
-  const aCell = (a, mx, col, bold) => !hasA ? '' : `<td class="pmxa">${a ? `<span class="pmxb" style="width:${(a / mx * 110).toFixed(1)}px;background:${col}"></span>${bold ? '<b>' : ''}${num(a / 1e6, 1)}${bold ? '</b>' : ''}` : '–'}</td>`;
-  const head = `<thead><tr><th>${T().pmxG}</th>${PMX_PER.map(p => `<th>${hEsc(periodLabel(p))}</th>`).join('')}<th class="pmxp">${T().pmxPath}</th>${hasA ? `<th class="pmxa">${T().pmxA}</th>` : ''}</tr></thead>`;
-  const body = Ds.map(D => { const op = PMX_OPEN.has(D.g.id);
-    let h = `<tr class="pmxg${op ? ' op' : ''}" data-pg="${hEsc(D.g.id)}" tabindex="0" aria-expanded="${op}"><td><span class="pmxt">${op ? '▾' : '▸'}</span> ${hEsc(groupLabel(D.g))} <small>${T().pmxN(D.fs.length)} · ${T().pmxMed}</small></td>${D.med.map(v => `<td>${pc2(v)}</td>`).join('')}<td class="pmxp">${pmxSpark(D.mpath, 'var(--text-2)')}</td>${aCell(D.A, maxG * 1.02, 'color-mix(in srgb, var(--text-3) 55%, transparent)', true)}</tr>`;
-    if (op) h += D.fs.map(x => `<tr class="pmxf"><td title="${hEsc(x.f.name)}"><span class="sw" style="background:${mgrColor(x.f.provider)}"></span>${hEsc(fsShort(x.f.name))}</td>${x.r.map((r, i) => !r ? '<td class="na">–</td>' : `<td style="background:${D.med[i] === null ? 'transparent' : heatColor((r.v - D.med[i]) / caps[i] * 6)}" title="${hEsc(T().fsDvT(num(r.v - D.med[i], 2), num(caps[i], 1)))}">${pc2(r.v)}</td>`).join('')}<td class="pmxp">${pmxSpark(x.path, mgrColor(x.f.provider))}</td>${aCell(x.a, maxA, `color-mix(in srgb, ${mgrColor(x.f.provider)} 55%, transparent)`)}</tr>`).join('');
-    return h; }).join('');
-  box.innerHTML = `<div class="group-h"><span id="hPmx">${T().pmxH}</span> <span class="info" title="${hEsc(T().pmxI)}" aria-hidden="true">i</span>`
-    + ` <span class="seg sm" role="group"><button type="button" data-pa="1">${T().pmxOpen}</button><button type="button" data-pa="0">${T().pmxClose}</button></span></div>`
-    + `<div class="cap" id="c_tPmx">${hEsc(T().pmxSub(iso(end)))}</div><div class="scroll"><table class="mx pmxt0" id="tPmx">${head}<tbody>${body}</tbody></table></div>`;
-  XLB.set('tPmx', async () => ({ sheets: XLSX_SHIM.toXL(pmxBook(Ds)) }));
-}
-function pmxBook(Ds) {                                   // Excel įrodymų failas: Skaičiavimai (mėlynos vieneto vertės → grąžos formulės) → Lentelė (MEDIAN, SUM, nuorodos)
-  const L = lang === 'lt', wb = XLSX.utils.book_new(), add = (rows, name, w) => { const ws = XLSX.utils.aoa_to_sheet(rows); ws['!cols'] = w; XLSX.utils.book_append_sheet(wb, ws, name.slice(0, 31)); };
-  const SC = L ? 'Skaičiavimai' : 'Calculations', C = `'${SC}'`, pl = PMX_PER.map(p => periodLabel(p));
-  const hdr = [L ? 'Grupė' : 'Group', L ? 'Fondas' : 'Fund'];
-  pl.forEach(p => hdr.push(`${p}: ${L ? 'pradžios data' : 'start date'}`, `${p}: ${L ? 'pradžios vieneto vertė, €' : 'start unit value, €'}`, `${p}: ${L ? 'pabaigos data' : 'end date'}`, `${p}: ${L ? 'pabaigos vieneto vertė, €' : 'end unit value, €'}`, `${p}: ${L ? 'grąža' : 'return'}`));
-  hdr.push(L ? 'Grynieji aktyvai, €' : 'Net assets, €');
-  const calc = [hdr], at = new Map();
-  Ds.forEach(D => D.fs.forEach(x => { const R = calc.length + 1, row = [groupLabel(D.g), x.f.name];
-    x.r.forEach((r, i) => { if (!r) { row.push(null, null, null, null, null); return; } const c0 = 2 + i * 5;
-      row.push(xlDate(x.f.d[r.ia]), { t: 'n', v: x.f.v[r.ia], z: '0.0000' }, xlDate(x.f.d[r.ie]), { t: 'n', v: x.f.v[r.ie], z: '0.0000' }, xlF(`${xlCol(c0 + 3)}${R}/${xlCol(c0 + 1)}${R}-1`, r.v / 100, '0.00%')); });
-    row.push(x.a || null); calc.push(row); at.set(x, R); }));
-  const tb = [[T().pmxH], [T().pmxSub(iso(Math.max(...Ds.map(D => D.R[0].end))))], [], [T().pmxG, ...pl, T().pmxA]];
-  Ds.forEach(D => { const rs = D.fs.map(x => at.get(x)), r0 = Math.min(...rs), r1 = Math.max(...rs);
-    tb.push([groupLabel(D.g) + ' – ' + T().pmxMed, ...PMX_PER.map((p, i) => { const c = xlCol(2 + i * 5 + 4); return xlF(`MEDIAN(${C}!${c}${r0}:${c}${r1})`, D.med[i] === null ? null : D.med[i] / 100, '0.00%'); }),
-      xlF(`SUM(${C}!${xlCol(2 + PMX_PER.length * 5)}${r0}:${xlCol(2 + PMX_PER.length * 5)}${r1})/1000000`, (D.A || 0) / 1e6, '#,##0.0')]);
-    D.fs.forEach(x => { const R = at.get(x); tb.push(['   ' + x.f.name, ...x.r.map((r, i) => r ? xlF(`${C}!${xlCol(2 + i * 5 + 4)}${R}`, r.v / 100, '0.00%') : '–'), x.a ? xlF(`${C}!${xlCol(2 + PMX_PER.length * 5)}${R}/1000000`, x.a / 1e6, '#,##0.0') : '–']); }); });
-  add(tb, L ? 'Lentelė' : 'Table', [{ wch: 46 }, ...pl.map(() => ({ wch: 12 })), { wch: 16 }]);
-  add(calc, SC, [{ wch: 24 }, { wch: 46 }, ...Array(PMX_PER.length * 5 + 1).fill({ wch: 13 })]);
-  add([[L ? 'Metodika ir šaltiniai' : 'Methodology and sources'], [], [L ? 'Skaičiavimas' : 'Calculation', T().pmxI],
-    [L ? 'Kaip patikrinti' : 'How to check', L ? 'Lape „Skaičiavimai“ mėlynos – valdytojų paskelbtos vieneto vertės ir datos (svetainės duomenys), juodos – formulės. Lape „Lentelė“ – nuorodos į „Skaičiavimai“, MEDIAN ir SUM.' : 'Sheet “Calculations”: blue – unit values and dates published by the managers (site data), black – formulas. Sheet “Table”: references to “Calculations”, MEDIAN and SUM.'],
-    [L ? 'Duomenys iki' : 'Data until', iso(LATEST)], [L ? 'Atsisiųsta' : 'Downloaded', DATA.generated]], L ? 'Metodika' : 'Methodology', [{ wch: 16 }, { wch: 110 }]);
-  return wb;
-}
-function renderOverall() { try { renderPmx(); } catch (e) { console.error(e); } renderOverall0(); }
+function renderOverall() { renderOverall0(); }   // „Kiekviena grupė ir jos fondai per kelis laikotarpius“ išimta (savininkas 2026-12-11: nenaudojama)
 function renderOverall0() {
   let gsel = $('ovG');
   if (!gsel) { const l = document.createElement('label'); l.className = 'field'; l.innerHTML = '<span id="ovGL"></span> <select id="ovG"></select>'; $('lblOvP').before(l); gsel = $('ovG');
@@ -2299,7 +2154,7 @@ function labelControls() {
   $('btnAdv').innerHTML = T().advBtn;
   { const bm = $('btnMore'), card = $('chartCard'); bm.textContent = lang === 'lt' ? '⚙ Daugiau nustatymų' : '⚙ More settings';   // retai naudojami nustatymai suskleisti (savininkas 2026-10-16: „per daug painus“)
     bm.onclick = () => { const on = !card.classList.contains('more'); card.classList.toggle('more', on); bm.setAttribute('aria-pressed', on); }; }
-  addSubnav(['hMarket', 'hSum', 'hFund', 'hRisk', 'hYM', 'insTitle'].map((id, i) => ({ id, label: T().pnav[i] })).filter(x => x.id === 'hMarket' ? MKT : x.id !== 'insTitle' && x.id !== 'hSum').concat(document.getElementById('bmSec') && !IS3 && (!PX || (PX.c === 'LT' && PX.pl === 'II')) ? [{ id: 'bmTitle', label: lang === 'lt' ? 'Fondas prieš indeksą' : 'Fund vs benchmark' }] : []));   // + Indekso sekimas (site/bm.js)   // vidinė navigacija (auditas #43)
+  addSubnav(['hMarket', 'hSum', 'hFund', 'hRisk', 'hYM', 'insTitle'].map((id, i) => ({ id, label: T().pnav[i] })).filter(x => x.id === 'hMarket' ? MKT : x.id !== 'insTitle' && x.id !== 'hSum').concat(document.getElementById('bmSec') && !IS3 && (!PX || (PX.c === 'LT' && PX.pl === 'II')) ? [{ id: 'bmTitle', label: lang === 'lt' ? 'Fondas prieš indeksą' : 'Fund vs benchmark' }] : []).concat(document.getElementById('cmSec') ? [{ id: 'cmTitle', label: lang === 'lt' ? 'Komunikacijai' : 'For communication' }] : []));   // + Indekso sekimas (site/bm.js)   // vidinė navigacija (auditas #43)
   syncSumWin(); syncView();
 }
 function syncAll() {

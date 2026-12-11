@@ -1408,22 +1408,6 @@ tr.gsep + tr.gstart td { border-top: 0; }
 .fgrid .card { margin: 0; }
 .fcsel { margin-top: 6px; width: 100%; max-width: 220px; }
 
-/* Matrica „Grupė → fondai pagal laikotarpius“ (perf.js renderPmx, savininkas 2026-12-03) */
-.pmx { margin: 22px 0 8px; padding: 14px 16px; }
-.pmx .group-h .seg { margin-left: 8px; }
-#tPmx { width: auto; min-width: 860px; }
-#tPmx th, #tPmx td { text-align: right; padding: 4px 10px; white-space: nowrap; }
-#tPmx th:first-child, #tPmx td:first-child { text-align: left; min-width: 300px; }
-#tPmx td.pmxp, #tPmx th.pmxp { text-align: center; }
-#tPmx td.pmxa, #tPmx th.pmxa { text-align: left; min-width: 190px; }
-#tPmx .pmxb { display: inline-block; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
-#tPmx tr.pmxg { cursor: pointer; background: color-mix(in srgb, var(--hover) 80%, transparent); font-weight: 600; }
-#tPmx tr.pmxg:hover { background: var(--hover); }
-#tPmx tr.pmxg small { font-weight: 400; color: var(--text-3); margin-left: 4px; }
-#tPmx .pmxt { display: inline-block; width: 12px; color: var(--text-3); }
-#tPmx tr.pmxf td:first-child { padding-left: 30px; }
-#tPmx td[style*="background"] { color: var(--text); }
-#tPmx .pmxs { vertical-align: middle; }
 .mx.fc td.dvm { font-size: 12px; white-space: nowrap; }
 .mx.fc td.dvm.up { color: #2f7a3c; } .mx.fc td.dvm.dn { color: #a8432a; }
 :root[data-theme="dark"] .mx.fc td.dvm.up { color: #8fcf9c; } :root[data-theme="dark"] .mx.fc td.dvm.dn { color: #e59a83; }
@@ -1463,5 +1447,37 @@ tr.gsep + tr.gstart td { border-top: 0; }
 .ow3g { display: grid; grid-template-columns: 1fr 300px; gap: 16px; align-items: start; } @media (max-width: 900px) { .ow3g { grid-template-columns: 1fr; } } .ow3gg { border: 1px solid var(--grid); border-radius: 12px; padding: 10px 14px; } .ow3gg svg { max-width: 240px; display: block; margin: 0 auto; }
 .ow3how { margin-top: 14px; padding: 12px 16px; border-left: 4px solid var(--accent); background: var(--hover); border-radius: 8px; max-width: 980px; } .ow3how h4 { margin: 0 0 6px; } .ow3how ol { margin: 4px 0 10px 20px; line-height: 1.55; } .ow3how p { margin: 6px 0; }
 
-/* Fondo ir indekso grąža komunikacijai (perf.js cmBlock, 2026-12-11) */
-.cmwrap { margin-top: 26px; } .mx.cmt { table-layout: auto !important; width: auto !important; } .mx.cmt td { white-space: nowrap; max-width: none !important; overflow: visible !important; text-overflow: clip !important; padding: 4px 10px; } .mx.cmt th { white-space: normal !important; vertical-align: bottom; min-width: 70px; padding: 4px 10px; overflow: visible !important; text-overflow: clip !important; } .mx.cmt td.num { text-align: right; font-variant-numeric: tabular-nums; } .mx.cmt tr.cmsep td { border-top: 2px solid var(--border, #ddd); }
+
+/* Komunikacijai (site/cm.js, savininkas 2026-12-11, maketas v7) */
+#cmBody .cmtop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 15px; margin: 6px 0 12px; }
+#cmBody .cmtools { margin-left: auto; display: flex; gap: 6px; }
+#cmBody .cmsel { font: inherit; font-size: 13px; border: 1.5px solid var(--accent, #2f6b5a); border-radius: 8px; padding: 3px 8px; background: var(--card, #fff); color: var(--text); }
+table.cmt { border-collapse: collapse; font-size: 12px; width: 100%; }
+table.cmt th { font-weight: 600; color: var(--text-2); font-size: 11.5px; padding: 4px 5px; text-align: right; vertical-align: bottom; border-bottom: 1px solid var(--border); }
+table.cmt tr.cmctr th { background: color-mix(in srgb, var(--accent, #2f6b5a) 9%, transparent); border-bottom: none; vertical-align: top; text-align: center; padding: 8px 6px; }
+table.cmt tr.cmctr th.e { background: transparent; }
+table.cmt .cml { display: block; font-size: 10px; letter-spacing: .05em; text-transform: uppercase; color: var(--text-3); font-weight: 600; margin-bottom: 4px; }
+table.cmt .cmch { border: 1px solid var(--border); border-radius: 12px; padding: 0 8px; font-size: 11.5px; margin: 1px; background: var(--card, #fff); color: var(--text-3); cursor: pointer; }
+table.cmt .cmch.on { background: var(--accent, #2f6b5a); border-color: var(--accent, #2f6b5a); color: #fff; }
+table.cmt tr.cmctr .cmsel { font-size: 11.5px; padding: 2px 3px; max-width: 108px; } table.cmt tr.cmctr th { padding: 8px 4px; white-space: normal; }
+table.cmt .cmcw { width: 168px; margin: 0 auto; } table.cmt tr.cmctr .cmcw .cmsel { max-width: 100%; }
+table.cmt .cmsum { font-size: 11px; color: #9a6a1c; font-weight: 400; margin-top: 6px; max-width: 168px; white-space: normal; text-align: left; }
+table.cmt .cmlock { font-size: 10.5px; color: var(--text-3); font-style: italic; font-weight: 400; }
+table.cmt td { padding: 3px 5px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+table.cmt td.n { text-align: right; font-variant-numeric: tabular-nums; } table.cmt td.b { font-weight: 700; } table.cmt td.cmidx { color: var(--text-2); font-weight: 500; }
+table.cmt td.cmfn { font-weight: 600; vertical-align: top; text-align: left; white-space: normal; min-width: 110px; max-width: 150px; } table.cmt td.cmfn small { display: block; font-weight: 400; color: var(--text-3); font-size: 10.5px; }
+table.cmt td.cmper, table.cmt td.cmdif { text-align: center; vertical-align: middle; }
+table.cmt .cmtag { display: inline-block; border: 1px solid; border-radius: 12px; padding: 1px 10px; font-weight: 600; font-size: 12px; } table.cmt .cmwhy { display: block; font-size: 10.5px; color: #9a6a1c; margin-top: 3px; white-space: normal; }
+table.cmt .cmkb { display: inline-block; border-radius: 6px; padding: 1px 7px; font-size: 11px; font-weight: 600; } table.cmt .cmkb.f { background: var(--text); color: var(--bg, #fff); } table.cmt .cmkb.i { border: 1px solid var(--text-3); color: var(--text-2); }
+table.cmt .cmpill { display: inline-block; border-radius: 10px; padding: 1px 8px; font-weight: 600; font-size: 12px; color: var(--text); }
+table.cmt .cmok { display: inline-block; width: 20px; height: 20px; border-radius: 50%; background: rgba(47,107,90,.18); color: #2f6b5a; text-align: center; line-height: 20px; font-weight: 700; } table.cmt .cmok.w { background: rgba(194,122,18,.22); color: #b4600f; }
+table.cmt td.cmw { background: rgba(253,231,196,.8); } table.cmt td.cmna { color: var(--text-3); font-size: 11.5px; text-align: center; } table.cmt td.cmmut { color: var(--text-3); }
+table.cmt tr.cmsep td { border-top: 2px solid var(--border); } table.cmt tr.cmsep2 td:not([rowspan]) { border-top: 1px dashed var(--border); }
+table.cmt .cmbw { display: block; height: 4px; background: color-mix(in srgb, var(--text-3) 18%, transparent); border-radius: 3px; margin: 2px 0 0 auto; width: 64px; overflow: hidden; } table.cmt .cmbb { display: block; height: 100%; border-radius: 3px; box-sizing: border-box; }
+#cmBody .cmtxt { background: var(--card, #fff); border: 1px dashed var(--border); border-radius: 8px; padding: 9px 12px; font-size: 13px; line-height: 1.6; }
+body[data-ptab="cm"] #periodbar, body[data-ptab="cm"] #chips { display: none !important; }   /* Komunikacijai turi savo datą ir laikotarpius */
+#cmSec .scroll { overflow-x: auto; max-width: 100%; }
+/* Komunikacijai: valdiklių eilutė nelimpa (per aukšta), limpa tik stulpelių pavadinimai */
+#cmSec table.cmt thead tr.cmctr th { position: static; }
+#cmSec .stick table.cmt thead tr:not(.cmctr) th { top: var(--stick, 0px); }
+#cmSec .stickbox table.cmt thead tr:not(.cmctr) th { top: 0; }
