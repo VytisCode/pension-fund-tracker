@@ -10,12 +10,12 @@ const QS = {
     per: 'Laikotarpis', cp: 'Kopijuoti tekstą', cpOk: 'Nukopijuota ✓', hLet: 'Komentaro tekstas',
     nLet: 'Dešinėje – kiekvieno skaičiaus šaltinis: citata arba mūsų duomenys su automatine patikra (✓ sutampa, ✗ nesutampa). Kopijuojant paraštė nepatenka.',
     hMk: 'Rinkos eurais (Morningstar)', hSeb: 'SEB II pakopos fondų grąža', hRul: 'Rašymo taisyklės',
-    nMk: 'Kiekvieną indeksą atstovauja jį sekantis ETF: Morningstar bendroji grąža (su dividendais, po ETF mokesčių) eurais. Nuo Bloomberg indeksų gali skirtis apie 0,1–0,6 p. p.',
+    nMk: 'Kiekvieną indeksą atstovauja jį sekantis kaupiamasis ETF (dividendai lieka fonde, grąža – po ETF mokesčių). Grąža eurais = vieneto vertės pokytis; JAV dolerių fondams – perskaičiuota ECB kursu. Nuo Bloomberg indeksų gali skirtis apie 0,1–0,6 p. p.',
     nSeb: 'Iš vieneto verčių (tik tikros skelbimo dienos). Tik SEB fondai – klientų komunikacijoje su kitais valdytojais nesilyginame.',
     words: (n, lt) => `${n} žodž.${lt ? ' (riba ~400)' : ' (EN vertimas; riba taikoma LT tekstui)'}`, none: 'Šiam laikotarpiui komentaro dar nėra – lentelės žemiau jau paruoštos.',
     draft: d => `Claude juodraštis ${d} – patikrinkite`, trial: 'BANDOMASIS', fxs: 'Kaip skaičiuojama',
     q: 'Ketvirtis', y: 'Metai', ytd: 'Nuo metų pradžios', etf: 'ETF (Morningstar)', eq: 'Akcijos', bd: 'Obligacijos',
-    how: 'Kaip atsinaujina?', howL: ['<b>Rinkų grąžos</b> – Claude per pirmas 2 darbo dienas po ketvirčio parsisiunčia iš Morningstar (mėnesio grąžos eurais).',
+    how: 'Kaip atsinaujina?', howL: ['<b>Rinkų grąžos</b> – Claude per pirmas dienas po ketvirčio parsisiunčia iš Morningstar ETF vieneto vertes ketvirčio pabaigoje; euro kursas – ECB, kasdien.',
       '<b>SEB fondų grąžos</b> – automatiškai kiekvieną darbo dieną.', '<b>Teksto juodraštis (LT + EN)</b> – Claude parašo per pirmas 2 darbo dienas po ketvirčio; prie kiekvieno skaičiaus – šaltinis.',
       '<b>Patvirtinimas</b> – jūs. Kol nepatvirtinta, viršuje rodoma „Claude juodraštis – patikrinkite“.'],
     rules: ['Ne daugiau kaip ~400 žodžių; struktūra: nuotaika ir SEB fondai → JAV → Europa → Azija ir besivystančios → centriniai bankai → obligacijos → energetika → rizikos → nekintama pabaiga.',
@@ -27,7 +27,7 @@ const QS = {
     per: 'Period', cp: 'Copy text', cpOk: 'Copied ✓', hLet: 'Commentary text',
     nLet: 'On the right – the source of every number: a quote, or our data with an automatic check (✓ matches, ✗ does not). The margin is not copied.',
     hMk: 'Markets in euro (Morningstar)', hSeb: 'SEB pillar II fund returns', hRul: 'Writing rules',
-    nMk: 'Each index is represented by an ETF tracking it: Morningstar total return (with dividends, after ETF fees) in euro. May differ from Bloomberg index figures by about 0.1–0.6 pp.',
+    nMk: 'Each index is represented by an accumulating ETF tracking it (dividends stay in the fund, returns after ETF fees). Euro return = change in unit value; USD funds converted at the ECB rate. May differ from Bloomberg index figures by about 0.1–0.6 pp.',
     nSeb: 'From unit values (real publication days only). SEB funds only – client communication does not compare with other managers.',
     words: (n, lt) => `${n} words${lt ? ' (limit ~400)' : ' (EN translation; the limit applies to the LT text)'}`, none: 'No commentary for this period yet – the tables below are ready.',
     draft: d => `Claude draft ${d} – please check`, trial: 'TRIAL', fxs: 'How it is calculated',
@@ -65,10 +65,33 @@ function periods() {
 const perLab = P => CL === 'en' || lang !== 'lt' ? (P.full ? `${P.y} (Q4 and full year)` : `Q${P.q} ${P.y}`) : (P.full ? `${P.y} m. (IV ketv. ir metai)` : `${P.y} m. ${ROM[P.q - 1]} ketvirtis`);
 
 /* ---------- skaičiai ---------- */
-function mkRet(key, months) {   // grandininė mėnesio grąžų sandauga
+function mkRet(key, months) {   // Morningstar mėnesio grąžų sandauga – tik palyginimui
   const o = NLQ.m[key] || {}, ms = months.map(m => o[m]);
   if (ms.some(x => x == null)) return null;
   return { r: (ms.reduce((a, x) => a * (1 + x / 100), 1) - 1) * 100, ms };
+}
+/* pagrindinis skaičiavimas (savininkas 2026-12-11: „kaip mokinukui“, kad galėtų patikrinti pirminiame šaltinyje):
+   kaupiamojo ETF vieneto vertė (NAV) laikotarpio pradžioje ir pabaigoje; USD fondai – perskaičiuojami ECB EUR/USD kursu */
+const navAt = (key, d) => { const o = (NLQ.nav || {})[key] || {}, ds = Object.keys(o).filter(x => x <= d).sort(), x = ds.pop(); return x && dayOf(d) - dayOf(x) <= 5 ? [x, o[x]] : null; };
+function mkQ(key, P, year) {
+  const I = NLQ.ins.find(i => i.key === key) || {}, a = navAt(key, year ? P.y0 : P.q0), b = navAt(key, P.end);
+  if (!a || !b) return null;
+  const usd = I.ccy === 'USD', fa = usd ? (NLQ.fx || {})[a[0]] : null, fb = usd ? (NLQ.fx || {})[b[0]] : null;
+  if (usd && (!fa || !fb)) return null;
+  const ea = usd ? a[1] / fa[1] : a[1], eb = usd ? b[1] / fb[1] : b[1];
+  return { r: (eb / ea - 1) * 100, a, b, fa, fb, ea, eb, usd, I, chain: mkRet(key, year ? P.my : P.mq) };
+}
+const nv = (x, d = 4) => x.toFixed(d).replace('.', ',');
+function steps(R) {   // žingsnis po žingsnio – ką ir kur patikrinti
+  const I = R.I, c = I.ccy;
+  return `<ol class="st">
+<li>Fondas: <b>${hEsc(I.etf)}</b>, ISIN <b>${hEsc(I.isin)}</b> – kaupiamasis (dividendai lieka fonde), todėl vieneto vertės pokytis = visa grąža. Seka indeksą ${hEsc(I.index)}.</li>
+<li>Vieneto vertė (NAV, ${c}): ${R.a[0]} – <b>${nv(R.a[1])}</b>; ${R.b[0]} – <b>${nv(R.b[1])}</b>. Kur patikrinti: fondo valdytojo svetainėje (pagal ISIN, „NAV history“) arba Morningstar fondo puslapyje.</li>
+${R.usd ? `<li>ECB euro kursas: ${R.fa[0]} – 1 EUR = <b>${nv(R.fa[1])}</b> USD; ${R.fb[0]} – 1 EUR = <b>${nv(R.fb[1])}</b> USD (ecb.europa.eu, „Euro foreign exchange reference rates“).</li>
+<li>Vertė eurais: ${nv(R.a[1])} ÷ ${nv(R.fa[1])} = ${nv(R.ea)} EUR; ${nv(R.b[1])} ÷ ${nv(R.fb[1])} = ${nv(R.eb)} EUR.</li>` : ''}
+<li>Grąža: ${nv(R.eb)} ÷ ${nv(R.ea)} − 1 = <b>${qPct(R.r)}</b>.</li>
+${R.chain ? `<li class="cmp">Palyginimui – Morningstar mėnesio grąžų eurais sandauga: ${R.chain.ms.map(v => `(1 ${v < 0 ? '−' : '+'} ${f2(Math.abs(v))} %)`).join(' × ')} − 1 = ${qPct(R.chain.r)}${R.usd ? ' (Morningstar naudoja kitą valiutos kurso laiką, todėl USD fondams skiriasi apie 0,2–0,3 p. p.)' : ''}.</li>` : ''}
+</ol>`;
 }
 function at(s, day) { if (!s || !s.d.length) return null; const i = lastOnOrBefore(s, day); return i < 0 ? null : [s.d[i], s.v[i]]; }
 function sebRows(P) {
@@ -88,21 +111,32 @@ const mixOf = (P, code, k) => { const r = (NL.chk || []).find(x => x.d === P.end
 
 /* ---------- paraštės pastabos ---------- */
 function noteHtml(x, j, P, SRC) {
-  const nums = [].concat(x.num || []), chip = nums.map(n => `<span class="nnum">${hEsc(n)}</span>`).join(' ');
+  const nums = [].concat(x.num || []), chip = nums.concat(x.w || []).map(n => `<span class="nnum">${hEsc(n)}</span>`).join(' ');
+  // teiginiai be skaičių (savininkas 2026-12-11: tekste – kuo mažiau skaičių, skaičiai – paraštėje kaip įrodymas):
+  // lo/hi – grąžos ribos (pvz. „pakilo“ = lo 0), best/worst – geriausia/blogiausia tarp išvardytų, gt – didesnė už kito rakto
+  const claim = (r, all) => { const why = [];
+    if (x.lo != null && !(r > x.lo)) why.push(`turi būti > ${x.lo} %`); if (x.hi != null && !(r < x.hi)) why.push(`turi būti < ${x.hi} %`);
+    if (x.best && x.best.some(k => all(k) != null && all(k) > r)) why.push('ne geriausia'); if (x.worst && x.worst.some(k => all(k) != null && all(k) < r)) why.push('ne blogiausia');
+    if (x.gt && !(r > all(x.gt))) why.push(`turi būti didesnė nei ${x.gt}`); return why; };
   const fold = body => `<details class="fxd"><summary>${qT().fxs}</summary><div class="nf">${body}</div></details>`;   // formulė – suskleista (savininkas 2026-12-09)
   const okS = b => b ? '<span class="nok">✓</span>' : '<span class="nbad">✗ nesutampa – pataisykite</span>';
   if (x.m) {
-    const I = NLQ.ins.find(i => i.key === x.m) || {}, R = mkRet(x.m, P.mq), Y = mkRet(x.m, P.my);
-    const good = R && nums.every(s => numsIn(s).every(n => same(R.r, n) || (P.full && Y && same(Y.r, n))));
-    return `<div class="nq" data-j="${j}"><div class="ns">${chip} ${hEsc(I.index || x.m)}, Morningstar EUR: ${R ? `<b>${qPct(R.r)}</b>${P.full && Y ? `, metai ${qPct(Y.r)}` : ''} ${okS(good)}` : '<span class="nbad">nėra duomenų</span>'}</div>${R ? fold(`${P.mq.join(', ')}: ${R.ms.map(v => `(1 ${v < 0 ? '−' : '+'} ${f2(Math.abs(v))} %)`).join(' × ')} − 1 = ${qPct(R.r)}<br>${hEsc(I.etf || '')} · ${hEsc(I.isin || '')}`) : ''}</div>`;
+    const I = NLQ.ins.find(i => i.key === x.m) || {}, Y = mkQ(x.m, P, true), R = mkQ(x.m, P, false), base = x.p === 'y' ? Y : R;
+    const why = base ? claim(base.r, k => { const z = mkQ(k, P, x.p === 'y'); return z && z.r; }) : ['nėra duomenų'];
+    const good = base && !why.length && nums.every(s => numsIn(s).every(n => same(base.r, n)));
+    const cmp = base && (x.best || x.worst) ? `<div class="nf">Palyginimas: ${(x.best || x.worst).map(k => { const z = mkQ(k, P, x.p === 'y'), I2 = NLQ.ins.find(i => i.key === k) || {}; return `${hEsc(I2.index || k)} ${z ? qPct(z.r) : '–'}`; }).join('; ')}</div>` : '';
+    return `<div class="nq" data-j="${j}"><div class="ns">${chip} ${hEsc(I.index || x.m)}, eurais: ${base ? `<b>${qPct(base.r)}</b> ${okS(good)}${why.length ? ` <span class="nbad">${why.join('; ')}</span>` : ''}` : '<span class="nbad">nėra duomenų</span>'}</div>${base ? fold(steps(base) + cmp) : ''}</div>`;
   }
   if (x.seb) {
-    const R = sebRows(P).filter(r => r[x.seb]), vals = R.map(r => r[x.seb].r);
-    const good = vals.length && nums.every(s => numsIn(s).every(n => vals.some(v => same(v, n))));
-    return `<div class="nq" data-j="${j}"><div class="ns">${chip} SEB II pakopos fondai, ${x.seb === 'q' ? (P.full ? 'IV ketv.' : 'ketvirtis') : (P.full ? 'metai' : 'nuo metų pradžios')}: ${vals.filter(v => v > 0).length} iš ${vals.length} teigiami ${okS(good)}</div>${fold(R.map(r => `${r.g.replace('-', '–')}: ${qPct(r[x.seb].r)}`).join('<br>'))}</div>`;
+    const R = sebRows(P).filter(r => r[x.seb]), vals = R.map(r => r[x.seb].r), pos = vals.filter(v => v > 0).length;
+    const why = [];   // pos – kiek fondų su teigiama grąža (skaičius arba 'all'), neg – kurios grupės neigiamos
+    if (x.pos != null && pos !== (x.pos === 'all' ? vals.length : x.pos)) why.push(`teigiamų ${pos} iš ${vals.length}`);
+    if (x.neg && !(x.neg.length === vals.length - pos && x.neg.every(g => { const r = R.find(y => y.g === g); return r && r[x.seb].r < 0; }))) why.push('neigiamos kitos grupės');
+    const good = vals.length && !why.length && nums.every(s => numsIn(s).every(n => vals.some(v => same(v, n))));
+    return `<div class="nq" data-j="${j}"><div class="ns">${chip} SEB II pakopos fondai, ${x.seb === 'q' ? (P.full ? 'IV ketv.' : 'ketvirtis') : (P.full ? 'metai' : 'nuo metų pradžios')}: ${pos} iš ${vals.length} teigiami ${okS(good)}${why.length ? ` <span class="nbad">${why.join('; ')}</span>` : ''}</div>${fold(R.map(r => `${r.g.replace('-', '–')}: ${qPct(r[x.seb].r)}`).join('<br>'))}</div>`;
   }
   if (x.mix) {
-    const vals = (x.funds || []).map(c => [c, mixOf(P, c, x.mix)]), good = vals.every(v => v[1] != null) && nums.every(s => numsIn(s).every(n => vals.some(v => same(v[1], n))));
+    const vals = (x.funds || []).map(c => [c, mixOf(P, c, x.mix)]), good = vals.every(v => v[1] != null && (x.lo == null || v[1] > x.lo)) && nums.every(s => numsIn(s).every(n => vals.some(v => same(v[1], n))));
     return `<div class="nq" data-j="${j}"><div class="ns">${chip} Sudėtis pro fondus ${P.end} (LB + Morningstar): ${vals.map(([c, v]) => `${c} ${v == null ? '–' : f2(v, 1) + ' %'}`).join(', ')} ${okS(good)}</div></div>`;
   }
   const sr = SRC[x.s - 1] || null;
@@ -113,7 +147,7 @@ const numB = q => hEsc(q).replace(/\d+(?:[  ,.]\d+)*(?:\s?(?:%|proc\.|procento|p
 function numSpans(t, notes) {
   const sp = [];
   const ixName = a => /(S&P|STOXX|Russell|NASDAQ|MSCI|Europe)\s?$/.test(t.slice(Math.max(0, a - 9), a));   // „S&P 500“, „Russell 2000“ – indekso vardas, ne skaičius
-  notes.forEach((n, j) => [].concat(n.num || []).forEach(v => { let i = -1; while ((i = t.indexOf(v, i + 1)) >= 0) if (!ixName(i) && !sp.some(x => i < x[1] && i + v.length > x[0])) { sp.push([i, i + v.length, j]); break; } }));
+  notes.forEach((n, j) => [].concat(n.num || [], n.w || []).forEach(v => { let i = -1; while ((i = t.indexOf(v, i + 1)) >= 0) if (!ixName(i) && !sp.some(x => i < x[1] && i + v.length > x[0])) { sp.push([i, i + v.length, j]); break; } }));
   for (const m of t.matchAll(NUM_RE)) { const a = m.index, b = a + m[0].length; if (ixName(a) || /^\d{4}$/.test(m[0]) || /^\s?m\./.test(t.slice(b, b + 3)) || /^\s?d\./.test(t.slice(b, b + 3))) continue; if (!sp.some(x => a < x[1] && b > x[0])) sp.push([a, b, -1]); }
   return sp.sort((x, y) => x[0] - y[0]);
 }
@@ -161,11 +195,11 @@ const msUrl = isin => `https://global.morningstar.com/en-eu/search?query=${encod
 function renderMarkets(P) {
   const t = qT(), en = lang !== 'lt', c2 = P.full ? t.y : t.ytd;
   const rows = ['eq', 'bd'].map(g => `<tr><th colspan="4">${t[g]}</th></tr>` + NLQ.ins.filter(i => i.grp === g).sort((a, b) => a.ord - b.ord).map(i => {
-    const R = mkRet(i.key, P.mq), Y = mkRet(i.key, P.my);
+    const R = mkQ(i.key, P, false), Y = mkQ(i.key, P, true);
     return `<tr><td>${hEsc(en ? i.name_en : i.name_lt)}</td><td class="n${R && R.r < 0 ? ' neg' : ''}">${qPct(R && R.r)}</td><td class="n${Y && Y.r < 0 ? ' neg' : ''}">${qPct(Y && Y.r)}</td><td><a href="${msUrl(i.isin)}" target="_blank" rel="noopener">${hEsc(i.etf)}</a> <small>${hEsc(i.isin)}</small></td></tr>`; }).join('')).join('');
   $('tMk').innerHTML = `<thead><tr><th></th><th class="n">${P.full ? 'IV ketv.' : t.q} ${P.y}</th><th class="n">${c2}</th><th>${t.etf}</th></tr></thead><tbody>${rows}</tbody>`;
-  $('fxMk').innerHTML = `<details class="fxd"><summary>${t.fxs}</summary><p>Ketvirčio grąža = (1 + 1-o mėn. grąža) × (1 + 2-o) × (1 + 3-io) − 1; ${c2.toLowerCase()} – visų metų mėnesių sandauga. Mėnesio grąžos – Morningstar „Monthly Return“ eurais.</p>` +
-    NLQ.ins.map(i => { const R = mkRet(i.key, P.mq); return R ? `<div class="nf">${hEsc(i.index)}: ${R.ms.map(v => `(1 ${v < 0 ? '−' : '+'} ${f2(Math.abs(v))} %)`).join(' × ')} − 1 = ${qPct(R.r)}</div>` : ''; }).join('') + '</details>';
+  $('fxMk').innerHTML = `<details class="fxd"><summary>${t.fxs}</summary><p>Kiekvieną indeksą atstovauja jį sekantis kaupiamasis ETF. Grąža = vieneto vertė (NAV) laikotarpio pabaigoje ÷ vieneto vertė pradžioje − 1; JAV dolerių fondų vertės prieš tai padalijamos iš ECB euro kurso tą dieną. Žemiau – kiekvieno skaičiavimo žingsniai ketvirčiui.</p>` +
+    NLQ.ins.map(i => { const R = mkQ(i.key, P, false); return R ? `<details class="fxd"><summary>${hEsc(i.index)}: ${qPct(R.r)}</summary>${steps(R)}</details>` : ''; }).join('') + '</details>';
 }
 function renderSeb(P) {
   const t = qT(), R = sebRows(P), c2 = P.full ? t.y : t.ytd, mix = c => { const v = mixOf(P, c, 'eq'); return v == null ? '–' : f2(v, 0) + ' %'; };

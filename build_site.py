@@ -834,7 +834,22 @@ def build_newsletter_q(ver: dict) -> None:
             txt[f.stem] = json.loads(f.read_text(encoding="utf-8"))
         except ValueError as e:
             print(f"nlq_text {f.name}: {e}")
-    (DOCS / "data_nlq.js").write_text("const NLQ=" + json.dumps({"ins": ins, "m": mon, "txt": txt}, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    # vieneto vertės (NAV) ketvirčių pabaigose – pagrindinis skaičiavimas, kurį savininkas gali patikrinti ranka (savininkas 2026-12-11):
+    # kaupiamieji ETF, grąža = NAV pab. ÷ NAV pradž. − 1; USD fondai perskaičiuojami ECB EUR/USD kursu (market_indexes.csv EURUSD)
+    nav = {}
+    for r in _csv.DictReader((ROOT / "data" / "nlq_nav.csv").open(encoding="utf-8")):
+        nav.setdefault(r["key"], {})[r["date"]] = float(r["nav"])
+    usd = {}
+    for r in _csv.DictReader((ROOT / "data" / "market_indexes.csv").open(encoding="utf-8")):
+        if r["ticker"] == "EURUSD" and r["date"] >= "2024-12-01":
+            usd[r["date"]] = float(r["value"])
+    need = sorted({d for m in nav.values() for d in m})
+    fx = {}
+    for d in need:
+        ds = [x for x in usd if x <= d]
+        if ds:
+            fx[d] = [max(ds), usd[max(ds)]]
+    (DOCS / "data_nlq.js").write_text("const NLQ=" + json.dumps({"ins": ins, "m": mon, "nav": nav, "fx": fx, "txt": txt}, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     for n in ("newsletter_q.html", "nlq.js"):
         shutil.copyfile(SITE / n, DOCS / n)
     text = (DOCS / "newsletter_q.html").read_text(encoding="utf-8")

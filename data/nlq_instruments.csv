@@ -1,15 +1,15 @@
-key,grp,ord,name_lt,name_en,index,etf,isin,ms_id
-spx,eq,1,JAV akcijos (S&P 500),US equities (S&P 500),S&P 500,iShares Core S&P 500 UCITS ETF USD (Acc),IE00B5BMR087,F00000IRY4
-ndx,eq,2,JAV technologijų akcijos (NASDAQ 100),US technology equities (NASDAQ 100),NASDAQ 100,iShares NASDAQ 100 UCITS ETF USD (Acc),IE00B53SZB19,0P0000NGMB
-rty,eq,3,Mažesnių JAV įmonių akcijos (Russell 2000),US small caps (Russell 2000),Russell 2000,Xtrackers Russell 2000 UCITS ETF 1C,IE00BJZ2DD79,F00000SS6H
-sxxp,eq,4,Europos akcijos (STOXX Europe 600),European equities (STOXX Europe 600),STOXX Europe 600,Amundi Core Stoxx Europe 600 UCITS ETF Acc,LU0908500753,F00001JK08
-dax,eq,5,Vokietijos akcijos (DAX),German equities (DAX),DAX,iShares Core DAX UCITS ETF (DE) Acc,DE0005933931,F0GBR04J6F
-wld,eq,6,Išsivysčiusių šalių akcijos (MSCI World),Developed-market equities (MSCI World),MSCI World,iShares Core MSCI World UCITS ETF USD (Acc),IE00B4L5Y983,F00000457Y
-jpn,eq,7,Japonijos akcijos (MSCI Japan IMI),Japanese equities (MSCI Japan IMI),MSCI Japan IMI,iShares Core MSCI Japan IMI UCITS ETF USD (Acc),IE00B4L5YX21,F00000457W
-em,eq,8,Besivystančių šalių akcijos (MSCI EM IMI),Emerging-market equities (MSCI EM IMI),MSCI Emerging Markets IMI,iShares Core MSCI EM IMI UCITS ETF USD (Acc),IE00BKM4GZ66,F00000TJCR
-gov,bd,1,Euro zonos vyriausybių obligacijos,Euro area government bonds,Bloomberg Euro Government Bond,iShares Core € Govt Bond UCITS ETF EUR (Dist),IE00B4WXJJ64,F000002Q8X
-gov13,bd,2,Trumpos (1–3 m.) euro zonos vyriausybių obligacijos,Short-term (1–3 y) euro area government bonds,Bloomberg Euro Government Bond 1-3 Year,iShares € Govt Bond 1-3yr UCITS ETF EUR (Dist),IE00B14X4Q57,F0000000EE
-gov1530,bd,3,Ilgos (15–30 m.) euro zonos vyriausybių obligacijos,Long-term (15–30 y) euro area government bonds,Bloomberg Euro Government Bond 15-30 Year,iShares € Govt Bond 15-30yr UCITS ETF EUR (Dist),IE00B1FZS913,F0000006S4
-ig,bd,4,Euro investicinio reitingo įmonių obligacijos,Euro investment-grade corporate bonds,Bloomberg Euro Corporate,iShares Core € Corp Bond UCITS ETF EUR (Dist),IE00B3F81R35,F000002OFK
-hy,bd,5,Euro aukšto pajamingumo įmonių obligacijos,Euro high-yield corporate bonds,Markit iBoxx Euro Liquid High Yield,iShares € High Yield Corp Bond UCITS ETF EUR (Dist),IE00B66F4759,F00000JTWF
-emb,bd,6,Besivystančių šalių obligacijos (USD; eurais),Emerging-market bonds (USD; in euro),J.P. Morgan EMBI Global Core,iShares J.P. Morgan $ EM Bond UCITS ETF USD (Dist),IE00B2NPKV68,F00000211C
+key,grp,ord,name_lt,name_en,index,etf,isin,ms_id,ccy
+spx,eq,1,JAV akcijos (S&P 500),US equities (S&P 500),S&P 500 NR,iShares Core S&P 500 UCITS ETF USD (Acc),IE00B5BMR087,F00000IRY4,USD
+ndx,eq,2,JAV technologijų akcijos (NASDAQ 100),US technology equities (NASDAQ 100),NASDAQ 100 NR,iShares NASDAQ 100 UCITS ETF USD (Acc),IE00B53SZB19,0P0000NGMB,EUR
+rty,eq,3,Mažesnių JAV įmonių akcijos (Russell 2000),US small caps (Russell 2000),Russell 2000 NR,Xtrackers Russell 2000 UCITS ETF 1C,IE00BJZ2DD79,F00000SS6H,USD
+sxxp,eq,4,Europos akcijos (STOXX Europe 600),European equities (STOXX Europe 600),STOXX Europe 600 NR,Amundi Core Stoxx Europe 600 UCITS ETF Acc,LU0908500753,F00001JK08,EUR
+dax,eq,5,Vokietijos akcijos (DAX),German equities (DAX),DAX TR,iShares Core DAX UCITS ETF (DE) Acc,DE0005933931,F0GBR04J6F,EUR
+wld,eq,6,Išsivysčiusių šalių akcijos (MSCI World),Developed-market equities (MSCI World),MSCI World NR,iShares Core MSCI World UCITS ETF USD (Acc),IE00B4L5Y983,F00000457Y,USD
+jpn,eq,7,Japonijos akcijos (MSCI Japan IMI),Japanese equities (MSCI Japan IMI),MSCI Japan IMI NR,iShares Core MSCI Japan IMI UCITS ETF USD (Acc),IE00B4L5YX21,F00000457W,USD
+em,eq,8,Besivystančių šalių akcijos (MSCI EM IMI),Emerging-market equities (MSCI EM IMI),MSCI EM IMI NR,iShares Core MSCI EM IMI UCITS ETF USD (Acc),IE00BKM4GZ66,F00000TJCR,USD
+gov,bd,1,Euro zonos vyriausybių obligacijos,Euro area government bonds,iBoxx EUR Sovereigns Eurozone,Xtrackers Eurozone Government Bond UCITS ETF 1C,LU0290355717,F000000GE3,EUR
+gov13,bd,2,Trumpos (1–3 m.) euro zonos vyriausybių obligacijos,Short-term (1–3 y) euro area government bonds,"iBoxx EUR Sovereigns Eurozone (DE, ES, FR, IT, NL) 1–3",Xtrackers Eurozone Government Bond 1-3 UCITS ETF 1C,LU0290356871,F000000GE9,EUR
+gov25,bd,3,Ilgos (25+ m.) euro zonos vyriausybių obligacijos,Long-term (25+ y) euro area government bonds,"iBoxx EUR Sovereigns Eurozone (DE, ES, FR, IT, NL) 25+",Xtrackers Eurozone Government Bond 25+ UCITS ETF 1C,LU0290357846,F000000GE7,EUR
+ig,bd,4,Euro investicinio reitingo įmonių obligacijos,Euro investment-grade corporate bonds,Bloomberg Euro Corporate,Xtrackers EUR Corporate Bond UCITS ETF 1C,LU0478205379,F00000GWH0,EUR
+hy,bd,5,Euro aukšto pajamingumo įmonių obligacijos,Euro high-yield corporate bonds,iBoxx EUR Liquid High Yield,Xtrackers EUR High Yield Corporate Bond UCITS ETF 1C,LU1109943388,F00000UDVP,EUR
+emb,bd,6,Besivystančių šalių obligacijos (USD; eurais),Emerging-market bonds (USD; in euro),J.P. Morgan EMBI Global Core,iShares J.P. Morgan $ EM Bond UCITS ETF USD (Acc),IE00BYXYYK40,F00000YU0G,USD
