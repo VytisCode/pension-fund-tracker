@@ -13,12 +13,12 @@ const CMT = {
     PL: { ytd: 'Nuo metų pradžios', '1y': '1 metai', '2y': '2 metai', '3y': '3 metai', '5y': '5 metai', '10y': '10 metų', inc: 'Nuo įsteigimo', com: 'Bendra pradžia' },
     PS: { ytd: 'nuo metų pradžios', '1y': 'per 1 metus', '2y': 'per 2 metus', '3y': 'per 3 metus', '5y': 'per 5 metus', '10y': 'per 10 metų', inc: 'nuo įsteigimo', com: 'per tą patį laikotarpį' },
     M: { cum: 'Per laikotarpį', ann: 'Vid. metinė' }, MS: { cum: 'grąža', ann: 'vidutinė metinė grąža' },
-    th: ['Fondas', 'Laikotarpis', 'Rodiklis', 'Numatyta pradžia', 'Faktinė pradžia', 'Pradžios reikšmė', 'Faktinė pabaiga', 'Pabaigos reikšmė', 'Dienos'], thD: 'Skirtumas', thC: 'Patikra',
+    th: ['Fondas', 'Laikotarpis', 'Rodiklis', 'Numatyta pradžia', 'Faktinė pradžia', 'Pradžios reikšmė', 'Faktinė pabaiga', 'Pabaigos reikšmė', 'Dienos'], thD: 'Skirtumas', thC: 'Datos sutampa?',
     F: 'Fondas', B: 'Indeksas', since: d => `nuo ${d}`, instead: p => `vietoj ${p} – fondas jaunesnis`, com: d => `bendra pradžia ${d}`,
     sumInc: x => `Pakeista nuo įsteigimo: ${x}.`, sumNa: x => `Nerodoma (fondas jaunesnis): ${x}.`, sumCom: x => `Bendra pradžia: ${x}.`, sumNone: 'Visi fondai turi visus pasirinktus laikotarpius – niekas nepakeista.',
     noB: 'indekso reikšmės šiai datai nėra', noBd: d => `indekso istorija nuo ${d}`, noF: 'fondo dar nebuvo', short: 'vid. metinė – tik ≥ 360 d.',
-    ok: 'Faktinė pradžia = numatyta ir faktinė pabaiga = ataskaitos data', wS: d => `pradžia – ankstesnė skelbta diena (${d})`, wE: d => `pabaiga – ankstesnė skelbta diena (${d})`,
-    note: 'Patikra ✓ – faktinė pradžia = numatyta ir faktinė pabaiga = ataskaitos data. ⚠ – kas nors nesutampa (šventė, indeksas skelbiamas rečiau ar baigiasi anksčiau); priežastis – užvedus pelę. Užvedus pelę ant grąžos – formulė su skaičiais.',
+    ok: 'Faktinė pradžia = numatyta ir faktinė pabaiga = ataskaitos data', wS: (a, b, we) => `Ne – ${we ? 'savaitgalis' : 'vertė neskelbta'}\npradžia ${b.slice(5)} vietoj ${a.slice(5)}`, wE: (a, b, we) => `Ne – ${we ? 'savaitgalis' : 'vertė dar neskelbta'}\npabaiga ${b.slice(5)} vietoj ${a.slice(5)}`, yes: 'Taip', noData: 'Nėra duomenų',
+    note: '„Datos sutampa?“ – ar skaičiuota tiksliai nuo numatytos pradžios iki ataskaitos datos. „Ne“ nereiškia klaidos: skaičius suskaičiuotas, tik nuo artimiausios ankstesnės dienos, kurią vertė paskelbta (priežastis parašyta). Užvedus pelę ant grąžos – formulė su skaičiais.',
     sentH: 'Paruošti sakiniai (kopijuojami)', sentN: 'Sakinyje visada – laikotarpio datos, „vidutinė metinė“ arba „per laikotarpį“ ir indekso grąža už tą patį laikotarpį.',
     sent: (f, w, p, a, e, x, y) => `${f} ${w} ${p} (${a}–${e}) – ${x}, lyginamojo indekso – ${y}.`,
     fxH: 'Kaip skaičiuojama', fx: 'Grąža per laikotarpį = pabaigos reikšmė ÷ pradžios reikšmė − 1. Vid. metinė = (pabaigos ÷ pradžios)^(365,25 ÷ dienos) − 1, dienos = ataskaitos data − numatyta pradžia. Pradžios reikšmė – paskutinė skelbta ne vėliau nei numatyta pradžia (tik tikros skelbimo dienos, be švenčių kopijų). Skirtumas = fondo rodiklis − indekso rodiklis, p. p.',
@@ -31,12 +31,12 @@ const CMT = {
     PL: { ytd: 'Year to date', '1y': '1 year', '2y': '2 years', '3y': '3 years', '5y': '5 years', '10y': '10 years', inc: 'Since inception', com: 'Common start' },
     PS: { ytd: 'year to date', '1y': 'over 1 year', '2y': 'over 2 years', '3y': 'over 3 years', '5y': 'over 5 years', '10y': 'over 10 years', inc: 'since inception', com: 'over the same period' },
     M: { cum: 'Over the period', ann: 'Average annual' }, MS: { cum: 'return', ann: 'average annual return' },
-    th: ['Fund', 'Period', 'Series', 'Intended start', 'Actual start', 'Start value', 'Actual end', 'End value', 'Days'], thD: 'Difference', thC: 'Check',
+    th: ['Fund', 'Period', 'Series', 'Intended start', 'Actual start', 'Start value', 'Actual end', 'End value', 'Days'], thD: 'Difference', thC: 'Dates match?',
     F: 'Fund', B: 'Benchmark', since: d => `since ${d}`, instead: p => `instead of ${p} – fund is younger`, com: d => `common start ${d}`,
     sumInc: x => `Since inception instead: ${x}.`, sumNa: x => `Not shown (fund is younger): ${x}.`, sumCom: x => `Common start: ${x}.`, sumNone: 'All funds cover all chosen periods – nothing replaced.',
     noB: 'no benchmark value for this date', noBd: d => `benchmark history from ${d}`, noF: 'fund did not exist yet', short: 'average annual – only ≥ 360 days',
-    ok: 'Actual start = intended and actual end = report date', wS: d => `start – earlier published day (${d})`, wE: d => `end – earlier published day (${d})`,
-    note: 'Check ✓ – actual start = intended start and actual end = report date. ⚠ – something differs (holiday, benchmark published less often or ending earlier); hover for the reason. Hover a return for the formula with numbers.',
+    ok: 'Actual start = intended and actual end = report date', wS: (a, b, we) => `No – ${we ? 'weekend' : 'no value published'}\nstart ${b.slice(5)} instead of ${a.slice(5)}`, wE: (a, b, we) => `No – ${we ? 'weekend' : 'not yet published'}\nend ${b.slice(5)} instead of ${a.slice(5)}`, yes: 'Yes', noData: 'No data',
+    note: '“Dates match?” – whether the calculation runs exactly from the intended start to the report date. “No” is not an error: the figure is calculated from the nearest earlier published day (reason shown). Hover a return for the formula with numbers.',
     sentH: 'Ready sentences (copy)', sentN: 'A sentence always has the period dates, “average annual” or “over the period”, and the benchmark return for the same period.',
     sent: (f, w, p, a, e, x, y) => `${f} ${w} ${p} (${a}–${e}): ${x}, benchmark: ${y}.`,
     fxH: 'How it is calculated', fx: 'Return over the period = end value ÷ start value − 1. Average annual = (end ÷ start)^(365.25 ÷ days) − 1, days = report date − intended start. Start value – last published on or before the intended start (real publication days only). Difference = fund measure − benchmark measure, pp.',
@@ -46,17 +46,19 @@ const CMT = {
 CMT.lv = { ...CMT.en, tab: 'Komunikācijai', lead: 'Fondu un to etalonindeksu ienesīgums publiskai komunikācijai – ar visiem skaitļiem pārbaudei. Vadīklas ir virs kolonnām, kuras tās maina.',
   show: 'Rādīt', funds: 'fondus un to etalonindeksus līdz', pers: 'Periodi', young: 'Ja fonds ir jaunāks', rows: 'Rindas', m: 'Rādītājs', dif: 'Starpība pēc', yInc: 'kopš dibināšanas', yNa: 'rādīt –', yCom: 'kopējs sākums visiem', auto: 'pierādījumi – mainās atbilstoši izvēlei',
   PL: { ytd: 'Kopš gada sākuma', '1y': '1 gads', '2y': '2 gadi', '3y': '3 gadi', '5y': '5 gadi', '10y': '10 gadi', inc: 'Kopš dibināšanas', com: 'Kopējs sākums' },
-  M: { cum: 'Periodā', ann: 'Vid. gada' }, th: ['Fonds', 'Periods', 'Rinda', 'Paredzētais sākums', 'Faktiskais sākums', 'Sākuma vērtība', 'Faktiskās beigas', 'Beigu vērtība', 'Dienas'], thD: 'Starpība', thC: 'Pārbaude',
+  M: { cum: 'Periodā', ann: 'Vid. gada' }, th: ['Fonds', 'Periods', 'Rinda', 'Paredzētais sākums', 'Faktiskais sākums', 'Sākuma vērtība', 'Faktiskās beigas', 'Beigu vērtība', 'Dienas'], thD: 'Starpība', thC: 'Datumi sakrīt?',
   F: 'Fonds', B: 'Indekss', sentH: 'Gatavi teikumi (kopēt)', fxH: 'Kā tiek aprēķināts', none: 'Šim pārvaldītājam nav etalonindeksa datu.', copy: '⧉ Kopēt', xl: 'Excel (formulas)',
   P: { ytd: 'Kopš gada sāk.', '1y': '1 g.', '2y': '2 g.', '3y': '3 g.', '5y': '5 g.', '10y': '10 g.', inc: 'kopš dib.' },
-  sumInc: x => `Aizstāts ar „kopš dibināšanas”: ${x}.`, sumNa: x => `Nerāda (fonds ir jaunāks): ${x}.`, sumCom: x => `Kopējs sākums: ${x}.`, sumNone: 'Visiem fondiem ir visi izvēlētie periodi – nekas nav aizstāts.' };
+  sumInc: x => `Aizstāts ar „kopš dibināšanas”: ${x}.`, sumNa: x => `Nerāda (fonds ir jaunāks): ${x}.`, sumCom: x => `Kopējs sākums: ${x}.`, sumNone: 'Visiem fondiem ir visi izvēlētie periodi – nekas nav aizstāts.',
+  yes: 'Jā', noData: 'Nav datu', wS: (a, b, we) => `Nē – ${we ? 'brīvdiena' : 'vērtība nav publicēta'}\nsākums ${b.slice(5)}, nevis ${a.slice(5)}`, wE: (a, b, we) => `Nē – ${we ? 'brīvdiena' : 'vēl nav publicēta'}\nbeigas ${b.slice(5)}, nevis ${a.slice(5)}` };
 CMT.et = { ...CMT.en, tab: 'Kommunikatsiooniks', lead: 'Fondide ja nende võrdlusindeksite tootlus avalikuks kommunikatsiooniks – kõigi kontrollimiseks vajalike numbritega. Juhtnupud on veergude kohal, mida need muudavad.',
   show: 'Näita', funds: 'fonde ja nende võrdlusindekseid kuni', pers: 'Perioodid', young: 'Kui fond on noorem', rows: 'Read', m: 'Näitaja', dif: 'Vahe näitaja järgi', yInc: 'algusest', yNa: 'näita –', yCom: 'ühine algus kõigile', auto: 'tõendid – muutuvad valikute järgi',
   PL: { ytd: 'Aasta algusest', '1y': '1 aasta', '2y': '2 aastat', '3y': '3 aastat', '5y': '5 aastat', '10y': '10 aastat', inc: 'Algusest', com: 'Ühine algus' },
-  M: { cum: 'Perioodil', ann: 'Keskm. aastane' }, th: ['Fond', 'Periood', 'Rida', 'Kavandatud algus', 'Tegelik algus', 'Algväärtus', 'Tegelik lõpp', 'Lõppväärtus', 'Päevad'], thD: 'Vahe', thC: 'Kontroll',
+  M: { cum: 'Perioodil', ann: 'Keskm. aastane' }, th: ['Fond', 'Periood', 'Rida', 'Kavandatud algus', 'Tegelik algus', 'Algväärtus', 'Tegelik lõpp', 'Lõppväärtus', 'Päevad'], thD: 'Vahe', thC: 'Kuupäevad klapivad?',
   F: 'Fond', B: 'Indeks', sentH: 'Valmislaused (kopeeri)', fxH: 'Kuidas arvutatakse', none: 'Selle fondivalitseja võrdlusindeksi andmed puuduvad.', copy: '⧉ Kopeeri', xl: 'Excel (valemid)',
   P: { ytd: 'Aasta alg.', '1y': '1 a', '2y': '2 a', '3y': '3 a', '5y': '5 a', '10y': '10 a', inc: 'algusest' },
-  sumInc: x => `Asendatud „algusest”: ${x}.`, sumNa: x => `Ei näidata (fond on noorem): ${x}.`, sumCom: x => `Ühine algus: ${x}.`, sumNone: 'Kõigil fondidel on kõik valitud perioodid – midagi ei asendatud.' };
+  sumInc: x => `Asendatud „algusest”: ${x}.`, sumNa: x => `Ei näidata (fond on noorem): ${x}.`, sumCom: x => `Ühine algus: ${x}.`, sumNone: 'Kõigil fondidel on kõik valitud perioodid – midagi ei asendatud.',
+  yes: 'Jah', noData: 'Andmed puuduvad', wS: (a, b, we) => `Ei – ${we ? 'nädalavahetus' : 'väärtust ei avaldatud'}\nalgus ${b.slice(5)}, mitte ${a.slice(5)}`, wE: (a, b, we) => `Ei – ${we ? 'nädalavahetus' : 'veel avaldamata'}\nlõpp ${b.slice(5)}, mitte ${a.slice(5)}` };
 const cmT = () => CMT[ulang] || CMT[lang] || CMT.en;
 const CM_KEY = 'cmState' + (IS3 ? '3' : '');
 const CM = (() => { const d = { mgr: '', end: '', per: ['3y', '10y'], young: 'inc', F: 1, B: 1, m1: 'cum', m2: 'ann', md: 'ann' };
@@ -85,7 +87,8 @@ function cmCalc(d, v, A, E, isB) {                        // vienos eilutės ska
   if (ia < 0) return { na: isB ? t.noBd(iso(d[0])) : t.noF };
   if (A - d[ia] > 7) return { na: isB ? t.noB : t.noF };
   const v0 = v[ia], v1 = v[ie], e1 = E - d[ie] > 7 ? d[ie] : E, days = e1 - A;
-  const w = []; if (d[ia] !== A) w.push(t.wS(iso(d[ia]))); if (d[ie] !== E) w.push(t.wE(iso(d[ie])));
+  const we = x => [0, 6].includes(new Date(iso(x) + 'T12:00:00Z').getUTCDay());
+  const w = []; if (d[ia] !== A) w.push(t.wS(iso(A), iso(d[ia]), we(A))); if (d[ie] !== E) w.push(t.wE(iso(E), iso(d[ie]), we(E)));
   return { A, d0: d[ia], v0, d1: d[ie], v1, days, e1, cum: (v1 / v0 - 1) * 100, ann: days >= 360 ? (Math.pow(v1 / v0, 365.25 / days) - 1) * 100 : null, w,
     dp: Math.max(4, ...[v0, v1].map(x => (String(x).split('.')[1] || '').length)) };
 }
@@ -146,10 +149,10 @@ function renderCm() {
         const pc = ki === 0 ? `<td class="cmper" rowspan="${kinds.length}" style="background:${bg}66">${tag}</td>` : '';
         const dc = ki === 0 ? `<td class="cmdif" rowspan="${kinds.length}" style="background:${bg}66" title="${dv == null ? '' : hEsc(`${cmF(q.F[CM.md])} − ${cmF(q.B[CM.md])} = ${cmF(dv, 'pp')}`)}">${cmPill(dv)}</td>` : '';
         const kb = `<span class="cmkb ${k === 'F' ? 'f' : 'i'}">${k === 'F' ? t.F : t.B}</span>`;
-        if (r.na) { tb += `<tr class="${cls}">${fn}${pc}<td>${kb}</td><td>${q.A != null ? iso(q.A) : '–'}</td><td colspan="7" class="cmna">${hEsc(r.na)}</td>${dc}<td><span class="cmok w" title="${hEsc(r.na)}">⚠</span></td></tr>`; return; }
+        if (r.na) { tb += `<tr class="${cls}">${fn}${pc}<td>${kb}</td><td>${q.A != null ? iso(q.A) : '–'}</td><td colspan="7" class="cmna">${hEsc(r.na)}</td>${dc}<td class="cmdm w">${hEsc(t.noData)}</td></tr>`; return; }
         const col = k === 'F' ? R.col : '#8f8173', mc = m => `<td class="n${m === CM.m2 || CM.m1 === CM.m2 ? ' b' : ''}${k === 'B' ? ' cmidx' : ''}" title="${hEsc(cmTip(r, m))}">${cmF(r[m])}${r[m] == null ? '' : cmBar(Math.abs(r[m]), col, k === 'B', MX[m])}</td>`;
         tb += `<tr class="${cls}">${fn}${pc}<td>${kb}</td><td>${iso(r.A)}</td><td class="${r.d0 !== r.A ? 'cmw' : ''}">${iso(r.d0)}</td><td class="n">${num(r.v0, r.dp)}</td><td class="${r.d1 !== E ? 'cmw' : ''}">${iso(r.d1)}</td><td class="n">${num(r.v1, r.dp)}</td><td class="n cmmut">${r.days}</td>`
-          + `${mc(CM.m1)}${mc(CM.m2)}${dc}<td><span class="cmok${r.w.length ? ' w' : ''}" title="${hEsc(r.w.length ? r.w.join('; ') : t.ok)}">${r.w.length ? '⚠' : '✓'}</span></td></tr>`; }); }); });
+          + `${mc(CM.m1)}${mc(CM.m2)}${dc}<td class="cmdm${r.w.length ? ' w' : ''}" title="${hEsc(r.w.length ? '' : t.ok)}">${r.w.length ? r.w.map(x => hEsc(x).replace('\n', '<br><small>') + '</small>').join('<br>') : `<span class="cmok">✓</span> ${t.yes}`}</td></tr>`; }); }); });
   // paruošti sakiniai – pagal „Skirtumas pagal“ rodiklį
   const sents = rows.flatMap(R => R.ps.filter(q => !q.na && q.F && !q.F.na && q.B && !q.B.na && q.F[CM.md] != null && q.B[CM.md] != null)
     .map(q => t.sent(R.x.f.name, t.MS[CM.md], t.PS[q.eff === 'com' ? 'com' : q.eff], iso(q.A), iso(q.F.d1), num(q.F[CM.md], 2) + pctSfx(), num(q.B[CM.md], 2) + pctSfx())));
@@ -181,7 +184,7 @@ async function cmXl() {                                   // Excel įrodymų fai
     if (r.na) { out.push([...base, q.A != null ? dt(q.A) : null, { v: r.na, s: 'note' }]); return; }
     const dif = k === 'B' && fr ? { f: `${CM.md === 'ann' ? 'L' : 'K'}${fr}-${CM.md === 'ann' ? 'L' : 'K'}${R0}`, v: ((q.F[CM.md] - q.B[CM.md]) / 100), z: '0.00%' } : null;
     out.push([...base, dt(r.A), dt(r.d0), { v: r.v0, z: '0.0000', s: 'in' }, dt(r.d1), { v: r.v1, z: '0.0000', s: 'in' }, { f: `J${R0}-D${R0}`, v: r.days, z: '0' }, { v: r.e1 + 25569, z: 'yyyy-mm-dd', s: 'in' },
-      { f: `H${R0}/F${R0}-1`, v: r.cum / 100, z: '0.00%', s: 'res' }, { f: `IF(I${R0}>=360,(H${R0}/F${R0})^(365.25/I${R0})-1,"–")`, v: r.ann == null ? '–' : r.ann / 100, z: '0.00%', s: 'res' }, dif, r.w.length ? r.w.join('; ') : '✓']);
+      { f: `H${R0}/F${R0}-1`, v: r.cum / 100, z: '0.00%', s: 'res' }, { f: `IF(I${R0}>=360,(H${R0}/F${R0})^(365.25/I${R0})-1,"–")`, v: r.ann == null ? '–' : r.ann / 100, z: '0.00%', s: 'res' }, dif, r.w.length ? r.w.join('; ').replace(/\n/g, ': ') : t.yes]);
     if (k === 'F') fr = R0; }); }));
   out.push([], [{ v: t.fx, s: 'note' }]);
   XL.sheet(wb, L ? 'Grąžos' : 'Returns', out, { cols: [34, 30, 10, 12, 12, 12, 12, 12, 8, 12, 14, 14, 16, 40], freeze: { r: 3, c: 1 } });
