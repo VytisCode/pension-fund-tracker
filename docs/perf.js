@@ -632,15 +632,20 @@ const fsOrd = (D, X) => D.fs.slice().sort((a, b) => (X.rk.map.get(a.provider) ||
 const fsRbOn = () => (!PX || PX.c === 'LT') && !REAL;
 const fsRm = () => fsRbOn() && (P.rm === 'b' || P.rm === 'd') && typeof BENCH !== 'undefined' ? P.rm : 'f';
 function fsDisp(D, RMd) {                                // grąžos lentelės reikšmės: fondo / indekso / fondas − indeksas
-  if (RMd === 'f') return { v: D.v, med: D.med, rk: D.rk, avg: D.avg, avgW: D.avgW, rAvg: D.rAvg, rAvgW: D.rAvgW, bx: {} };
+  if (RMd === 'f') return { v: D.v, med: D.med, rk: D.rk, avg: D.avg, avgW: D.avgW, rAvg: D.rAvg, rAvgW: D.rAvgW, bx: {}, ann: D.ann, ra: D.ra, avgAnn: D.avgAnn, rAvgAnn: D.rAvgAnn, bd: {} };
   const v = {}, bx = {}, med = {}, cols = D.cols;
   D.fs.forEach(f => { const x = benchRet(D.g, f.provider, D.rng); bx[f.provider] = x; v[f.provider] = !x ? null : RMd === 'b' ? x[0] : x[1] == null ? null : x[1] - x[0]; });
   D.fs.forEach(f => { med[f.provider] = v[f.provider] === null ? null : medianOf(D.fs.filter(x => x !== f).map(x => v[x.provider])); });
-  const of = c => D.fs.filter(f => fsMgr(f.provider) === c.k), avg = {}, avgW = {};
-  cols.forEach(c => { const xs = of(c); avg[c.id] = meanOf(xs.map(f => v[f.provider]));
+  // metinė grąža (savininkas 2026-12-11: „Indekso grąža“ rodė fondo metinę): tas pats laikotarpis kaip indekso grąžos – nuo pradžios iki paskutinės indekso dienos;
+  // „Fondas − indeksas“ – fondo metinė minus indekso metinė (p. p.), abi tam pačiam laikotarpiui
+  const ann = {}, bd = {}, an = (r, d) => r === null || r === undefined || d < 1 ? null : (Math.pow(1 + r / 100, 365.25 / d) - 1) * 100;
+  D.fs.forEach(f => { const x = bx[f.provider]; if (!x) { ann[f.provider] = null; return; } const d = bd[f.provider] = x[2] - D.rng.anchor, ab = an(x[0], d), af = an(x[1], d);
+    ann[f.provider] = RMd === 'b' ? ab : ab === null || af === null ? null : af - ab; });
+  const of = c => D.fs.filter(f => fsMgr(f.provider) === c.k), avg = {}, avgW = {}, avgAnn = {};
+  cols.forEach(c => { const xs = of(c); avg[c.id] = meanOf(xs.map(f => v[f.provider])); avgAnn[c.id] = meanOf(xs.map(f => ann[f.provider]));
     const w = xs.filter(f => v[f.provider] !== null && f.assets > 0), W = w.reduce((a, f) => a + f.assets, 0); avgW[c.id] = W > 0 ? w.reduce((a, f) => a + v[f.provider] * f.assets, 0) / W : null; });
   const rr = o => rankOf(cols.map(c => ({ key: c.id, v: o[c.id] })));
-  return { v, med, bx, rk: rankOf(D.fs.map(f => ({ key: f.provider, v: v[f.provider] }))), avg, avgW, rAvg: rr(avg), rAvgW: rr(avgW) };
+  return { v, med, bx, rk: rankOf(D.fs.map(f => ({ key: f.provider, v: v[f.provider] }))), avg, avgW, rAvg: rr(avg), rAvgW: rr(avgW), ann, bd, ra: rankOf(D.fs.map(f => ({ key: f.provider, v: ann[f.provider] }))), avgAnn, rAvgAnn: rr(avgAnn) };
 }
 /* „Kiekvienas fondas“ kompaktiškoje lentelėje – papildomi stulpeliai (savininkas 2026-11-19): iš naujausio LB III pakopos rezultatų failo
    (veiklos laikotarpis, rizikingų aktyvų dalis – kaip LB skelbia, t. y. taisyklių riba „iki 100“, grynieji aktyvai, dalyviai) ir faktinė akcijų dalis
@@ -735,6 +740,41 @@ function fsFold(D, X, ord, AL, fx, gid) {
   const k = 'fs_' + gid;
   return `<div class="aumsum"><details class="fxd"${FS_FX_OPEN[k] ? ' open' : ''} ontoggle="FS_FX_OPEN['${k}']=this.open"><summary><b>${hEsc(T().fsFxH)}</b></summary>${L.join('<br>')}</details></div>`;
 }
+/* Indekso režimai („Indekso grąža“ / „Fondas − indeksas“): ta pati formulė su indekso vertėmis; laikotarpis – nuo pradžios iki paskutinės indekso dienos (benchRet) */
+addStrings({ fsBxRet: 'Benchmark return = benchmark value at the end ÷ value at the start − 1', fsBxDif: 'Fund − benchmark = fund return − benchmark return (same dates, p.p.)',
+  fsBxAnn: 'Annual: (1 + return)^(365.25 ÷ days) − 1; days = last benchmark day − period start', fsBxNo: 'no benchmark data' },
+{ fsBxRet: 'Indekso grąža = indekso vertė pabaigoje ÷ vertė pradžioje − 1', fsBxDif: 'Fondas − indeksas = fondo grąža − indekso grąža (tos pačios datos, p. p.)',
+  fsBxAnn: 'Metinė: (1 + grąža)^(365,25 ÷ dienos) − 1; dienos = paskutinė indekso diena − laikotarpio pradžia', fsBxNo: 'indekso duomenų nėra' });
+addStrings3({ fsBxRet: 'Indeksa ienesīgums = indeksa vērtība beigās ÷ vērtība sākumā − 1', fsBxDif: 'Fonds − indekss = fonda ienesīgums − indeksa ienesīgums (tie paši datumi, p.p.)', fsBxAnn: 'Gada: (1 + ienesīgums)^(365,25 ÷ dienas) − 1; dienas = pēdējā indeksa diena − perioda sākums', fsBxNo: 'nav indeksa datu' },
+  { fsBxRet: 'Indeksi tootlus = indeksi väärtus lõpus ÷ väärtus alguses − 1', fsBxDif: 'Fond − indeks = fondi tootlus − indeksi tootlus (samad kuupäevad, p.p.)', fsBxAnn: 'Aastane: (1 + tootlus)^(365,25 ÷ päevad) − 1; päevad = viimane indeksi päev − perioodi algus', fsBxNo: 'indeksi andmed puuduvad' });
+function bxParts(D, f) {                                 // tie patys indeksai kaip benchRet
+  const b = typeof BENCH !== 'undefined' && BENCH[f.name]; if (!b) return null;
+  const at = day => { let r = -1; for (let i = 0; i < b.d.length && b.d[i] <= day; i++) r = i; return r; }, ia = at(D.rng.anchor), ie = at(D.rng.end);
+  if (ia < 0 || ie <= ia) return null;
+  const R = REAL; REAL = false; let s; try { s = seriesOf(f, D.rng.anchor, b.d[ie]); } finally { REAL = R; }
+  return { b0: b.b[ia], b1: b.b[ie], db0: b.d[ia], db1: b.d[ie], bdp: uvDp(b.b[ia], b.b[ie]), s, v0: s ? f.v[s.ia] : null, v1: s ? f.v[s.ie] : null, d0: s ? f.d[s.ia] : null, d1: s ? f.d[s.ie] : null, dp: s ? uvDp(f.v[s.ia], f.v[s.ie]) : 4 };
+}
+function fsBxLines(D, X, f, RMd, AL, html) {
+  const x = X.bx[f.provider], p = x && bxParts(D, f); if (!p) return null;
+  const b = v => html ? `<b>${v}</b>` : v, pc = v => pct(v, 2), days = X.bd[f.provider], e = n => num(365.25, 2);
+  const L = [`${num(p.b1, p.bdp)} (${iso(p.db1)}) ÷ ${num(p.b0, p.bdp)} (${iso(p.db0)}) − 1 = ${RMd === 'b' ? b(pc(x[0])) : pc(x[0])}`];
+  if (RMd === 'd' && p.s) L.push(`${num(p.v1, p.dp)} (${iso(p.d1)}) ÷ ${num(p.v0, p.dp)} (${iso(p.d0)}) − 1 = ${pc(x[1])}`, `${pc(x[1])} − ${pc(x[0])} = ${b(num(x[1] - x[0], 2) + ' p. p.')}`);
+  const a = X.ann[f.provider];
+  if (AL && a !== null && a !== undefined) {
+    const ab = (Math.pow(1 + x[0] / 100, 365.25 / days) - 1) * 100, pn = v => num(v, 2) + ' %';
+    L.push(`${T().fsFxDn}: ${iso(p.db1)} − ${iso(D.rng.anchor)} = ${days}`, `(1 + ${pn(x[0])})^(${e()} ÷ ${days}) − 1 = ${RMd === 'b' ? b(pc(a)) : pc(ab)}`);
+    if (RMd === 'd') { const af = ab + a; L.push(`(1 + ${pn(x[1])})^(${e()} ÷ ${days}) − 1 = ${pc(af)}`, `${pc(af)} − ${pc(ab)} = ${b(num(a, 2) + ' p. p.')}`); }
+  }
+  return L;
+}
+function fsBxTip(D, X, f, RMd) { const L = fsBxLines(D, X, f, RMd, true, false); return L ? `${T().fsBxAnn}\n${L.join('\n')}` : ''; }
+function fsBxFold(D, X, ord, AL, RMd, gid) {
+  const H = [`<i>${hEsc(T().fsBxRet)}</i>` + (RMd === 'd' ? `<br><i>${hEsc(T().fsBxDif)}</i>` : '') + (AL ? `<br><i>${hEsc(T().fsBxAnn)}</i>` : '')];
+  ord.forEach(f => { const nm = `<b>${hEsc(fsShort(labelOf(f.provider)))}</b>`, L = fsBxLines(D, X, f, RMd, AL, true);
+    H.push(L ? `${nm}: ${L.map(x => `<span class="nw">${x}</span>`).join('; ')}` : `${nm}: ${hEsc(T().fsBxNo)}`); });
+  const k = 'fsb_' + gid;
+  return `<div class="aumsum"><details class="fxd"${FS_FX_OPEN[k] ? ' open' : ''} ontoggle="FS_FX_OPEN['${k}']=this.open"><summary><b>${hEsc(T().fsFxH)}</b></summary>${H.join('<br>')}</details></div>`;
+}
 function renderFundM() {
   pcRender();
   const RMd = fsRm(), rmSeg = !fsRbOn() ? '' : ` <span class="seg sm rmseg" role="group">${['f', 'b', 'd'].map(k => `<button type="button" data-rm="${k}" aria-pressed="${(fsRbOn() && (P.rm === 'b' || P.rm === 'd') ? P.rm : 'f') === k}">${hEsc(rmT(k))}</button>`).join('')}</span>`;
@@ -759,7 +799,7 @@ function renderFundM() {
     const rel = D.fs.map(f => row(f, f => relC(D.rel[f.provider])) + '</tr>').join('') + gap(nC + 1) + `<tr class="avg"><td>${T().avg}</td>${D.cols.map(c => relC(D.avgRel[c.id])).join('')}</tr>`;
     const rank = D.fs.map(f => row(f, f => { const k = D.rk.map.get(f.provider); return k ? `<td class="${rkClass(k, D.rk.n)}">${k}</td>` : na; }) + '</tr>').join('')
       + gap(nC + 1) + avgRow(T().avg, D.avgRk, D.rAvgRk, v => num(v, 1));
-    const ann = D.fs.map(f => row(f, f => rkCell(D.ann[f.provider], D.ra.map.get(f.provider), D.ra.n, pc2)) + '</tr>').join('') + gap(nC + 1) + avgRow(T().avg, D.avgAnn, D.rAvgAnn, pc2);
+    const ann = D.fs.map(f => row(f, f => rkCell(X.ann[f.provider], X.ra.map.get(f.provider), X.ra.n, xf)) + '</tr>').join('') + gap(nC + 1) + avgRow(T().avg, X.avgAnn, X.rAvgAnn, xf);
     const cap = D.INC ? T().fsIncCap(iso(D.rng.end)) : spanText(per, [D.rng]);
     if (FS_LAY === 'c') {                                // kompaktiška: eilutė – fondas, stulpeliai – rodikliai; apačioje valdytojų vidurkiai
       const mc = f => { const c = D.cols.find(x => x.k === fsMgr(f.provider)); return `<td class="mg"><span class="sw" style="background:${colorOf(c.id)}"></span>${hEsc(c.label)}</td>`; };
@@ -774,29 +814,29 @@ function renderFundM() {
         if (c.bar === 'eq') { const r = fxLim(f); if (r) { out = v > r[1] + 0.05 || v < r[0] - 0.05;
           lim = `<span class="dbl" style="left:${r[0]}%;width:${r[1] - r[0]}%"></span><span class="dbm" style="left:${r[1]}%"></span>`; } }
         return `<td class="${cls} dbc"${c.bar === 'eq' && fxLim(f) ? ` title="${hEsc(T().fxLimT(c.d(v), fxRaw(f)))}"` : ''}><div class="dbw">${lim}<span class="db${out ? ' out' : ''}" style="width:${Math.max(0, Math.min(100, w)).toFixed(1)}%${c.bar === 'max' ? `;background:color-mix(in srgb, ${mgrColor(f.provider)} 50%, transparent)` : ''}"></span><span class="dv">${hEsc(c.d(v))}</span></div></td>`; }).join('');
-      const xmed = medianOf(D.fs.map(f => X.v[f.provider])), amed = medianOf(D.fs.map(f => D.ann[f.provider]));
+      const xmed = medianOf(D.fs.map(f => X.v[f.provider])), amed = medianOf(D.fs.map(f => X.ann[f.provider]));
       // spalva – pagal skirtumą nuo kategorijos medianos, ne pagal vietą (savininkas 2026-12-03, Power BI variantas D): kai fondų grąžos arti, spalvos blyškios;
       // pilna spalva – ±dvCap p. p. (3 p. p. per metus, didėja su √trukmės; metinei grąžai – 3 p. p.)
       const yrs = Math.max(1 / 52, (D.rng.end - D.rng.anchor) / 365.25), hcap = Math.max(0.5, 3 * Math.sqrt(yrs));   // ne „cap“ – tai antraštės tekstas (2026-12-11 klaida: virš lentelės rodė 5.196745150983551)
       const dvCell = (v, m, cp, fm, cls = '', tip = '') => v === null || v === undefined ? na : m === null ? `<td class="${cls}"${rtAttr(tip)}>${fm(v)}</td>`
         : `<td class="${cls}" style="background:${heatColor((v - m) / cp * 6)}" title="${hEsc((tip ? tip + '\n\n' : '') + T().fsDvT(num(v - m, 2), num(cp, 1)))}">${fm(v)}</td>`;
       const body = fsOrd(D, X).map(f => { const k = D.rk.map.get(f.provider);
-        return `<tr>${mc(f)}<td title="${hEsc(labelOf(f.provider))}">${hEsc(fsShort(labelOf(f.provider)))}</td>${D.INC && RMd === 'f' ? (X.v[f.provider] === null ? na : `<td class="inc" title="${hEsc(T().fsFrom(iso(f.d[0])) + '\n' + fTip(f))}">${xf(X.v[f.provider])}</td>`) : dvCell(X.v[f.provider], xmed, hcap, xf, '', fTip(f))}${k ? `<td class="rkn">${k}</td>` : na}${AL ? dvCell(D.ann[f.provider], amed, 3, pc2, '', RMd === 'f' ? fsAnnTip(D, f) : '') : ''}${fxC(f)}</tr>`; }).join('');
-      const medRow = `<tr class="avg"><td colspan="2">${T().fsCatMed}</td>${xmed === null ? na : `<td class="pm">${xf(xmed)}</td>`}${na}${!AL ? '' : amed === null ? na : `<td class="pm">${pc2(amed)}</td>`}${fx.map((c, i) => `<td class="fx${i ? '' : ' fx1'}"></td>`).join('')}</tr>`
+        return `<tr>${mc(f)}<td title="${hEsc(labelOf(f.provider))}">${hEsc(fsShort(labelOf(f.provider)))}</td>${D.INC && RMd === 'f' ? (X.v[f.provider] === null ? na : `<td class="inc" title="${hEsc(T().fsFrom(iso(f.d[0])) + '\n' + fTip(f))}">${xf(X.v[f.provider])}</td>`) : dvCell(X.v[f.provider], xmed, hcap, xf, '', fTip(f))}${k ? `<td class="rkn">${k}</td>` : na}${AL ? dvCell(X.ann[f.provider], amed, 3, xf, '', RMd === 'f' ? fsAnnTip(D, f) : fsBxTip(D, X, f, RMd)) : ''}${fxC(f)}</tr>`; }).join('');
+      const medRow = `<tr class="avg"><td colspan="2">${T().fsCatMed}</td>${xmed === null ? na : `<td class="pm">${xf(xmed)}</td>`}${na}${!AL ? '' : amed === null ? na : `<td class="pm">${xf(amed)}</td>`}${fx.map((c, i) => `<td class="fx${i ? '' : ' fx1'}"></td>`).join('')}</tr>`
         + (fx.some(c => c.sum) ? `<tr class="avg"><td colspan="2" title="${hEsc(T().fxSumT)}">${T().fxSum} <span class="info" aria-hidden="true">i</span></td><td></td><td></td>${AL ? '<td></td>' : ''}${fx.map((c, i) => { const xs = D.fs.map(f => c.v(f)).filter(v => typeof v === 'number');
             return `<td class="fx${i ? '' : ' fx1'}">${c.sum && xs.length ? hEsc(c.d(xs.reduce((a, b) => a + b, 0))) : ''}</td>`; }).join('')}</tr>` : '');   // „Iš viso“ (savininkas 2026-11-19): grynieji aktyvai ir dalyviai
       // vienodas stulpelių plotis visose kategorijų lentelėse (savininkas 2026-11-19): fiksuoti pločiai, ne pagal turinį
       const cw = [104, 222, 96, 88, ...(AL ? [112] : []), ...fx.map((c, i) => [104, 116, 104, 92, 104][i] || 100)];
       const cg = `<colgroup>${cw.map(w => `<col style="width:${w}px">`).join('')}</colgroup>`;
       const rd = `<br><small class="fxd">${hEsc(T().fxTo('§')).replace('§', `<span class="nw">${iso(D.rng.end)}</span>`)}</small>`;   // grąžos – iki laikotarpio pabaigos (nauji duomenys), LB stulpeliai – ketvirčio pabaigos
-      const th = `${cg}<thead><tr><th>${T().thMgr}</th><th>${T().thFund}</th><th>${RMd === 'f' ? (D.INC ? T().fsRetInc : T().fsRetC) : rmT(RMd)}${rd}</th><th>${D.INC ? T().fsRankInc : T().fsRankC}${rd}</th>${AL ? `<th>${AL}${rd}</th>` : ''}${fx.map((c, i) => `<th class="fx${i ? '' : ' fx1'}"${c.t ? ` title="${hEsc(c.t())}"` : ''}>${hEsc(c.h())}${c.t ? ' <span class="info" aria-hidden="true">i</span>' : ''}<br><small class="fxd">${hEsc(T().fxAt('§')).replace('§', `<span class="nw">${DATA[c.dt] ? DATA[c.dt].d : '–'}</span>`)}</small></th>`).join('')}</tr></thead>`;
+      const th = `${cg}<thead><tr><th>${T().thMgr}</th><th>${T().thFund}</th><th>${RMd === 'f' ? (D.INC ? T().fsRetInc : T().fsRetC) : rmT(RMd)}${rd}</th><th>${D.INC ? T().fsRankInc : T().fsRankC}${rd}</th>${AL ? `<th>${AL}${RMd === 'f' ? '' : ` – ${hEsc(rmT(RMd))}`}${rd}</th>` : ''}${fx.map((c, i) => `<th class="fx${i ? '' : ' fx1'}"${c.t ? ` title="${hEsc(c.t())}"` : ''}>${hEsc(c.h())}${c.t ? ' <span class="info" aria-hidden="true">i</span>' : ''}<br><small class="fxd">${hEsc(T().fxAt('§')).replace('§', `<span class="nw">${DATA[c.dt] ? DATA[c.dt].d : '–'}</span>`)}</small></th>`).join('')}</tr></thead>`;
       return `<div class="fsset"><div class="group-h"><span class="fsh">${hEsc(groupLabel(g))}</span> <small>· ${D.fs.length} ${T().fsN}</small>${ik('ret')}${rmSeg}</div><div class="cap" id="c_${id('c')}">${cap}</div>`
-        + `<div class="scroll"><table class="mx fs fc" id="${id('c')}" style="width:${cw.reduce((a, b) => a + b, 0)}px">${th}<tbody>${body}${medRow}</tbody></table></div>${rmNote}${RMd === 'f' ? fsFold(D, X, fsOrd(D, X), !!AL, fx, g.id) : ''}</div>`;
+        + `<div class="scroll"><table class="mx fs fc" id="${id('c')}" style="width:${cw.reduce((a, b) => a + b, 0)}px">${th}<tbody>${body}${medRow}</tbody></table></div>${rmNote}${RMd === 'f' ? fsFold(D, X, fsOrd(D, X), !!AL, fx, g.id) : fsBxFold(D, X, fsOrd(D, X), !!AL, RMd, g.id)}</div>`;
     }
     const blk = (k, h, ik_, th, body, x = '', nt = '') => `<div><div class="group-h">${h}${ik(ik_)}${x}</div><div class="cap" id="c_${id(k)}">${cap}</div><div class="scroll"><table class="mx fs" id="${id(k)}">${th}<tbody>${body}</tbody></table></div>${nt}</div>`;
     return `<div class="fsset"><h3 class="fsh">${hEsc(groupLabel(g))} <small>· ${D.fs.length} ${T().fsN}</small></h3><div class="two">`
       + blk('ret', RMd === 'f' ? T().hRet : rmT(RMd), 'ret', head(`<th class="pm">${T().fsMedO}</th>`), ret, rmSeg, rmNote) + blk('rel', T().fsRel, 'relm', head(), rel)
-      + blk('rank', T().fsRank, 'rank', head(), rank) + blk('ann', T().hAnnM, 'annm', head(), ann) + '</div></div>';
+      + blk('rank', T().fsRank, 'rank', head(), rank) + blk('ann', T().hAnnM + (RMd === 'f' ? '' : ' – ' + hEsc(rmT(RMd))), 'annm', head(), ann) + '</div></div>';
   }).join('');
   DATA.groups.forEach(g => ['ret', 'rel', 'rank', 'ann', 'c'].forEach(k => XLB.set(`tFS_${g.id}_${k}`, async () => ({ sheets: XLSX_SHIM.toXL(fsBook([g])) }))));
   box.insertAdjacentHTML('afterbegin', `<div class="tools" style="margin:0 0 12px"><div class="seg" role="group" id="fsLay">${['c', 'm'].map(k => `<button type="button" data-fl="${k}" aria-pressed="${FS_LAY === k}">${k === 'c' ? T().fsLayC : T().fsLayM}</button>`).join('')}</div></div>`);
@@ -843,7 +883,7 @@ function fsBook(groups) {                                // Excel: Vertės (mėl
   const SB = L ? 'Indeksai' : 'Benchmarks', B = q(SB), bat = {}, bused = []; let bsh = null;
   if (RMd !== 'f') {
     bsh = [[L ? 'Grupė' : 'Group', L ? 'Fondas' : 'Fund', L ? 'Laikotarpio pradžia' : 'Period start', L ? 'Pabaiga (paskutinė indekso diena)' : 'End (last benchmark day)', L ? 'Indekso pradžios data' : 'Benchmark start date', L ? 'Indekso pradžios vertė' : 'Benchmark start value',
-      L ? 'Indekso pabaigos vertė' : 'Benchmark end value', L ? 'Indekso grąža' : 'Benchmark return', L ? 'Fondo pradžios vertės data' : 'Fund start value date', L ? 'Fondo pradžios vertė, €' : 'Fund start value, €', L ? 'Fondo pabaigos vertės data' : 'Fund end value date', L ? 'Fondo pabaigos vertė, €' : 'Fund end value, €', L ? 'Fondo grąža' : 'Fund return', L ? 'Fondas − indeksas' : 'Fund − benchmark']];
+      L ? 'Indekso pabaigos vertė' : 'Benchmark end value', L ? 'Indekso grąža' : 'Benchmark return', L ? 'Fondo pradžios vertės data' : 'Fund start value date', L ? 'Fondo pradžios vertė, €' : 'Fund start value, €', L ? 'Fondo pabaigos vertės data' : 'Fund end value date', L ? 'Fondo pabaigos vertė, €' : 'Fund end value, €', L ? 'Fondo grąža' : 'Fund return', L ? 'Fondas − indeksas' : 'Fund − benchmark', L ? 'Dienos (pabaiga − pradžia)' : 'Days (end − start)', L ? 'Indekso metinė grąža' : 'Benchmark annual return', L ? 'Fondo metinė grąža' : 'Fund annual return', L ? 'Fondas − indeksas, metinė' : 'Fund − benchmark, annual']];
     Ds.forEach(D => { const X = fsDisp(D, RMd); D.X = X; D.fs.forEach(f => { const x = X.bx[f.provider]; if (!x) return;
       const b = BENCH[f.name], at_ = day => { let r = -1; b.d.forEach((d, i) => { if (d <= day) r = i; }); return r; }, ia = at_(D.rng.anchor), ie = at_(D.rng.end), s = seriesOf(f, D.rng.anchor, b.d[ie]);
       if (!(f.provider in fcol)) { fcol[f.provider] = used.length + 1; used.push({ f, rng: D.rng }); }
@@ -883,10 +923,13 @@ function fsBook(groups) {                                // Excel: Vertės (mėl
     rel.push(avgR(rel, '0.00%'));
     const rank = [head(), ...grid(f => xlF(`RANK(${C}!${KC}${R_(f)},${C}!$${KC}$${lo}:$${KC}$${hi},0)`, D.rk.map.get(f.provider), '0'))];
     rank.push(avgR(rank, '0.0'));
-    const ann = [head(), ...grid(f => xlF(`${C}!L${R_(f)}`, cv(f, 11), '0.00%'))]; ann.push(avgR(ann, '0.00%'));
+    const ann = RMd === 'f' ? [head(), ...grid(f => xlF(`${C}!L${R_(f)}`, cv(f, 11), '0.00%'))]
+      : [head(), ...D.fs.map(f => { const r = [labelOf(f.provider), ...D.cols.map(() => null)], o = bat[g.id + '|' + f.provider], v = D.X.ann[f.provider];   // indekso režimuose – lapas „Indeksai“ P/R
+          if (o && v !== null && v !== undefined) r[ci(f) + 1] = xlF(`${B}!${RMd === 'b' ? 'P' : 'R'}${o.R}`, v / 100, '0.00%'); return r; })];
+    ann.push(avgR(ann, '0.00%'));
     const w = [{ wch: 44 }, ...D.cols.map(() => ({ wch: 12 })), { wch: 14 }];
     if (FS_LAY === 'c') {                                // kompaktiška: tos pačios formulės, eilutė – fondas
-      const AL = fsAnnL(D.rng), X = D.X || fsDisp(D, RMd), ord = fsOrd(D, X), fx = FX(), cc = [[T().thMgr, T().thFund, RMd === 'f' ? (D.INC ? T().fsRetInc : T().fsRetC) : rmT(RMd), D.INC ? T().fsRankInc : T().fsRankC, ...(AL ? [AL] : []), ...fx.map(c => `${(c.xh || c.h)()} (${fxD(c)})`)]];
+      const AL = fsAnnL(D.rng), X = D.X || fsDisp(D, RMd), ord = fsOrd(D, X), fx = FX(), cc = [[T().thMgr, T().thFund, RMd === 'f' ? (D.INC ? T().fsRetInc : T().fsRetC) : rmT(RMd), D.INC ? T().fsRankInc : T().fsRankC, ...(AL ? [AL + (RMd === 'f' ? '' : ' – ' + rmT(RMd))] : []), ...fx.map(c => `${(c.xh || c.h)()} (${fxD(c)})`)]];
       const pos = {}, mg = f => D.cols.find(c => c.k === fsMgr(f.provider));
       const fxX = f => fx.map(c => { const v = c.v(f); return v === null ? null : typeof v === 'number' && c.z ? { t: 'n', v: c.x ? c.x(v) : v, z: c.z } : v; });   // tikslios LB / portfelių reikšmės
       ord.forEach(f => { const k = D.fs.indexOf(f), i = ci(f) + 1; pos[f.provider] = cc.length + 1; cc.push([mg(f).label, labelOf(f.provider), ret[k + 1][i], rank[k + 1][i], ...(AL ? [ann[k + 1][i]] : []), ...fxX(f)]); });
@@ -910,9 +953,11 @@ function fsBook(groups) {                                // Excel: Vertės (mėl
       const lk = (col, dc, val) => ({ t: 'n', f: `INDEX(${V}!${col}:${col},MATCH(${dc}${R},${V}!$A:$A,0))`, v: val, z: '0.0000' });
       return [groupLabel(D.g), labelOf(f.provider), xlDate(D.rng.anchor), xlDate(b.d[ie]), xlDate(b.d[ia]), lk(bcol, 'E', b.b[ia]), lk(bcol, 'D', b.b[ie]), xlF(`G${R}/F${R}-1`, x[0] / 100, '0.00%'),
         s ? xlDate(f.d[s.ia]) : null, s ? lk(vc, 'I', f.v[s.ia]) : null, s ? xlDate(f.d[s.ie]) : null, s ? lk(vc, 'K', f.v[s.ie]) : null,
-        s ? xlF(`L${R}/J${R}-1`, f.v[s.ie] / f.v[s.ia] - 1, '0.00%') : null, s ? xlF(`M${R}-H${R}`, (f.v[s.ie] / f.v[s.ia] - 1) - x[0] / 100, '0.00%') : null]; });
+        s ? xlF(`L${R}/J${R}-1`, f.v[s.ie] / f.v[s.ia] - 1, '0.00%') : null, s ? xlF(`M${R}-H${R}`, (f.v[s.ie] / f.v[s.ia] - 1) - x[0] / 100, '0.00%') : null,
+        ...(() => { const dd = b.d[ie] - D.rng.anchor, ab = Math.pow(1 + x[0] / 100, 365.25 / dd) - 1, af = s ? Math.pow(f.v[s.ie] / f.v[s.ia], 365.25 / dd) - 1 : null;   // metinė – kaip svetainėje (fsDisp)
+          return [xlF(`D${R}-C${R}`, dd, '0'), xlF(`(1+H${R})^(365.25/O${R})-1`, ab, '0.00%'), s ? xlF(`(1+M${R})^(365.25/O${R})-1`, af, '0.00%') : null, s ? xlF(`Q${R}-P${R}`, af - ab, '0.00%') : null]; })()]; });
   }
-  if (bsh) add(bsh, SB, [{ wch: 22 }, { wch: 40 }, ...Array(14).fill({ wch: 13 })]);
+  if (bsh) add(bsh, SB, [{ wch: 22 }, { wch: 40 }, ...Array(16).fill({ wch: 13 })]);
   const d0 = Math.min(...calc.slice(1).map(r => r[5].v - 25569), ...bused.map(u => u.d0)), d1 = Math.max(...calc.slice(1).map(r => r[7].v - 25569));
   const days = [...new Set(used.flatMap(u => u.f.d.filter(d => d >= d0 && d <= d1)))].sort((a, b) => a - b), maps = used.map(u => new Map(u.f.d.map((d, i) => [d, u.f.v[i]])));
   const bmaps = bused.map(u => { const b = BENCH[u.f.name]; return new Map(b.d.map((d, i) => [d, b.b[i]])); });
