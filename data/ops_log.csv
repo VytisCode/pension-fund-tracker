@@ -1117,3 +1117,5 @@ ts,src,ev,dd,n,msg
 2026-12-14T12:58,nav.LUMINOR,new,2026-12-11,8,
 2026-12-14T12:58,p3.LUMINOR,new,2026-12-11,5,
 2026-12-14T12:58,eonia,fail,,,network: TimeoutError: The read operation timed out
+2026-12-14T13:57,nav.ALLIANZ,new,2026-12-11,8,
+2026-12-14T13:57,eonia,ok,,,vėl veikia
