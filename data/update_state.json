@@ -1,17 +1,17 @@
 {
  "2026-12-15": {
-  "GOINDEX": 1,
-  "GOINDEX@": 633,
-  "LUMINOR": 1,
-  "LUMINOR@": 633,
-  "P3_LUMINOR": 1,
-  "P3_LUMINOR@": 635,
-  "P3_SEB": 1,
-  "P3_SEB@": 633,
+  "GOINDEX": 2,
+  "GOINDEX@": 797,
+  "LUMINOR": 2,
+  "LUMINOR@": 797,
+  "P3_LUMINOR": 2,
+  "P3_LUMINOR@": 797,
+  "P3_SEB": 2,
+  "P3_SEB@": 797,
   "P3_SWEDBANK": 1,
   "P3_SWEDBANK@": 634,
-  "SEB": 1,
-  "SEB@": 631,
+  "SEB": 2,
+  "SEB@": 796,
   "SWEDBANK": 1,
   "SWEDBANK@": 632
  }

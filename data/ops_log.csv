@@ -1128,3 +1128,6 @@ ts,src,ev,dd,n,msg
 2026-12-15T08:54,p3.LUMINOR,new,2026-12-11,5,
 2026-12-15T08:54,p3.SWEDBANK,new,2026-12-14,6,
 2026-12-15T08:54,seimas,fail,,,other: Traceback (most recent call last): (išėjimo kodas 1)
+2026-12-15T11:31,idx.EUR_GOV7Y,new,2026-12-14,1,
+2026-12-15T11:31,idx.SP500,new,2026-12-14,1,
+2026-12-15T11:31,seimas,ok,,,vėl veikia

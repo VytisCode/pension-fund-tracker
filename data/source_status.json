@@ -88,11 +88,7 @@
   "ok": "2026-12-15"
  },
  "seimas": {
-  "err": "2026-12-15",
-  "kind": "other",
-  "msg": "Traceback (most recent call last): (išėjimo kodas 1)",
-  "ok": "2026-12-14",
-  "since": "2026-12-15"
+  "ok": "2026-12-15"
  },
  "site": {
   "detail": "48 puslapiai",
