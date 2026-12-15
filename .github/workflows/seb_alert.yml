@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       test:
-        description: "Bandomasis laiškas dabar – tik savininkui (ne amoperations)"
+        description: "Bandomasis laiškas dabar visiems SEB_ALERT_TO gavėjams"
         type: boolean
         default: false
 
@@ -52,7 +52,7 @@ jobs:
           python-version: "3.12"
           cache: pip
 
-      - name: Test e-mail (owner only)
+      - name: Test e-mail (all recipients)
         if: ${{ inputs.test }}
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
