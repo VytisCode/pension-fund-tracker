@@ -50,6 +50,7 @@ II_PILLAR_FUNDS = [
 ]
 III_FUNDS = ["SEB pensija 18+", "SEB pensija 50+", "SEB pensija 58+", "SEB index. Klimato ateitis"]
 PILLAR = {**{f: "II" for f in II_PILLAR_FUNDS}, **{f: "III" for f in III_FUNDS}}
+LATE = ROOT / "data" / "seb_late.csv"   # visi atvejai, kai 16:30 SEB duomenys dar nebuvo paskelbti (laiške – sąrašas)
 MIN_FUNDS = 10   # iš 12; mažiau – puslapis nuskaitytas nepilnai, nieko nesiunčiame
 
 
@@ -136,9 +137,30 @@ def compose(res: dict, expected: str, checked: datetime, test: bool) -> tuple:
     """Savininko tekstas (2026-12-15) – trumpas ir aiškus, be papildomų detalių."""
     subject = "SEB duomenys 16:30 dar nepaskelbti"
     body = "Sveiki,\n\ninformuoju, kad 16:30 SEB duomenys dar nepaskelbti."
+    days = late_days()
+    if not test and checked.strftime("%Y-%m-%d") not in days:
+        days.append(checked.strftime("%Y-%m-%d"))
+    if days:   # savininkas 2026-12-15: „for fun“ – visi vėlavimo atvejai
+        body += (f"\n\nVisi atvejai, kai 16:30 SEB duomenys dar nebuvo paskelbti (iš viso {len(days)}):\n"
+                 + "\n".join(f"  {d}" for d in sorted(days)))
     if test:
         subject = "[TESTAS] " + subject
     return subject, body
+
+
+def late_days() -> list:
+    try:
+        import csv
+        return [r["date"] for r in csv.DictReader(LATE.open(encoding="utf-8")) if r.get("date")]
+    except OSError:
+        return []
+
+
+def log_late(checked: datetime) -> None:
+    d = checked.strftime("%Y-%m-%d")
+    if d not in late_days():
+        with LATE.open("a", encoding="utf-8") as f:
+            f.write(f"{d},{checked:%H:%M},automatinė patikra\n")
 
 
 def send(subject: str, body: str, to: list) -> None:
@@ -184,6 +206,7 @@ def run() -> int:
         print("Gmail nustatymų nėra – laiškas neišsiųstas.")
         return 1
     send(subject, body, to)
+    log_late(now())
     print(f"Išsiųsta {len(to)} gavėjams.")
     return 0
 

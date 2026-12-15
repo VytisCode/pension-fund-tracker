@@ -19,7 +19,7 @@ on:
         default: false
 
 permissions:
-  contents: read
+  contents: write                 # data/seb_late.csv – vėlavimų sąrašas
   actions: read
 
 concurrency:
@@ -80,3 +80,14 @@ jobs:
           python -c "from playwright.sync_api import sync_playwright as s; p = s().start(); p.chromium.launch().close(); p.stop()" \
             || sudo python -m playwright install-deps chromium
           python -u tools/seb_alert.py run
+
+      - name: Save late-day log
+        if: ${{ !inputs.test && steps.done.outputs.skip != 'true' }}
+        run: |
+          git diff --quiet -- data/seb_late.csv && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/seb_late.csv
+          git commit -m "data: SEB 16:30 vėlavimas $(TZ=Europe/Vilnius date +%F)"
+          for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep $((i*10)); done
+          exit 1
