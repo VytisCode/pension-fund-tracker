@@ -529,8 +529,8 @@ function mkAnnFold(rows, provs, RMd) {
   L.push(hEsc(T().mkAnnSrc));
   return `<div class="aumsum"><details class="fxd"${MK_ANN_OPEN ? ' open' : ''} ontoggle="MK_ANN_OPEN=this.open"><summary><b>${hEsc(T().mkAnnH)}</b></summary>${L.join('<br>')}</details></div>`;
 }
-addStrings({ capOdd: (l, c, o) => `${l}: ${c}; other period – ${o}` }, { capOdd: (l, c, o) => `${l}: ${c}; kitas laikotarpis – ${o}` });
-addStrings3({ capOdd: (l, c, o) => `${l}: ${c}; cits periods – ${o}` }, { capOdd: (l, c, o) => `${l}: ${c}; muu periood – ${o}` });
+addStrings({ capOdd: (l, c, o) => `${l}: ${c}; other period – ${o}`, rdOdd: (g, d) => `▼ ${g}: different period – ${d}` }, { capOdd: (l, c, o) => `${l}: ${c}; kitas laikotarpis – ${o}`, rdOdd: (g, d) => `▼ ${g}: kitas laikotarpis – ${d}` });
+addStrings3({ capOdd: (l, c, o) => `${l}: ${c}; cits periods – ${o}`, rdOdd: (g, d) => `▼ ${g}: cits periods – ${d}` }, { capOdd: (l, c, o) => `${l}: ${c}; muu periood – ${o}`, rdOdd: (g, d) => `▼ ${g}: muu periood – ${d}` });
 function renderMarket() {
   pcRender();
   const RM_ON = !IS3 && !MK_ON, RMd = RM_ON && (P.rm === 'b' || P.rm === 'd') ? P.rm : 'f';
@@ -581,7 +581,12 @@ function renderMarket() {
   const rk_ = r => `${r.g.rngM.anchor}-${r.g.rngM.end}`, rCnt = {}; rows.forEach(r => { rCnt[rk_(r)] = (rCnt[rk_(r)] || 0) + 1; });
   const rMode = Object.keys(rCnt).sort((a, b) => rCnt[b] - rCnt[a])[0], SUP = '¹²³⁴⁵⁶⁷⁸⁹', odd = dGrp ? rows.filter(r => rk_(r) !== rMode) : [];
   const rSpan = r => `${iso(r.g.rngM.anchor)} → ${iso(r.g.rngM.end)}`;
-  const gLbl = r => { const i = odd.indexOf(r); return i < 0 ? groupShort(r.g) : `<span title="${hEsc(rSpan(r))}">${groupShort(r.g)}<sup class="rdm">${SUP[i] || '*'}</sup></span>`; };
+  // savininkas 2026-12-15: ženkliuko nepastebės – kitokia data rodoma toje pačioje eilutėje, ryškiai (tik tai, kas skiriasi: pradžia ir/ar pabaiga)
+  const [mA, mE] = rMode.split('-').map(Number);
+  const rDiff = r => r.g.rngM.end === mE ? T().fsFrom(iso(r.g.rngM.anchor)) : r.g.rngM.anchor === mA ? T().fxTo(iso(r.g.rngM.end)) : rSpan(r);
+  const gLbl = r => groupShort(r.g);
+  // atskira plona eilutė virš grupės su kitokiu laikotarpiu: visų keturių lentelių eilutės sutampa, pirmas stulpelis nesiplečia
+  const rdPre = (r, n) => odd.indexOf(r) < 0 ? '' : `<tr class="rdrow"><td colspan="${n}"><span class="rdi">${hEsc(T().rdOdd(groupShort(r.g), rDiff(r)))}</span></td></tr>`;
   const avgOf = (fn) => meanOf(rows.map(fn));
   const avgRet = {}, avgRank = {}, avgAnn = {}, avgRel = {};
   provs.forEach(p => {
@@ -605,20 +610,20 @@ function renderMarket() {
   const rkCell = (v, rank, n, f, tip) => v === null ? na : `<td class="${rkClass(rank, n)}"${rtAttr(tip)}>${f(v)}</td>`;
   const hmTip = (g, pid) => MK_ON && MK.mode === 'all' ? '' : retTip(g.funds.find(x => x.provider === pid), g.rngM.anchor, g.rngM.end);
   const dF = RMd === 'd' ? v => num(v, 2) : pc2, avgD = {}; provs.forEach(p => { avgD[p.id] = avgOf(x => x.disp[p.id]); }); const adRank = rankOf(provs.map(p => ({ key: p.id, v: avgD[p.id] })));
-  const retBody = RMd !== 'f' ? rows.map(r => `<tr><td>${gLbl(r)}</td>${provs.map(p => rkCell(r.disp[p.id], r.dr.map.get(p.id), r.dr.n, dF)).join('')}${r.dmed == null ? na : `<td class="pm">${dF(r.dmed)}</td>`}</tr>`).join('')
+  const retBody = RMd !== 'f' ? rows.map(r => `${rdPre(r, provs.length + 2)}<tr><td>${gLbl(r)}</td>${provs.map(p => rkCell(r.disp[p.id], r.dr.map.get(p.id), r.dr.n, dF)).join('')}${r.dmed == null ? na : `<td class="pm">${dF(r.dmed)}</td>`}</tr>`).join('')
     + gap(provs.length + 2) + `<tr class="avg"><td>${T().avg}</td>${provs.map(p => rkCell(avgD[p.id], adRank.map.get(p.id), adRank.n, dF)).join('')}${na}</tr>`
-    : rows.map(r => `<tr><td>${gLbl(r)}</td>${provs.map(p => rkCell(r.vals[p.id], r.ranks.get(p.id), r.n, pc2, hmTip(r.g, p.id))).join('')}${pmCell(r.med)}</tr>`).join('')
+    : rows.map(r => `${rdPre(r, provs.length + 2)}<tr><td>${gLbl(r)}</td>${provs.map(p => rkCell(r.vals[p.id], r.ranks.get(p.id), r.n, pc2, hmTip(r.g, p.id))).join('')}${pmCell(r.med)}</tr>`).join('')
     + gap(provs.length + 2) + `<tr class="avg"><td>${T().avg}</td>${provs.map(p => rkCell(avgRet[p.id], arRank.map.get(p.id), arRank.n, pc2)).join('')}${pmCell(avgMed)}</tr>`
     + `<tr class="avg"><td title="${T().avgWt}">${T().avgW} <span class="info" aria-hidden="true">i</span></td>${provs.map(p => rkCell(avgW[p.id], awRank.map.get(p.id), awRank.n, pc2)).join('')}${na}</tr>`;
   const relKeys = ref ? [...peers.map(p => p.id), 'avg'] : provs.map(p => p.id);
-  const relBody = rows.map(r => `<tr><td>${gLbl(r)}</td>${relKeys.map(k => relCell(r.rel[k])).join('')}</tr>`).join('')
+  const relBody = rows.map(r => `${rdPre(r, relKeys.length + 1)}<tr><td>${gLbl(r)}</td>${relKeys.map(k => relCell(r.rel[k])).join('')}</tr>`).join('')
     + gap(relKeys.length + 1) + `<tr class="avg"><td>${T().avg}</td>${relKeys.map(k => relCell(avgRel[k])).join('')}</tr>`;
-  const rankBody = rows.map(r => `<tr><td>${gLbl(r)}</td>${provs.map(p => { const k = r.ranks.get(p.id); return k ? `<td class="${rkClass(k, r.n)}">${k}</td>` : na; }).join('')}</tr>`).join('')
+  const rankBody = rows.map(r => `${rdPre(r, provs.length + 1)}<tr><td>${gLbl(r)}</td>${provs.map(p => { const k = r.ranks.get(p.id); return k ? `<td class="${rkClass(k, r.n)}">${k}</td>` : na; }).join('')}</tr>`).join('')
     + gap(provs.length + 1) + `<tr class="avg"><td>${T().avg}</td>${provs.map(p => rkCell(avgRank[p.id], akRank.map.get(p.id), akRank.n, v => num(v, 1))).join('')}</tr>`;
   const annK = RMd === 'f' ? 'ann' : 'dann', avgDA = {}; provs.forEach(p => { avgDA[p.id] = avgOf(x => x[annK][p.id]); }); const daRank = rankOf(provs.map(p => ({ key: p.id, v: avgDA[p.id] })));
-  const annBody = rows.map(r => { const rk = rankOf(provs.map(p => ({ key: p.id, v: r[annK][p.id] }))); return `<tr><td>${gLbl(r)}</td>${provs.map(p => rkCell(r[annK][p.id], rk.map.get(p.id), rk.n, dF, RMd === 'f' ? '' : mkAnnTip(r, p, RMd))).join('')}</tr>`; }).join('')
+  const annBody = rows.map(r => { const rk = rankOf(provs.map(p => ({ key: p.id, v: r[annK][p.id] }))); return `${rdPre(r, provs.length + 1)}<tr><td>${gLbl(r)}</td>${provs.map(p => rkCell(r[annK][p.id], rk.map.get(p.id), rk.n, dF, RMd === 'f' ? '' : mkAnnTip(r, p, RMd))).join('')}</tr>`; }).join('')
     + gap(provs.length + 1) + `<tr class="avg"><td>${T().avg}</td>${provs.map(p => rkCell(avgDA[p.id], daRank.map.get(p.id), daRank.n, dF)).join('')}</tr>`;
-  const spanAll = dGrp ? T().capOdd(periodText() + (P.gx ? ' · ' + T().gxBtn : ''), rSpan(rows.find(r => rk_(r) === rMode)), odd.map((r, i) => `${SUP[i] || '*'} ${groupShort(r.g)}: ${rSpan(r)}`).join('; ')) : spanText(periodText() + (P.gx ? ' · ' + T().gxBtn : ''), rows.map(r => r.g.rngM));
+  const spanAll = dGrp ? T().capOdd(periodText() + (P.gx ? ' · ' + T().gxBtn : ''), rSpan(rows.find(r => rk_(r) === rMode)), odd.map(r => `${groupShort(r.g)}: ${rSpan(r)}`).join('; ')) : spanText(periodText() + (P.gx ? ' · ' + T().gxBtn : ''), rows.map(r => r.g.rngM));
   $('btnGx').textContent = T().gxBtn; $('btnGx').setAttribute('aria-pressed', P.gx); $('btnMxl').textContent = '⤓ ' + T().mxl; $('btnMxl').title = T().mxlTip;
   const gxa = Math.min(...gxStarts), gxb = Math.max(...gxStarts);
   $('nGx').hidden = !P.gx; $('nGx').textContent = P.gx && gxStarts.length ? T().gxNote(gxa === gxb ? iso(gxa) : `${iso(gxa)}…${iso(gxb)}`) : '';
