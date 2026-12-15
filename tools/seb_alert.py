@@ -19,6 +19,7 @@ Gavėjai – GitHub Secret SEB_ALERT_TO (kableliais). Jei jo nėra – bandomasi
 
     python tools/seb_alert.py precheck   # 0 = nieko daryti nereikia, 10 = reikia gyvos patikros (naršyklė)
     python tools/seb_alert.py run        # gyva patikra ir laiškas (jei reikia)
+    python tools/seb_alert.py test       # bandomasis laiškas dabar, tik savininkui (Actions → SEB 16:30 alert → test)
     python tools/seb_alert.py preview    # laiško tekstas pagal mūsų duomenis (be naršyklės, be siuntimo)
 „Šiandien jau tikrinta“ – pagal sėkmingus šios darbo eigos paleidimus (GitHub API), ne failą saugykloje.
     python tools/seb_alert.py wait       # laukia iki 16:30 Vilniaus laiku
@@ -185,6 +186,18 @@ def run() -> int:
     return 0
 
 
+def test() -> int:
+    """Bandomasis laiškas dabar (be laukimo ir patikrų) – TIK savininkui: SEB_ALERT_TO adresai be bendros
+    operacijų dėžutės (amoperations@…); jei tokių nėra – RECIPIENT_EMAIL."""
+    to = [a for a in recipients()[0] if not a.lower().startswith("amoperations@")] if os.getenv("SEB_ALERT_TO") else []
+    to = to or [a.strip() for a in os.getenv("RECIPIENT_EMAIL", "").split(",") if a.strip()]
+    subject, body = compose({}, "", now(), test=True)
+    body += "\n\n(Bandomasis laiškas – tikrinama, ar laiškas pasiekia gavėją. Tikras laiškas be žymės [TESTAS].)"
+    send(subject, body, to)
+    print(f"Bandomasis laiškas išsiųstas {len(to)} gavėjui(-ams).")
+    return 0
+
+
 def preview() -> int:
     """Laiško pavyzdys pagal mūsų duomenis (paskutinė įrašyta data = „puslapis“)."""
     hist = history()
@@ -209,4 +222,4 @@ if __name__ == "__main__":
         need, why = precheck()
         print(why)
         sys.exit(10 if need else 0)
-    sys.exit(run() if cmd == "run" else preview())
+    sys.exit(run() if cmd == "run" else test() if cmd == "test" else preview())

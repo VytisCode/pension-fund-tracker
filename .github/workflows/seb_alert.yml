@@ -1,4 +1,5 @@
 name: SEB 16:30 alert
+run-name: ${{ inputs.test && 'SEB alert TEST' || 'SEB 16:30 alert' }}
 
 # Savininkas 2026-12-15: darbo dieną 16:30 Vilniaus laiku patikrinti, ar SEB paskelbė praėjusios darbo dienos
 # vieneto vertes; jei ne – vienas laiškas „Sveiki, informuoju, kad 16:30 SEB duomenys dar nepaskelbti.“
@@ -11,13 +12,18 @@ on:
     - cron: "23 12,13 * * 1-5"
     - cron: "53 13 * * 1-5"
   workflow_dispatch:
+    inputs:
+      test:
+        description: "Bandomasis laiškas dabar – tik savininkui (ne amoperations)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
   actions: read
 
 concurrency:
-  group: seb-alert
+  group: ${{ inputs.test && 'seb-alert-test' || 'seb-alert' }}
   cancel-in-progress: false
 
 jobs:
@@ -27,12 +33,13 @@ jobs:
     steps:
       - name: Already checked today?
         id: done
+        if: ${{ !inputs.test }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           MID=$(date -u -d 'TZ="Europe/Vilnius" today 00:00' +%Y-%m-%dT%H:%M:%SZ)   # Vilniaus vidurnaktis UTC
           N=$(gh api "repos/${{ github.repository }}/actions/workflows/seb_alert.yml/runs?status=success&per_page=20" \
-              --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }} and .run_started_at >= \"$MID\")] | length" || echo 0)
+              --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }} and .run_started_at >= \"$MID\" and .display_title != \"SEB alert TEST\")] | length" || echo 0)
           echo "Šiandien sėkmingų patikrų: $N"
           echo "skip=$([ "$N" -gt 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
@@ -45,8 +52,17 @@ jobs:
           python-version: "3.12"
           cache: pip
 
+      - name: Test e-mail (owner only)
+        if: ${{ inputs.test }}
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_PASSWORD: ${{ secrets.GMAIL_PASSWORD }}
+          RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
+          SEB_ALERT_TO: ${{ secrets.SEB_ALERT_TO }}
+        run: python -u tools/seb_alert.py test
+
       - name: Wait until 16:30 Vilnius, then check SEB
-        if: steps.done.outputs.skip != 'true'
+        if: ${{ !inputs.test && steps.done.outputs.skip != 'true' }}
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_PASSWORD: ${{ secrets.GMAIL_PASSWORD }}
