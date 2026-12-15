@@ -145,6 +145,8 @@ def send(subject: str, body: str, to: list) -> None:
     user, password = os.getenv("GMAIL_USER", "").strip(), os.getenv("GMAIL_PASSWORD", "").strip()
     msg = MIMEText(body, "plain", "utf-8")
     msg["Subject"], msg["From"], msg["To"], msg["Date"] = subject, user, ", ".join(to), formatdate(localtime=True)
+    # Svarbumo žyma (savininkas 2026-12-15): Outlook rodo raudoną „!“ (Importance: High)
+    msg["Importance"], msg["X-Priority"], msg["X-MSMail-Priority"], msg["Priority"] = "High", "1 (Highest)", "High", "urgent"
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=60) as smtp:
         smtp.login(user, password)
         smtp.sendmail(user, to, msg.as_string())
