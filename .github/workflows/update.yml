@@ -84,27 +84,6 @@ jobs:
           python -c "from playwright.sync_api import sync_playwright as s; p = s().start(); p.chromium.launch().close(); p.stop()" \
             || sudo python -m playwright install-deps chromium
 
-      # SEB vieneto verčių įspėjimas (savininkas 2026-12-15): darbo dieną pirmame paleidime po 16:30 Vilniaus laiku,
-      # jei SEB fondų sąraše dar nėra ankstesnės darbo dienos verčių – vienas laiškas per dieną (gavėjai – Secret
-      # SEB_ALERT_TO; jo nesant – bandomasis tik savininkui). Kai mūsų duomenys jau pilni – baigiasi per sekundę.
-      - name: SEB unit values alert (after 16:30 Vilnius)
-        if: always()
-        continue-on-error: true
-        timeout-minutes: 10
-        env:
-          GMAIL_USER: ${{ secrets.GMAIL_USER }}
-          GMAIL_PASSWORD: ${{ secrets.GMAIL_PASSWORD }}
-          RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
-          SEB_ALERT_TO: ${{ secrets.SEB_ALERT_TO }}
-        run: |
-          set +e
-          python -u tools/seb_alert.py precheck; rc=$?
-          [ $rc -eq 0 ] && exit 0
-          [ $rc -ne 10 ] && exit 1
-          python -c "import playwright" 2>/dev/null || pip install -q -r requirements.txt
-          python -m playwright install chromium
-          python -u tools/seb_alert.py run
-
       # Luminor proxy (Proxy-Cheap) patikra – svetainė praneš, jei prieiga nebeveikia (pvz. baigėsi prenumerata)
       - name: Luminor proxy check
         if: steps.need.outputs.needs_browser == 'true' || steps.need.outputs.needs_browser_p3 == 'true'
@@ -306,7 +285,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python tools/ops_log.py || true   # įvykių žurnalas „Duomenų kalendoriui“ (kas atkeliavo, kas nepavyko)
           git add data/nav_history.csv data/pillar3_history.csv data/update_state.json data/report_state.json data/last_update_log.txt docs
-          if [ -f data/seb_alert_state.json ]; then git add data/seb_alert_state.json; fi
           if [ -f data/ops_log.csv ]; then git add data/ops_log.csv; fi
           if [ -f data/corrections.csv ]; then git add data/corrections.csv; fi
           # paskutinė gauta €STR norma: jei kitą kartą ECB nepasieks, svetainė naudos ją, o ne 2 %

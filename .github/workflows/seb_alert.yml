@@ -1,0 +1,66 @@
+name: SEB 16:30 alert
+
+# Savininkas 2026-12-15: darbo dieną 16:30 Vilniaus laiku patikrinti, ar SEB paskelbė praėjusios darbo dienos
+# vieneto vertes; jei ne – vienas laiškas „Sveiki, informuoju, kad 16:30 SEB duomenys dar nepaskelbti.“
+# Kitomis dienomis nieko nesiunčiama. Duomenų rinkimas (update.yml) nekeičiamas.
+# GitHub tvarkaraštis vėluoja (kartais valandą ir daugiau), todėl paleidžiama ANKSČIAU (~14:23–15:53 žiemą,
+# vasarą valanda vėliau Vilniaus laiku) ir palaukiama iki 16:30. Jei suveikia keli paleidimai – tikrina tik pirmasis.
+# Gavėjai – Secret SEB_ALERT_TO (kableliais); jo nėra – bandomasis laiškas tik savininkui (RECIPIENT_EMAIL).
+on:
+  schedule:
+    - cron: "23 12,13 * * 1-5"
+    - cron: "53 13 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: seb-alert
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Already checked today?
+        id: done
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          MID=$(date -u -d 'TZ="Europe/Vilnius" today 00:00' +%Y-%m-%dT%H:%M:%SZ)   # Vilniaus vidurnaktis UTC
+          N=$(gh api "repos/${{ github.repository }}/actions/workflows/seb_alert.yml/runs?status=success&per_page=20" \
+              --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }} and .run_started_at >= \"$MID\")] | length" || echo 0)
+          echo "Šiandien sėkmingų patikrų: $N"
+          echo "skip=$([ "$N" -gt 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v5
+        if: steps.done.outputs.skip != 'true'
+
+      - uses: actions/setup-python@v6
+        if: steps.done.outputs.skip != 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Wait until 16:30 Vilnius, then check SEB
+        if: steps.done.outputs.skip != 'true'
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_PASSWORD: ${{ secrets.GMAIL_PASSWORD }}
+          RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
+          SEB_ALERT_TO: ${{ secrets.SEB_ALERT_TO }}
+        run: |
+          python -u tools/seb_alert.py wait
+          set +e
+          python -u tools/seb_alert.py precheck; rc=$?
+          set -e
+          [ $rc -eq 0 ] && exit 0
+          [ $rc -ne 10 ] && exit 1
+          pip install -q -r requirements.txt
+          python -m playwright install chromium
+          python -c "from playwright.sync_api import sync_playwright as s; p = s().start(); p.chromium.launch().close(); p.stop()" \
+            || sudo python -m playwright install-deps chromium
+          python -u tools/seb_alert.py run

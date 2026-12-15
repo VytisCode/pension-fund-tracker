@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """SEB vieneto verčių įspėjimas (savininkas 2026-12-15).
 
-Kiekvieną LT darbo dieną po 16:30 Vilniaus laiku patikrina, ar SEB savo fondų sąraše (e.seb.lt VPFOND –
+Atskira darbo eiga .github/workflows/seb_alert.yml (duomenų rinkimas nekeičiamas): paleidžiama anksčiau,
+palaukia iki 16:30 Vilniaus laiku ir patikrina, ar SEB savo fondų sąraše (e.seb.lt VPFOND –
 tas pats puslapis, iš kurio renkami duomenys) jau paskelbė ANKSTESNĖS darbo dienos visų II ir III pakopos
-fondų vieneto vertes. Jei ne – vieną kartą per dieną siunčia trumpą laišką.
+fondų vieneto vertes. Jei ne – siunčia vieną savininko suformuluotą sakinį (savininkas 2026-12-15: tik tiek, kitomis dienomis nieko).
 
 Kada laiškas NESIUNČIAMAS (kad nebūtų netikrų pavojaus signalų):
   * savaitgalis ar LT šventė (update.is_business_day), dar ne 16:30, šiandien jau tikrinta;
   * mūsų duomenyse (nav_history / pillar3_history, per navdays.read) visi SEB fondai jau turi laukiamą dieną;
   * SEB puslapio nepavyko nuskaityti arba rasta per mažai fondų – tada tai MŪSŲ problema, ne SEB:
-    nieko nesiunčiama, kitas paleidimas bando dar kartą.
+    nieko nesiunčiama, paleidimas baigiasi klaida, kitas suplanuotas paleidimas bando dar kartą.
 „Pasenusi diena“ (2026-11-17 atvejis: rodoma nauja data, bet visų pakopos fondų vertės lygiai tokios pat kaip
-ankstesnę dieną) laikoma nepaskelbta – laiške tai parašoma atskirai, ne kaip „nepaskelbė“.
+ankstesnę dieną) taip pat laikoma nepaskelbta.
 
 Gavėjai – GitHub Secret SEB_ALERT_TO (kableliais). Jei jo nėra – bandomasis laiškas tik savininkui
 (RECIPIENT_EMAIL) su žyme [TESTAS]. Siunčiama per tą pačią Gmail dėžutę kaip vakaro laiškas (GMAIL_USER/PASSWORD).
@@ -19,9 +20,9 @@ Gavėjai – GitHub Secret SEB_ALERT_TO (kableliais). Jei jo nėra – bandomasi
     python tools/seb_alert.py precheck   # 0 = nieko daryti nereikia, 10 = reikia gyvos patikros (naršyklė)
     python tools/seb_alert.py run        # gyva patikra ir laiškas (jei reikia)
     python tools/seb_alert.py preview    # laiško tekstas pagal mūsų duomenis (be naršyklės, be siuntimo)
-Būsena – data/seb_alert_state.json (vakaro laiškas parašo, ar šiandien siųsta).
+„Šiandien jau tikrinta“ – pagal sėkmingus šios darbo eigos paleidimus (GitHub API), ne failą saugykloje.
+    python tools/seb_alert.py wait       # laukia iki 16:30 Vilniaus laiku
 """
-import json
 import os
 import re
 import smtplib
@@ -38,7 +39,6 @@ import fund_links  # noqa: E402
 import navdays  # noqa: E402
 import update as u  # noqa: E402
 
-STATE = ROOT / "data" / "seb_alert_state.json"
 DEADLINE = (16, 30)
 # Tas pats sąrašas kaip sources/seb_pensions.II_PILLAR_FUNDS (ten importuoti negalima – reikia naršyklės bibliotekos,
 # o precheck turi veikti be jos). Keičiant fondus – keisti abu.
@@ -54,18 +54,6 @@ MIN_FUNDS = 10   # iš 12; mažiau – puslapis nuskaitytas nepilnai, nieko nesi
 
 def now():
     return datetime.now(u.TZ)
-
-
-def load_state() -> dict:
-    try:
-        return json.loads(STATE.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
-
-
-def save_state(**kw) -> None:
-    STATE.write_text(json.dumps({"date": f"{now():%Y-%m-%d}", "time": f"{now():%H:%M}", **kw},
-                                ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 def history() -> dict:
@@ -86,13 +74,10 @@ def precheck(today: date = None) -> tuple:
         return False, f"{today} – ne darbo diena"
     if (t.hour, t.minute) < DEADLINE:
         return False, f"dar ne {DEADLINE[0]}:{DEADLINE[1]:02d}"
-    if load_state().get("date") == today.isoformat():
-        return False, "šiandien jau patikrinta"
     expected = u.expected_date(today).isoformat()
     hist = history()
     late = [f for f in PILLAR if not hist.get(f) or hist[f][-1][0] < expected]
     if not late:
-        save_state(status="ok", expected=expected, how="mūsų duomenys")
         return False, f"visi SEB fondai jau turi {expected} vertes"
     return True, f"trūksta {len(late)} fondų {expected} verčių – tikrinamas SEB puslapis"
 
@@ -147,44 +132,12 @@ def fmt(d: str) -> str:
 
 
 def compose(res: dict, expected: str, checked: datetime, test: bool) -> tuple:
-    late, stale = res["late"], res["stale"]
-    n = len(late) + len(stale)
-    last = max(late.values()) if late else None
-    subject = (f"SEB pensijų fondai: {checked:%Y-%m-%d} {checked:%H:%M} dar nepaskelbtos {fmt(expected)} vieneto vertės"
-               + (f" ({n} iš {len(PILLAR)} fondų)" if n < len(PILLAR) else ""))
+    """Savininko tekstas (2026-12-15) – trumpas ir aiškus, be papildomų detalių."""
+    subject = "SEB duomenys 16:30 dar nepaskelbti"
+    body = "Sveiki,\n\ninformuoju, kad 16:30 SEB duomenys dar nepaskelbti."
     if test:
-        subject = "[TESTAS – tik jums] " + subject
-    lines = ["Laba diena,", "",
-             f"automatinė patikra {checked:%Y-%m-%d} {checked:%H:%M} (Vilniaus laiku) SEB fondų sąraše "
-             f"neranda naujų {fmt(expected)} vieneto verčių."
-             f" Tikimasi, kad darbo dieną iki 16:30 būna paskelbtos ankstesnės darbo dienos ({fmt(expected)}) vertės.", ""]
-    if late:
-        lines.append(f"Paskutinė paskelbta data: {fmt(last)}" if len(set(late.values())) == 1
-                     else "Paskutinės paskelbtos datos:")
-        for pil in ("II", "III"):
-            fs = [f for f in PILLAR if f in late and PILLAR[f] == pil]
-            if not fs:
-                continue
-            if len(set(late.values())) == 1:
-                lines.append(f"  {pil} pakopa ({len(fs)}): " + ", ".join(fs))
-            else:
-                lines += [f"  {pil} pakopa: {f} – {fmt(late[f])}" for f in fs]
-    if stale:
-        if late:
-            lines.append("")
-        stale = {f: stale[f] for f in PILLAR if f in stale}
-        d_new = next(iter(stale.values()))[0]
-        d_old = next(iter(stale.values()))[1]
-        pils = sorted({PILLAR[f] for f in stale})
-        lines.append(f"{' ir '.join(pils)} pakopos sąraše rodoma data {fmt(d_new)}, bet visų {len(stale)} fondų vieneto vertės "
-                     f"lygiai tokios pačios kaip {fmt(d_old)} – panašu, kad vertės neatnaujintos:")
-        lines.append("  " + ", ".join(stale))
-    lines += ["", f"Tikrintas puslapis: {fund_links.SEB_II}", "",
-              "Tai automatinis pranešimas: siunčiamas darbo dienomis vieną kartą, jei po 16:30 sąraše dar nėra "
-              "ankstesnės darbo dienos verčių. Jei vertės jau paskelbtos, laišką galima ignoruoti."]
-    if test:
-        lines += ["", "(Bandomasis laiškas: kol nenustatytas gavėjų sąrašas SEB_ALERT_TO, siunčiama tik jums.)"]
-    return subject, "\n".join(lines)
+        subject = "[TESTAS] " + subject
+    return subject, body
 
 
 def send(subject: str, body: str, to: list) -> None:
@@ -212,14 +165,13 @@ def run() -> int:
     try:
         page = read_page()
     except Exception as e:  # noqa: BLE001 – mūsų nesėkmė ≠ SEB nepaskelbė
-        print(f"SEB puslapio nuskaityti nepavyko ({e!r}) – laiškas nesiunčiamas, bandysime kitame paleidime.")
-        return 0
+        print(f"SEB puslapio nuskaityti nepavyko ({e!r}) – laiškas nesiunčiamas.")
+        return 1
     if len(page) < MIN_FUNDS:
-        print(f"SEB puslapyje rasta tik {len(page)} fondų iš {len(PILLAR)} – laiškas nesiunčiamas, bandysime vėliau.")
-        return 0
+        print(f"SEB puslapyje rasta tik {len(page)} fondų iš {len(PILLAR)} – laiškas nesiunčiamas.")
+        return 1
     res = assess(page, history(), expected)
     if not res["late"] and not res["stale"]:
-        save_state(status="ok", expected=expected, how="SEB puslapis")
         print(f"SEB puslapyje visi fondai turi {expected} vertes – laiško nereikia.")
         return 0
     to, test = recipients()
@@ -227,10 +179,8 @@ def run() -> int:
     print(subject, "\n", body, sep="\n")
     if not (to and os.getenv("GMAIL_USER") and os.getenv("GMAIL_PASSWORD")):
         print("Gmail nustatymų nėra – laiškas neišsiųstas.")
-        save_state(status="not_sent", expected=expected, subject=subject)
-        return 0
+        return 1
     send(subject, body, to)
-    save_state(status="test" if test else "sent", expected=expected, subject=subject, n_to=len(to))
     print(f"Išsiųsta {len(to)} gavėjams.")
     return 0
 
@@ -248,6 +198,13 @@ def preview() -> int:
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "preview"
+    if cmd == "wait":
+        import time
+        t = now()
+        left = (t.replace(hour=DEADLINE[0], minute=DEADLINE[1], second=0, microsecond=0) - t).total_seconds()
+        print(f"Vilnius {t:%H:%M} – laukiama {max(0, int(left)) // 60} min.")
+        time.sleep(max(0, left) + 5)
+        sys.exit(0)
     if cmd == "precheck":
         need, why = precheck()
         print(why)
