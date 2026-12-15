@@ -1119,3 +1119,12 @@ ts,src,ev,dd,n,msg
 2026-12-14T12:58,eonia,fail,,,network: TimeoutError: The read operation timed out
 2026-12-14T13:57,nav.ALLIANZ,new,2026-12-11,8,
 2026-12-14T13:57,eonia,ok,,,vėl veikia
+2026-12-15T08:54,estr,new,2026-12-14,1,
+2026-12-15T08:54,idx.MSCI_ACWI,new,2026-12-14,1,
+2026-12-15T08:54,idx.MSCI_WORLD,new,2026-12-14,1,
+2026-12-15T08:54,nav.GOINDEX,new,2026-12-11,1,
+2026-12-15T08:54,nav.LUMINOR,new,2026-12-11,4,
+2026-12-15T08:54,nav.SWEDBANK,new,2026-12-14,8,
+2026-12-15T08:54,p3.LUMINOR,new,2026-12-11,5,
+2026-12-15T08:54,p3.SWEDBANK,new,2026-12-14,6,
+2026-12-15T08:54,seimas,fail,,,other: Traceback (most recent call last): (išėjimo kodas 1)
