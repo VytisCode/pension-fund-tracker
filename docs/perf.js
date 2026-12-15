@@ -529,6 +529,8 @@ function mkAnnFold(rows, provs, RMd) {
   L.push(hEsc(T().mkAnnSrc));
   return `<div class="aumsum"><details class="fxd"${MK_ANN_OPEN ? ' open' : ''} ontoggle="MK_ANN_OPEN=this.open"><summary><b>${hEsc(T().mkAnnH)}</b></summary>${L.join('<br>')}</details></div>`;
 }
+addStrings({ capOdd: (l, c, o) => `${l}: ${c}; other period – ${o}` }, { capOdd: (l, c, o) => `${l}: ${c}; kitas laikotarpis – ${o}` });
+addStrings3({ capOdd: (l, c, o) => `${l}: ${c}; cits periods – ${o}` }, { capOdd: (l, c, o) => `${l}: ${c}; muu periood – ${o}` });
 function renderMarket() {
   pcRender();
   const RM_ON = !IS3 && !MK_ON, RMd = RM_ON && (P.rm === 'b' || P.rm === 'd') ? P.rm : 'f';
@@ -574,7 +576,12 @@ function renderMarket() {
     return { g, vals, ann, med, rel, ranks: map, n, disp, dr, dmed, bEnd, dann, bx };
   });
   const dGrp = new Set(rows.map(r => `${r.g.rngM.anchor}-${r.g.rngM.end}`)).size > 1;   // datos skiriasi pagal grupę – rodomos prie kiekvienos eilutės
-  const gLbl = r => groupShort(r.g) + (dGrp ? `<small class="rd">${iso(r.g.rngM.anchor)} → ${iso(r.g.rngM.end)}</small>` : '');
+  /* Datos skiriasi pagal grupę (pvz. „Visa istorija“): dažniausias laikotarpis – antraštėje, kitokį turinčios grupės pažymimos ¹ ² … ir išvardijamos antraštėje,
+     kad eilutės liktų vienos aukščio (savininkas 2026-12-15: datos po pavadinimais „iškraipo lentelę“) */
+  const rk_ = r => `${r.g.rngM.anchor}-${r.g.rngM.end}`, rCnt = {}; rows.forEach(r => { rCnt[rk_(r)] = (rCnt[rk_(r)] || 0) + 1; });
+  const rMode = Object.keys(rCnt).sort((a, b) => rCnt[b] - rCnt[a])[0], SUP = '¹²³⁴⁵⁶⁷⁸⁹', odd = dGrp ? rows.filter(r => rk_(r) !== rMode) : [];
+  const rSpan = r => `${iso(r.g.rngM.anchor)} → ${iso(r.g.rngM.end)}`;
+  const gLbl = r => { const i = odd.indexOf(r); return i < 0 ? groupShort(r.g) : `<span title="${hEsc(rSpan(r))}">${groupShort(r.g)}<sup class="rdm">${SUP[i] || '*'}</sup></span>`; };
   const avgOf = (fn) => meanOf(rows.map(fn));
   const avgRet = {}, avgRank = {}, avgAnn = {}, avgRel = {};
   provs.forEach(p => {
@@ -611,7 +618,7 @@ function renderMarket() {
   const annK = RMd === 'f' ? 'ann' : 'dann', avgDA = {}; provs.forEach(p => { avgDA[p.id] = avgOf(x => x[annK][p.id]); }); const daRank = rankOf(provs.map(p => ({ key: p.id, v: avgDA[p.id] })));
   const annBody = rows.map(r => { const rk = rankOf(provs.map(p => ({ key: p.id, v: r[annK][p.id] }))); return `<tr><td>${gLbl(r)}</td>${provs.map(p => rkCell(r[annK][p.id], rk.map.get(p.id), rk.n, dF, RMd === 'f' ? '' : mkAnnTip(r, p, RMd))).join('')}</tr>`; }).join('')
     + gap(provs.length + 1) + `<tr class="avg"><td>${T().avg}</td>${provs.map(p => rkCell(avgDA[p.id], daRank.map.get(p.id), daRank.n, dF)).join('')}</tr>`;
-  const spanAll = dGrp ? T().capByRow(periodText() + (P.gx ? ' · ' + T().gxBtn : '')) : spanText(periodText() + (P.gx ? ' · ' + T().gxBtn : ''), rows.map(r => r.g.rngM));
+  const spanAll = dGrp ? T().capOdd(periodText() + (P.gx ? ' · ' + T().gxBtn : ''), rSpan(rows.find(r => rk_(r) === rMode)), odd.map((r, i) => `${SUP[i] || '*'} ${groupShort(r.g)}: ${rSpan(r)}`).join('; ')) : spanText(periodText() + (P.gx ? ' · ' + T().gxBtn : ''), rows.map(r => r.g.rngM));
   $('btnGx').textContent = T().gxBtn; $('btnGx').setAttribute('aria-pressed', P.gx); $('btnMxl').textContent = '⤓ ' + T().mxl; $('btnMxl').title = T().mxlTip;
   const gxa = Math.min(...gxStarts), gxb = Math.max(...gxStarts);
   $('nGx').hidden = !P.gx; $('nGx').textContent = P.gx && gxStarts.length ? T().gxNote(gxa === gxb ? iso(gxa) : `${iso(gxa)}…${iso(gxb)}`) : '';
