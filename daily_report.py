@@ -272,6 +272,14 @@ def build() -> tuple:
     body = [("Iš jūsų šiandien nieko nereikia. " if not actions else "Reikia jūsų veiksmo (žr. žemiau). ")
             + ("Duomenys surinkti visi." if ok else "Dar trūksta: " + ", ".join(missing + [f"{m} (III pakopa)" for m in missing3]) + " – dažniausiai pasitaiso savaime kitą rytą."),
             "", "Labas vakaras,", ""] + daily
+    try:   # SEB vieneto verčių įspėjimas (tools/seb_alert.py)
+        sa = json.loads((ROOT / "data" / "seb_alert_state.json").read_text(encoding="utf-8"))
+        if sa.get("date") == today and sa.get("status") in ("sent", "test", "not_sent"):
+            what = {"sent": f"išsiųstas {sa.get('n_to', '')} gavėjams", "test": "išsiųstas tik jums (bandomasis)",
+                    "not_sent": "NEišsiųstas (nėra Gmail nustatymų)"}[sa["status"]]
+            body += ["", f"SEB įspėjimas {sa.get('time', '')}: {what} – „{sa.get('subject', '')}“"]
+    except (OSError, ValueError, KeyError):
+        pass
     if actions:
         body += ["", "Reikia jūsų:"] + [f"  • {a}" for a in actions]
     body += extra
