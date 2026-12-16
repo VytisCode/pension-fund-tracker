@@ -79,7 +79,7 @@
     const T = TX();
     let h = `<table class="pft aot"><thead><tr><th class="l">${cap}</th>${codes.map(c => `<th title="${fullName(c)}">${colName(c)}</th>`).join('')}</tr></thead><tbody>`;
     rows.forEach(([k, lab]) => {
-      h += `<tr><td class="l">${lab}</td>` + codes.map(c => { const p = P[c]; if (!p) return '<td>–</td>'; const d = p.b[k] - p.a[k]; return `<td style="${bg(d)}" title="${T.tip4(PQ, sg(p.a[k]), OW.q, sg(p.b[k]), sg(d))}">${sg(d)}</td>`; }).join('') + '</tr>';
+      h += `<tr${k === 'ra' ? ' class="b"' : ''}><td class="l">${lab}</td>` + codes.map(c => { const p = P[c]; if (!p) return '<td>–</td>'; const d = p.b[k] - p.a[k]; return `<td style="${bg(d)}" title="${T.tip4(PQ, sg(p.a[k]), OW.q, sg(p.b[k]), sg(d))}">${sg(d)}</td>`; }).join('') + '</tr>';
     });
     return h + '</tbody></table>';
   }
@@ -88,7 +88,7 @@
     const T = TX();
     let h = `<table class="pft aot"><thead><tr><th class="l">${cap}</th>${codes.map(c => `<th title="${fullName(c)}">${colName(c)}</th>`).join('')}</tr></thead><tbody>`;
     rows.forEach(([k, lab]) => {
-      h += `<tr><td class="l">${lab}</td>` + codes.map(c => { const [f, b] = get(V[c], k), d = f - b; return `<td style="${bg(d)}" title="${T.tip(fx(f, 2), fx(b, 2), sg(d))}">${sg(d)}</td>`; }).join('') + '</tr>';
+      h += `<tr${k === 'ra' ? ' class="b"' : ''}><td class="l">${lab}</td>` + codes.map(c => { const [f, b] = get(V[c], k), d = f - b; return `<td style="${bg(d)}" title="${T.tip(fx(f, 2), fx(b, 2), sg(d))}">${sg(d)}</td>`; }).join('') + '</tr>';
     });
     return h + '</tbody></table>';
   }
@@ -118,12 +118,35 @@
     document.getElementById('aoPdf').onclick = pdf;
   };
   /* PDF: naršyklės spausdinimas – baltas dizainas (kaip „Spausdinti › baltas“), A4 gulsčias, tik šis skirtukas; „Kaip skaičiuojama“ išskleidžiama */
+  function pdfHtml() {
+    const T = TX(), ra = (OW.bench.SESGGMN || {}).as_of || '–';
+    const AR = AK.map(k => [k, T.rows[k]]), RR = RG.map(([n]) => [n, T.regs[n]]), R4 = [['ra', T.rows.ra], ['eq', T.rows.eq], ['bd', T.bd], ['cash', T.rows.cash], ['alt', T.rows.alt], ['oth', T.rows.oth], ...RR];
+    const pair = (a, b) => `<div class="row"><div>${a}</div><div>${b}</div></div>`;
+    const w = warns(), mx = Math.max(...G2.map(c => V[c].fa.alt));
+    const wt = w.length ? `<table class="w"><thead><tr><th>${T.wF}</th><th>${T.wW}</th><th>${T.wV}</th></tr></thead><tbody>${w.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>` : `<p>${T.wNone}</p>`;
+    const css = `@page { size: A4 landscape; margin: 9mm 10mm; } * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { font-family: "Segoe UI", Arial, sans-serif; color: #222; margin: 0; font-size: 8.5pt; }
+      h1 { font-size: 15pt; margin: 0 0 2px; } h2 { font-size: 10.5pt; margin: 10px 0 4px; } .m { color: #555; font-size: 7.8pt; margin: 0 0 4px; line-height: 1.35; }
+      .row { display: flex; gap: 12px; align-items: flex-start; } .row > div:first-child { flex: 0 0 auto; }
+      table { border-collapse: collapse; } th { background: #3d5a4a; color: #fff; font-weight: 600; padding: 3px 4px; font-size: 7.6pt; text-align: center; }
+      td { padding: 2px 4px; text-align: center; border-bottom: 1px solid #e3ded5; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      table.aot th { width: 56px; } table.aot th.l { width: auto; } td.l, th.l { text-align: left; } table.aot td.l { min-width: 0; }
+      tr.b td { font-weight: 600; } .src { color: #777; font-size: 7pt; margin-top: 8px; } table.w td, table.w th { text-align: left; } .pb { break-before: page; } .blk { break-inside: avoid; }`;
+    const body = `<h1>Allocation Overview – SEB</h1><p class="m">${T.meta(OW.q, ra)}<br>${T.lead}</p>
+      <div class="blk"><h2>${T.h1}</h2>${pair(table(T.p2, G2, AR, gA), table(T.p3, G3, AR, gA))}</div>
+      <div class="blk"><h2>${T.h2}</h2><p class="m">${T.n2}</p>${pair(table(T.p2, G2, RR, gR), table(T.p3, G3, RR, gR))}</div>
+      ${PQ ? `<div class="blk pb"><h2>${T.h4(PQ, OW.q)}</h2><p class="m">${T.n4}</p>${pair(table4(T.p2, G2, R4), table4(T.p3, G3, R4))}</div>` : ''}
+      <div class="blk"><h2>${T.h3}</h2>${wt}<p class="m">${T.wNote(fx(mx))}<br>${T.nmNote}</p></div><p class="src">${L() ? 'Šaltiniai: Lietuvos bankas (pensijų fondų portfeliai), Morningstar (sudėtis pro fondus), SEB strategijų aprašai (seb.lt), Solactive. Informacinė medžiaga, ne investavimo rekomendacija.' : 'Sources: Bank of Lithuania (pension fund portfolios), Morningstar (look-through), SEB strategy descriptions (seb.lt), Solactive. For information only, not investment advice.'} · ${new Date().toISOString().slice(0, 10)}</p>`;
+    let html = `<!doctype html><html lang="${L() ? 'lt' : 'en'}"><head><meta charset="utf-8"><title>Allocation Overview SEB ${OW.q}</title><style>${css}</style></head><body>${body}</body></html>`;
+    if (typeof tr3Tree === 'function' && typeof ulang !== 'undefined' && (ulang === 'lv' || ulang === 'et')) { const d = new DOMParser().parseFromString(html, 'text/html'); try { tr3Tree(d.body); html = '<!doctype html>' + d.documentElement.outerHTML; } catch (e) { /* */ } }
+    return html;
+  }
+  window.aoPdfHtml = pdfHtml;
+  /* PDF: atskiras A4 gulsčias dokumentas (tik lentelės, savas stilius) paslėptame rėmelyje → naršyklės „Išsaugoti kaip PDF“ */
   function pdf() {
-    const r = document.documentElement, st = document.createElement('style'), det = document.querySelector('#aoBox .aohow');
-    st.textContent = '@page { size: A4 landscape; margin: 10mm; } .aorow { display: block !important; } .aorow > .scroll { margin-bottom: 8px; } #aoBox .card { break-inside: auto !important; } table.aot th, table.aot td { padding: 3px 5px !important; } table.aot td.l { min-width: 0 !important; } [data-tab]:not([data-tab="ao"]), .subnav, .sec-hero, .hero, #aoBox ~ * { display: none !important; }';
-    document.head.append(st); r.dataset.print = 'plain'; const was = det && det.open; if (det) det.open = true;
-    const done = () => { st.remove(); if (det) det.open = was; removeEventListener('afterprint', done); };
-    addEventListener('afterprint', done); setTimeout(() => window.print(), 50);
+    const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+    document.body.append(f); const d = f.contentDocument; d.open(); d.write(pdfHtml()); d.close();
+    setTimeout(() => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 60000); }, 300);
   }
   /* ---------- Excel įrodymų failas: mėlyni pradiniai duomenys, visos lentelės – formulės ---------- */
   function xl() {
