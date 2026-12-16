@@ -1157,3 +1157,8 @@ ts,src,ev,dd,n,msg
 2026-12-16T12:30,p3.ARTEA,new,2026-12-15,5,
 2026-12-16T12:30,eonia,fail,,,network: TimeoutError: The read operation timed out
 2026-12-16T12:30,estr,fail,,,network: TimeoutError: The read operation timed out
+2026-12-16T12:57,nav.ALLIANZ,new,2026-12-15,8,
+2026-12-16T12:57,nav.LUMINOR,new,2026-12-15,8,
+2026-12-16T12:57,p3.LUMINOR,new,2026-12-15,5,
+2026-12-16T12:57,eonia,ok,,,vėl veikia
+2026-12-16T12:57,estr,ok,,,vėl veikia
