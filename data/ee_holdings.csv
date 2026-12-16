@@ -609,6 +609,26 @@ fund_id,pillar,date,rank,name,weight,first_seen
 93,III,2026-10-31,7,Amundi Stoxx Europe 600 UCITS ETF,6.11,2026-11-16
 93,III,2026-10-31,8,Amundi Prime Japan UCITS ETF,2.18,2026-11-16
 93,III,2026-10-31,9,UBS MSCI Canada UCITS ETF,1.44,2026-11-16
+32,III,2026-11-30,1,Amundi Index Euro Corporate Sri - Ucits Etf Dr,14.0,2026-12-16
+32,III,2026-11-30,2,Swedbank Robur Access Global A,13.9,2026-12-16
+32,III,2026-11-30,3,Swedbank Robur Access Edge Global A,11.0,2026-12-16
+32,III,2026-11-30,4,iShares MSCI World Screened UCITS ETF,7.2,2026-12-16
+32,III,2026-11-30,5,Amundi S&P 500 Climate Net Zero Ambition Pab Ucits,4.7,2026-12-16
+32,III,2026-11-30,6,Swedbank Robur Corporate Bond Europe High Yield A,4.0,2026-12-16
+32,III,2026-11-30,7,Amundi MSCI EM ex China ESG ETF,2.3,2026-12-16
+32,III,2026-11-30,8,Swedbank Robur Globalfond A,2.2,2026-12-16
+32,III,2026-11-30,9,Swedbank Robur Access Edge Japan A,1.3,2026-12-16
+32,III,2026-11-30,10,Spain Government 3.150% 30.04.2035,1.2,2026-12-16
+33,III,2026-11-30,1,Swedbank Robur Access Global A,10.7,2026-12-16
+33,III,2026-11-30,2,Swedbank Robur Access USA A,4.8,2026-12-16
+33,III,2026-11-30,3,Swedbank Robur Globalfond A,4.0,2026-12-16
+33,III,2026-11-30,4,Amundi MSCI EM ex China ESG ETF,3.6,2026-12-16
+33,III,2026-11-30,5,Microsoft Corp,3.4,2026-12-16
+33,III,2026-11-30,6,Nvidia Corp,3.0,2026-12-16
+33,III,2026-11-30,7,Amazon.com Inc,2.8,2026-12-16
+33,III,2026-11-30,8,Swedbank Robur Access Edge Japan A,2.7,2026-12-16
+33,III,2026-11-30,9,Alphabet C,2.5,2026-12-16
+33,III,2026-11-30,10,iShares MSCI USA Screened UCITS ETF,2.4,2026-12-16
 34,III,2026-11-30,1,SEB Global Exposure Fund,15.32,2026-12-11
 34,III,2026-11-30,2,UBS Lux Bond SICAV - EUR Corporates Sustainable EUR,8.53,2026-12-11
 34,III,2026-11-30,3,Amundi Index Euro Corporate Sri- UCITS ETF DR,7.8,2026-12-11
@@ -659,6 +679,16 @@ fund_id,pillar,date,rank,name,weight,first_seen
 41,III,2026-11-30,8,ESTONIA 4 12/10/2032,3.76,2026-12-15
 41,III,2026-11-30,9,Lithuania 3.50 07/03/2031,3.74,2026-12-15
 41,III,2026-11-30,10,SSGA SPDR ETFS Europe Plc,3.69,2026-12-15
+42,III,2026-11-30,1,Amundi Index Euro Corporate Sri - Ucits Etf Dr,23.5,2026-12-16
+42,III,2026-11-30,2,Swedbank Robur Access Global A,10.3,2026-12-16
+42,III,2026-11-30,3,Swedbank Robur Corporate Bond Europe High Yield A,6.7,2026-12-16
+42,III,2026-11-30,4,Swedbank Robur Access Edge Global A,2.8,2026-12-16
+42,III,2026-11-30,5,French Republic Government 1.250% 25.05.2034,1.7,2026-12-16
+42,III,2026-11-30,6,Spain Government 1.850% 30.07.2035,1.5,2026-12-16
+42,III,2026-11-30,7,East Capital Baltic Property Fund III,1.5,2026-12-16
+42,III,2026-11-30,8,Germany Government 0.000% 15.05.2036,1.5,2026-12-16
+42,III,2026-11-30,9,Luminor Bank 2.653% 10.09.2029,1.4,2026-12-16
+42,III,2026-11-30,10,Italy Government 3.600% 01.10.2035,1.4,2026-12-16
 43,III,2026-11-30,1,iShares MSCI USA ESG Screened UCITS ETF,15.29,2026-12-11
 43,III,2026-11-30,2,Invesco Nasdaq-100 ESG UCITS ETF,14.6,2026-12-11
 43,III,2026-11-30,3,SEB Emerging Markets Exposure Fund,7.93,2026-12-11
