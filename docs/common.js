@@ -1,4 +1,4 @@
-var TR3V = {"lv": "b68616ae", "et": "32ee4e5a"};
+var TR3V = {"lv": "546f716e", "et": "e3433585"};
 /* Bendras kodas visiems puslapiams: kalba, tema, antraštė, pagalbinės funkcijos, linijinė diagrama. */
 const DAY = 86400000;
 const hEsc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);

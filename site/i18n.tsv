@@ -2618,3 +2618,33 @@ Pillar III	III līmenis	III sammas
 Bonds by issuer	Obligācijas pēc emitenta	Võlakirjad emitendi järgi
 Government bonds by country	Valdību obligācijas pa valstīm	Riigivõlakirjad riikide kaupa
 Largest corporate issuers	Lielākie uzņēmumu emitenti	Suurimad ettevõtete emitendid
+Allocation Overview	Aktīvu sadalījuma pārskats	Varade jaotuse ülevaade
+Asset class	Aktīvu klase	Varaklass
+⤓ Excel (formulas)	⤓ Excel (formulas)	⤓ Excel (valemid)
+All {P} funds in one table: each column is a fund, each number shows by how many percentage points of total fund assets the fund holds more (green) or less (red) of an asset class or region than its benchmark.	Visi {P} fondi vienā tabulā: katra kolonna ir fonds, katrs skaitlis rāda, par cik procentpunktiem no fonda kopējiem aktīviem fondā ir vairāk (zaļš) vai mazāk (sarkans) aktīvu klases vai reģiona nekā etalonā.	Kõik {P} fondid ühes tabelis: iga veerg on fond, iga arv näitab, mitu protsendipunkti fondi koguvarast on varaklassis või piirkonnas rohkem (roheline) või vähem (punane) kui võrdlusindeksis.
+Fund composition – quarter end {D} (Bank of Lithuania portfolio and Morningstar look-through).	Fonda sastāvs – ceturkšņa beigas {D} (Lietuvas Bankas portfelis un Morningstar dati caur fondiem).	Fondi koosseis – kvartali lõpp {D} (Leedu Panga portfell ja Morningstari andmed fondide kaudu).
+Asset class:	Aktīvu klase:	Varaklass:
+Region:	Reģions:	Piirkond:
+The benchmark holds no alternatives and no cash, so their whole share in the fund shows as a positive deviation. “Other / unclassified” is the share Morningstar assigns to no class.	Etalonā nav alternatīvo ieguldījumu un naudas, tāpēc visa to daļa fondā redzama kā pozitīva novirze. “Cits / neklasificēts” – daļa, ko Morningstar nepiešķir nevienai klasei.	Võrdlusindeksis pole alternatiivseid investeeringuid ega raha, seega kogu nende osa fondis on positiivne kõrvalekalle. „Muu / liigitamata“ – osa, mida Morningstar ei liigita ühtegi klassi.
+{N}. Active asset class weights	{N}. Aktīvie aktīvu klašu svari	{N}. Varaklasside aktiivsed kaalud
+Asset preserv. (Payout)	Aktīvu saglab. (Payout)	Vara säilitamine (Payout)
+Corporate bonds (IG)	Uzņēmumu obligācijas (IG)	Ettevõtete võlakirjad (IG)
+High yield bonds	Augsta ienesīguma obligācijas	Kõrge tootlusega võlakirjad
+Emerging market bonds	Attīstības valstu obligācijas	Arenevate turgude võlakirjad
+Other / unclassified	Cits / neklasificēts	Muu / liigitamata
+Climate future	Klimata nākotne	Kliima tulevik
+{N}. Active regional equity weights	{N}. Aktīvie akciju reģionu svari	{N}. Aktsiapiirkondade aktiivsed kaalud
+Region share of total fund assets: fund (equity share × region share of equities) − benchmark (equity weight × region share of the equity index).	Reģiona daļa fonda kopējos aktīvos: fonds (akciju daļa × reģiona daļa akcijās) − etalons (akciju svars × reģiona daļa akciju indeksā).	Piirkonna osa fondi koguvarast: fond (aktsiate osa × piirkonna osa aktsiates) − võrdlusindeks (aktsiate kaal × piirkonna osa aktsiaindeksis).
+If the fund holds less equity than the benchmark overall, most regions are negative – this reflects the lower equity share, not a regional choice.	Ja fondā kopumā ir mazāk akciju nekā etalonā, vairums reģionu ir negatīvi – tas atspoguļo mazāku akciju daļu, nevis reģiona izvēli.	Kui fondis on kokku vähem aktsiaid kui võrdlusindeksis, on enamik piirkondi negatiivsed – see peegeldab väiksemat aktsiaosa, mitte piirkonna valikut.
+Western Europe	Rietumeiropa	Lääne-Euroopa
+Other developed	Citas attīstītās	Muud arenenud
+{N}. Change over the quarter: {D} → {D}	{N}. Izmaiņas ceturksnī: {D} → {D}	{N}. Muutus kvartalis: {D} → {D}
+How much the active weight (fund − benchmark) changed over the quarter, pp of total assets: deviation now − deviation at the previous quarter end. Benchmark weights as valid at the time.	Cik ceturksnī mainījās aktīvais svars (fonds − etalons), pp no kopējiem aktīviem: novirze tagad − novirze iepriekšējā ceturkšņa beigās. Etalona svari – tobrīd spēkā esošie.	Kui palju muutus kvartalis aktiivne kaal (fond − võrdlusindeks), pp koguvarast: kõrvalekalle praegu − kõrvalekalle eelmise kvartali lõpus. Võrdlusindeksi kaalud – tol ajal kehtinud.
+Bonds are shown only in total (no split by type for the previous quarter); for regions the index regional shares are held constant (no earlier index composition), so the regional change reflects fund decisions and the change in the benchmark equity weight.	Obligācijas parādītas tikai kopā (iepriekšējam ceturksnim nav sadalījuma pēc veida); reģioniem indeksa reģionu daļas pieņemtas nemainīgas (agrāka indeksa sastāva nav), tāpēc reģionu izmaiņas rāda fonda lēmumus un etalona akciju svara izmaiņas.	Võlakirju näidatakse ainult kokku (eelmise kvartali kohta liigiti jaotust pole); piirkondades on indeksi piirkondade osad püsivad (varasemat indeksi koosseisu pole), seega piirkondade muutus näitab fondi otsuseid ja võrdlusindeksi aktsiakaalu muutust.
+Bonds in total	Obligācijas kopā	Võlakirjad kokku
+{N}. Warnings	{N}. Brīdinājumi	{N}. Hoiatused
+Warning	Brīdinājums	Hoiatus
+Equity share deviates from the benchmark by {N} pp or more	Akciju daļa atšķiras no etalona par {N} pp vai vairāk	Aktsiaosa erineb võrdlusindeksist {N} pp või rohkem
+“Real vs model” (fund vs the manager’s model portfolio) is not shown: the {P} model portfolio is internal and not published.	“Real vs model” (fonds pret pārvaldītāja modeļa portfeli) netiek rādīts: {P} modeļa portfelis ir iekšējs un netiek publicēts.	„Real vs model“ (fond vs fondivalitseja mudelportfell) ei ole näidatud: {P} mudelportfell on sisemine ega ole avalik.
+Alternatives approaching the 30 % limit (pillar II)	Alternatīvie ieguldījumi tuvojas 30 % robežai (II līmenis)	Alternatiivsed investeeringud lähenevad 30 % piirile (II sammas)
+No warnings.	Brīdinājumu nav.	Hoiatusi pole.

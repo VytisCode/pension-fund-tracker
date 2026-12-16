@@ -1209,6 +1209,26 @@ def ow_payload() -> dict:
                        "sec": {k[4:]: m[k] for k in m if k.startswith("sec_")}})
     for f in funds:
         f["e"] = "SESGGMN"
+    # 2026-12-16 „Allocation Overview“ (site/ao.js) – pokytis per ketvirtį: ankstesnio ketvirčio fondo struktūra ir tuo metu
+    # galioję indekso svoriai (II – strategijos metų svoriai, III – seb3_bench pagal galiojimo datą). Obligacijų klasių
+    # (ow_extra.csv) ir indekso regionų ankstesniam ketvirčiui nėra – ao.js rodo tik obligacijas iš viso ir dabartinius indekso regionus.
+    pq = max((x for x in qs if x < q), default=None)
+    if pq:
+        saa_rows = list(csv.DictReader(open(saa_p, encoding="utf-8")))
+        b3 = [r for r in csv.DictReader(open(sb3, encoding="utf-8"))] if sb3.exists() else []
+        for f in funds + f3:
+            m = lt[pq].get(f["c"])
+            if not m:
+                continue
+            if f.get("pl") == "III":
+                rows = [r for r in b3 if r["fund"] == P3[f["c"]][0] and r["valid_from"] <= pq]
+                vf = max((r["valid_from"] for r in rows), default=None)
+                psaa = {r["ticker"]: float(r["weight_pct"]) for r in rows if r["valid_from"] == vf and r["ticker"]}
+            else:
+                psaa = next(({k: float(r[k]) for k in ("SESGGMN", "SOLEUSOV", "SOLEUSRC", "SOLEUHYC", "SOLEBLS")} for r in saa_rows
+                             if r["fund_code"] == f["c"] and int(r["year_from"]) <= int(pq[:4]) <= int(r["year_to"])), None)
+            if psaa:
+                f["p"] = {"q": pq, "saa": psaa, "m": {k: m[k] for k in keep if k in m}, "reg": {k[4:]: m[k] for k in m if k.startswith("reg_")}}
     ex = {}
     ex_p = ROOT / "data" / "ow_extra.csv"
     if ex_p.exists():
@@ -1359,7 +1379,8 @@ def build_portfolios(ver: dict) -> None:
     (DOCS / "data_ow.js").write_text("const OW=" + json.dumps(ow_payload(), ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     shutil.copyfile(SITE / "ow.js", DOCS / "ow.js")
     shutil.copyfile(SITE / "ow2.js", DOCS / "ow2.js")
-    ver = {**ver, **{n: hashlib.md5((DOCS / n).read_bytes()).hexdigest()[:8] for n in ("data_pf.js", "pf.js", "data_liq.js", "liq.js", "data_ow.js", "ow.js", "ow2.js")}}
+    shutil.copyfile(SITE / "ao.js", DOCS / "ao.js")
+    ver = {**ver, **{n: hashlib.md5((DOCS / n).read_bytes()).hexdigest()[:8] for n in ("data_pf.js", "pf.js", "data_liq.js", "liq.js", "data_ow.js", "ow.js", "ow2.js", "ao.js")}}
     text = (DOCS / "portfolios.html").read_text(encoding="utf-8")
     # valdymo mokesčiai „Bendroms metinėms išlaidoms“ (mokestis + investicinių fondų TER): II – data_fee.js, III – data_rep.js
     try:
@@ -1384,7 +1405,7 @@ def build_portfolios(ver: dict) -> None:
         text = text.replace('<script src="pf.js"></script>', '<script>var PFEE = ' + json.dumps(pfee) + ';</script>\n<script src="pf.js"></script>')
     except Exception as e:
         print("portfeliai: mokesčių nepavyko pridėti:", e)
-    for n in ("style.css", "common.js", "data_pf.js", "pf.js", "data_liq.js", "liq.js", "data_ow.js", "ow.js", "ow2.js"):
+    for n in ("style.css", "common.js", "data_pf.js", "pf.js", "data_liq.js", "liq.js", "data_ow.js", "ow.js", "ow2.js", "ao.js"):
         text = text.replace(f'src="{n}"', f'src="{n}?v={ver[n]}"').replace(f'href="{n}"', f'href="{n}?v={ver[n]}"')
     (DOCS / "portfolios.html").write_text(text, encoding="utf-8")
     print(f"docs/data_pf.js: {len(data_js) / 1024:.0f} KB, ketvirčių: {len(quarters)}, fondų: {len(out)}, pozicijų: {len(secs)}")
