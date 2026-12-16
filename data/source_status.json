@@ -42,7 +42,11 @@
   "ok": "2026-12-16"
  },
  "idx.EURUSD": {
-  "ok": "2026-12-16"
+  "err": "2026-12-16",
+  "kind": "network",
+  "msg": "TimeoutError: The read operation timed out",
+  "ok": "2026-12-16",
+  "since": "2026-12-16"
  },
  "idx.EUR_GOV7Y": {
   "ok": "2026-12-16"
@@ -54,7 +58,11 @@
   "ok": "2026-12-16"
  },
  "idx.SP500": {
-  "ok": "2026-12-16"
+  "err": "2026-12-16",
+  "kind": "other",
+  "msg": "RuntimeError: nėra ECB EUR/USD kurso",
+  "ok": "2026-12-16",
+  "since": "2026-12-16"
  },
  "idx.SP500_PR": {
   "detail": "CNBC",
