@@ -505,7 +505,7 @@ function secImg(id, active) {           // naujame dizaine – nauji vaizdai; se
 }
 const SEC_IMG = { home: 'home', facts: 'facts', results: 'results', mgr: 'mgr', pf: 'pf', rep: 'rep', jr: 'jr', baltic: 'home' };   // Baltijos šalims – kol bus Vilniaus, Rygos ir Talino nuotraukos   // site/img/sec-*.jpg – savininko sugeneruotos nuotraukos
 const HOME_PAGES = ['index', 'facts', 'managers'];
-const TAB_HOME = { td: 'index', nw: 'index', qf: 'facts', mf: 'facts', pv: 'facts', eu: 'facts', p23: 'facts', mk: 'facts', fd: 'facts', mg: 'managers' };
+const TAB_HOME = { td: 'index', nw: 'index', qf: 'facts', fl: 'facts', sw: 'facts', mf: 'facts', pv: 'facts', eu: 'facts', p23: 'facts', mk: 'facts', fd: 'facts', mg: 'managers' };
 /* Du puslapiai – viena skirtukų juosta: III pakopa (pillar3 + performance3) ir II pakopa (performance + overview „Grupių grafikai“).
    Kito puslapio skirtukai – paprastos nuorodos „puslapis.html#tab=…“; šoniniame meniu abu puslapiai – vienas punktas. */
 const PAGE_ALIAS = { pillar3: 'performance3', overview: 'performance', baltic_lv_ov: 'baltic', baltic_lv3_ov: 'baltic', baltic_ee_ov: 'baltic', baltic_ee3_ov: 'baltic', baltic_lt: 'baltic', baltic_lt3: 'baltic', baltic_lv: 'baltic', baltic_lv3: 'baltic', baltic_ee: 'baltic', baltic_ee3: 'baltic' };
@@ -2224,6 +2224,7 @@ function secPage(active) {              // kuriam LT puslapiui (meniu punktui) p
   return PAGE_ALIAS[active] && !String(active).startsWith('baltic') ? PAGE_ALIAS[active] : active;
 }
 function ctryWhy(p, c, w) {
+  if (w && typeof NA_WHY !== 'undefined' && NA_WHY[w]) return NA_WHY[w]((T().ctry.names || {})[c] || c);   // skirtukas su savu paaiškinimu (flows.js)
   const t = T().ctry, e = CTRY_PAGES[p] || [], why = w || e[2] || 'data', cn = t.names[c] || c;
   return why === 'data' ? (t.why[p] || t.noData)(cn) : t.soon(cn, why.slice(1));
 }

@@ -177,7 +177,7 @@ jobs:
       - name: Which once-a-day sources are due?
         id: due
         if: always()
-        run: python tools/daily_due.py bx.lv_rep bx.vsaa bx.vsaa_m bx.lv_lb bx.ee_rep bx.hicp bx.macro bx.oecd seimas
+        run: python tools/daily_due.py bx.lv_rep bx.vsaa bx.vsaa_m bx.lv_lb bx.ee_rep bx.hicp bx.macro bx.oecd bx.ee_mof seimas
 
       - name: Latvian and Estonian fund reports
         if: always()
@@ -197,6 +197,7 @@ jobs:
           if due bx.hicp; then python -u tools/run_src.py bx.hicp tools/fetch_hicp.py; fi
           if due bx.macro; then python -u tools/run_src.py bx.macro tools/fetch_baltic_macro.py; fi
           if due bx.oecd || [ ! -f data/oecd_pensions.csv ]; then python -u tools/run_src.py bx.oecd tools/fetch_oecd.py; fi   # OECD pensijų statistika (metinė) -> data/oecd_pensions.csv
+          if due bx.ee_mof; then python -u tools/run_src.py bx.ee_mof tools/fetch_ee_mof.py; fi   # EE finansų ministerijos metinė statistika (Power BI) -> data/ee_mof/<metai>/
 
       # Naujienos apie pensijas (LT, LV, EE): Google News ir leidinių RSS -> data/news.csv (tik papildoma)
       - name: Pension news
@@ -303,6 +304,7 @@ jobs:
           if [ -f data/lb_files.json ]; then git add data/lb_files.json; fi
           if [ -f data/lb_results_history.csv ]; then git add data/lb_results_history.csv; fi
           git add data/baltic_*.csv 2>/dev/null || true
+          git add data/ee_mof 2>/dev/null || true
           git add data/news.csv 2>/dev/null || true
           git add data/seimas.csv 2>/dev/null || true
           git add data/lv_daily_state.json 2>/dev/null || true

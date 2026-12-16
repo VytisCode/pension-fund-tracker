@@ -931,3 +931,55 @@ def jr():
              for c, R in JR_RATES.items()}
     return {"rates": rates, "wage": wage, "pension": pen, "src": {c: {"lt": a, "en": b} for c, (a, b) in JR_TXT.items()},
             "comp": {"EE": {"from": "2020-07", "to": "2021-08", "pct": 4, "payFrom": "2023-01", "payTo": "2024-12", "payN": 24}}}
+
+
+def ee_mof():
+    """Estijos finansų ministerijos metinė pensijų statistika (tools/fetch_ee_mof.py → data/ee_mof/<metai>/) → docs/data_flow.js.
+    Tikri EE pinigų srautai: II/III pakopos įmokos pagal rūšį, išmokos, grynosios įmokos (kaupiamai) ir turtas, fondų keitimas.
+    Sumos – mln. €. Imama naujausių duomenų metų kopija (ankstesni metai – tik istorijai, neperrašomi)."""
+    base = D / "ee_mof"
+    ys = sorted(int(p.name) for p in base.glob("[0-9]*") if p.is_dir()) if base.exists() else []
+    if not ys:
+        return None
+    d = base / str(ys[-1])
+    rd = lambda n: list(csv.DictReader(open(d / f"{n}.csv", encoding="utf-8")))
+    num = lambda x: float(x) if x not in (None, "") else 0.0
+    m = lambda x: round(num(x) / 1e6, 3)
+    c2, c3 = defaultdict(lambda: [0.0] * 5), {}
+    K2 = {"Inimese 2%": 0, "Inimese täiendav 1%": 1, "Riigi 4%": 2, "Riigi täiendav 2%": 3, "Riigi vanemapension": 4}
+    for r in rd("contributions"):
+        y = int(r["Aasta"])
+        if r["Sammas"] == "II sammas" and r["Liik"] in K2:
+            c2[y][K2[r["Liik"]]] += m(r["Summa"])
+        elif r["Sammas"] == "III sammas":
+            c3[y] = [m(r["Summa"]), int(num(r["Inimeste arv"])) or None]
+    p2, p3 = defaultdict(lambda: [0.0] * 3), defaultdict(lambda: [0.0, 0])
+    K3 = {"Fondipension": 0, "Pensionilepingud": 1, "Ühekordsed väljamaksed": 2}
+    for r in rd("payouts"):
+        y = int(r["Aasta"])
+        if r["Sammas"] == "II sammas" and r["Liik"] in K3:
+            p2[y][K3[r["Liik"]]] += m(r["Summa"])
+        elif r["Sammas"] == "III sammas":
+            p3[y][0] += m(r["Summa"]); p3[y][1] += int(num(r["Inimeste arv"]))
+    net = {int(r["Aasta"]): [m(r["Sissemaksedsum"]), m(r["Mahtsum"])] for r in rd("volume_net") if r["Sammas"] == "II sammas"}
+    sw = defaultdict(lambda: [None, None, None, None])
+    for r in rd("switch_total"):
+        i = 0 if r["Liik"].startswith("Osakute") else 1
+        sw[int(r["Aasta"])][i] = int(num(r["Inimeste arv"])); sw[int(r["Aasta"])][2 + i] = round(num(r["Osakaal liitunutuest"]), 4)
+    aum = {(r["Fondivalitseja"], r["Fond"]): round(num(r["Maht"]), 1) for r in rd("funds") if r["Aasta"] == str(ys[-1]) and r["Sammas"] == "II sammas"}
+    swf = [[r["Fondivalitseja"], r["Fond"], int(num(r["Sisse"])), int(num(r["Välja"])), (round(num(r["Tootlus"]) * 100, 2) if r["Tootlus"] else None),
+            aum.get((r["Fondivalitseja"], r["Fond"]))] for r in rd("switch_fund")]
+    swy = max((int(r["Aasta"]) for r in rd("switch_fund")), default=None)
+    emp = [[int(r["Aasta"]), int(num(r["Tööandjate arv"])), int(num(r["Töötajate arv"])), m(r["Sissemakse summa"])] for r in rd("employer_iii")]
+    src = __import__("json").loads((d / "source.json").read_text(encoding="utf-8"))
+    yrs = sorted(set(c2) | set(net))
+    return {"EE": {"yr": ys[-1], "url": src["url"],
+                   "y": yrs,
+                   "c2": [[y] + [round(v, 3) for v in c2[y]] for y in yrs if y in c2],          # metai, žmogaus 2 %, žmogaus papildomi, valstybės 4 %, valstybės papildomi, tėvų pensija
+                   "p2": [[y] + [round(v, 3) for v in p2[y]] for y in sorted(p2)],            # metai, fondų pensija, pensijų sutartys, vienkartinės (pensinio amžiaus)
+                   "c3": [[y] + c3[y] for y in sorted(c3)],                                   # metai, įmokos, įmokėjusių žmonių
+                   "p3": [[y, round(p3[y][0], 3), p3[y][1]] for y in sorted(p3)],
+                   "n2": [[y] + net[y] for y in sorted(net)],                                 # metai, grynosios įmokos kaupiamai, turtas (metų pab.)
+                   "sw": [[y] + sw[y] for y in sorted(sw)],                                   # metai, fondą keitę, įmokas nukreipę, jų dalys nuo dalyvių
+                   "swy": swy, "swf": swf,                                                    # valdytojas, fondas, atėjo, išėjo, grąža %, turtas mln. €
+                   "emp": emp}}

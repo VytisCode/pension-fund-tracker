@@ -131,6 +131,10 @@ SOURCES = [
     dict(id="bx_hicp", c="X", st="bx.hicp", lt="Baltijos šalys: infliacija (SVKI) realiai grąžai", en="Baltics: inflation (HICP) for real returns",
          url="https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_midx/default/table", src_lt="Eurostat", src_en="Eurostat", pages=["baltic"], mode="auto", f_lt="kas mėnesį", f_en="monthly",
          how_lt="Renkama automatiškai iš Eurostat.", how_en="Collected automatically from Eurostat."),
+    dict(id="bx_ee_mof", c="EE", st="bx.ee_mof", lt="Estija: finansų ministerijos pensijų statistika – įmokos, išmokos, fondų keitimas, mokesčiai (metinė)", en="Estonia: Ministry of Finance pension statistics – contributions, payouts, switching, fees (yearly)",
+         url="https://www.fin.ee/", src_lt="Rahandusministeerium (vieša Power BI ataskaita)", src_en="Rahandusministeerium (public Power BI report)", pages=["facts", "baltic"], mode="auto", f_lt="kartą per metus (praėjusių metų duomenys)", f_en="yearly (previous year's data)",
+         how_lt="Renkama automatiškai (tools/fetch_ee_mof.py). Jei ministerija paskelbė naujų metų ataskaitą nauja nuoroda – atsiųskite nuorodą Claude, jis pakeis REPORT_URL.",
+         how_en="Collected automatically (tools/fetch_ee_mof.py). If the ministry publishes the new year under a new link, send the link to Claude to update REPORT_URL."),
     dict(id="bx_oecd", c="X", st="bx.oecd", lt="Pasaulio šalys: OECD pensijų statistika (Šalių palyginimas › Pasaulyje)", en="World: OECD pension statistics (Country comparison › In the world)",
          url="https://data-explorer.oecd.org/", src_lt="OECD Data Explorer (CC BY 4.0)", src_en="OECD Data Explorer (CC BY 4.0)", pages=["baltic"], mode="auto", f_lt="kartą per metus (OECD skelbia ~lapkritį)", f_en="yearly (OECD publishes ~November)",
          how_lt="Renkama automatiškai (tools/fetch_oecd.py). Jei naujų metų nėra iki sausio – parašykite Claude: „OECD duomenys nesirenka – patikrink fetch_oecd.py“.",
@@ -242,6 +246,12 @@ def _bx(k):
         y, m = map(int, _last_row(D / "hicp.csv", "month").split("-"))
         y2, m2 = (y, m + 2) if m <= 10 else (y + 1, m - 10)
         return dn(date(y, m, 1)), dn(date(y2, m2, 25)), "m"
+    if k == "bx_ee_mof":                                  # metinė: metų Y ataskaita – Y+1 metais (tiksli data nežinoma)
+        ys = [int(p.name) for p in (D / "ee_mof").glob("[0-9]*") if p.is_dir()]
+        if not ys:
+            return None, None, "y"
+        y = max(ys)
+        return dn(date(y, 12, 31)), dn(date(y + 1, 12, 31)), "y"
     if k == "bx_oecd":                                    # metiniai duomenys: metai Y skelbiami Y+1 lapkritį–gruodį
         y = max(int(r["year"]) for r in csv.DictReader(open(D / "oecd_pensions.csv", encoding="utf-8")) if r["assets_gdp"] and r["area"] == "LTU")
         return dn(date(y, 12, 31)), dn(date(y + 2, 1, 31)), "y"

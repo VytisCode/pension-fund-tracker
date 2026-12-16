@@ -142,8 +142,15 @@ def main() -> None:
     build_indexes()
     build_fees()
     build_cpi()
-    assets = ("perf.js", "insights.js", "bm.js", "cm.js", "feecalc.js", "events.js", "style.css", "common.js", "methodology.js", "data.js", "data_idx.js", "data_fee.js", "data_cpi.js")
-    for name in ("index.html", "overview.html", "performance.html", "apie.html") + assets[:-4] + ("favicon.svg",):
+    # EE finansų ministerijos srautai (Rinkos faktai › Įmokos ir išmokos, Fondų keitimas; baltic.ee_mof) – įkeliama visuose Rinkos faktų puslapiuose
+    try:
+        import baltic as _bx
+        fw = _bx.ee_mof() or {}
+    except Exception as e:
+        print("ee_mof: nepavyko:", e); fw = {}
+    (DOCS / "data_flow.js").write_text("const FLOW=" + json.dumps(fw, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    assets = ("perf.js", "insights.js", "bm.js", "cm.js", "feecalc.js", "flows.js", "events.js", "style.css", "common.js", "methodology.js", "data.js", "data_idx.js", "data_fee.js", "data_cpi.js", "data_flow.js")
+    for name in ("index.html", "overview.html", "performance.html", "apie.html") + assets[:-5] + ("favicon.svg",):
         shutil.copyfile(SITE / name, DOCS / name)
     # Excel rašytuvas (site/xl.js) – pridedamas prie common.js, kad veiktų visuose puslapiuose be papildomo failo
     (DOCS / "common.js").write_text(build_i18n() + (SITE / "common.js").read_text(encoding="utf-8") + "\n" + (SITE / "xl.js").read_text(encoding="utf-8"), encoding="utf-8")

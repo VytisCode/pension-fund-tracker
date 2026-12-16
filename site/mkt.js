@@ -1729,7 +1729,7 @@ function mkRender() {
   if (typeof srcLines === 'function') srcLines();
 }
 function mkTabs() {
-  const t = T(); addSubnav([['tdTitle', t.tdTitle], ['nwTitle', t.nw.title], ['qfTitle', t.qfTitle], ['mfTitle', t.mf.title], ['euTitle', t.eu.title], ['pvTitle', t.pv.title], ['p23Title', t.p23.title], ['mkTitle', t.mkTitle], ['mgTitle', t.mgTitle], ['fdTitle', t.fdTitle]].map(([id, label]) => ({ id, label })));
+  const t = T(); addSubnav([['tdTitle', t.tdTitle], ['nwTitle', t.nw.title], ['qfTitle', t.qfTitle], ['p23Title', t.p23.title], ['mkTitle', t.mkTitle], ['flTitle', flT('fl')], ['euTitle', t.eu.title], ['mfTitle', t.mf.title], ['fdTitle', t.fdTitle], ['swTitle', flT('sw')], ['pvTitle', t.pv.title], ['mgTitle', t.mgTitle]].map(([id, label]) => ({ id, label })));
 }
 let mkRz; addEventListener('resize', () => { clearTimeout(mkRz); mkRz = setTimeout(() => { renderTime(); renderMgr(); }, 120); });
 
