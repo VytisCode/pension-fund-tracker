@@ -561,7 +561,7 @@ def build() -> dict:
             gmap.setdefault(f["c"], {})[(f["pl"], f["n"])] = (f["cg"] if f["c"] == "LV" else f.get("risk")) or "zz"
     mk = {c: _safe(lambda c=c: mkt(c, gmap.get(c, {}))) for c in ("LV", "EE")}
     ek = {c: _safe(lambda c=c: earn(c, gmap.get(c, {}))) for c in ("LV", "EE")}
-    return {"_mkt": mk, "_earn": ek, "funds": sorted(funds, key=lambda f: (f["c"], f["pl"], f["m"], f["n"])), "tot": tot, "rf": rf, "cpi": hicp(), "jr": jr(), "sh": _safe(shares), "mv": _safe(vsaa_moves), "sw": _safe(lv_switch), "_perf": perf}
+    return {"_mkt": mk, "_earn": ek, "funds": sorted(funds, key=lambda f: (f["c"], f["pl"], f["m"], f["n"])), "tot": tot, "rf": rf, "cpi": hicp(), "jr": jr(), "sh": _safe(shares), "mv": _safe(vsaa_moves), "sw": _safe(lv_switch), "rfee": _safe(ee_early), "_perf": perf}
 
 
 def flows():
@@ -983,3 +983,36 @@ def ee_mof():
                    "sw": [[y] + sw[y] for y in sorted(sw)],                                   # metai, fondą keitę, įmokas nukreipę, jų dalys nuo dalyvių
                    "swy": swy, "swf": swf,                                                    # valdytojas, fondas, atėjo, išėjo, grąža %, turtas mln. €
                    "emp": emp}}
+
+
+def ee_early():
+    """Estijos ankstesnis II pakopos pinigų atsiėmimas po 2021 m. reformos – finansų ministerijos suvestinės
+    (data/ee_mof/<metai>/early_*.csv, tik grupių skaičiai). Dalis = išėję ÷ (išėję + tebekaupiantys) toje grupėje."""
+    base = D / "ee_mof"
+    ys = sorted(int(p.name) for p in base.glob("[0-9]*") if p.is_dir() and (p / "early_year.csv").exists()) if base.exists() else []
+    if not ys:
+        return None
+    d = base / str(ys[-1])
+    rd = lambda n: list(csv.DictReader(open(d / f"{n}.csv", encoding="utf-8")))
+    num = lambda x: float(x) if x not in (None, "") else 0.0
+    stay = lambda a: not str(a)[:1].isdigit()           # „Jätkavad II sambas“ – tebekaupia
+    yrs = defaultdict(int); cont = 0
+    for r in rd("early_year"):
+        if stay(r["Aastad"]):
+            cont += int(num(r["Inimeste arv"]))
+        else:
+            yrs[int(r["Aastad"])] += int(num(r["Inimeste arv"]))
+    def grp(name, keys):
+        g = defaultdict(lambda: [0, 0])
+        for r in rd(name):
+            k = tuple(r[x] for x in keys)
+            g[k][1 if stay(r["Aastad"]) else 0] += int(num(r["Inimeste arv"]))
+        return g
+    mg = grp("early_fund2", ["Valitseja"])
+    br = grp("early_birth", ["SA"])
+    am = grp("early_amount", ["rahavahemik"])
+    BANDS = ["0", "0,1 - 10 000", "10 - 20 000", "20 - 30 000", "30 - 40 000", "40 - 50 000", "Üle 50 000"]
+    return {"yr": ys[-1], "years": [[y, yrs[y]] for y in sorted(yrs)], "cont": cont,
+            "mgr": sorted([[k[0], v[0], v[1]] for k, v in mg.items() if k[0]], key=lambda x: -x[1] / max(1, x[1] + x[2])),
+            "birth": [[int(k[0]), v[0], v[1]] for k, v in sorted(br.items(), key=lambda kv: int(kv[0][0]) if kv[0][0].isdigit() else 0) if k[0].isdigit() and 1955 <= int(k[0]) <= 2007],
+            "amt": [[b, am[(b,)][0], am[(b,)][1]] for b in BANDS if (b,) in am]}
