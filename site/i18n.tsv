@@ -2648,3 +2648,5 @@ Equity share deviates from the benchmark by {N} pp or more	Akciju daļa atšķir
 “Real vs model” (fund vs the manager’s model portfolio) is not shown: the {P} model portfolio is internal and not published.	“Real vs model” (fonds pret pārvaldītāja modeļa portfeli) netiek rādīts: {P} modeļa portfelis ir iekšējs un netiek publicēts.	„Real vs model“ (fond vs fondivalitseja mudelportfell) ei ole näidatud: {P} mudelportfell on sisemine ega ole avalik.
 Alternatives approaching the 30 % limit (pillar II)	Alternatīvie ieguldījumi tuvojas 30 % robežai (II līmenis)	Alternatiivsed investeeringud lähenevad 30 % piirile (II sammas)
 No warnings.	Brīdinājumu nav.	Hoiatusi pole.
+Equities + alternatives	Akcijas + alternatīvie ieguldījumi	Aktsiad + alternatiivsed investeeringud
+Equities + alternatives deviate from the benchmark equity weight by {N} pp or more	Akcijas + alternatīvie ieguldījumi atšķiras no etalona akciju svara par {N} pp vai vairāk	Aktsiad + alternatiivsed investeeringud erinevad võrdlusindeksi aktsiakaalust {N} pp või rohkem

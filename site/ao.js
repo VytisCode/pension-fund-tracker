@@ -11,7 +11,7 @@
   const BONDS = { gov: 'SOLEUSOV', ig: 'SOLEUSRC', hy: 'SOLEUHYC', em: 'SOLEBLS' };
   const REG = ['us', 'canada', 'latam', 'uk', 'eurozone', 'europe_ex_euro', 'europe_em', 'africa_me', 'japan', 'australasia', 'asia_dev', 'asia_em'];
   const RG = [['US', ['us']], ['WE', ['uk', 'eurozone', 'europe_ex_euro']], ['Japan', ['japan']], ['EM', ['latam', 'europe_em', 'africa_me', 'asia_em']], ['Rest', ['canada', 'australasia', 'asia_dev']]];
-  const AK = ['eq', 'gov', 'ig', 'hy', 'em', 'cash', 'alt', 'oth'];
+  const AK = ['ra', 'eq', 'gov', 'ig', 'hy', 'em', 'cash', 'alt', 'oth'];
   const LIM = { alt: 30, near: 80, eq: 5 };   // 30 % – II pakopos alternatyvių riba; 80 % ribos ir 5 p. p. – mūsų perspėjimo slenksčiai
   const L = () => lang === 'lt';
   const TX = () => L() ? {
@@ -22,13 +22,13 @@
     bd: 'Obligacijos iš viso', tip4: (a, x, b, y, d) => `nukrypimas ${a}: ${x} p. p. → ${b}: ${y} p. p.; pokytis ${d} p. p.`,
     n2: 'Regiono dalis viso fondo turte: fondas (akcijų dalis × regiono dalis akcijose) − indeksas (akcijų svoris × regiono dalis akcijų indekse). Jei fonde iš viso mažiau akcijų nei indekse, dauguma regionų bus neigiami – tai ne regiono pasirinkimas, o mažesnė akcijų dalis.',
     p2: 'II pakopa', p3: 'III pakopa',
-    rows: { eq: 'Akcijos', gov: 'Valstybių obligacijos', ig: 'Įmonių obligacijos (IG)', hy: 'Didelės rizikos obligacijos (HY)', em: 'Besivystančių rinkų obligacijos', cash: 'Pinigai', alt: 'Alternatyvios investicijos', oth: 'Kita / neklasifikuota' },
+    rows: { ra: 'Akcijos + alternatyvios', eq: 'Akcijos', gov: 'Valstybių obligacijos', ig: 'Įmonių obligacijos (IG)', hy: 'Didelės rizikos obligacijos (HY)', em: 'Besivystančių rinkų obligacijos', cash: 'Pinigai', alt: 'Alternatyvios investicijos', oth: 'Kita / neklasifikuota' },
     regs: { US: 'JAV', WE: 'Vakarų Europa', Japan: 'Japonija', EM: 'Besivystančios rinkos', Rest: 'Kitos išsivysčiusios' },
     tip: (f, b, d) => `fondas ${f} % − indeksas ${b} % = ${d} p. p.`,
-    howS: 'Kaip skaičiuojama', how: (n, f, b, d, rn, ef, rf, eb, rb, rd) => `<b>Turto klasė:</b> fondo dalis − indekso svoris. Pvz. ${n}, akcijos: ${f} − ${b} = ${d} p. p.<br><b>Regionas:</b> (fondo akcijos × regiono dalis fondo akcijose) − (indekso akcijos × regiono dalis akcijų indekse). Pvz. ${n}, ${rn}: ${ef} × ${rf} ÷ 100 − ${eb} × ${rb} ÷ 100 = ${rd} p. p.<br>Indekse alternatyvių investicijų ir pinigų nėra, todėl visa jų dalis fonde rodoma kaip teigiamas nukrypimas. „Kita / neklasifikuota“ – Morningstar nepriskirta jokiai klasei dalis.`,
+    howS: 'Kaip skaičiuojama', how: (n, f, b, d, rn, ef, rf, eb, rb, rd) => `<b>Turto klasė:</b> fondo dalis − indekso svoris. Pvz. ${n}, akcijos: ${f} − ${b} = ${d} p. p.<br><b>Regionas:</b> (fondo akcijos × regiono dalis fondo akcijose) − (indekso akcijos × regiono dalis akcijų indekse). Pvz. ${n}, ${rn}: ${ef} × ${rf} ÷ 100 − ${eb} × ${rb} ÷ 100 = ${rd} p. p.<br>Indekse alternatyvių investicijų ir pinigų nėra, todėl visa jų dalis fonde rodoma kaip teigiamas nukrypimas. „Kita / neklasifikuota“ – Morningstar nepriskirta jokiai klasei dalis.<br><b>Akcijos + alternatyvios</b> – rizikingas turtas, lyginamas su indekso akcijų svoriu (aktyviai valdomuose fonduose alternatyvios priskiriamos rizikingai daliai; tas pats apibrėžimas kaip naujienlaiškio „SEB strategijos patikroje“). Perspėjimas skaičiuojamas pagal šią eilutę.`,
     wF: 'Fondas', wW: 'Perspėjimas', wV: 'Reikšmė',
     wAlt: 'Alternatyvios investicijos artėja prie 30 % ribos (II pakopa)', wAltV: (a) => `${a} % iš 30 %`,
-    wEq: 'Akcijų dalis nukrypo nuo indekso 5 p. p. ar daugiau', wEqV: (f, b) => `fondas ${f} %, indeksas ${b} %`,
+    wEq: 'Akcijos + alternatyvios nukrypo nuo indekso akcijų svorio 5 p. p. ar daugiau', wEqV: (f, b) => `fondas ${f} %, indeksas ${b} %`,
     wNone: 'Perspėjimų nėra.',
     wNote: (mx) => `30 % alternatyvių investicijų riba taikoma tik II pakopai; perspėjama nuo 80 % ribos (24 %). Didžiausia dalis dabar – ${mx} %. 5 p. p. slenkstis – dashboard pasirinkimas, ne SEB taisyklė. Valiutų rizikos (neapdraustos valiutų dalies) duomenų neturime.`,
     nmNote: '„Real vs model“ (fondas vs valdytojo modelinis portfelis) neparodomas: SEB modelinis portfelis yra vidinis ir viešai neskelbiamas.',
@@ -41,37 +41,26 @@
     bd: 'Bonds in total', tip4: (a, x, b, y, d) => `deviation ${a}: ${x} pp → ${b}: ${y} pp; change ${d} pp`,
     n2: 'Region share of total fund assets: fund (equity share × region share of equities) − benchmark (equity weight × region share of the equity index). If the fund holds less equity than the benchmark overall, most regions are negative – this reflects the lower equity share, not a regional choice.',
     p2: 'Pillar II', p3: 'Pillar III',
-    rows: { eq: 'Equities', gov: 'Government bonds', ig: 'Corporate bonds (IG)', hy: 'High yield bonds', em: 'Emerging market bonds', cash: 'Cash', alt: 'Alternatives', oth: 'Other / unclassified' },
+    rows: { ra: 'Equities + alternatives', eq: 'Equities', gov: 'Government bonds', ig: 'Corporate bonds (IG)', hy: 'High yield bonds', em: 'Emerging market bonds', cash: 'Cash', alt: 'Alternatives', oth: 'Other / unclassified' },
     regs: { US: 'US', WE: 'Western Europe', Japan: 'Japan', EM: 'Emerging markets', Rest: 'Other developed' },
     tip: (f, b, d) => `fund ${f} % − benchmark ${b} % = ${d} pp`,
-    howS: 'How it is calculated', how: (n, f, b, d, rn, ef, rf, eb, rb, rd) => `<b>Asset class:</b> fund share − benchmark weight. E.g. ${n}, equities: ${f} − ${b} = ${d} pp<br><b>Region:</b> (fund equities × region share of fund equities) − (benchmark equities × region share of the equity index). E.g. ${n}, ${rn}: ${ef} × ${rf} ÷ 100 − ${eb} × ${rb} ÷ 100 = ${rd} pp<br>The benchmark holds no alternatives and no cash, so their whole share in the fund shows as a positive deviation. “Other / unclassified” is the share Morningstar assigns to no class.`,
+    howS: 'How it is calculated', how: (n, f, b, d, rn, ef, rf, eb, rb, rd) => `<b>Asset class:</b> fund share − benchmark weight. E.g. ${n}, equities: ${f} − ${b} = ${d} pp<br><b>Region:</b> (fund equities × region share of fund equities) − (benchmark equities × region share of the equity index). E.g. ${n}, ${rn}: ${ef} × ${rf} ÷ 100 − ${eb} × ${rb} ÷ 100 = ${rd} pp<br>The benchmark holds no alternatives and no cash, so their whole share in the fund shows as a positive deviation. “Other / unclassified” is the share Morningstar assigns to no class.<br><b>Equities + alternatives</b> – risky assets, compared with the benchmark equity weight (in actively managed funds alternatives count as risky assets; same definition as the newsletter “SEB strategy check”). The warning is based on this row.`,
     wF: 'Fund', wW: 'Warning', wV: 'Value',
     wAlt: 'Alternatives approaching the 30 % limit (pillar II)', wAltV: (a) => `${a} % of 30 %`,
-    wEq: 'Equity share deviates from the benchmark by 5 pp or more', wEqV: (f, b) => `fund ${f} %, benchmark ${b} %`,
+    wEq: 'Equities + alternatives deviate from the benchmark equity weight by 5 pp or more', wEqV: (f, b) => `fund ${f} %, benchmark ${b} %`,
     wNone: 'No warnings.',
     wNote: (mx) => `The 30 % alternatives limit applies to pillar II only; a warning starts at 80 % of the limit (24 %). The largest share now is ${mx} %. The 5 pp threshold is a dashboard choice, not an SEB rule. We have no currency exposure (unhedged share) data.`,
     nmNote: '“Real vs model” (fund vs the manager’s model portfolio) is not shown: the SEB model portfolio is internal and not published.',
     xl: '⤓ Excel (formulas)', pdfTip: 'Opens the print dialog – choose “Save as PDF” (A4 landscape)'
   };
-  const AO_MSG = `Here is my attempt to build similar tables with Claude (AI) for SEB's Lithuanian pension funds (pillar II and III).
-
-Data used:
-1. Fund holdings – Bank of Lithuania quarterly portfolio reports for each pension fund.
-2. Morningstar look-through data – what is inside each ETF and investment fund the pension fund holds (asset classes, bond types, equity regions).
-3. Benchmark weights – SEB investment strategy descriptions (pillar II neutral weights by year) and the pillar III benchmark composition published on seb.lt.
-4. Solactive index composition – used to split the equity benchmark by region (only aggregated region shares are used).
-
-Once the look-through data is in place, the tables are simple to calculate: active weight = fund weight − benchmark weight, in percentage points of total fund assets. For now this can only be done with quarterly data and only for Lithuanian funds. The "real vs model" table cannot be reproduced because the model portfolio is internal, so I replaced it with the change in active weights over the quarter.
-
-For Latvia and Estonia we currently only have the 10 largest holdings of each fund. If we find a way to get full Latvian and Estonian portfolio and benchmark data, the same approach could be applied to those countries.`;
   const fx = (v, d = 1) => v == null || isNaN(v) ? '–' : num(v, d);
   const sg = v => { const r = +(+v).toFixed(1); return r === 0 ? num(0, 1) : (r > 0 ? '+' : '−') + num(Math.abs(r), 1); };
   const colName = c => { const f = by[c]; return c === 'S051' ? (L() ? 'Klimato ateitis' : 'Climate future') : c === 'SBN-TIPF' ? (L() ? 'Turto išsaug. (Payout)' : 'Asset preserv. (Payout)') : f.g.replace('-', '–'); };
   const fullName = c => { const f = by[c]; return c === 'S051' ? 'SEB index. Klimato ateitis' : f.pl === 'III' ? 'SEB pensija ' + f.g : c === 'SBN-TIPF' ? 'SEB turto išsaugojimo' : 'SEB ' + f.g.replace('-', '–'); };
   function vals(f) {
     const m = f.m, x = f.x || {}, s = f.saa, br = (OW.bench[f.e] || {}).region || {};
-    const fa = { eq: m.mix_eq || 0, gov: x.bd_gov || 0, ig: x.bd_ig || 0, hy: x.bd_hy || 0, em: x.bd_em || 0, cash: m.mix_cash || 0, alt: m.mix_alt || 0, oth: m.mix_oth || 0 };
-    const ba = { eq: s[f.e] || 0, cash: 0, alt: 0, oth: 0 }; for (const k in BONDS) ba[k] = s[BONDS[k]] || 0;
+    const fa = { ra: (m.mix_eq || 0) + (m.mix_alt || 0), eq: m.mix_eq || 0, gov: x.bd_gov || 0, ig: x.bd_ig || 0, hy: x.bd_hy || 0, em: x.bd_em || 0, cash: m.mix_cash || 0, alt: m.mix_alt || 0, oth: m.mix_oth || 0 };
+    const ba = { ra: s[f.e] || 0, eq: s[f.e] || 0, cash: 0, alt: 0, oth: 0 }; for (const k in BONDS) ba[k] = s[BONDS[k]] || 0;
     const reg = {}; RG.forEach(([n, ks]) => { const a = ks.reduce((p, k) => p + (f.reg[k] || 0), 0), b = ks.reduce((p, k) => p + (br[k] || 0), 0); reg[n] = { fs: a, bs: b, f: fa.eq * a / 100, b: ba.eq * b / 100 }; });
     return { fa, ba, reg };
   }
@@ -79,7 +68,7 @@ For Latvia and Estonia we currently only have the 10 largest holdings of each fu
   /* pokytis per ketvirtį: aktyvus svoris dabar − aktyvus svoris ankstesnio ketvirčio pabaigoje (f.p iš build_site.ow_payload) */
   const BSUM = s => Object.values(BONDS).reduce((a, k) => a + (s[k] || 0), 0);
   function act(m, reg, saa, e, br) {
-    const beq = saa[e] || 0, o = { eq: [m.mix_eq || 0, beq], bd: [m.mix_bd || 0, BSUM(saa)], cash: [m.mix_cash || 0, 0], alt: [m.mix_alt || 0, 0], oth: [m.mix_oth || 0, 0] };
+    const beq = saa[e] || 0, o = { ra: [(m.mix_eq || 0) + (m.mix_alt || 0), beq], eq: [m.mix_eq || 0, beq], bd: [m.mix_bd || 0, BSUM(saa)], cash: [m.mix_cash || 0, 0], alt: [m.mix_alt || 0, 0], oth: [m.mix_oth || 0, 0] };
     RG.forEach(([n, ks]) => { o[n] = [(m.mix_eq || 0) * ks.reduce((p, k) => p + (reg[k] || 0), 0) / 100, beq * ks.reduce((p, k) => p + (br[k] || 0), 0) / 100]; });
     for (const k in o) o[k] = o[k][0] - o[k][1];
     return o;
@@ -107,21 +96,18 @@ For Latvia and Estonia we currently only have the 10 largest holdings of each fu
   function warns() {
     const T = TX(), out = [];
     G2.forEach(c => { const a = V[c].fa.alt; if (a >= LIM.alt * LIM.near / 100) out.push([fullName(c), T.wAlt, T.wAltV(fx(a))]); });
-    G2.concat(G3).forEach(c => { const v = V[c]; if (Math.abs(v.fa.eq - v.ba.eq) >= LIM.eq) out.push([fullName(c), T.wEq, T.wEqV(fx(v.fa.eq), fx(v.ba.eq))]); });
+    G2.concat(G3).forEach(c => { const v = V[c]; if (Math.abs(v.fa.ra - v.ba.ra) >= LIM.eq) out.push([fullName(c), T.wEq, T.wEqV(fx(v.fa.ra), fx(v.ba.ra))]); });
     return out;
   }
   window.renderAo = function () {
     const T = TX(), box = document.getElementById('aoBox');
     document.getElementById('aoTitle').textContent = T.title; document.getElementById('aoLead').textContent = T.lead;
     const ra = (OW.bench.SESGGMN || {}).as_of || '–';
-    const AR = AK.map(k => [k, T.rows[k]]), RR = RG.map(([n]) => [n, T.regs[n]]), R4 = [['eq', T.rows.eq], ['bd', T.bd], ['cash', T.rows.cash], ['alt', T.rows.alt], ['oth', T.rows.oth], ...RR];
+    const AR = AK.map(k => [k, T.rows[k]]), RR = RG.map(([n]) => [n, T.regs[n]]), R4 = [['ra', T.rows.ra], ['eq', T.rows.eq], ['bd', T.bd], ['cash', T.rows.cash], ['alt', T.rows.alt], ['oth', T.rows.oth], ...RR];
     const ex = G2.includes('SBN-82/88') ? 'SBN-82/88' : G2[0], v = V[ex], r = v.reg.US;
     const how = `<details class="owi aohow"><summary>▸ ${T.howS}</summary><p>${T.how(fullName(ex), fx(v.fa.eq), fx(v.ba.eq), sg(v.fa.eq - v.ba.eq), T.regs.US, fx(v.fa.eq), fx(r.fs), fx(v.ba.eq), fx(r.bs), sg(r.f - r.b))}</p></details>`;
     const w = warns(), mx = Math.max(...G2.map(c => V[c].fa.alt));
-    /* vienkartinis tekstas kolegai (savininkas 2026-12-16): nusikopijuoja ir uždaro ×; po uždarymo nebrodomas (localStorage aoMsg1) */
-    let msg = ''; try { if (!localStorage.getItem('aoMsg1')) msg = AO_MSG; } catch (e) { msg = AO_MSG; }
-    const mbox = msg ? `<section class="card aomsg" style="margin-bottom:12px;position:relative"><button type="button" class="btn" id="aoMsgX" title="Uždaryti" style="position:absolute;top:8px;right:8px">×</button><div id="aoMsgT" style="max-width:900px;white-space:pre-wrap;font-size:13.5px;line-height:1.5">${msg}</div><div class="tools" style="margin-top:8px"><button type="button" class="btn" id="aoMsgC">⧉ Kopijuoti tekstą</button></div></section>` : '';
-    box.innerHTML = mbox + `<p class="note">${T.meta(OW.q, ra)}</p>${how}
+    box.innerHTML = `<p class="note">${T.meta(OW.q, ra)}</p>${how}
       <section class="card" data-src="pf"><h3>${T.h1}</h3><div class="aorow"><div class="scroll">${table(T.p2, G2, AR, gA)}</div><div class="scroll">${table(T.p3, G3, AR, gA)}</div></div></section>
       <section class="card" data-src="pf" style="margin-top:12px"><h3>${T.h2}</h3><p class="note">${T.n2}</p><div class="aorow"><div class="scroll">${table(T.p2, G2, RR, gR)}</div><div class="scroll">${table(T.p3, G3, RR, gR)}</div></div></section>
       ${PQ ? `<section class="card" data-src="pf" style="margin-top:12px"><h3>${T.h4(PQ, OW.q)}</h3><p class="note">${T.n4}</p><div class="aorow"><div class="scroll">${table4(T.p2, G2, R4)}</div><div class="scroll">${table4(T.p3, G3, R4)}</div></div></section>` : ''}
@@ -129,16 +115,12 @@ For Latvia and Estonia we currently only have the 10 largest holdings of each fu
         <p class="note">${T.wNote(fx(mx))}</p><p class="note">${T.nmNote}</p></section>
       <div class="tools"><button class="btn xls" type="button" id="aoXls">${T.xl}</button> <button class="btn" type="button" id="aoPdf" title="${T.pdfTip}">⤓ PDF</button></div>`;
     document.getElementById('aoXls').onclick = xl;
-    if (msg) {
-      document.getElementById('aoMsgX').onclick = () => { try { localStorage.setItem('aoMsg1', '1'); } catch (e) { /* */ } renderAo(); };
-      document.getElementById('aoMsgC').onclick = e => { navigator.clipboard.writeText(document.getElementById('aoMsgT').innerText).then(() => { e.target.textContent = '✓ Nukopijuota'; }); };
-    }
     document.getElementById('aoPdf').onclick = pdf;
   };
   /* PDF: naršyklės spausdinimas – baltas dizainas (kaip „Spausdinti › baltas“), A4 gulsčias, tik šis skirtukas; „Kaip skaičiuojama“ išskleidžiama */
   function pdf() {
     const r = document.documentElement, st = document.createElement('style'), det = document.querySelector('#aoBox .aohow');
-    st.textContent = '@page { size: A4 landscape; margin: 10mm; } .aorow { display: block !important; } .aorow > .scroll { margin-bottom: 8px; } #aoBox .card { break-inside: auto !important; } table.aot th, table.aot td { padding: 3px 5px !important; } table.aot td.l { min-width: 0 !important; } .aomsg, [data-tab]:not([data-tab="ao"]), .subnav, .sec-hero, .hero, #aoBox ~ * { display: none !important; }';
+    st.textContent = '@page { size: A4 landscape; margin: 10mm; } .aorow { display: block !important; } .aorow > .scroll { margin-bottom: 8px; } #aoBox .card { break-inside: auto !important; } table.aot th, table.aot td { padding: 3px 5px !important; } table.aot td.l { min-width: 0 !important; } [data-tab]:not([data-tab="ao"]), .subnav, .sec-hero, .hero, #aoBox ~ * { display: none !important; }';
     document.head.append(st); r.dataset.print = 'plain'; const was = det && det.open; if (det) det.open = true;
     const done = () => { st.remove(); if (det) det.open = was; removeEventListener('afterprint', done); };
     addEventListener('afterprint', done); setTimeout(() => window.print(), 50);
@@ -148,8 +130,9 @@ For Latvia and Estonia we currently only have the 10 largest holdings of each fu
     const T = TX(), Lt = L(), wb = XL.book(), inp = v => ({ v: +(+(v || 0)).toFixed(4), s: 'in' });
     const col = i => { let s = ''; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = (i - m - 1) / 26; } return s; };
     const codes = G2.concat(G3);
-    const cols = [...AK.map(k => ['f_' + k, (Lt ? 'Fondas: ' : 'Fund: ') + T.rows[k] + ', %', f => vals(f).fa[k]]),
-      ...AK.map(k => ['b_' + k, (Lt ? 'Indeksas: ' : 'Benchmark: ') + T.rows[k] + (BONDS[k] ? ` (${BONDS[k]})` : k === 'eq' ? '' : '') + ', %', f => vals(f).ba[k]]),
+    const AKI = AK.filter(k => k !== 'ra');   // „akcijos + alternatyvios“ – formulė, ne pradinis duomuo
+    const cols = [...AKI.map(k => ['f_' + k, (Lt ? 'Fondas: ' : 'Fund: ') + T.rows[k] + ', %', f => vals(f).fa[k]]),
+      ...AKI.map(k => ['b_' + k, (Lt ? 'Indeksas: ' : 'Benchmark: ') + T.rows[k] + (BONDS[k] ? ` (${BONDS[k]})` : k === 'eq' ? '' : '') + ', %', f => vals(f).ba[k]]),
       ...REG.map(k => ['r_' + k, (Lt ? 'Fondas: ' : 'Fund: ') + k + (Lt ? ', % akcijų' : ', % of equities'), f => f.reg[k]]),
       ...REG.map(k => ['br_' + k, (Lt ? 'Indeksas: ' : 'Benchmark: ') + k + (Lt ? ', % akcijų indekso' : ', % of equity index'), f => ((OW.bench[f.e] || {}).region || {})[k]]),
       ['f_bd', (Lt ? 'Fondas: ' : 'Fund: ') + T.bd + ', %', f => f.m.mix_bd], ['b_bd', (Lt ? 'Indeksas: ' : 'Benchmark: ') + T.bd + ', %', f => BSUM(f.saa)]];
@@ -172,7 +155,7 @@ For Latvia and Estonia we currently only have the 10 largest holdings of each fu
       return s;
     };
     const DIV = ['E8907A', 'FFFFFF', '7FC59A'];
-    const s1 = grid(T.h1, Lt ? 'Fondas − indeksas, p. p. viso fondo turto. Formulės – iš lapo „Duomenys“.' : 'Fund − benchmark, pp of total fund assets. Formulas from sheet “Inputs”.', AK.map(k => [k, T.rows[k]]), (k, i) => ref('f_' + k, i), (k, i) => ref('b_' + k, i));
+    const s1 = grid(T.h1, Lt ? 'Fondas − indeksas, p. p. viso fondo turto. Formulės – iš lapo „Duomenys“.' : 'Fund − benchmark, pp of total fund assets. Formulas from sheet “Inputs”.', AK.map(k => [k, T.rows[k]]), (k, i) => k === 'ra' ? `(${ref('f_eq', i)}+${ref('f_alt', i)})` : ref('f_' + k, i), (k, i) => ref('b_' + (k === 'ra' ? 'eq' : k), i));
     const s2 = grid(T.h2, T.n2, RG.map(([n]) => [n, T.regs[n]]),
       (n, i) => `${ref('f_eq', i)}*(${RG.find(r => r[0] === n)[1].map(k => ref('r_' + k, i)).join('+')})/100`,
       (n, i) => `${ref('b_eq', i)}*(${RG.find(r => r[0] === n)[1].map(k => ref('br_' + k, i)).join('+')})/100`);
@@ -180,6 +163,8 @@ For Latvia and Estonia we currently only have the 10 largest holdings of each fu
     const s4 = [[{ v: PQ ? T.h4(PQ, OW.q) : '', s: 'title' }], [{ v: T.n4, s: 'note' }]];
     if (PQ) [[T.p2, G2], [T.p3, G3]].forEach(([cap, cs]) => {
       s4.push([{ v: cap, s: 'hdr' }, ...cs.map(c => ({ v: fullName(c), s: 'hdr' }))]);
+      s4.push([T.rows.ra, ...cs.map(c => { const i = codes.indexOf(c); if (!by[c].p) return { v: '–' };
+        return { f: `(${ref('f_eq', i)}+${ref('f_alt', i)}-${ref('b_eq', i)})-(${ref('p_eq', i)}+${ref('p_alt', i)}-${ref('pb_eq', i)})`, z: '+0.0;-0.0;0.0', s: 'res' }; })]);
       [['eq', T.rows.eq], ['bd', T.bd], ['cash', T.rows.cash], ['alt', T.rows.alt], ['oth', T.rows.oth]].forEach(([k, lab]) => s4.push([lab, ...cs.map(c => { const i = codes.indexOf(c);
         if (!by[c].p) return { v: '–' }; const nb = k === 'eq' || k === 'bd' ? ref('b_' + k, i) : '0', pb = k === 'eq' || k === 'bd' ? ref('pb_' + k, i) : '0';
         return { f: `(${ref('f_' + k, i)}-${nb})-(${ref('p_' + k, i)}-${pb})`, z: '+0.0;-0.0;0.0', s: 'res' }; })]));
@@ -189,11 +174,11 @@ For Latvia and Estonia we currently only have the 10 largest holdings of each fu
       s4.push([]);
     });
     // Perspėjimai: slenksčiai – mėlyni, keičiami
-    const s3 = [[{ v: T.h3, s: 'title' }], [{ v: Lt ? 'Alternatyvių riba, %' : 'Alternatives limit, %', s: 'b' }, inp(LIM.alt)], [{ v: Lt ? 'Perspėti nuo, % ribos' : 'Warn from, % of limit', s: 'b' }, inp(LIM.near)], [{ v: Lt ? 'Akcijų nukrypimo slenkstis, p. p.' : 'Equity deviation threshold, pp', s: 'b' }, inp(LIM.eq)], [],
-      [{ v: T.wF, s: 'hdr' }, { v: Lt ? 'Alternatyvios, %' : 'Alternatives, %', s: 'hdr' }, { v: Lt ? 'Ribos išnaudota, %' : 'Limit used, %', s: 'hdr' }, { v: Lt ? 'Perspėjimas (alternatyvios)' : 'Warning (alternatives)', s: 'hdr' }, { v: Lt ? 'Akcijos − indeksas, p. p.' : 'Equities − benchmark, pp', s: 'hdr' }, { v: Lt ? 'Perspėjimas (akcijos)' : 'Warning (equities)', s: 'hdr' }]];
+    const s3 = [[{ v: T.h3, s: 'title' }], [{ v: Lt ? 'Alternatyvių riba, %' : 'Alternatives limit, %', s: 'b' }, inp(LIM.alt)], [{ v: Lt ? 'Perspėti nuo, % ribos' : 'Warn from, % of limit', s: 'b' }, inp(LIM.near)], [{ v: Lt ? 'Rizikingo turto (akcijos + alternatyvios) nukrypimo slenkstis, p. p.' : 'Risky assets (equities + alternatives) deviation threshold, pp', s: 'b' }, inp(LIM.eq)], [],
+      [{ v: T.wF, s: 'hdr' }, { v: Lt ? 'Alternatyvios, %' : 'Alternatives, %', s: 'hdr' }, { v: Lt ? 'Ribos išnaudota, %' : 'Limit used, %', s: 'hdr' }, { v: Lt ? 'Perspėjimas (alternatyvios)' : 'Warning (alternatives)', s: 'hdr' }, { v: Lt ? 'Akcijos + alternatyvios − indekso akcijos, p. p.' : 'Equities + alternatives − benchmark equities, pp', s: 'hdr' }, { v: Lt ? 'Perspėjimas (rizikingas turtas)' : 'Warning (risky assets)', s: 'hdr' }]];
     codes.forEach((c, i) => { const n = s3.length + 1, ii = by[c].pl !== 'III';
       s3.push([fullName(c), { f: ref('f_alt', i), z: '0.0', s: 'calc' }, ii ? { f: `B${n}/$B$2*100`, z: '0.0', s: 'calc' } : { v: '–' }, ii ? { f: `IF(C${n}>=$B$3,"${T.wAlt}","")`, s: 'res' } : { v: Lt ? 'riba netaikoma (III pakopa)' : 'limit not applicable (pillar III)' },
-        { f: `${ref('f_eq', i)}-${ref('b_eq', i)}`, z: '+0.0;-0.0;0.0', s: 'calc' }, { f: `IF(ABS(E${n})>=$B$4,"${T.wEq}","")`, s: 'res' }]); });
+        { f: `${ref('f_eq', i)}+${ref('f_alt', i)}-${ref('b_eq', i)}`, z: '+0.0;-0.0;0.0', s: 'calc' }, { f: `IF(ABS(E${n})>=$B$4,"${T.wEq}","")`, s: 'res' }]); });
     XL.sheet(wb, Lt ? 'Turto klasės' : 'Asset classes', s1, { cols: [34, ...G2.map(() => 16)], cf: [{ ref: `B4:I${s1.length}`, scale: DIV, mid: 0 }] });
     XL.sheet(wb, Lt ? 'Regionai' : 'Regions', s2, { cols: [34, ...G2.map(() => 16)], cf: [{ ref: `B4:I${s2.length}`, scale: DIV, mid: 0 }] });
     if (PQ) XL.sheet(wb, Lt ? 'Pokytis per ketvirtį' : 'Quarter change', s4, { cols: [34, ...G2.map(() => 16)], cf: [{ ref: `B4:I${s4.length}`, scale: DIV, mid: 0 }] });
