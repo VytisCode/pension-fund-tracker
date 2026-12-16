@@ -45,6 +45,25 @@ TABLES = {
     "Tootlus": "returns_avg",
 }
 
+# Ankstesnis atsiėmimas (2021 m. reforma) – ataskaitos puslapio „Väljamaksed enne pensioniiga“ grafikai. Lentelė RM_STATISTIKA_* yra
+# asmenų lygio, todėl iš jos imamos TIK SUVESTINĖS (skaičius / vidurkis / suma pagal grupę) – tos pačios, kurias rodo viešas puslapis.
+# (failas, grupavimo stulpeliai, [(funkcija, stulpelis, vardas)], filtrai). Funkcijos: 0 suma, 1 vidurkis, 5 ne tuščių skaičius.
+AGGS = [
+    ("early_year", ["Aastad", "Sugu"], [(5, "Sugu", "Inimeste arv"), (0, "Rava+saldo", "Summa"), (1, "Rava+saldo", "Keskmine")], [("notnull", "Aastad")]),
+    ("early_amount", ["rahavahemik", "Aastad"], [(5, "Sugu", "Inimeste arv")], [("notnull", "Aastad")]),
+    ("early_birth", ["SA", "Aastad"], [(5, "Sugu", "Inimeste arv"), (1, "Rava+saldo", "Keskmine")], [("notnull", "Aastad")]),
+    ("early_fund2", ["Valitseja", "fond", "Aastad"], [(5, "Sugu", "Inimeste arv")], [("notnull", "Aastad"), ("notnull", "Valitseja")]),
+]
+
+
+def _where(conds):
+    col = lambda c: {"Column": {"Expression": {"SourceRef": {"Source": "t"}}, "Property": c}}
+    out = []
+    for kind, c in conds:
+        if kind == "notnull":
+            out.append({"Condition": {"Not": {"Expression": {"In": {"Expressions": [col(c)], "Values": [[{"Literal": {"Value": "null"}}]]}}}}})
+    return out
+
 
 def _get(url, key, body=None):
     req = urllib.request.Request(url, data=json.dumps(body).encode() if body is not None else None,
@@ -106,11 +125,15 @@ def decode_dsr(res):
     return schema, out
 
 
-def query_table(host, key, model, entity, cols):
+def query_table(host, key, model, entity, cols, aggs=(), where=()):
     sel = [{"Column": {"Expression": {"SourceRef": {"Source": "t"}}, "Property": c}, "Name": f"t.{c}"} for c in cols]
+    sel += [{"Aggregation": {"Expression": {"Column": {"Expression": {"SourceRef": {"Source": "t"}}, "Property": c}}, "Function": f}, "Name": f"agg{i}"}
+            for i, (f, c, _) in enumerate(aggs)]
     q = {"Version": 2, "From": [{"Name": "t", "Entity": entity, "Type": 0}], "Select": sel}
+    if where:
+        q["Where"] = _where(where)
     cmd = {"SemanticQueryDataShapeCommand": {"Query": q, "Binding": {
-        "Primary": {"Groupings": [{"Projections": list(range(len(cols)))}]},
+        "Primary": {"Groupings": [{"Projections": list(range(len(sel)))}]},
         "DataReduction": {"DataVolume": 4, "Primary": {"Window": {"Count": 30000}}}, "Version": 1},
         "ExecutionMetricsKind": 1}}
     body = {"version": "1.0.0", "queries": [{"Query": {"Commands": [cmd]}, "QueryId": "",
@@ -142,21 +165,37 @@ def main():
         rows = query_table(host, key, model, ent, cols)
         data[name] = (cols, rows)
         print(f"{ent} -> {name}: {len(rows)} eil.")
+    pers = next((e for e in ents if e.startswith("RM_STATISTIKA")), None)
+    for name, cols, aggs, where in AGGS:
+        if not pers or any(c not in ents[pers] for c in cols):
+            print(f"klaida: {name} – asmenų lentelė ar stulpeliai pasikeitė ({pers})")
+            continue
+        try:
+            rows = query_table(host, key, model, pers, cols, aggs, where)
+        except Exception as e:  # noqa: BLE001
+            print(f"klaida: {name}: {e}")
+            continue
+        data[name] = (cols + [a[2] for a in aggs], rows)
+        print(f"{pers} -> {name}: {len(rows)} eil.")
     years = [r[0] for r in data.get("contributions", ([], []))[1] if isinstance(r[0], int)]
     if not years:
         print("nepavyko: neradau duomenų metų (Sissemaksed.Aasta)")
         return 1
     yr = max(years)
     d = OUT / str(yr)
-    if d.exists():
-        print(f"{yr} m. duomenys jau surinkti ({d}) – nieko nekeičiu")
-        return 0
-    d.mkdir(parents=True)
+    new = d.exists()
+    d.mkdir(parents=True, exist_ok=True)
     for name, (cols, rows) in data.items():
+        if (d / f"{name}.csv").exists():      # jau esamas failas niekada neperrašomas – tik papildomos naujos lentelės
+            continue
+        print(f"naujas failas: {d.name}/{name}.csv")
         with open(d / f"{name}.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             w.writerow(cols)
             w.writerows(rows)
+    if new:
+        print(f"{yr} m. aplankas jau buvo – papildyti tik trūkstami failai")
+        return 0
     (d / "source.json").write_text(json.dumps({"url": REPORT_URL, "model": m.get("displayName"), "year": yr,
                                                "publisher": "Rahandusministeerium"}, ensure_ascii=False, indent=1))
     print(f"įrašyta {d} ({len(data)} lentelės)")
