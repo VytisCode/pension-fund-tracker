@@ -4,10 +4,16 @@ run-name: ${{ inputs.test && 'SEB alert TEST' || 'SEB 16:30 alert' }}
 # Savininkas 2026-12-15: darbo dieną 16:30 Vilniaus laiku patikrinti, ar SEB paskelbė praėjusios darbo dienos
 # vieneto vertes; jei ne – vienas laiškas „Sveiki, informuoju, kad 16:30 SEB duomenys dar nepaskelbti.“
 # Kitomis dienomis nieko nesiunčiama. Duomenų rinkimas (update.yml) nekeičiamas.
-# GitHub tvarkaraštis vėluoja (kartais valandą ir daugiau), todėl paleidžiama ANKSČIAU (~14:23–15:53 žiemą,
-# vasarą valanda vėliau Vilniaus laiku) ir palaukiama iki 16:30. Jei suveikia keli paleidimai – tikrina tik pirmasis.
+# 2026-12-16 GitHub tvarkaraštis paleido darbą 8:48 (6 val. per anksti), jis laukė ir nutrūko (5 val. riba), o vėlesni
+# tvarkaraščio paleidimai neįvyko – įspėjimas nepasiųstas, nors SEB paskelbė 16:38. Todėl dabar pagrindinis paleidiklis –
+# kiekvieno „Update fund data“ paleidimo pabaiga (jį patikimai žadina Cloudflare ~:15 ir :45; update.yml nekeičiamas),
+# tvarkaraštis – tik atsarginis. Paleidimas, kuriam iki 16:30 liko daugiau nei 100 min., iškart baigiasi; artimiausias –
+# palaukia iki 16:30 ir tikrina. „Jau tikrinta“ = sėkmingas paleidimas, pasibaigęs po 16:30.
 # Gavėjai – Secret SEB_ALERT_TO (kableliais); jo nėra – bandomasis laiškas tik savininkui (RECIPIENT_EMAIL).
 on:
+  workflow_run:
+    workflows: ["Update fund data"]
+    types: [completed]
   schedule:
     - cron: "23 12,13 * * 1-5"
     - cron: "53 13 * * 1-5"
@@ -29,7 +35,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 150
     steps:
       - name: Already checked today?
         id: done
@@ -37,10 +43,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          MID=$(date -u -d 'TZ="Europe/Vilnius" today 00:00' +%Y-%m-%dT%H:%M:%SZ)   # Vilniaus vidurnaktis UTC
-          N=$(gh api "repos/${{ github.repository }}/actions/workflows/seb_alert.yml/runs?status=success&per_page=20" \
-              --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }} and .run_started_at >= \"$MID\" and .display_title != \"SEB alert TEST\")] | length" || echo 0)
-          echo "Šiandien sėkmingų patikrų: $N"
+          DL=$(date -u -d 'TZ="Europe/Vilnius" today 16:30' +%Y-%m-%dT%H:%M:%SZ)   # 16:30 Vilniaus laiku, UTC
+          LEFT=$(( ( $(date -u -d "$DL" +%s) - $(date -u +%s) ) / 60 ))
+          if [ "$LEFT" -gt 100 ]; then
+            echo "Iki 16:30 dar $LEFT min. – patikrins vėlesnis paleidimas."
+            echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          N=$(gh api "repos/${{ github.repository }}/actions/workflows/seb_alert.yml/runs?status=success&per_page=100" \
+              --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }} and .updated_at >= \"$DL\" and .display_title != \"SEB alert TEST\")] | length" || echo 0)
+          echo "Šiandien po 16:30 jau patikrinta: $N kart."
           echo "skip=$([ "$N" -gt 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@v5
