@@ -32,7 +32,7 @@
     wNone: 'Perspėjimų nėra.',
     wNote: (mx) => `30 % alternatyvių investicijų riba taikoma tik II pakopai; perspėjama nuo 80 % ribos (24 %). Didžiausia dalis dabar – ${mx} %. 5 p. p. slenkstis – dashboard pasirinkimas, ne SEB taisyklė. Valiutų rizikos (neapdraustos valiutų dalies) duomenų neturime.`,
     nmNote: '„Real vs model“ (fondas vs valdytojo modelinis portfelis) neparodomas: SEB modelinis portfelis yra vidinis ir viešai neskelbiamas.',
-    xl: '⤓ Excel (formulės)'
+    xl: '⤓ Excel (formulės)', pdfTip: 'Atsidarys spausdinimo langas – pasirinkite „Išsaugoti kaip PDF“ (A4, gulsčias lapas)'
   } : {
     title: 'Allocation Overview', lead: 'All SEB funds in one table: each column is a fund, each number shows by how many percentage points of total fund assets the fund holds more (green) or less (red) of an asset class or region than its benchmark.',
     meta: (q, a) => `Fund composition – quarter end ${q} (Bank of Lithuania portfolio and Morningstar look-through). Benchmark – SEB strategy mix of Solactive indices (${OW.y} weights); equity index regions – ${a}.`,
@@ -51,8 +51,19 @@
     wNone: 'No warnings.',
     wNote: (mx) => `The 30 % alternatives limit applies to pillar II only; a warning starts at 80 % of the limit (24 %). The largest share now is ${mx} %. The 5 pp threshold is a dashboard choice, not an SEB rule. We have no currency exposure (unhedged share) data.`,
     nmNote: '“Real vs model” (fund vs the manager’s model portfolio) is not shown: the SEB model portfolio is internal and not published.',
-    xl: '⤓ Excel (formulas)'
+    xl: '⤓ Excel (formulas)', pdfTip: 'Opens the print dialog – choose “Save as PDF” (A4 landscape)'
   };
+  const AO_MSG = `Here is my attempt to build similar tables with Claude (AI) for SEB's Lithuanian pension funds (pillar II and III).
+
+Data used:
+1. Fund holdings – Bank of Lithuania quarterly portfolio reports for each pension fund.
+2. Morningstar look-through data – what is inside each ETF and investment fund the pension fund holds (asset classes, bond types, equity regions).
+3. Benchmark weights – SEB investment strategy descriptions (pillar II neutral weights by year) and the pillar III benchmark composition published on seb.lt.
+4. Solactive index composition – used to split the equity benchmark by region (only aggregated region shares are used).
+
+Once the look-through data is in place, the tables are simple to calculate: active weight = fund weight − benchmark weight, in percentage points of total fund assets. For now this can only be done with quarterly data and only for Lithuanian funds. The "real vs model" table cannot be reproduced because the model portfolio is internal, so I replaced it with the change in active weights over the quarter.
+
+For Latvia and Estonia we currently only have the 10 largest holdings of each fund. If we find a way to get full Latvian and Estonian portfolio and benchmark data, the same approach could be applied to those countries.`;
   const fx = (v, d = 1) => v == null || isNaN(v) ? '–' : num(v, d);
   const sg = v => { const r = +(+v).toFixed(1); return r === 0 ? num(0, 1) : (r > 0 ? '+' : '−') + num(Math.abs(r), 1); };
   const colName = c => { const f = by[c]; return c === 'S051' ? (L() ? 'Klimato ateitis' : 'Climate future') : c === 'SBN-TIPF' ? (L() ? 'Turto išsaug. (Payout)' : 'Asset preserv. (Payout)') : f.g.replace('-', '–'); };
@@ -107,15 +118,31 @@
     const ex = G2.includes('SBN-82/88') ? 'SBN-82/88' : G2[0], v = V[ex], r = v.reg.US;
     const how = `<details class="owi aohow"><summary>▸ ${T.howS}</summary><p>${T.how(fullName(ex), fx(v.fa.eq), fx(v.ba.eq), sg(v.fa.eq - v.ba.eq), T.regs.US, fx(v.fa.eq), fx(r.fs), fx(v.ba.eq), fx(r.bs), sg(r.f - r.b))}</p></details>`;
     const w = warns(), mx = Math.max(...G2.map(c => V[c].fa.alt));
-    box.innerHTML = `<p class="note">${T.meta(OW.q, ra)}</p>${how}
+    /* vienkartinis tekstas kolegai (savininkas 2026-12-16): nusikopijuoja ir uždaro ×; po uždarymo nebrodomas (localStorage aoMsg1) */
+    let msg = ''; try { if (!localStorage.getItem('aoMsg1')) msg = AO_MSG; } catch (e) { msg = AO_MSG; }
+    const mbox = msg ? `<section class="card aomsg" style="margin-bottom:12px;position:relative"><button type="button" class="btn" id="aoMsgX" title="Uždaryti" style="position:absolute;top:8px;right:8px">×</button><div id="aoMsgT" style="max-width:900px;white-space:pre-wrap;font-size:13.5px;line-height:1.5">${msg}</div><div class="tools" style="margin-top:8px"><button type="button" class="btn" id="aoMsgC">⧉ Kopijuoti tekstą</button></div></section>` : '';
+    box.innerHTML = mbox + `<p class="note">${T.meta(OW.q, ra)}</p>${how}
       <section class="card" data-src="pf"><h3>${T.h1}</h3><div class="aorow"><div class="scroll">${table(T.p2, G2, AR, gA)}</div><div class="scroll">${table(T.p3, G3, AR, gA)}</div></div></section>
       <section class="card" data-src="pf" style="margin-top:12px"><h3>${T.h2}</h3><p class="note">${T.n2}</p><div class="aorow"><div class="scroll">${table(T.p2, G2, RR, gR)}</div><div class="scroll">${table(T.p3, G3, RR, gR)}</div></div></section>
       ${PQ ? `<section class="card" data-src="pf" style="margin-top:12px"><h3>${T.h4(PQ, OW.q)}</h3><p class="note">${T.n4}</p><div class="aorow"><div class="scroll">${table4(T.p2, G2, R4)}</div><div class="scroll">${table4(T.p3, G3, R4)}</div></div></section>` : ''}
       <section class="card" data-src="pf" style="margin-top:12px"><h3>${T.h3}</h3>${w.length ? `<div class="scroll"><table class="pft aow"><thead><tr><th class="l">${T.wF}</th><th class="l">${T.wW}</th><th class="l">${T.wV}</th></tr></thead><tbody>${w.map(r => `<tr>${r.map(x => `<td class="l">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : `<p>${T.wNone}</p>`}
         <p class="note">${T.wNote(fx(mx))}</p><p class="note">${T.nmNote}</p></section>
-      <div class="tools"><button class="btn xls" type="button" id="aoXls">${T.xl}</button></div>`;
+      <div class="tools"><button class="btn xls" type="button" id="aoXls">${T.xl}</button> <button class="btn" type="button" id="aoPdf" title="${T.pdfTip}">⤓ PDF</button></div>`;
     document.getElementById('aoXls').onclick = xl;
+    if (msg) {
+      document.getElementById('aoMsgX').onclick = () => { try { localStorage.setItem('aoMsg1', '1'); } catch (e) { /* */ } renderAo(); };
+      document.getElementById('aoMsgC').onclick = e => { navigator.clipboard.writeText(document.getElementById('aoMsgT').innerText).then(() => { e.target.textContent = '✓ Nukopijuota'; }); };
+    }
+    document.getElementById('aoPdf').onclick = pdf;
   };
+  /* PDF: naršyklės spausdinimas – baltas dizainas (kaip „Spausdinti › baltas“), A4 gulsčias, tik šis skirtukas; „Kaip skaičiuojama“ išskleidžiama */
+  function pdf() {
+    const r = document.documentElement, st = document.createElement('style'), det = document.querySelector('#aoBox .aohow');
+    st.textContent = '@page { size: A4 landscape; margin: 10mm; } .aorow { display: block !important; } .aorow > .scroll { margin-bottom: 8px; } #aoBox .card { break-inside: auto !important; } table.aot th, table.aot td { padding: 3px 5px !important; } table.aot td.l { min-width: 0 !important; } .aomsg, [data-tab]:not([data-tab="ao"]), .subnav, .sec-hero, .hero, #aoBox ~ * { display: none !important; }';
+    document.head.append(st); r.dataset.print = 'plain'; const was = det && det.open; if (det) det.open = true;
+    const done = () => { st.remove(); if (det) det.open = was; removeEventListener('afterprint', done); };
+    addEventListener('afterprint', done); setTimeout(() => window.print(), 50);
+  }
   /* ---------- Excel įrodymų failas: mėlyni pradiniai duomenys, visos lentelės – formulės ---------- */
   function xl() {
     const T = TX(), Lt = L(), wb = XL.book(), inp = v => ({ v: +(+(v || 0)).toFixed(4), s: 'in' });
