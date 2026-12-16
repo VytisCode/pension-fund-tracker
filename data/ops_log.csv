@@ -1153,3 +1153,7 @@ ts,src,ev,dd,n,msg
 2026-12-16T11:30,p3.SWEDBANK,new,2026-12-15,6,
 2026-12-16T11:58,nav.GOINDEX,new,2026-12-15,8,
 2026-12-16T11:58,p3.GOINDEX,new,2026-12-15,2,
+2026-12-16T12:30,nav.ARTEA,new,2026-12-15,8,
+2026-12-16T12:30,p3.ARTEA,new,2026-12-15,5,
+2026-12-16T12:30,eonia,fail,,,network: TimeoutError: The read operation timed out
+2026-12-16T12:30,estr,fail,,,network: TimeoutError: The read operation timed out
