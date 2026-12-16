@@ -1,0 +1,25 @@
+name: Mail file to owner
+# Ranka: išsiunčia repozitorijos failo tekstą savininkui (RECIPIENT_EMAIL), pvz. infra/cloudflare_worker.js.
+on:
+  workflow_dispatch:
+    inputs:
+      path:
+        description: "Failas repozitorijoje"
+        default: "infra/cloudflare_worker.js"
+      subject:
+        description: "Laiško tema"
+        default: "Cloudflare worker kodas (SEB 16:30)"
+permissions:
+  contents: read
+jobs:
+  mail:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_PASSWORD: ${{ secrets.GMAIL_PASSWORD }}
+          RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
+          FILE: ${{ inputs.path }}
+          SUBJ: ${{ inputs.subject }}
+        run: python tools/mail_owner.py "$FILE" "$SUBJ"
