@@ -15,6 +15,7 @@ Kaip veikia: viešas Power BI „publish to web“ API priima semantinę užklau
 Ministerija kasmet gali paskelbti ataskaitą nauja nuoroda – tada pakeisti REPORT_URL (žr. sources_list.py ee_mof).
 """
 import base64
+import gzip
 import csv
 import json
 import os
@@ -50,7 +51,10 @@ def _get(url, key, body=None):
                                  headers={"X-PowerBI-ResourceKey": key, "Content-Type": "application/json",
                                           "User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read().decode("utf-8"))
+        b = r.read()
+    if b[:2] == b"\x1f\x8b":   # atsakymas suspaustas gzip
+        b = gzip.decompress(b)
+    return json.loads(b.decode("utf-8-sig"))
 
 
 def report_ids():
@@ -62,7 +66,9 @@ def report_ids():
 def api_host(tenant):
     """Power BI klasterio adresas (routing). Atsarginis – tas, kurį naudojo naršyklė 2026-12-16."""
     try:
-        r = _get(f"https://api.powerbi.com/public/routing/cluster/{tenant}", "")
+        req = urllib.request.Request(f"https://api.powerbi.com/public/routing/cluster/{tenant}", headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=30) as x:
+            r = json.loads(x.read())
         u = r["FixedClusterUri"].rstrip("/")
         return u.replace("-redirect.", "-api.").replace("https://wabi-", "https://wabi-")
     except Exception as e:  # noqa: BLE001
