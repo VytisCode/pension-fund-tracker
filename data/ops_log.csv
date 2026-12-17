@@ -1188,3 +1188,9 @@ ts,src,ev,dd,n,msg
 2026-12-17T12:58,idx.EURUSD,fail,,,network: HTTPError: HTTP Error 504: Gateway Time-out
 2026-12-17T12:58,idx.EUR_GOV7Y,fail,,,network: HTTPError: HTTP Error 504: Gateway Time-out
 2026-12-17T12:58,idx.SP500,fail,,,other: RuntimeError: nėra ECB EUR/USD kurso
+2026-12-17T13:28,nav.LUMINOR,new,2026-12-16,8,
+2026-12-17T13:28,eonia,ok,,,vėl veikia
+2026-12-17T13:28,estr,ok,,,vėl veikia
+2026-12-17T13:28,idx.EURUSD,ok,,,vėl veikia
+2026-12-17T13:28,idx.EUR_GOV7Y,ok,,,vėl veikia
+2026-12-17T13:28,idx.SP500,ok,,,vėl veikia
