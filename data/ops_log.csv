@@ -1198,3 +1198,6 @@ ts,src,ev,dd,n,msg
 2026-12-17T14:24,estr,fail,,,network: TimeoutError: The read operation timed out
 2026-12-17T15:23,idx.EURUSD,fail,,,network: TimeoutError: The read operation timed out
 2026-12-17T15:23,idx.SP500,fail,,,other: RuntimeError: nėra ECB EUR/USD kurso
+2026-12-17T15:54,estr,ok,,,vėl veikia
+2026-12-17T15:54,idx.EURUSD,ok,,,vėl veikia
+2026-12-17T15:54,idx.SP500,ok,,,vėl veikia
