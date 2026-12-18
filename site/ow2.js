@@ -26,6 +26,44 @@
   const L = () => lang === 'lt';
   const fName = f => f.c === 'S051' ? 'SEB index. Klimato ateitis' : f.pl === 'III' ? 'SEB pensija ' + f.g : f.c === 'SBN-TIPF' ? (L() ? 'SEB turto išsaugojimo' : 'SEB asset preservation') : 'SEB ' + f.g.replace('-', '–');
   const BX = f => OW.bench[f.e] || {};
+  /* ---------- Šaltiniai ir tikros datos (savininkas 2026-12-18: „nepasitikim duomenim, nes nesuprantam, kur ir kaip jie atkeliavo“) ----------
+     Rodoma viršuje (atvira) ir įrašoma į kiekvieną Excel (data-xlsrc). Datos – iš duomenų, ne šiandienos. */
+  const IXN = { SESGGMN: 'Solactive ISS ESG Screened Global Markets Index NTR', SCTBGMN: 'Solactive ISS ESG Global Markets Climate Transition Benchmark Index NTR',
+    SOLEUSOV: 'Solactive Eurozone Government Bond Index TR', SOLEUSRC: 'Solactive ISS ESG Screened Euro IG Corporate Bond TR Index',
+    SOLEUHYC: 'Solactive Euro HY Corporate Index', SOLEBLS: 'Solactive EM Local Currency Government Bond Select NTR Index' };
+  const addD = (d, n) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+  const dGap = (a, b) => Math.round((new Date(a + 'T00:00:00Z') - new Date(b + 'T00:00:00Z')) / 864e5);
+  function srcInfo(f, rd) {
+    const Lt = L(), o = f.o || {}, q = OW.q, eq = BX(f).as_of;
+    const msd = arr => { const a = (arr || []).filter(x => x[0] && x[0] !== '?'); if (!a.length) return '–';
+      const ds = a.map(x => x[0]).sort(), top = a.slice().sort((x, y) => y[1] - x[1])[0], tot = a.reduce((p, x) => p + x[1], 0);
+      return ds[0] === ds[ds.length - 1] ? dmy(ds[0]) : `${dmy(ds[0])}–${dmy(ds[ds.length - 1])} (${Lt ? 'daugiausia' : 'mostly'} ${dmy(top[0])}, ${fx(100 * top[1] / tot, 0)} % ${Lt ? 'ETF dalies' : 'of the ETF part'})`; };
+    const ix = Object.entries(f.saa).filter(e => e[1]).sort((x, y) => y[1] - x[1]);
+    const bt = ix.map(e => e[0]).filter(t => Object.values(BONDS).includes(t)), bd = [...new Set(bt.map(t => (OW.bench[t] || {}).as_of).filter(Boolean))].sort();
+    const ixTxt = ix.map(([t, w]) => `${IXN[t] || t} (${t}) ${fx(w, 0)} %`).join(Lt ? '; ' : '; ');
+    const L1 = Lt ? [
+      ['Fondo pozicijos', `Lietuvos banko ketvirčio portfelių ataskaita – kokius ETF, obligacijas ir akcijas fondas turi ir kiek. Padėtis ${dmy(q)}.`],
+      ['Kas yra ETF viduje', `Morningstar. Turto klasės, regionai, sektoriai ir trukmė – Morningstar portfelio statistika, data ${msd(o.ad)}. Didžiausios akcijos ir obligacijų emitentai – tik 100 didžiausių kiekvieno ETF pozicijų (ne visas ETF portfelis), pozicijų data ${msd(o.hd)}.`],
+      ['Lyginamasis indeksas', `Solactive indeksų derinys pagal SEB strategiją: ${ixTxt}. Indeksų sudėtis – visa (100 % pozicijų), surinkta iš Solactive svetainės.`
+        + (eq ? ` Akcijų indekso ${f.e} sudėtis surinkta ${dmy(addD(eq, 20))}; Solactive rodo 20 dienų senesnę sudėtį, todėl tai ${dmy(eq)} padėtis.` : '')
+        + (bd.length ? ` Obligacijų indeksų sudėtis surinkta ${bd.map(dmy).join(', ')} – tos dienos padėtis.` : '')],
+      ['Grąžos', `Fondo vieneto vertės ir SEB kasdien skelbiama lyginamojo indekso vertė, iki ${dmy(rd.d)}.`]]
+      : [
+      ['Fund holdings', `Bank of Lithuania quarterly portfolio report – which ETFs, bonds and stocks the fund holds and how much. As of ${dmy(q)}.`],
+      ['Inside the ETFs', `Morningstar. Asset classes, regions, sectors and duration – Morningstar portfolio statistics, dated ${msd(o.ad)}. Largest stocks and bond issuers – only the top 100 holdings of each ETF (not the full ETF portfolio), holdings dated ${msd(o.hd)}.`],
+      ['Benchmark', `Combination of Solactive indices per SEB strategy: ${ixTxt}. Full constituents (100 % of positions), collected from the Solactive website.`
+        + (eq ? ` Equity index ${f.e} collected ${dmy(addD(eq, 20))}; Solactive shows constituents 20 days old, so this is the ${dmy(eq)} state.` : '')
+        + (bd.length ? ` Bond index constituents collected ${bd.map(dmy).join(', ')} – state of that day.` : '')],
+      ['Returns', `Fund unit values and the benchmark value SEB publishes daily, up to ${dmy(rd.d)}.`]];
+    const gaps = [eq, ...bd].filter(Boolean).map(d => dGap(d, q)), mx = gaps.length ? Math.max(...gaps) : 0;
+    const warn = !mx ? '' : Lt
+      ? `Fondas ir indeksas lyginami ne tą pačią dieną: fondo pozicijos ${dmy(q)}, indekso sudėtis ${[eq, ...bd].filter(Boolean).map(dmy).join(' / ')} (iki ${mx} d. vėliau). Dalis skirtumų gali atsirasti dėl kainų pokyčių ir indekso perbalansavimo per tą laiką, ne dėl fondo sprendimų. Tai ne šiandienos vaizdas. Indekso sudėtį renkame kas savaitę nuo 2026 m. gruodžio; nuo IV ketvirčio (31.12.2026) bus imama ketvirčio pabaigai artimiausia sudėtis.`
+      : `Fund and benchmark are not compared on the same day: fund holdings ${dmy(q)}, index constituents ${[eq, ...bd].filter(Boolean).map(dmy).join(' / ')} (up to ${mx} days later). Part of the gaps may come from price moves and index rebalancing in between, not from fund decisions. This is not today's picture. Constituents are collected weekly since December 2026; from Q4 (31.12.2026) the snapshot nearest the quarter end will be used.`;
+    const html = `<div class="ow3src"><h4>${Lt ? 'Iš kur šie duomenys ir kokiai dienai?' : 'Where does this data come from, and for which day?'}</h4><dl>${L1.map(([k, v]) => `<dt>${k}</dt><dd>${h(v)}</dd>`).join('')}</dl>`
+      + (warn ? `<p class="ow3warn"><b>${Lt ? 'Svarbu.' : 'Important.'}</b> ${h(warn)}</p>` : '') + '</div>';
+    const lines = [`${fName(f)}`, ...L1.map(([k, v]) => `${k}: ${v}`), ...(warn ? [(Lt ? 'Svarbu: ' : 'Important: ') + warn] : [])];
+    return { html, lines, rows: L1, warn };
+  }
 
   /* ---------- skaičiavimai (tie patys – Excel formulėse) ---------- */
   function vals(f) {
@@ -249,8 +287,9 @@
     if (st.v3) {
       const Lt = L(), cp0 = (f.o || {}).cp || {};
       // vienoda lentelė: eilutė | indeksas | fondas | juostos | skirtumas (žodžiu)
-      const say = (d, u, dec, nt, bd = st.band) => { const a = Math.abs(d) < bd; const t = a ? (Lt ? 'panašiai' : 'similar') : (d > 0 ? (Lt ? 'daugiau' : 'more') : (Lt ? 'mažiau' : 'less'));
-        return `<span class="ow3d ${a ? 'z' : nt ? 'q' : d > 0 ? 'p' : 'n'}">${a ? '' : sg(d, dec) + ' ' + u + ' '}${t}</span>`; };
+      // savininkas 2026-12-18: tik skaičius su % (be „p. p. daugiau / mažiau“); mažas skirtumas – pilkas
+      const say = (d, u, dec, nt, bd = st.band) => { const a = Math.abs(d) < bd, un = /^(p\. p\.|pp)$/.test(u) ? '%' : u;
+        return `<span class="ow3d ${a ? 'z' : nt ? 'q' : d > 0 ? 'p' : 'n'}">${sg(d, dec)} ${un}</span>`; };
       const tbl = (rows, o = {}) => { const mx = Math.max(1, ...rows.flatMap(r => [r.f || 0, r.b || 0])), dec = o.dec || 1, u = o.u ?? (Lt ? 'p. p.' : 'pp');
         return `<table class="pft ow3t"><thead><tr><th>${o.h || ''}</th><th class="num">${o.hb || (Lt ? 'Indeksas' : 'Benchmark')}</th><th class="num">${o.hf || (Lt ? 'Fondas' : 'Fund')}</th><th class="ow3bc"><span class="owlg"><i class="b"></i>${T.lgB} <i class="f"></i>${T.lgF}</span></th><th>${Lt ? 'Fondas, palyginti su indeksu' : 'Fund vs benchmark'}</th><th class="owcol">UW / N / OW</th>${o.xh ? `<th class="num">${o.xh}</th>` : ''}</tr></thead><tbody>`
           + rows.map(r => { const cp = r.k && cp0[r.k] || [], open = cp.length && (st.op || {})[r.k];
@@ -299,21 +338,18 @@
       if (t3 === 'ac') body = `<p class="meta">${Lt ? '% viso fondo turto. Paspauskite eilutę su ▸ – pamatysite, kas ją sudaro.' : '% of total fund assets. Click a row with ▸ to see what it is made of.'}</p>` + tbl(v.ac.map(r => ({ n: r.n, b: r.b, f: r.f, d: r.d, k: r.k })));
       if (t3 === 'reg') body = `<p class="meta">${Lt ? '% fondo akcijų dalies (ne viso turto).' : '% of the equity part (not total assets).'}</p>` + tbl(v.reg.slice().sort((a, b) => b.b - a.b)) + tip(T.rgTip);
       if (t3 === 'sec') body = `<p class="meta">${Lt ? '% fondo akcijų dalies.' : '% of the equity part.'}</p>` + tbl(v.sec.slice().sort((a, b) => b.b - a.b));
-      if (t3 === 'st') { const fe = v.fa.eq, be = v.ba.eq, R = SL.map(r => ({ n: r.n, f: r.a * fe / 100, b: r.b * be / 100, fq: r.a, bq: r.b })).map(r => ({ ...r, d: r.f - r.b })).sort((a, b) => b.b - a.b), x = R[0];
-        body = SL.length ? `<p class="meta">${Lt ? `<b>% viso fondo turto</b> (skirtumas mažesnis nei 0,1 p. p. – „panašiai“). Fonde: akcijos svoris fondo akcijose × akcijų dalis fonde (${fx(fe)} %). Indekse: svoris akcijų indekse ${h(f.e)} × akcijų indekso dalis lyginamajame indekse (${fx(be)} %).` : `<b>% of total fund assets.</b> Fund: weight in the fund's equities × equity share of the fund (${fx(fe)} %). Benchmark: weight in equity index ${h(f.e)} × its share in the benchmark (${fx(be)} %).`}</p>`
-          + (x ? `<p>${Lt ? `Pvz., ${h(x.n)}: fonde <b>${fx(x.f, 2)} %</b> viso turto, indekse ${fx(x.b, 2)} %. Jei ${h(x.n)} akcija nukristų 1 %, fondo vertė sumažėtų apie <b>${fx(x.f / 100, 3)} %</b>, indekso – ${fx(x.b / 100, 3)} %.` : `E.g. ${h(x.n)}: <b>${fx(x.f, 2)} %</b> of the fund, ${fx(x.b, 2)} % of the benchmark. A 1 % fall in ${h(x.n)} would cut the fund by about <b>${fx(x.f / 100, 3)} %</b>, the benchmark by ${fx(x.b / 100, 3)} %.`}</p>` : '')
+      if (t3 === 'st') { const fe = v.fa.eq, be = v.ba.eq, R = SL.map(r => ({ n: r.n, f: r.a * fe / 100, b: r.b * be / 100, fq: r.a, bq: r.b })).map(r => ({ ...r, d: r.f - r.b })).sort((a, b) => b.b - a.b);
+        body = SL.length ? `<p class="meta">${Lt ? `<b>% viso fondo turto</b> (pilkai – skirtumas mažesnis nei 0,1 %). Fonde: akcijos svoris fondo akcijose × akcijų dalis fonde (${fx(fe)} %). Indekse: svoris akcijų indekse ${h(f.e)} × akcijų indekso dalis lyginamajame indekse (${fx(be)} %).` : `<b>% of total fund assets.</b> Fund: weight in the fund's equities × equity share of the fund (${fx(fe)} %). Benchmark: weight in equity index ${h(f.e)} × its share in the benchmark (${fx(be)} %).`}</p>`
           + `<div class="scroll" style="max-height:520px">` + tbl(R, { dec: 2, h: Lt ? 'Bendrovė' : 'Company', hb: Lt ? 'Indekse, % turto' : 'Benchmark, % of assets', hf: Lt ? 'Fonde, % turto' : 'Fund, % of assets',
-            band: 0.1, xh: Lt ? 'Akcijai −1 %: fondas / indeksas, %' : 'Stock −1 %: fund / benchmark, %', xc: r => `${fx(-r.f / 100, 3)} / ${fx(-r.b / 100, 3)}` }) + `</div>${tip(T.stTip)}` : `<p>${T.na}</p>`; }
+            band: 0.1 }) + `</div>${tip(T.stTip)}` : `<p>${T.na}</p>`; }
       if (t3 === 'bd') { const B = f.bd || [], M = k => (B.find(r => r[0] === 'meta' && r[1] === k) || []);
         const CN = { FR: ['Prancūzija', 'France'], DE: ['Vokietija', 'Germany'], IT: ['Italija', 'Italy'], ES: ['Ispanija', 'Spain'], NL: ['Nyderlandai', 'Netherlands'], BE: ['Belgija', 'Belgium'], AT: ['Austrija', 'Austria'], FI: ['Suomija', 'Finland'], IE: ['Airija', 'Ireland'], PT: ['Portugalija', 'Portugal'], GR: ['Graikija', 'Greece'], SK: ['Slovakija', 'Slovakia'], SI: ['Slovėnija', 'Slovenia'], LT: ['Lietuva', 'Lithuania'], LV: ['Latvija', 'Latvia'], EE: ['Estija', 'Estonia'], LU: ['Liuksemburgas', 'Luxembourg'], HR: ['Kroatija', 'Croatia'], CY: ['Kipras', 'Cyprus'], MT: ['Malta', 'Malta'], PL: ['Lenkija', 'Poland'], RO: ['Rumunija', 'Romania'], HU: ['Vengrija', 'Hungary'], CZ: ['Čekija', 'Czechia'], CN: ['Kinija', 'China'], KR: ['P. Korėja', 'South Korea'], ID: ['Indonezija', 'Indonesia'], MY: ['Malaizija', 'Malaysia'], TH: ['Tailandas', 'Thailand'], PH: ['Filipinai', 'Philippines'], IN: ['Indija', 'India'], MX: ['Meksika', 'Mexico'], BR: ['Brazilija', 'Brazil'], ZA: ['PAR', 'South Africa'], CO: ['Kolumbija', 'Colombia'], CL: ['Čilė', 'Chile'], PE: ['Peru', 'Peru'], TR: ['Turkija', 'Türkiye'], US: ['JAV', 'United States'], GB: ['JK', 'United Kingdom'], JP: ['Japonija', 'Japan'], UY: ['Urugvajus', 'Uruguay'], DO: ['Dominikos Resp.', 'Dominican Rep.'], RS: ['Serbija', 'Serbia'], EG: ['Egiptas', 'Egypt'], KZ: ['Kazachstanas', 'Kazakhstan'], VN: ['Vietnamas', 'Vietnam'], AR: ['Argentina', 'Argentina'], XS: ['Tarptautinės (XS)', 'International (XS)'], EU: ['ES institucijos', 'EU institutions'] };
         const bp = M('bond_pct'), gp = M('gov_pct'), cp = M('corp_seen_pct');
         if (!B.length || (bp[3] || 0) < 5) body = `<p>${Lt ? 'Šiame fonde obligacijų mažiau nei 5 % – palyginimas pagal emitentą neprasmingas.' : 'Bonds are below 5 % in this fund – issuer comparison is not meaningful.'}</p>`;
         else { const G = B.filter(r => r[0] === 'gov').map(r => ({ n: (CN[r[1]] || [r[1], r[1]])[Lt ? 0 : 1], f: r[3], b: r[4], d: r[3] - r[4] })).sort((a, b) => Math.max(b.f, b.b) - Math.max(a.f, a.b));
           const C = B.filter(r => r[0] === 'corp').map(r => ({ n: r[2], f: r[3], b: r[4], d: r[3] - r[4] })).sort((a, b) => Math.max(b.f, b.b) - Math.max(a.f, a.b));
-          const x = G[0], xo = { dec: 2, hb: Lt ? 'Indekse, % turto' : 'Benchmark, % of assets', hf: Lt ? 'Fonde, % turto' : 'Fund, % of assets', band: 0.25,
-            xh: Lt ? 'Obligacijoms −1 %: fondas / indeksas, %' : 'Bonds −1 %: fund / benchmark, %', xc: r => `${r.f >= 0.0005 ? fx(-r.f / 100, 3) : '0'} / ${r.b >= 0.0005 ? fx(-r.b / 100, 3) : '0'}` };
-          body = `<p class="meta">${Lt ? '<b>% viso fondo turto</b> (skirtumas mažesnis nei 0,25 p. p. – „panašiai“).' : '<b>% of total fund assets</b> (gap below 0.25 pp – “similar”).'} ${Lt ? `Obligacijos fonde ${fx(bp[3])} %, indekse ${fx(bp[4])} %; iš jų valstybių – fonde ${fx(gp[3])} %, indekse ${fx(gp[4])} %. Indekso sudėtis ${dmy(M('index_as_of')[2])}, fondo – ${dmy(OW.q)}.` : `Bonds: fund ${fx(bp[3])} %, benchmark ${fx(bp[4])} %; government: fund ${fx(gp[3])} %, benchmark ${fx(gp[4])} %. Index constituents ${dmy(M('index_as_of')[2])}, fund ${dmy(OW.q)}.`}</p>`
-            + (x ? `<p>${Lt ? `Pvz., ${h(x.n)} vyriausybės obligacijos: fonde <b>${fx(x.f, 2)} %</b> turto, indekse ${fx(x.b, 2)} %. Joms atpigus 1 %, fondo vertė sumažėtų apie <b>${fx(x.f / 100, 3)} %</b>, indekso – ${fx(x.b / 100, 3)} %.` : `E.g. ${h(x.n)} government bonds: <b>${fx(x.f, 2)} %</b> of the fund, ${fx(x.b, 2)} % of the benchmark. A 1 % fall would cut the fund by about <b>${fx(x.f / 100, 3)} %</b>.`}</p>` : '')
+          const xo = { dec: 2, hb: Lt ? 'Indekse, % turto' : 'Benchmark, % of assets', hf: Lt ? 'Fonde, % turto' : 'Fund, % of assets', band: 0.25 };
+          body = `<p class="meta">${Lt ? '<b>% viso fondo turto</b> (pilkai – skirtumas mažesnis nei 0,25 %).' : '<b>% of total fund assets</b> (grey – gap below 0.25 %).'} ${Lt ? `Obligacijos fonde ${fx(bp[3])} %, indekse ${fx(bp[4])} %; iš jų valstybių – fonde ${fx(gp[3])} %, indekse ${fx(gp[4])} %. Indekso sudėtis ${dmy(M('index_as_of')[2])}, fondo – ${dmy(OW.q)}.` : `Bonds: fund ${fx(bp[3])} %, benchmark ${fx(bp[4])} %; government: fund ${fx(gp[3])} %, benchmark ${fx(gp[4])} %. Index constituents ${dmy(M('index_as_of')[2])}, fund ${dmy(OW.q)}.`}</p>`
             + `<h4 style="margin:12px 0 4px">${Lt ? 'Valstybių obligacijos pagal šalį' : 'Government bonds by country'}</h4>` + `<div class="scroll" style="max-height:430px">` + tbl(G, { ...xo, h: Lt ? 'Šalis' : 'Country' }) + '</div>'
             + `<h4 style="margin:14px 0 4px">${Lt ? 'Didžiausi įmonių obligacijų emitentai' : 'Largest corporate issuers'}</h4><p class="meta">${Lt ? `Fondo pusė – tik matomos pozicijos (tiesioginės obligacijos ir 100 didžiausių kiekvieno obligacijų fondo pozicijų): matoma ${fx(cp[3])} % turto iš ${fx(cp[4])} % indekso įmonių obligacijų dalies, todėl fondo skaičiai – apatinė riba, „mažiau“ dažnai reiškia „nematoma“, ne „neturi“.` : `Fund side – only visible holdings (direct bonds and the top 100 of each bond fund): ${fx(cp[3])} % of assets visible vs ${fx(cp[4])} % corporate bonds in the benchmark, so fund figures are a lower bound.`}</p>`
             + `<div class="scroll" style="max-height:480px">` + tbl(C, { ...xo, h: Lt ? 'Emitentas' : 'Issuer' }) + `</div>`
@@ -333,8 +369,10 @@
           + `<p style="margin-top:10px">${Lt ? 'Po pakeitimų skirtumas nuo indekso' : 'After the change, gap to benchmark'}: ${['m', 'r', 's'].map((k, i) => `${T.opC[i]} ${fx(o.b[k])} → <b>${fx(o.a[k])}</b> %`).join(' · ')}</p>`) + tip(T.opTip) + '</section>';
       // 4) visi fondai – suskleista
       const s4 = `<details class="ow3all"><summary><span class="ow3n">4</span>${Lt ? 'Palyginti visus fondus vienoje lentelėje' : 'Compare all funds in one table'}</summary>${all}${rg}${sc}${du}</details>`;
-      const xb = `<div class="bar pfbar"><span class="meta">${Lt ? 'Duomenys: fondų sudėtis' : 'Data: holdings'} ${dmy(OW.q)}, ${Lt ? 'grąžos iki' : 'returns to'} ${dmy(rd.d)}</span><button type="button" class="btn" id="ow2Xl" style="margin-left:auto">${T.xl}</button></div>`;
-      box.innerHTML = xb + pick + s1 + s2 + s3 + s4;
+      const si = srcInfo(f, rd);
+      const xb = `<div class="bar pfbar"><span class="meta">${Lt ? 'Fondo pozicijos' : 'Fund holdings'} ${dmy(OW.q)} · ${Lt ? 'indekso sudėtis' : 'index constituents'} ${dmy(BX(f).as_of)} · ${Lt ? 'grąžos iki' : 'returns to'} ${dmy(rd.d)}</span><button type="button" class="btn" id="ow2Xl" style="margin-left:auto">${T.xl}</button></div>`;
+      box.dataset.xlsrc = si.lines.join('\n');
+      box.innerHTML = xb + pick + si.html + s1 + s2 + s3 + s4;
       box.querySelectorAll('[data-ow3f]').forEach(b => b.addEventListener('click', () => { st.f = b.dataset.ow3f; const g = FA.find(x => x.c === st.f); st.pl = pl(g); setF(); save(); render(); }));
       box.querySelectorAll('[data-ow3t]').forEach(b => b.addEventListener('click', () => { st.t3 = b.dataset.ow3t; save(); render(); }));
       box.querySelectorAll('tr[data-owop]').forEach(tr => tr.addEventListener('click', () => { st.op = st.op || {}; st.op[tr.dataset.owop] = !st.op[tr.dataset.owop]; save(); render(); }));
@@ -343,6 +381,7 @@
       box.querySelector('#ow2Xl').addEventListener('click', () => xl(A));
       return;
     }
+    box.dataset.xlsrc = srcInfo(f, rd).lines.join('\n');
     const nb = `<button type="button" class="btn" id="ow3New">${L() ? 'Nauja paprastesnė išvaizda' : 'New simpler view'}</button>`;
     box.innerHTML = bar.replace('</div>', nb + '</div>') + kp + all + ac + du + rg + sc + sk + op;
     if (typeof ecFold === 'function') ecFold(box.querySelector('#ow2K'));
@@ -410,8 +449,8 @@
         s3.push([fName(f), { f: `IF(G${n}<0,"${T.sell}","${T.buy}")`, s: 'calc' }, r.n, r.isin, inp(r.now), inp(r.new), { f: `F${n}-E${n}`, z: '0.00', s: 'calc' }, inp(o.tot), { f: `H${n}*G${n}/100`, z: '#,##0;[Red]-#,##0', s: 'res' }]); });
       s3.push([fName(f), { v: T.opAS, s: 'b' }, ['m', 'r', 's'].map((k, i) => `${T.opC[i]} ${fx(o.b[k])} → ${fx(o.a[k])} %`).join(' · ')]); s3.push([]); });
     const s4 = [[{ v: T.stH, s: 'title' }], [{ v: T.stTip, s: 'note' }],
-      [{ v: T.thF, s: 'hdr' }, { v: Lt ? 'Indeksas' : 'Index', s: 'hdr' }, { v: T.thCo, s: 'hdr' }, { v: Lt ? 'Fonde, % akcijų' : 'Fund, % of equities', s: 'hdr' }, { v: Lt ? 'Indekse, % akcijų indekso' : 'Index, % of equity index', s: 'hdr' }, { v: Lt ? 'Skirtumas, p. p. (akcijose)' : 'Difference, pp (equities)', s: 'hdr' }, { v: '|' + T.thDS + '|', s: 'hdr' }, { v: Lt ? 'Akcijų dalis fonde, %' : 'Equities in fund, %', s: 'hdr' }, { v: Lt ? 'Akcijų indekso dalis lyg. indekse, %' : 'Equity index in benchmark, %', s: 'hdr' }, { v: Lt ? 'Fonde, % viso turto' : 'Fund, % of assets', s: 'hdr' }, { v: Lt ? 'Indekse, % viso turto' : 'Benchmark, % of assets', s: 'hdr' }, { v: Lt ? 'Skirtumas, p. p. (viso turto)' : 'Difference, pp (assets)', s: 'hdr' }, { v: Lt ? 'Akcijai −1 %: fondas, %' : 'Stock −1 %: fund, %', s: 'hdr' }, { v: Lt ? 'Akcijai −1 %: indeksas, %' : 'Stock −1 %: benchmark, %', s: 'hdr' }]];
-    A.forEach(({ f }, i) => (f.st || []).forEach(([n, a, b]) => { const r = s4.length + 1; s4.push([fName(f), f.e, n, inp(a), inp(b), { f: `D${r}-E${r}`, z: '0.00', s: 'calc' }, { f: `ABS(F${r})`, z: '0.00', s: 'calc' }, { f: ref('eq', i), z: '0.0', s: 'calc' }, { f: ref('beq', i), z: '0.0', s: 'calc' }, { f: `D${r}*H${r}/100`, z: '0.000', s: 'res' }, { f: `E${r}*I${r}/100`, z: '0.000', s: 'res' }, { f: `J${r}-K${r}`, z: '0.000', s: 'calc' }, { f: `-J${r}/100`, z: '0.0000', s: 'calc' }, { f: `-K${r}/100`, z: '0.0000', s: 'calc' }]); }));
+      [{ v: T.thF, s: 'hdr' }, { v: Lt ? 'Indeksas' : 'Index', s: 'hdr' }, { v: T.thCo, s: 'hdr' }, { v: Lt ? 'Fonde, % akcijų' : 'Fund, % of equities', s: 'hdr' }, { v: Lt ? 'Indekse, % akcijų indekso' : 'Index, % of equity index', s: 'hdr' }, { v: Lt ? 'Skirtumas, p. p. (akcijose)' : 'Difference, pp (equities)', s: 'hdr' }, { v: '|' + T.thDS + '|', s: 'hdr' }, { v: Lt ? 'Akcijų dalis fonde, %' : 'Equities in fund, %', s: 'hdr' }, { v: Lt ? 'Akcijų indekso dalis lyg. indekse, %' : 'Equity index in benchmark, %', s: 'hdr' }, { v: Lt ? 'Fonde, % viso turto' : 'Fund, % of assets', s: 'hdr' }, { v: Lt ? 'Indekse, % viso turto' : 'Benchmark, % of assets', s: 'hdr' }, { v: Lt ? 'Skirtumas, p. p. (viso turto)' : 'Difference, pp (assets)', s: 'hdr' }]];
+    A.forEach(({ f }, i) => (f.st || []).forEach(([n, a, b]) => { const r = s4.length + 1; s4.push([fName(f), f.e, n, inp(a), inp(b), { f: `D${r}-E${r}`, z: '0.00', s: 'calc' }, { f: `ABS(F${r})`, z: '0.00', s: 'calc' }, { f: ref('eq', i), z: '0.0', s: 'calc' }, { f: ref('beq', i), z: '0.0', s: 'calc' }, { f: `D${r}*H${r}/100`, z: '0.000', s: 'res' }, { f: `E${r}*I${r}/100`, z: '0.000', s: 'res' }, { f: `J${r}-K${r}`, z: '0.000', s: 'calc' }]); }));
     const s4n = s4.length;
     s4.push([]); s4.push([{ v: Lt ? 'Active share didžiausiose pozicijose (½ · Σ |skirtumas|), %' : 'Active share in the largest positions (½ · Σ |difference|), %', s: 'b' }]);
     A.forEach(({ f }) => { if ((f.st || []).length) s4.push([fName(f), '', '', '', '', '', { f: 'SUMIFS($G$4:$G$' + s4n + ',$A$4:$A$' + s4n + ',"' + fName(f) + '")/2', z: '0.00', s: 'res' }]); });
@@ -420,6 +459,12 @@
     const okR = ['OW', 'Buy', 'Pirkti'], badR = ['UW', 'Sell', 'Parduoti'];
     const eqCf = ref => [...okR.map(x => ({ ref, eq: '"' + x + '"', fill: 'DCEFE4', font: '1F6B43' })), ...badR.map(x => ({ ref, eq: '"' + x + '"', fill: 'F6E0D8', font: '9A3B22' }))];
     const e1 = 3 + A.length, r1 = c => `${c}4:${c}${e1}`;
+    // Šaltiniai ir tikros datos – pirmas lapas (savininkas 2026-12-18: Excel'yje nebuvo šaltinių ir datų)
+    const s0 = [[{ v: Lt ? 'Iš kur duomenys ir kokiai dienai' : 'Data sources and dates', s: 'title' }],
+      [{ v: Lt ? `Failas atsisiųstas ${new Date().toISOString().slice(0, 10)}, bet duomenys – ne šios dienos: kiekvieno šaltinio data nurodyta žemiau.` : `File downloaded ${new Date().toISOString().slice(0, 10)}, but the data is not from that day: each source's date is shown below.`, s: 'note' }], []];
+    A.forEach(({ f }) => { const si = srcInfo(f, f.r || {}); s0.push([{ v: fName(f), s: 'hdr' }, { v: '', s: 'hdr' }]); si.rows.forEach(([k, v]) => s0.push([{ v: k, s: 'b' }, { v, s: 'note' }]));
+      if (si.warn) s0.push([{ v: Lt ? 'Svarbu' : 'Important', s: 'b' }, { v: si.warn, s: 'note' }]); s0.push([]); });
+    XL.sheet(wb, Lt ? 'Šaltiniai' : 'Sources', s0, { cols: [24, 140] });
     XL.sheet(wb, Lt ? 'Visi fondai' : 'All funds', s1, { cols: [30, 14, 14, 14, 12, 14, 14, 12, 14], freeze: { r: 3 },
       cf: [{ ref: r1('B'), scale: SEQ }, { ref: r1('E'), scale: SEQ }, { ref: r1('I'), scale: SEQ }, ...['C', 'D', 'F', 'G', 'H'].map(c => ({ ref: r1(c), scale: DIV, mid: 0 }))] });
     // Trukmė: indekso trukmė = Σ svoris × trukmė / Σ svoriai; jautrumas = dalis × trukmė / 100
@@ -434,9 +479,9 @@
     // Obligacijos pagal emitentą (tools/ow_bonds.py)
     const s7 = [[{ v: Lt ? 'Obligacijos pagal emitentą: fondas ir indeksas, % viso fondo turto' : 'Bonds by issuer: fund and benchmark, % of total assets', s: 'title' }],
       [{ v: Lt ? 'Šaltinis: fondas – LB ketvirčio portfelis ir Morningstar 100 didžiausių obligacijų fondų pozicijų (valstybės pagal šalį perskaičiuotos visai ETF obligacijų daliai, įmonės – tik matomos); indeksas – Solactive obligacijų indeksų sudėtis × svoris SEB strategijoje.' : 'Source: fund – Bank of Lithuania portfolio and Morningstar top 100 of bond funds; benchmark – Solactive bond index constituents × SEB strategy weight.', s: 'note' }],
-      [{ v: T.thF, s: 'hdr' }, { v: Lt ? 'Rūšis' : 'Kind', s: 'hdr' }, { v: Lt ? 'Šalis / emitentas' : 'Country / issuer', s: 'hdr' }, { v: Lt ? 'Fonde, % turto' : 'Fund, % of assets', s: 'hdr' }, { v: Lt ? 'Indekse, % turto' : 'Benchmark, % of assets', s: 'hdr' }, { v: Lt ? 'Skirtumas, p. p.' : 'Difference, pp', s: 'hdr' }, { v: Lt ? 'Obligacijoms −1 %: fondas, %' : 'Bonds −1 %: fund, %', s: 'hdr' }, { v: Lt ? 'Obligacijoms −1 %: indeksas, %' : 'Bonds −1 %: benchmark, %', s: 'hdr' }]];
+      [{ v: T.thF, s: 'hdr' }, { v: Lt ? 'Rūšis' : 'Kind', s: 'hdr' }, { v: Lt ? 'Šalis / emitentas' : 'Country / issuer', s: 'hdr' }, { v: Lt ? 'Fonde, % turto' : 'Fund, % of assets', s: 'hdr' }, { v: Lt ? 'Indekse, % turto' : 'Benchmark, % of assets', s: 'hdr' }, { v: Lt ? 'Skirtumas, p. p.' : 'Difference, pp', s: 'hdr' }]];
     A.forEach(({ f }) => (f.bd || []).filter(r => r[0] !== 'meta').forEach(r => { const n = s7.length + 1;
-      s7.push([fName(f), r[0] === 'gov' ? (Lt ? 'Valstybė' : 'Government') : (Lt ? 'Įmonė' : 'Corporate'), r[0] === 'gov' ? r[1] : r[2], inp(r[3]), inp(r[4]), { f: `D${n}-E${n}`, z: '0.000', s: 'res' }, { f: `-D${n}/100`, z: '0.0000', s: 'calc' }, { f: `-E${n}/100`, z: '0.0000', s: 'calc' }]); }));
+      s7.push([fName(f), r[0] === 'gov' ? (Lt ? 'Valstybė' : 'Government') : (Lt ? 'Įmonė' : 'Corporate'), r[0] === 'gov' ? r[1] : r[2], inp(r[3]), inp(r[4]), { f: `D${n}-E${n}`, z: '0.000', s: 'res' }]); }));
     XL.sheet(wb, Lt ? 'Obligacijos' : 'Bonds', s7, { cols: [28, 12, 40, 13, 13, 13, 15, 15], freeze: { r: 3 }, cf: [{ ref: `F4:F${s7.length}`, scale: DIV, mid: 0 }] });
     XL.sheet(wb, Lt ? 'Akcijos' : 'Stocks', s4, { cols: [28, 10, 36, 12, 12, 14, 14, 12, 14, 13, 13, 14, 13, 13], freeze: { r: 3 }, cf: [{ ref: `F4:F${s4n}`, scale: DIV, mid: 0 }, { ref: `L4:L${s4n}`, scale: DIV, mid: 0 }] });
     const s5 = [[{ v: Lt ? 'Kas sudaro turto klases (pozicijos, % fondo turto)' : 'What makes up the asset classes (positions, % of fund assets)', s: 'title' }],

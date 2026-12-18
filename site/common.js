@@ -2020,12 +2020,16 @@ function tblRows(tbl) {                     // lentelė → eilutės (antraštė
   });
   return out.filter(r => !r.gap && r.row.some(x => x.t));
 }
+/* Lentelės / kortelės tikri šaltiniai ir datos (savininkas 2026-12-18: „Excel rašo 2026-12-16, bet duomenys ne tos dienos“):
+   elementas ar jo protėvis su data-xlsrc (eilutės atskirtos \n) – Excel'yje vietoj bendros „Duomenys iki <paskutinė vieneto vertės diena>“. */
+function xlSrcLines(el) { const n = el && el.closest && el.closest('[data-xlsrc]'); return n ? n.dataset.xlsrc.split('\n').filter(Boolean) : null; }
 async function tableBook(tbl) {
   await loadMeth();
   const L = lang === 'lt', ctx = tblCtx(tbl), wb = XL.book(), rows = tblRows(tbl), nC = Math.max(...rows.map(r => r.row.length));
-  const until = typeof FRESH !== 'undefined' ? iso(FRESH.top) : '';
+  const until = typeof FRESH !== 'undefined' ? iso(FRESH.top) : '', own = xlSrcLines(tbl);
   const res = [[{ v: ctx.title, s: 'title' }], ...ctx.notes.map(n => [{ v: n, s: 'sub' }]),
-    [{ v: (L ? 'Duomenys iki ' : 'Data until ') + until + (ctx.srcLine ? ' · ' + ctx.srcLine : ''), s: 'sub' }], []];
+    ...(own ? [[{ v: L ? 'Šaltiniai ir duomenų datos' : 'Sources and data dates', s: 'b' }], ...own.map(x => [{ v: x, s: 'sub' }])]
+      : [[{ v: (L ? 'Duomenys iki ' : 'Data until ') + until + (ctx.srcLine ? ' · ' + ctx.srcLine : ''), s: 'sub' }]]), []];
   const top = res.length;
   rows.forEach(r => res.push(r.row.map((x, i) => {
     if (r.head) return { v: x.t, s: 'hdr' };
@@ -2613,7 +2617,9 @@ function ecFold(el) {
 /* Kortelės be atskiros lentelės Excel: klausimas, atsakymas, paaiškinimas ir grafiko eilutės (mėlyni – svetainės pradiniai skaičiai), suma ir dalys – formulės */
 async function ecXl(card) {
   const L = lang === 'lt', tx = q => { const n = card.querySelector(q); return n ? n.textContent.trim() : ''; }, wb = XL.book();
-  const rows = [[{ v: tx('.hgq'), s: 'title' }], [{ v: tx('.hgb'), s: 'b' }], [{ v: tx('.hgs'), s: 'sub' }], [{ v: tx('.hginfo'), s: 'note' }], [],
+  const own = xlSrcLines(card);
+  const rows = [[{ v: tx('.hgq'), s: 'title' }], [{ v: tx('.hgb'), s: 'b' }], [{ v: tx('.hgs'), s: 'sub' }], [{ v: tx('.hginfo'), s: 'note' }],
+    ...(own ? [[{ v: L ? 'Šaltiniai ir duomenų datos' : 'Sources and data dates', s: 'b' }], ...own.map(x => [{ v: x, s: 'sub' }])] : []), [],
     [{ v: L ? 'Eilutė' : 'Row', s: 'hdr' }, { v: (L ? 'Reikšmė' : 'Value') + (card.dataset.xu ? ', ' + card.dataset.xu : ''), s: 'hdr' }, { v: L ? 'Dalis nuo sumos' : 'Share of total', s: 'hdr' }]];
   const br = [...card.querySelectorAll('.hgv:not(.ecshort) .hgbars .r, .hgv.ecshort:only-of-type .hgbars .r')].map(r => [r.querySelector('.n') ? r.querySelector('.n').textContent.trim() : '', r.dataset.x != null ? { t: 'n', v: +r.dataset.x, z: '#,##0.00' } : r.querySelector('b') ? r.querySelector('b').textContent.trim() : '']);
   if (!br.length) card.querySelectorAll('.hgbars .r').forEach(r => br.push([r.querySelector('.n') ? r.querySelector('.n').textContent.trim() : '', r.dataset.x != null ? { t: 'n', v: +r.dataset.x, z: '#,##0.00' } : r.querySelector('b') ? r.querySelector('b').textContent.trim() : '']));

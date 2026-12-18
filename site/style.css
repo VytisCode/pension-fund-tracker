@@ -1503,3 +1503,10 @@ body[data-ptab="cm"] #periodbar, body[data-ptab="cm"] #chips { display: none !im
 [data-design="v2"] .flbub:hover circle { fill-opacity: .85; }
 [data-design="v2"] #flTable tr.hi td { font-weight: 600; }
 [data-design="v2"] .flsvg:not(.wide) { max-height: 300px; }
+/* Nukrypimai nuo indekso: šaltiniai ir datos (savininkas 2026-12-18) */
+[data-design="v2"] .ow3src { margin: 10px 0 14px; padding: 12px 16px; border: 1px solid var(--line, #e2d8c8); border-left: 4px solid var(--accent); background: var(--hover); border-radius: 8px; }
+[data-design="v2"] .ow3src h4 { margin: 0 0 6px; }
+[data-design="v2"] .ow3src dl { display: grid; grid-template-columns: 170px 1fr; gap: 4px 14px; margin: 0; line-height: 1.5; }
+[data-design="v2"] .ow3src dt { font-weight: 600; } [data-design="v2"] .ow3src dd { margin: 0; }
+[data-design="v2"] .ow3src .ow3warn { margin: 10px 0 0; padding: 8px 12px; border-radius: 6px; background: #fbefd9; color: #6b4a12; }
+@media (max-width: 700px) { [data-design="v2"] .ow3src dl { grid-template-columns: 1fr; } }

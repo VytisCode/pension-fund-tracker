@@ -81,6 +81,7 @@ def build(code, q, saa, ebench, attrs=None, kis=None):
     attrs = attrs or {}
     tot = sum(fl(p["value"]) or 0 for p in pos)
     fixed_a, fixed_r, fixed_s = dict.fromkeys(ASSET, 0.0), dict.fromkeys(REG, 0.0), dict.fromkeys(SEC, 0.0)
+    hd, ad = defaultdict(float), defaultdict(float)  # data → % fondo turto (Morningstar duomenų datos)
     inst = []                                     # [isin, pavadinimas, dabartinė dalis %, (a, r, s) vienam %]
     comp = defaultdict(lambda: defaultdict(float))   # turto klasė → pozicija → % fondo turto (svetainės išskleidžiamoms eilutėms)
     for p in pos:
@@ -107,6 +108,8 @@ def build(code, q, saa, ebench, attrs=None, kis=None):
                 # apytikslės (±1 p. p.), o pirkimas būtų koncentruotas statymas, ne artėjimas prie plataus indekso
                 sect = e > 0 and max(s.values()) > 0.6 * e
                 inst.append([pid, p["name"], v, (a, r, s), sect])
+                hd[pr.get("hold_as_of") or "?"] += v      # Morningstar pozicijų data (svetainės „Duomenys ir datos“)
+                ad[pr.get("as_of") or "?"] += v           # Morningstar portfelio statistikos data
                 for k in ASSET:
                     if a[k]:
                         comp[k][p["name"]] += v * a[k] / 100
@@ -177,6 +180,7 @@ def build(code, q, saa, ebench, attrs=None, kis=None):
     r2 = lambda c: {"m": round(c["m"], 2), "r": round(c["r"], 2), "s": round(c["s"], 2)}
     cp = {k: [[n, round(x, 3)] for n, x in sorted(d.items(), key=lambda kv: -kv[1]) if x >= 0.005] for k, d in comp.items()}
     return {"cp": cp, "tr": tr, "b": r2(before), "a": r2(after), "n": len(steps), "tot": round(tot), "turn": round(sum(t["d"] for t in tr if t["d"] > 0), 2),
+            "hd": sorted([d, round(x, 2)] for d, x in hd.items()), "ad": sorted([d, round(x, 2)] for d, x in ad.items()),
             "A0": {k: round(v, 3) for k, v in before["A"].items()}, "A1": {k: round(v, 3) for k, v in after["A"].items()}}
 
 
