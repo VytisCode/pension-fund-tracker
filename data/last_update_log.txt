@@ -1,15 +1,4 @@
--12-03 – praleista
-  ! Artea pensija 1996-2002: netinkama data 2026-12-04 – praleista
-  ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-12-01 – praleista
-  ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-12-02 – praleista
-  ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-12-03 – praleista
-  ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-12-04 – praleista
-ARTEA: gauta 96 eil., nauja/pakeista 8; viskas iki 2026-12-16
-ALLIANZ: jau atnaujinta iki 2026-12-16
-GOINDEX: jau atnaujinta iki 2026-12-16
-
-III pakopa – Vilnius: 2026-12-17 14:16, laukiama diena: 2026-12-16
-ARTEA: gauta 23183 eil., nauja/pakeista 5; viskas iki 2026-12-16
+sta 5; viskas iki 2026-12-16
 GOINDEX: jau atnaujinta iki 2026-12-16
 
 III pakopa – Vilnius: 2026-12-17 14:46, laukiama diena: 2026-12-16
@@ -246,4 +235,9 @@ SEB SEB index. Klimato ateitis: istorijos CSV 1294 eil., tušti laukai (indeksas
 SEB SEB pensija 18+: istorijos CSV 5777 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
 SEB SEB pensija 50+: istorijos CSV 1745 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
 SEB SEB pensija 58+: istorijos CSV 1730 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
+
+Vilnius: 2026-12-18 14:46, laukiama diena: 2026-12-17
+ARTEA: jau atnaujinta iki 2026-12-17
+ALLIANZ: gauta 32 eil., nauja/pakeista 0; dar trūksta: 8 fondų
+GOINDEX: jau atnaujinta iki 2026-12-17
 
