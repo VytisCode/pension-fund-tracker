@@ -1510,3 +1510,4 @@ body[data-ptab="cm"] #periodbar, body[data-ptab="cm"] #chips { display: none !im
 [data-design="v2"] .ow3src dt { font-weight: 600; } [data-design="v2"] .ow3src dd { margin: 0; }
 [data-design="v2"] .ow3src .ow3warn { margin: 10px 0 0; padding: 8px 12px; border-radius: 6px; background: #fbefd9; color: #6b4a12; }
 @media (max-width: 700px) { [data-design="v2"] .ow3src dl { grid-template-columns: 1fr; } }
+[data-design="v2"] .ow3t tr.ow3tot td { font-weight: 600; border-top: 2px solid var(--line, #d9cdb8); }
