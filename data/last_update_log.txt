@@ -1,51 +1,4 @@
-I pakopa – Vilnius: 2026-12-17 14:01, laukiama diena: 2026-12-16
-ARTEA: gauta 23178 eil., nauja/pakeista 0; dar trūksta: Artea Stabilus 58+, Artea Subalansuotas 47+, Artea Ambicingas Active 16+, Artea Ambicingas 16+, Artea Ambicingas Index 16+
-GOINDEX: jau atnaujinta iki 2026-12-16
-
-Vilnius: 2026-12-17 14:02, laukiama diena: 2026-12-16
-SEB: gauta 8 eil., nauja/pakeista 8; viskas iki 2026-12-16
-SWEDBANK: jau atnaujinta iki 2026-12-16
-LUMINOR: kitas bandymas vėliau (tarpas 75 min.)
-GOINDEX: jau atnaujinta iki 2026-12-16
-
-III pakopa – Vilnius: 2026-12-17 14:03, laukiama diena: 2026-12-16
-SEB: gauta 4 eil., nauja/pakeista 4; viskas iki 2026-12-16
-SWEDBANK: jau atnaujinta iki 2026-12-16
-LUMINOR: kitas bandymas vėliau (tarpas 75 min.)
-SEB: fondų puslapių nuorodos rastos 0: –
-SEB SEB index. Klimato ateitis: istorijos CSV 1293 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
-SEB SEB pensija 18+: istorijos CSV 5776 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
-SEB SEB pensija 50+: istorijos CSV 1744 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
-SEB SEB pensija 58+: istorijos CSV 5776 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
-
-Vilnius: 2026-12-17 14:15, laukiama diena: 2026-12-16
-  ! Artea pensija 2003-2009: netinkama data 2026-12-01 – praleista
-  ! Artea pensija 2003-2009: netinkama data 2026-12-02 – praleista
-  ! Artea pensija 2003-2009: netinkama data 2026-12-03 – praleista
-  ! Artea pensija 2003-2009: netinkama data 2026-12-04 – praleista
-  ! Artea pensija 1961-1967: netinkama data 2026-12-01 – praleista
-  ! Artea pensija 1961-1967: netinkama data 2026-12-02 – praleista
-  ! Artea pensija 1961-1967: netinkama data 2026-12-03 – praleista
-  ! Artea pensija 1961-1967: netinkama data 2026-12-04 – praleista
-  ! Artea pensija 1968-1974: netinkama data 2026-12-01 – praleista
-  ! Artea pensija 1968-1974: netinkama data 2026-12-02 – praleista
-  ! Artea pensija 1968-1974: netinkama data 2026-12-03 – praleista
-  ! Artea pensija 1968-1974: netinkama data 2026-12-04 – praleista
-  ! Artea pensija 1975-1981: netinkama data 2026-12-01 – praleista
-  ! Artea pensija 1975-1981: netinkama data 2026-12-02 – praleista
-  ! Artea pensija 1975-1981: netinkama data 2026-12-03 – praleista
-  ! Artea pensija 1975-1981: netinkama data 2026-12-04 – praleista
-  ! Artea pensija 1982-1988: netinkama data 2026-12-01 – praleista
-  ! Artea pensija 1982-1988: netinkama data 2026-12-02 – praleista
-  ! Artea pensija 1982-1988: netinkama data 2026-12-03 – praleista
-  ! Artea pensija 1982-1988: netinkama data 2026-12-04 – praleista
-  ! Artea pensija 1989-1995: netinkama data 2026-12-01 – praleista
-  ! Artea pensija 1989-1995: netinkama data 2026-12-02 – praleista
-  ! Artea pensija 1989-1995: netinkama data 2026-12-03 – praleista
-  ! Artea pensija 1989-1995: netinkama data 2026-12-04 – praleista
-  ! Artea pensija 1996-2002: netinkama data 2026-12-01 – praleista
-  ! Artea pensija 1996-2002: netinkama data 2026-12-02 – praleista
-  ! Artea pensija 1996-2002: netinkama data 2026-12-03 – praleista
+-12-03 – praleista
   ! Artea pensija 1996-2002: netinkama data 2026-12-04 – praleista
   ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-12-01 – praleista
   ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-12-02 – praleista
@@ -244,4 +197,53 @@ SEB SEB index. Klimato ateitis: istorijos CSV 1293 eil., tušti laukai (indeksas
 SEB SEB pensija 18+: istorijos CSV 5776 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
 SEB SEB pensija 50+: istorijos CSV 1744 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
 SEB SEB pensija 58+: istorijos CSV 1729 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
+
+Vilnius: 2026-12-18 14:16, laukiama diena: 2026-12-17
+  ! Artea pensija 2003-2009: netinkama data 2026-12-02 – praleista
+  ! Artea pensija 2003-2009: netinkama data 2026-12-03 – praleista
+  ! Artea pensija 2003-2009: netinkama data 2026-12-04 – praleista
+  ! Artea pensija 1961-1967: netinkama data 2026-12-02 – praleista
+  ! Artea pensija 1961-1967: netinkama data 2026-12-03 – praleista
+  ! Artea pensija 1961-1967: netinkama data 2026-12-04 – praleista
+  ! Artea pensija 1968-1974: netinkama data 2026-12-02 – praleista
+  ! Artea pensija 1968-1974: netinkama data 2026-12-03 – praleista
+  ! Artea pensija 1968-1974: netinkama data 2026-12-04 – praleista
+  ! Artea pensija 1975-1981: netinkama data 2026-12-02 – praleista
+  ! Artea pensija 1975-1981: netinkama data 2026-12-03 – praleista
+  ! Artea pensija 1975-1981: netinkama data 2026-12-04 – praleista
+  ! Artea pensija 1982-1988: netinkama data 2026-12-02 – praleista
+  ! Artea pensija 1982-1988: netinkama data 2026-12-03 – praleista
+  ! Artea pensija 1982-1988: netinkama data 2026-12-04 – praleista
+  ! Artea pensija 1989-1995: netinkama data 2026-12-02 – praleista
+  ! Artea pensija 1989-1995: netinkama data 2026-12-03 – praleista
+  ! Artea pensija 1989-1995: netinkama data 2026-12-04 – praleista
+  ! Artea pensija 1996-2002: netinkama data 2026-12-02 – praleista
+  ! Artea pensija 1996-2002: netinkama data 2026-12-03 – praleista
+  ! Artea pensija 1996-2002: netinkama data 2026-12-04 – praleista
+  ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-12-02 – praleista
+  ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-12-03 – praleista
+  ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-12-04 – praleista
+ARTEA: gauta 96 eil., nauja/pakeista 8; viskas iki 2026-12-17
+ALLIANZ: gauta 32 eil., nauja/pakeista 0; dar trūksta: 8 fondų
+GOINDEX: jau atnaujinta iki 2026-12-17
+
+III pakopa – Vilnius: 2026-12-18 14:16, laukiama diena: 2026-12-17
+ARTEA: gauta 23188 eil., nauja/pakeista 5; viskas iki 2026-12-17
+GOINDEX: jau atnaujinta iki 2026-12-17
+
+Vilnius: 2026-12-18 14:16, laukiama diena: 2026-12-17
+SEB: gauta 8 eil., nauja/pakeista 8; viskas iki 2026-12-17
+SWEDBANK: jau atnaujinta iki 2026-12-17
+LUMINOR: gauta 8 eil., nauja/pakeista 8; viskas iki 2026-12-17
+GOINDEX: jau atnaujinta iki 2026-12-17
+
+III pakopa – Vilnius: 2026-12-18 14:17, laukiama diena: 2026-12-17
+SEB: gauta 4 eil., nauja/pakeista 4; viskas iki 2026-12-17
+SWEDBANK: jau atnaujinta iki 2026-12-17
+LUMINOR: gauta 5 eil., nauja/pakeista 5; viskas iki 2026-12-17
+SEB: fondų puslapių nuorodos rastos 0: –
+SEB SEB index. Klimato ateitis: istorijos CSV 1294 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
+SEB SEB pensija 18+: istorijos CSV 5777 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
+SEB SEB pensija 50+: istorijos CSV 1745 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
+SEB SEB pensija 58+: istorijos CSV 1730 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
 

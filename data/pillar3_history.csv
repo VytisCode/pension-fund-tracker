@@ -5774,6 +5774,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-14,ARTEA,Artea Ambicingas 16+,1.2546,160194144.74,
 2026-12-15,ARTEA,Artea Ambicingas 16+,1.2378,158152116.81,
 2026-12-16,ARTEA,Artea Ambicingas 16+,1.2369,158439965.35,
+2026-12-17,ARTEA,Artea Ambicingas 16+,1.27,162688123.01,
 2004-12-20,ARTEA,Artea Ambicingas Active 16+,0.28962002,,
 2004-12-21,ARTEA,Artea Ambicingas Active 16+,0.28962002,,
 2004-12-22,ARTEA,Artea Ambicingas Active 16+,0.28962002,,
@@ -11338,6 +11339,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-14,ARTEA,Artea Ambicingas Active 16+,0.7307,40274964.48,
 2026-12-15,ARTEA,Artea Ambicingas Active 16+,0.7233,39956054.03,
 2026-12-16,ARTEA,Artea Ambicingas Active 16+,0.7211,40092730.26,
+2026-12-17,ARTEA,Artea Ambicingas Active 16+,0.735,40964750.95,
 2024-11-05,ARTEA,Artea Ambicingas Index 16+,1.0,10590,
 2024-11-06,ARTEA,Artea Ambicingas Index 16+,1.0,62139.5,
 2024-11-07,ARTEA,Artea Ambicingas Index 16+,1.0016,62664.8,
@@ -11870,6 +11872,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-14,ARTEA,Artea Ambicingas Index 16+,1.2183,23106175.47,
 2026-12-15,ARTEA,Artea Ambicingas Index 16+,1.1985,22754457.23,
 2026-12-16,ARTEA,Artea Ambicingas Index 16+,1.1966,22856780.11,
+2026-12-17,ARTEA,Artea Ambicingas Index 16+,1.2336,23609707.76,
 2004-12-20,ARTEA,Artea Stabilus 58+,0.28962002,,
 2004-12-21,ARTEA,Artea Stabilus 58+,0.28962002,,
 2004-12-22,ARTEA,Artea Stabilus 58+,0.28962002,,
@@ -17434,6 +17437,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-14,ARTEA,Artea Stabilus 58+,0.5522,15742237.01,
 2026-12-15,ARTEA,Artea Stabilus 58+,0.5521,15741850.88,
 2026-12-16,ARTEA,Artea Stabilus 58+,0.5518,15740554.6,
+2026-12-17,ARTEA,Artea Stabilus 58+,0.551,15749334.8,
 2007-10-13,ARTEA,Artea Subalansuotas 47+,0.2896,,
 2007-10-14,ARTEA,Artea Subalansuotas 47+,0.2896,,
 2007-10-20,ARTEA,Artea Subalansuotas 47+,0.2896,,
@@ -23182,6 +23186,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-14,ARTEA,Artea Subalansuotas 47+,0.7862,45261126.01,
 2026-12-15,ARTEA,Artea Subalansuotas 47+,0.7814,45015210.12,
 2026-12-16,ARTEA,Artea Subalansuotas 47+,0.7808,45047879.76,
+2026-12-17,ARTEA,Artea Subalansuotas 47+,0.7895,45582550.23,
 2022-08-22,GOINDEX,Goindex pasaulio akcijų,1.0,,1.0
 2022-08-23,GOINDEX,Goindex pasaulio akcijų,1.0,,0.9964
 2022-08-24,GOINDEX,Goindex pasaulio akcijų,0.9999,,0.9977
@@ -30188,6 +30193,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-14,LUMINOR,Luminor ateitis 16–50,0.8296,29427668,
 2026-12-15,LUMINOR,Luminor ateitis 16–50,0.8171,29020061,
 2026-12-16,LUMINOR,Luminor ateitis 16–50,0.818,29052998,
+2026-12-17,LUMINOR,Luminor ateitis 16–50,0.8411,29882428,
 2004-10-26,LUMINOR,Luminor ateitis 50–58,0.28962002,,
 2004-10-27,LUMINOR,Luminor ateitis 50–58,0.28927247,,
 2004-10-28,LUMINOR,Luminor ateitis 50–58,0.28927247,,
@@ -35750,6 +35756,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-14,LUMINOR,Luminor ateitis 50–58,0.685,67607288,
 2026-12-15,LUMINOR,Luminor ateitis 50–58,0.6799,67157718,
 2026-12-16,LUMINOR,Luminor ateitis 50–58,0.6799,67165119,
+2026-12-17,LUMINOR,Luminor ateitis 50–58,0.6889,68092048,
 2013-10-07,LUMINOR,Luminor ateitis 58+,0.28962002,,
 2013-10-08,LUMINOR,Luminor ateitis 58+,0.28962002,,
 2013-10-09,LUMINOR,Luminor ateitis 58+,0.28962002,,
@@ -39069,6 +39076,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-14,LUMINOR,Luminor ateitis 58+,0.3038,9034155,
 2026-12-15,LUMINOR,Luminor ateitis 58+,0.3037,9030693,
 2026-12-16,LUMINOR,Luminor ateitis 58+,0.3035,9030755,
+2026-12-17,LUMINOR,Luminor ateitis 58+,0.3033,9022967,
 2026-01-21,LUMINOR,Luminor ateitis akcijų index,1.0,,
 2026-01-22,LUMINOR,Luminor ateitis akcijų index,1.0,,
 2026-01-23,LUMINOR,Luminor ateitis akcijų index,0.9992,,
@@ -39298,6 +39306,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-14,LUMINOR,Luminor ateitis akcijų index,1.1104,2232567,
 2026-12-15,LUMINOR,Luminor ateitis akcijų index,1.0935,2211917,
 2026-12-16,LUMINOR,Luminor ateitis akcijų index,1.0944,2217953,
+2026-12-17,LUMINOR,Luminor ateitis akcijų index,1.1248,2281523,
 2021-05-24,LUMINOR,Luminor tvari ateitis index,1.0,,
 2021-05-25,LUMINOR,Luminor tvari ateitis index,1.0,,
 2021-05-26,LUMINOR,Luminor tvari ateitis index,1.0,,
@@ -40700,6 +40709,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-14,LUMINOR,Luminor tvari ateitis index,1.5096,8614100,
 2026-12-15,LUMINOR,Luminor tvari ateitis index,1.4876,8513889,
 2026-12-16,LUMINOR,Luminor tvari ateitis index,1.4913,8543612,
+2026-12-17,LUMINOR,Luminor tvari ateitis index,1.5361,8803981,
 2022-01-03,SEB,SEB index. Klimato ateitis,1.0,,100.0
 2022-01-04,SEB,SEB index. Klimato ateitis,0.9955,,99.6498
 2022-01-05,SEB,SEB index. Klimato ateitis,0.991,,97.787
@@ -41993,6 +42003,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-14,SEB,SEB index. Klimato ateitis,1.4452,28147623,160.5167
 2026-12-15,SEB,SEB index. Klimato ateitis,1.4192,27684014,158.5539
 2026-12-16,SEB,SEB index. Klimato ateitis,1.4206,27727826,160.1769
+2026-12-17,SEB,SEB index. Klimato ateitis,1.4624,28577201,163.8841
 2004-10-27,SEB,SEB pensija 18+,0.2896,,
 2004-10-28,SEB,SEB pensija 18+,0.2896,,
 2004-10-29,SEB,SEB pensija 18+,0.2896,,
@@ -47769,6 +47780,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-14,SEB,SEB pensija 18+,1.1499,109701634,107.871
 2026-12-15,SEB,SEB pensija 18+,1.1339,108260826,106.5103
 2026-12-16,SEB,SEB pensija 18+,1.1308,108016328,107.7596
+2026-12-17,SEB,SEB pensija 18+,1.1623,111023080,110.4546
 2020-04-10,SEB,SEB pensija 50+,1.0,,100.0
 2020-04-13,SEB,SEB pensija 50+,1.0,,100.0
 2020-04-14,SEB,SEB pensija 50+,1.0,,100.0
@@ -49513,6 +49525,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-14,SEB,SEB pensija 50+,1.5642,14530051,169.575
 2026-12-15,SEB,SEB pensija 50+,1.5516,14459431,168.4705
 2026-12-16,SEB,SEB pensija 50+,1.5507,14470126,169.5512
+2026-12-17,SEB,SEB pensija 50+,1.5748,14723381,171.4803
 2004-10-27,SEB,SEB pensija 58+,0.2896,,
 2004-10-28,SEB,SEB pensija 58+,0.2896,,
 2004-10-29,SEB,SEB pensija 58+,0.2896,,
@@ -55289,6 +55302,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-14,SEB,SEB pensija 58+,0.4436,12575089,37.3433
 2026-12-15,SEB,SEB pensija 58+,0.4432,12582195,37.3183
 2026-12-16,SEB,SEB pensija 58+,0.4433,12590044,37.3614
+2026-12-17,SEB,SEB pensija 58+,0.4432,12613682,37.2923
 2022-04-07,SWEDBANK,Swedbank Pensijos fondas 18+,1.0,,
 2022-04-08,SWEDBANK,Swedbank Pensijos fondas 18+,1.0,,
 2022-04-11,SWEDBANK,Swedbank Pensijos fondas 18+,1.0,,
