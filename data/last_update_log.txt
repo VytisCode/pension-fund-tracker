@@ -1,9 +1,4 @@
-sta 5; viskas iki 2026-12-16
-GOINDEX: jau atnaujinta iki 2026-12-16
-
-III pakopa – Vilnius: 2026-12-17 14:46, laukiama diena: 2026-12-16
-SEB: jau atnaujinta iki 2026-12-16
-SWEDBANK: jau atnaujinta iki 2026-12-16
+a iki 2026-12-16
 LUMINOR: gauta 5 eil., nauja/pakeista 5; viskas iki 2026-12-16
 
 Vilnius: 2026-12-17 15:17, laukiama diena: 2026-12-16
@@ -239,5 +234,10 @@ SEB SEB pensija 58+: istorijos CSV 1730 eil., tušti laukai (indeksas, aktyvai) 
 Vilnius: 2026-12-18 14:46, laukiama diena: 2026-12-17
 ARTEA: jau atnaujinta iki 2026-12-17
 ALLIANZ: gauta 32 eil., nauja/pakeista 0; dar trūksta: 8 fondų
+GOINDEX: jau atnaujinta iki 2026-12-17
+
+Vilnius: 2026-12-18 15:16, laukiama diena: 2026-12-17
+ARTEA: jau atnaujinta iki 2026-12-17
+ALLIANZ: gauta 40 eil., nauja/pakeista 8; viskas iki 2026-12-17
 GOINDEX: jau atnaujinta iki 2026-12-17
 
