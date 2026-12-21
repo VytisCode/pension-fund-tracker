@@ -189,7 +189,7 @@ SEB SEB pensija 18+: istorijos CSV 5777 eil., tušti laukai (indeksas, aktyvai) 
 SEB SEB pensija 50+: istorijos CSV 1745 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
 SEB SEB pensija 58+: istorijos CSV 1730 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
 
-Vilnius: 2026-12-21 14:15, laukiama diena: 2026-12-18
+Vilnius: 2026-12-21 14:29, laukiama diena: 2026-12-18
   ! Artea pensija 2003-2009: netinkama data 2026-12-02 – praleista
   ! Artea pensija 2003-2009: netinkama data 2026-12-03 – praleista
   ! Artea pensija 2003-2009: netinkama data 2026-12-04 – praleista
@@ -226,17 +226,17 @@ ARTEA: gauta 96 eil., nauja/pakeista 0; dar trūksta: 8 fondų
 ALLIANZ: gauta 32 eil., nauja/pakeista 0; dar trūksta: 8 fondų
 GOINDEX: jau atnaujinta iki 2026-12-18
 
-III pakopa – Vilnius: 2026-12-21 14:15, laukiama diena: 2026-12-18
+III pakopa – Vilnius: 2026-12-21 14:29, laukiama diena: 2026-12-18
 ARTEA: gauta 23188 eil., nauja/pakeista 0; dar trūksta: Artea Stabilus 58+, Artea Subalansuotas 47+, Artea Ambicingas Active 16+, Artea Ambicingas 16+, Artea Ambicingas Index 16+
 GOINDEX: jau atnaujinta iki 2026-12-18
 
-Vilnius: 2026-12-21 14:16, laukiama diena: 2026-12-18
+Vilnius: 2026-12-21 14:29, laukiama diena: 2026-12-18
 SEB: gauta 8 eil., nauja/pakeista 0; dar trūksta: 8 fondų
 SWEDBANK: jau atnaujinta iki 2026-12-18
 LUMINOR: kitas bandymas vėliau (tarpas 75 min.)
 GOINDEX: jau atnaujinta iki 2026-12-18
 
-III pakopa – Vilnius: 2026-12-21 14:17, laukiama diena: 2026-12-18
+III pakopa – Vilnius: 2026-12-21 14:30, laukiama diena: 2026-12-18
 SEB: gauta 4 eil., nauja/pakeista 0; dar trūksta: SEB pensija 58+, SEB pensija 50+, SEB pensija 18+, SEB index. Klimato ateitis
 SWEDBANK: jau atnaujinta iki 2026-12-18
 LUMINOR: kitas bandymas vėliau (tarpas 75 min.)
