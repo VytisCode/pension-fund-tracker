@@ -2821,7 +2821,8 @@ const XL = (() => {
     '<border><left/><right/><top/><bottom style="thin"><color rgb="FFBBBBBB"/></bottom><diagonal/></border>'];
   const STY = { '': [0, 0, 0], b: [1, 0, 0], title: [4, 0, 0], sub: [7, 0, 0], hdr: [6, 2, 0, 1], in: [2, 4, 0], calc: [0, 0, 0], res: [1, 3, 0],
     sum: [1, 6, 1], note: [3, 0, 0, 1], step: [3, 5, 2, 1], link: [5, 0, 0] };
-  const BUILTIN = { '0': 1, '0.00': 2, '0%': 9, '0.00%': 10, 'yyyy-mm-dd': -1 };
+  const BUILTIN = { '0': 1, '0.00': 2, '0%': 9, '0.00%': 10, 'yyyy-mm-dd': -1, 'data-trumpa': 14, '#,##0.00': 4 };
+  /* wb.sty = { vardas: { font, fill, border, align } } – papildomi stiliai tik tam failui (XML fragmentai, fill – 'RRGGBB'); raw: true langelyje – neversti */
   function book() { return { sheets: [] }; }
   function sheet(wb, name, rows, o = {}) {
     let n = String(name).replace(/[\\/?*[\]:]/g, ' ').slice(0, 31) || 'Lapas' + (wb.sheets.length + 1);
@@ -2837,9 +2838,12 @@ const XL = (() => {
     const dxfs = [];   // sąlyginio formatavimo stiliai (o.cf eq taisyklės)
     const fmts = [], xfs = [], xfKey = {}, fmtId = z => { if (!z) return 0; if (BUILTIN[z] > 0) return BUILTIN[z]; let i = fmts.indexOf(z); if (i < 0) { fmts.push(z); i = fmts.length - 1; } return 164 + i; };
     const xf = (s, z) => { const k = (s || '') + '|' + (z || ''); if (xfKey[k] !== undefined) return xfKey[k];
-      const [fo, fi, bo, wrap] = STY[s] || STY['']; const nf = fmtId(z);
-      xfs.push(`<xf numFmtId="${nf}" fontId="${fo}" fillId="${fi}" borderId="${bo}" xfId="0"${nf ? ' applyNumberFormat="1"' : ''}${fo ? ' applyFont="1"' : ''}${fi ? ' applyFill="1"' : ''}${bo ? ' applyBorder="1"' : ''}${wrap ? ' applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>' : '/>'}`);
+      const [fo, fi, bo, wrap] = extra[s] || STY[s] || STY['']; const nf = fmtId(z);
+      xfs.push(`<xf numFmtId="${nf}" fontId="${fo}" fillId="${fi}" borderId="${bo}" xfId="0"${nf ? ' applyNumberFormat="1"' : ''}${fo ? ' applyFont="1"' : ''}${fi ? ' applyFill="1"' : ''}${bo ? ' applyBorder="1"' : ''}${wrap ? ` applyAlignment="1">${typeof wrap === 'string' ? wrap : '<alignment wrapText="1" vertical="top"/>'}</xf>` : '/>'}`);
       return (xfKey[k] = xfs.length - 1); };
+    const fonts = FONTS.slice(), fills = FILLS.slice(), borders = BORDERS.slice(), extra = {};
+    const add = (list, x) => { if (!x) return 0; const i = list.indexOf(x); return i >= 0 ? i : list.push(x) - 1; };
+    Object.entries(wb.sty || {}).forEach(([k, s]) => { extra[k] = [add(fonts, s.font), add(fills, s.fill && `<fill><patternFill patternType="solid"><fgColor rgb="FF${s.fill}"/><bgColor indexed="64"/></patternFill></fill>`), add(borders, s.border), s.align || '']; });
     xf('', '');
     const files = {}, rels = [];
     wb.sheets.forEach((sh, si) => {
@@ -2856,7 +2860,7 @@ const XL = (() => {
             return `<c r="${ref}" s="${s}"${num ? '' : ' t="str"'}><f>${esc(xlTr(String(c.f).replace(/^=/, '')))}</f>${v === undefined || v === null ? '' : `<v>${num ? v : esc(xlT(String(v)))}</v>`}</c>`; }
           if (typeof c.v === 'number') return isFinite(c.v) ? `<c r="${ref}" s="${s}"><v>${c.v}</v></c>` : '';
           if (typeof c.v === 'boolean') return `<c r="${ref}" s="${s}" t="b"><v>${c.v ? 1 : 0}</v></c>`;
-          return `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${esc(xlT(String(c.v)))}</t></is></c>`;
+          return `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${esc(c.raw ? String(c.v) : xlT(String(c.v)))}</t></is></c>`;
         }).join('');
         const ht = sh.o.heights && sh.o.heights[ri];
         return `<row r="${ri + 1}"${ht ? ` ht="${ht}" customHeight="1"` : ''}>${cells}</row>`;
@@ -2894,7 +2898,7 @@ const XL = (() => {
     const nSh = wb.sheets.length;
     files['xl/styles.xml'] = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
       + (fmts.length ? `<numFmts count="${fmts.length}">${fmts.map((z, i) => `<numFmt numFmtId="${164 + i}" formatCode="${esc(z)}"/>`).join('')}</numFmts>` : '')
-      + `<fonts count="${FONTS.length}">${FONTS.join('')}</fonts><fills count="${FILLS.length}">${FILLS.join('')}</fills><borders count="${BORDERS.length}">${BORDERS.join('')}</borders>`
+      + `<fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="${fills.length}">${fills.join('')}</fills><borders count="${borders.length}">${borders.join('')}</borders>`
       + '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
       + `<cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>${dxfs.length ? `<dxfs count="${dxfs.length}">${dxfs.join('')}</dxfs>` : ''}</styleSheet>`;
     files['xl/workbook.xml'] = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'

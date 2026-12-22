@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Pensijų fondų sekimas</title>
 <meta name="description" content="Performance analysis and peer comparison of Lithuanian second-pillar pension funds">
-<link rel="stylesheet" href="style.css?v=2bdd4ade">
+<link rel="stylesheet" href="style.css?v=89266b78">
 </head>
 <body>
 <div class="wrap">
@@ -17,6 +17,8 @@
     <button class="btn" type="button" id="btnShare"></button>
     <button class="btn" type="button" id="btnXlsx"></button>
     <span class="xlday"><button class="btn" type="button" id="btnXlsxDay"></button><input type="date" id="xlDate" class="small-in" style="width:auto"></span>
+    <span class="xlday xltpl"><button class="btn" type="button" id="btnXlsxTpl"></button><input type="date" id="xlFrom" class="small-in" style="width:auto"><input type="date" id="xlTo" class="small-in" style="width:auto"></span>
+    <span class="note" id="xlTplNote" aria-live="polite"></span>
     <button class="btn" type="button" id="btnPrint"></button>
   </div>
 
@@ -142,13 +144,13 @@
   <footer id="foot"></footer>
 </div>
 <div id="pop" role="tooltip"></div>
-<script src="data.js?v=812fa6e4"></script>
+<script src="data.js?v=2a6dc98b"></script>
 <script src="data_idx.js?v=16b034f6"></script>
 <script src="data_fee.js?v=0e639ac4"></script>
 <script src="data_cpi.js?v=e2447155"></script>
 <script src="events.js?v=37e94529"></script>
-<script src="common.js?v=e2ce661b"></script>
-<script src="perf.js?v=d5e2d515"></script>
+<script src="common.js?v=9ac1b6b3"></script>
+<script src="perf.js?v=46e62300"></script>
 <script>/* Rinkos įžvalgoms reikalingi bendri pavadinimai (Kelio į pensiją puslapyje jie – journey.js) */
 var JDATA = { generated: DATA.generated }, MGRS = ['SEB', 'SWEDBANK', 'ARTEA', 'LUMINOR', 'ALLIANZ', 'GOINDEX'], MLABEL = { ALLIANZ: 'Allianz', ARTEA: 'Artea', GOINDEX: 'Goindex', LUMINOR: 'Luminor', SEB: 'SEB', SWEDBANK: 'Swedbank' };
 var LAST = Math.max(...DATA.groups.flatMap(g => g.funds.map(f => f.d[f.d.length - 1]))), yearOf = d => new Date(d * DAY).getUTCFullYear(), dots = d => iso(d).replace(/-/g, '.');

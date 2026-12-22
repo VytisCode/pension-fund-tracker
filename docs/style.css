@@ -64,6 +64,8 @@ header { margin-bottom: 8px; }
 .tmpanel .btn { width: 100%; text-align: left; }
 .tmpanel .xlday { display: flex; }
 .tmpanel .xlday .btn { width: auto; flex: 1; }
+.tmpanel .xltpl { flex-wrap: wrap; } .tmpanel .xltpl .btn { flex: 1 0 100%; } .tmpanel .xltpl input { flex: 1; min-width: 0; }
+#xlTplNote { font-size: 12px; color: var(--text-2); line-height: 1.35; }
 .tmpanel .dlpanel { position: static; width: auto; box-shadow: none; margin-top: 6px; }
 .tm-acts:empty { display: none; }
 @media print { .snav, .stbtn .chev { display: none !important; } }
@@ -303,7 +305,7 @@ select, input[type="date"] { border: 1px solid var(--line); background: var(--ca
 .seg select.segsel.active { background: var(--accent); color: var(--on-accent, #fff); }
 .seg select.segsel option { background: var(--card); color: var(--text); }
 .xlday { display: inline-flex; gap: 6px; align-items: center; }
-@media print { .xlday { display: none !important; } }
+@media print { .xlday, #xlTplNote { display: none !important; } }
 tr.gstart td { border-top: 2px solid var(--axis); }
 tr.gstart:first-child td { border-top: 0; }
 /* lentelių antraštės lieka matomos slenkant (kai lentelė telpa ekrane) */

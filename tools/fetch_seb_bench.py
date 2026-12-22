@@ -16,12 +16,13 @@ import json
 import re
 import sys
 import urllib.parse
-from datetime import timedelta
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import fund_links  # noqa: E402
+import navdays  # noqa: E402
 import pillar3  # noqa: E402
 import store  # noqa: E402
 
@@ -38,13 +39,13 @@ DETAILS = {f: f"{fund_links.SEB_BASE}?sesskey=&lang=LIT&act=FUND_DETAILS&isin={c
 
 def parse_ltdata(html: str) -> dict:
     """JS kintamasis ltdata: pirma serija – fondas ["YYYYMMDD", vieneto vertė, aktyvai], serija su „lyginamasis“ – indeksas.
-    Grąžina {data: (vieneto vertė, indeksas arba None)} (logika – kaip pillar3.parse_seb_ltdata)."""
+    Grąžina {data: (vieneto vertė, indeksas arba None, aktyvai arba None)} (logika – kaip pillar3.parse_seb_ltdata)."""
     series = re.findall(r'isin:\s*"[^"]*",\s*name:\s*"([^"]*)",\s*data:\s*\[(.*?)\]\s*\}', html, re.S)
     if not series:
         return {}
     pts = lambda body: re.findall(r'\["(\d{8})",\s*([-\d.eE]+)(?:,\s*([-\d.eE]+))?\]', body)
     bench = next(({d: float(v) for d, v, _ in pts(body)} for name, body in series[1:] if "lyginamasis" in name.lower()), {})
-    return {f"{d[:4]}-{d[4:6]}-{d[6:]}": (float(u), bench.get(d)) for d, u, _ in pts(series[0][1]) if float(u) > 0}
+    return {f"{d[:4]}-{d[4:6]}-{d[6:]}": (float(u), bench.get(d), float(a) if a and float(a) > 0 else None) for d, u, a in pts(series[0][1]) if float(u) > 0}
 
 
 def series(page, fund) -> dict:
@@ -67,16 +68,21 @@ DEBUG = {}
 def plan(fund, web, have) -> tuple:
     """Grąžina (užpildymai {data: indeksas}, ataskaita)."""
     ours = {d: r for (d, f), r in have.items() if f == fund}
-    both = sorted(d for d, (_, b) in web.items() if b and d in ours and ours[d].get("benchmark_index"))
+    both = sorted(d for d, (_, b, _a) in web.items() if b and d in ours and ours[d].get("benchmark_index"))
     scale, ratios = 1.0, []
     if both:
         ratios = [float(ours[d]["benchmark_index"]) / web[d][1] for d in both[-60:]]
         scale = ratios[-1]
-    fills, bad_uv, fixes = {}, 0, {}
+    fills, bad_uv, fixes, gaps = {}, 0, {}, {}
     fix_from = (pillar3.u.today_vilnius() - timedelta(days=pillar3.FIX_DAYS)).isoformat()
-    for d, (uv, b) in sorted(web.items()):
+    for d, (uv, b, a) in sorted(web.items()):
         r = ours.get(d)
         if not r:
+            # Praleista diena (pvz. 2026-12-11 SEB sąraše nepaskelbė, bet istorijoje yra): visa eilutė iš oficialios istorijos.
+            # Tik kai jau turime ir vėlesnę dieną – naujausią dieną renka update.py su savo patikromis.
+            if ours and fix_from <= d < max(ours) and navdays.is_pub_day(date.fromisoformat(d)):
+                gaps[d] = {"date": d, "provider": "SEB", "fund": fund, "unit_value": uv,
+                           "net_assets": f"{a:.10g}" if a else None, "benchmark_index": round(b * scale, 6) if b else None}
             continue
         # Oficiali SEB istorija: paskutinių FIX_DAYS dienų klaidinga vieneto vertė (pvz. 2026-10-08 – praėjusios dienos)
         # pataisoma; senesni neatitikimai tik skaičiuojami (taisyklė 6).
@@ -92,8 +98,8 @@ def plan(fund, web, have) -> tuple:
            "web_last": max(web) if web else None, "overlap": len(both), "scale": scale,
            "scale_min": min(ratios) if ratios else None, "scale_max": max(ratios) if ratios else None,
            "fills": len(fills), "fill_from": min(fills) if fills else None, "fill_to": max(fills) if fills else None,
-           "uv_mismatch": bad_uv, "uv_fixed": len(fixes)}
-    return fills, fixes, rep
+           "uv_mismatch": bad_uv, "uv_fixed": len(fixes), "gap_days": sorted(gaps)}
+    return fills, fixes, gaps, rep
 
 
 def main(probe=False):
@@ -109,13 +115,14 @@ def main(probe=False):
                 print(f"SEB {fund} klaida: {str(exc)[:200]}")
                 continue
             ln.append(fund)
-            fills, fixes, rep = plan(fund, web, have)
+            fills, fixes, gaps, rep = plan(fund, web, have)
             report[fund] = rep
             print(fund, rep)
             if probe and fund == "SEB pensija 1975-1981":
                 DEBUG["sample"] = {d: web[d] for d in sorted(web)[-15:]}
                 DEBUG["cmp"] = {d: [have.get((d, fund), {}).get("unit_value"), have.get((d, fund), {}).get("benchmark_index"), *web[d]]
                                 for d in sorted(web) if "2026-09-22" <= d <= "2026-10-08"}
+            upd += [gaps[d] for d in sorted(gaps)]
             for d in sorted(set(fills) | set(fixes)):
                 r = dict(have[(d, fund)])
                 if d in fills:
