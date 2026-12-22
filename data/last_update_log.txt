@@ -1,20 +1,4 @@
-2-21
-ARTEA: gauta 23193 eil., nauja/pakeista 0; dar trūksta: Artea Stabilus 58+, Artea Subalansuotas 47+, Artea Ambicingas Active 16+, Artea Ambicingas 16+, Artea Ambicingas Index 16+
-GOINDEX: jau atnaujinta iki 2026-12-21
-
-Vilnius: 2026-12-22 14:16, laukiama diena: 2026-12-21
-SEB: gauta 8 eil., nauja/pakeista 0; dar trūksta: 8 fondų
-SWEDBANK: jau atnaujinta iki 2026-12-21
-LUMINOR: kitas bandymas vėliau (tarpas 75 min.)
-GOINDEX: jau atnaujinta iki 2026-12-21
-
-III pakopa – Vilnius: 2026-12-22 14:17, laukiama diena: 2026-12-21
-SEB: gauta 4 eil., nauja/pakeista 0; dar trūksta: SEB pensija 58+, SEB pensija 50+, SEB pensija 18+, SEB index. Klimato ateitis
-SWEDBANK: jau atnaujinta iki 2026-12-21
-LUMINOR: kitas bandymas vėliau (tarpas 75 min.)
-SEB: fondų puslapių nuorodos rastos 0: –
-SEB SEB index. Klimato ateitis: istorijos CSV 1295 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
-SEB SEB pensija 18+: istorijos CSV 5778 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
+l., tušti laukai (indeksas, aktyvai) papildyti 0 d.
 SEB SEB pensija 50+: istorijos CSV 1746 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
 SEB SEB pensija 58+: istorijos CSV 1731 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
 
@@ -244,4 +228,20 @@ SEB SEB index. Klimato ateitis: istorijos CSV 1295 eil., tušti laukai (indeksas
 SEB SEB pensija 18+: istorijos CSV 5778 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
 SEB SEB pensija 50+: istorijos CSV 1746 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
 SEB SEB pensija 58+: istorijos CSV 1731 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
+
+Vilnius: 2026-12-22 16:46, laukiama diena: 2026-12-21
+SEB: gauta 8 eil., nauja/pakeista 8; viskas iki 2026-12-21
+SWEDBANK: jau atnaujinta iki 2026-12-21
+LUMINOR: jau atnaujinta iki 2026-12-21
+GOINDEX: jau atnaujinta iki 2026-12-21
+
+III pakopa – Vilnius: 2026-12-22 16:47, laukiama diena: 2026-12-21
+SEB: gauta 4 eil., nauja/pakeista 4; viskas iki 2026-12-21
+SWEDBANK: jau atnaujinta iki 2026-12-21
+LUMINOR: jau atnaujinta iki 2026-12-21
+SEB: fondų puslapių nuorodos rastos 0: –
+SEB SEB index. Klimato ateitis: istorijos CSV 1296 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
+SEB SEB pensija 18+: istorijos CSV 5779 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
+SEB SEB pensija 50+: istorijos CSV 1747 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
+SEB SEB pensija 58+: istorijos CSV 1732 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
 
