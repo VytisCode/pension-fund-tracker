@@ -1273,3 +1273,7 @@ ts,src,ev,dd,n,msg
 2026-12-22T12:59,estr,fail,,,network: TimeoutError: The read operation timed out
 2026-12-22T13:29,nav.ALLIANZ,new,2026-12-21,8,
 2026-12-22T13:29,eonia,ok,,,vėl veikia
+2026-12-22T13:59,nav.ARTEA,new,2026-12-21,8,
+2026-12-22T13:59,p3.ARTEA,new,2026-12-21,5,
+2026-12-22T13:59,estr,ok,,,vėl veikia
+2026-12-22T13:59,idx.EUR_GOV7Y,fail,,,network: TimeoutError: The read operation timed out

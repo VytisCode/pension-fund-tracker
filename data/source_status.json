@@ -39,17 +39,17 @@
   "ok": "2026-12-22"
  },
  "estr": {
-  "err": "2026-12-22",
-  "kind": "network",
-  "msg": "TimeoutError: The read operation timed out",
-  "ok": "2026-12-22",
-  "since": "2026-12-22"
+  "ok": "2026-12-22"
  },
  "idx.EURUSD": {
   "ok": "2026-12-22"
  },
  "idx.EUR_GOV7Y": {
-  "ok": "2026-12-22"
+  "err": "2026-12-22",
+  "kind": "network",
+  "msg": "TimeoutError: The read operation timed out",
+  "ok": "2026-12-22",
+  "since": "2026-12-22"
  },
  "idx.MSCI_ACWI": {
   "ok": "2026-12-22"

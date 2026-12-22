@@ -5776,6 +5776,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-16,ARTEA,Artea Ambicingas 16+,1.2369,158439965.35,
 2026-12-17,ARTEA,Artea Ambicingas 16+,1.27,162688123.01,
 2026-12-18,ARTEA,Artea Ambicingas 16+,1.2864,164890927.14,
+2026-12-21,ARTEA,Artea Ambicingas 16+,1.2892,165261560.9,
 2004-12-20,ARTEA,Artea Ambicingas Active 16+,0.28962002,,
 2004-12-21,ARTEA,Artea Ambicingas Active 16+,0.28962002,,
 2004-12-22,ARTEA,Artea Ambicingas Active 16+,0.28962002,,
@@ -11342,6 +11343,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-16,ARTEA,Artea Ambicingas Active 16+,0.7211,40092730.26,
 2026-12-17,ARTEA,Artea Ambicingas Active 16+,0.735,40964750.95,
 2026-12-18,ARTEA,Artea Ambicingas Active 16+,0.743,41485785.66,
+2026-12-21,ARTEA,Artea Ambicingas Active 16+,0.7455,41597615.01,
 2024-11-05,ARTEA,Artea Ambicingas Index 16+,1.0,10590,
 2024-11-06,ARTEA,Artea Ambicingas Index 16+,1.0,62139.5,
 2024-11-07,ARTEA,Artea Ambicingas Index 16+,1.0016,62664.8,
@@ -11876,6 +11878,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-16,ARTEA,Artea Ambicingas Index 16+,1.1966,22856780.11,
 2026-12-17,ARTEA,Artea Ambicingas Index 16+,1.2336,23609707.76,
 2026-12-18,ARTEA,Artea Ambicingas Index 16+,1.2533,24021868.71,
+2026-12-21,ARTEA,Artea Ambicingas Index 16+,1.2571,24122469.91,
 2004-12-20,ARTEA,Artea Stabilus 58+,0.28962002,,
 2004-12-21,ARTEA,Artea Stabilus 58+,0.28962002,,
 2004-12-22,ARTEA,Artea Stabilus 58+,0.28962002,,
@@ -17442,6 +17445,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-16,ARTEA,Artea Stabilus 58+,0.5518,15740554.6,
 2026-12-17,ARTEA,Artea Stabilus 58+,0.551,15749334.8,
 2026-12-18,ARTEA,Artea Stabilus 58+,0.5513,15768821.98,
+2026-12-21,ARTEA,Artea Stabilus 58+,0.5512,15753215.37,
 2007-10-13,ARTEA,Artea Subalansuotas 47+,0.2896,,
 2007-10-14,ARTEA,Artea Subalansuotas 47+,0.2896,,
 2007-10-20,ARTEA,Artea Subalansuotas 47+,0.2896,,
@@ -23192,6 +23196,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-16,ARTEA,Artea Subalansuotas 47+,0.7808,45047879.76,
 2026-12-17,ARTEA,Artea Subalansuotas 47+,0.7895,45582550.23,
 2026-12-18,ARTEA,Artea Subalansuotas 47+,0.7943,45910058.65,
+2026-12-21,ARTEA,Artea Subalansuotas 47+,0.7951,46000685.94,
 2022-08-22,GOINDEX,Goindex pasaulio akcijų,1.0,,1.0
 2022-08-23,GOINDEX,Goindex pasaulio akcijų,1.0,,0.9964
 2022-08-24,GOINDEX,Goindex pasaulio akcijų,0.9999,,0.9977
