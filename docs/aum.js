@@ -6,7 +6,7 @@ addStrings({
   dcTitle: 'What changed the assets: return, reform payouts and other change', dcLead: 'The change in net assets over the chosen period (same funds and dates as the chart above) split into the investment return, pension reform payouts and other change – the remainder, which mixes contributions, other payouts and switches between funds and managers (these are not published separately in Lithuania). Calendar months.', dcShort: 'The period is shorter than one calendar month.',
   dc_ret: 'Return', dc_fl: 'Other change (excl. investment)', dc_pay: 'Reform payouts', dcNet: 'Total change', dcA0: 'Assets at start', dcA1: 'Assets at end', dcNote: 'Return = assets × change in unit value; flow = the rest of the daily change in assets. Flows on reform payout days are payouts (for quarters without daily data – estimated from the Bank of Lithuania quarter-end totals). Start + return + flows + payouts = end, within rounding and gaps in data.',
   chTitle: 'Net assets (AUM)',
-  chLead: 'How much money the funds manage. Daily net assets from the providers; where daily figures are not yet collected, quarter-end values from the Bank of Lithuania portfolio reports are used.',
+  chLead: 'How much money the funds manage. Daily net assets from the providers; where daily figures are not yet collected, quarter-end values from the Bank of Lithuania fund results tables are used.',
   gtTitle: 'Change in net assets',
   qtTitle: 'Net assets at quarter end, by fund', qtNow: 'Latest',
   qtNote: 'Net assets (€ m) of each fund on the last day of each quarter (the latest value on or before that day); the small figure is the change from the previous quarter. Pillar and age group follow the choice above the chart. Older quarters use Bank of Lithuania quarter-end data where daily figures are not available; “–” = no data for that fund.',
@@ -30,12 +30,12 @@ addStrings({
   xTabH: ['Paid out, €', 'Base, €', 'Share'], xGroup: 'Group',
   xNote: 'Flow = net assets − previous net assets × (unit value ÷ previous unit value): the part of the change in net assets not explained by the unit value (the market). Paid out = sum of flows on payout days; base = net assets just before the payout at the payout day’s unit value (first payout day); share = paid out ÷ base. “≈”: estimate from Bank of Lithuania quarter-end data.',
   quarter: q => appQ(q),
-  foot: 'Sources: providers’ daily net asset values (collected automatically), Bank of Lithuania quarterly portfolio reports. For information only, not investment advice.',
+  foot: 'Sources: providers’ daily net asset values (collected automatically), Bank of Lithuania quarterly fund results tables. For information only, not investment advice.',
 }, {
   dcTitle: 'Kas keitė turtą: grąža, reformos išmokos ir kitas pokytis', dcLead: 'Grynųjų aktyvų pokytis pasirinktu laikotarpiu (tie patys fondai ir datos kaip grafike viršuje), išskaidytas į investicijų grąžą, reformos išmokas ir kitą pokytį – likutį, kuriame kartu yra įmokos, kitos išmokos ir perėjimai tarp fondų bei valdytojų (Lietuvoje jie atskirai neskelbiami). Kalendoriniai mėnesiai.', dcShort: 'Laikotarpis trumpesnis nei vienas kalendorinis mėnuo.',
   dc_ret: 'Grąža', dc_fl: 'Kitas pokytis (be investicijų)', dc_pay: 'Reformos išmokos', dcNet: 'Pokytis iš viso', dcA0: 'Turtas pradžioje', dcA1: 'Turtas pabaigoje', dcNote: 'Grąža = turtas × vieneto vertės pokytis; srautas = likusi kasdienio turto pokyčio dalis. Srautai reformos išmokų dienomis – išmokos (ketvirčiams be kasdienių duomenų – įvertis iš LB ketvirčio pabaigos sumų). Pradžia + grąža + srautai + išmokos = pabaiga, paklaida – dėl apvalinimo ir duomenų spragų.',
   chTitle: 'Fondų turtas (AUM)',
-  chLead: 'Kiek pinigų valdo fondai. Kasdieniai grynieji aktyvai – iš bendrovių; kur kasdienių duomenų dar nerenkame, naudojamos ketvirčio pabaigos sumos iš Lietuvos banko portfelių ataskaitų.',
+  chLead: 'Kiek pinigų valdo fondai. Kasdieniai grynieji aktyvai – iš bendrovių; kur kasdienių duomenų dar nerenkame, naudojamos ketvirčio pabaigos grynieji aktyvai iš Lietuvos banko fondų rezultatų lentelių.',
   gtTitle: 'Turto pokytis',
   qtTitle: 'Turtas ketvirčių pabaigose pagal fondą', qtNow: 'Naujausia',
   qtNote: 'Kiekvieno fondo turtas (mln. €) paskutinę ketvirčio dieną (paskutinė žinoma reikšmė iki tos dienos); mažas skaičius – pokytis nuo ankstesnio ketvirčio. Pakopa ir amžiaus grupė – kaip pasirinkta virš grafiko. Senesniems ketvirčiams, kur kasdienių duomenų nėra, naudojami Lietuvos banko ketvirčio pabaigos duomenys; „–“ = to fondo duomenų nėra.',
@@ -59,7 +59,7 @@ addStrings({
   xTabH: ['Išmokėta, €', 'Bazė, €', 'Dalis'], xGroup: 'Grupė',
   xNote: 'Srautas = grynieji aktyvai − ankstesni grynieji aktyvai × (vieneto vertė ÷ ankstesnė vieneto vertė): turto pokyčio dalis, kurios nepaaiškina vieneto vertės (rinkos) pokytis. Išmokėta = srautų suma išmokėjimo dienomis; bazė = turtas prieš pat išmokėjimą, perskaičiuotas išmokėjimo dienos vieneto verte (pirmą išmokėjimo dieną); dalis = išmokėta ÷ bazė. „≈“: įvertis iš Lietuvos banko ketvirčio pabaigos duomenų.',
   quarter: q => appQ(q),
-  foot: 'Šaltiniai: bendrovių skelbiami kasdieniai grynieji aktyvai (renkami automatiškai), Lietuvos banko ketvirtinės portfelių ataskaitos. Informacinė medžiaga, ne investavimo rekomendacija.',
+  foot: 'Šaltiniai: bendrovių skelbiami kasdieniai grynieji aktyvai (renkami automatiškai), Lietuvos banko ketvirtinės fondų rezultatų lentelės. Informacinė medžiaga, ne investavimo rekomendacija.',
 });
 
 addStrings({
@@ -614,13 +614,13 @@ function decompBook() {
     sum.push([l, { t: 'n', v: v(8), f: `SUMIFS(${rg('I')},${q})`, z: M }, { t: 'n', v: v(9, no), f: `SUMIFS(${rg('J')},${q},${rg('K')},"${no}")`, z: M },
       { t: 'n', v: v(9, yes), f: `SUMIFS(${rg('J')},${q},${rg('K')},"${yes}")`, z: M }, { t: 'n', v: v(8) + v(9), f: `B${n}+C${n}+D${n}`, z: M }]); });
   const meth = L ? [['Metodika ir šaltiniai'], [], ['Laikotarpis', `${Math.floor(k0 / 12)}-${String(k0 % 12 + 1).padStart(2, '0')} – ${Math.floor(k1 / 12)}-${String(k1 % 12 + 1).padStart(2, '0')} (pagal taško pabaigos datos mėnesį)`], ['Atsisiųsta', String(AUM.generated)],
-    ['Šaltinis', 'Valdytojų skelbiami grynieji aktyvai ir vieneto vertės; kol nebuvo kasdienių duomenų – Lietuvos banko ketvirčio pabaigos portfelių sumos.'], [],
+    ['Šaltinis', 'Valdytojų skelbiami grynieji aktyvai ir vieneto vertės; kol nebuvo kasdienių duomenų – Lietuvos banko ketvirčio pabaigos grynieji aktyvai.'], [],
     ['Grąža', 'Turtas pradžioje × (vieneto vertė pabaigoje ÷ vieneto vertė pradžioje − 1) – kiek turtas būtų pasikeitęs be jokių srautų.'],
     ['Srautas', 'Turtas pabaigoje − turtas pradžioje × vieneto vertės pokytis: įmokos, perėjimai tarp fondų ir valdytojų, išmokos.'],
     ['Reformos išmoka', '„taip“ – srautas reformos išmokų dieną (ar LB ketvirčio įvertis tame ketvirtyje), žr. puslapio skyrių „Išmokėjimai“.'],
     ['Suvestinė', 'SUMIFS iš lapo „Taškai“ pagal eilutę; pokytis iš viso = grąža + srautai + išmokos.']]
     : [['Methodology and sources'], [], ['Period', `${Math.floor(k0 / 12)}-${String(k0 % 12 + 1).padStart(2, '0')} – ${Math.floor(k1 / 12)}-${String(k1 % 12 + 1).padStart(2, '0')} (by the month of each point's end date)`], ['Downloaded', String(AUM.generated)],
-    ['Source', 'Net assets and unit values published by the managers; before daily data – Bank of Lithuania quarter-end portfolio totals.'], [],
+    ['Source', 'Net assets and unit values published by the managers; before daily data – Bank of Lithuania quarter-end net assets.'], [],
     ['Return', 'Assets at start × (unit value at end ÷ unit value at start − 1) – how assets would have changed with no flows.'],
     ['Flow', 'Assets at end − assets at start × unit value change: contributions, switches between funds and managers, payouts.'],
     ['Reform payout', '“yes” – the flow on a reform payout day (or the LB quarterly estimate in that quarter), see the “Payouts” section.'],

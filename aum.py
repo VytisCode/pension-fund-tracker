@@ -65,6 +65,14 @@ def read_lb_totals():
             for r in csv.DictReader(f):
                 tot[r["fund_code"]][r["date"]] += float(r["value"])
                 meta[r["fund_code"]] = (r["pillar"], LB_PROVIDER[r["provider"]])
+    # Grynieji aktyvai iš LB rezultatų lentelių – tikslūs; portfelio pozicijų suma nuo jų skiriasi (Luminor 2025-12-31 835,9 vs 840,7 mln. €;
+    # Swedbank 2026-06-30 portfelyje jau be liepos išmokos: 1 922 vs 2 201 mln. €). Portfelio suma lieka tik ten, kur rezultatų nėra.
+    res = ROOT / "data" / "lb_results_history.csv"
+    if res.exists():
+        with res.open(encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                if r["kind"] == "fund" and r["code"] in tot and r["date"] in tot[r["code"]] and float(r["nav_meur"] or 0) > 0:
+                    tot[r["code"]][r["date"]] = float(r["nav_meur"]) * 1e6
     return tot, meta
 
 

@@ -71,7 +71,7 @@ const XL = (() => {
       const fr = sh.o.freeze && (sh.o.freeze.r || sh.o.freeze.c) ? sh.o.freeze : null, pane = fr ? `<pane${fr.c ? ` xSplit="${fr.c}"` : ''}${fr.r ? ` ySplit="${fr.r}"` : ''} topLeftCell="${col(fr.c || 0)}${(fr.r || 0) + 1}" activePane="${fr.r && fr.c ? 'bottomRight' : fr.r ? 'bottomLeft' : 'topRight'}" state="frozen"/>`
         // kiekvienam langui – savo žymėjimas, kaip rašo pats Excel; be jo Excel kopijuojant rašo „This action won't work on multiple selections“
         + (fr.r && fr.c ? `<selection pane="topRight" activeCell="${col(fr.c)}1" sqref="${col(fr.c)}1"/><selection pane="bottomLeft" activeCell="A${fr.r + 1}" sqref="A${fr.r + 1}"/>` : '')
-        + `<selection pane="${fr.r && fr.c ? 'bottomRight' : fr.r ? 'bottomLeft' : 'topRight'}" activeCell="${col(fr.c || 0)}${(fr.r || 0) + 1}" sqref="${col(fr.c || 0)}${(fr.r || 0) + 1}"/>` : '<selection activeCell="A1" sqref="A1"/>';
+        + `<selection pane="${fr.r && fr.c ? 'bottomRight' : fr.r ? 'bottomLeft' : 'topRight'}" activeCell="${col(fr.c || 0)}${(fr.r || 0) + 1}" sqref="${col(fr.c || 0)}${(fr.r || 0) + 1}"/>` : `<selection activeCell="${sh.o.sel ? sh.o.sel.split(':')[0] : 'A1'}" sqref="${sh.o.sel || 'A1'}"/>`;   // o.sel – iš karto pažymėtas blokas
       const cols = (sh.o.cols || []).map((w, i) => w ? `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>` : '').join('');
       const merges = (sh.o.merges || []);
       // sąlyginis formatavimas (2026-12-07): o.cf = [{ ref, scale: [min, max] } | { ref, scale: [min, vid, max], mid } | { ref, eq: '"OW"', fill, font }]
