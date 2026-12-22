@@ -79,15 +79,16 @@ class SwedBankPerformanceScraper(BaseScraper):
                 pass
 
     def extract_fondo_dydis(self, text: str):
-        """Extract numeric fund-size value from details page text."""
+        """„Fondo dydis (data): suma“ → (data YYYY-MM-DD, suma). Data būtina: 2026-12-01 puslapis dar rodė 11-30 turtą,
+        o vieneto vertė jau buvo naujos dienos – turtas buvo įrašytas prie ne tos dienos."""
         pattern = re.compile(
-            r"Fondo\s+dydis\s*\([^)]+\):?\s*([0-9\s\u00A0.,]+)\s*EUR",
+            r"Fondo\s+dydis\s*\(([^)]+)\):?\s*([0-9\s\u00A0.,]+)\s*EUR",
             re.IGNORECASE,
         )
         match = pattern.search(text)
         if not match:
             return None
-        return " ".join(match.group(1).replace("\u00A0", " ").split()) + " EUR"
+        return self.normalize_date_text(match.group(1)), " ".join(match.group(2).replace("\u00A0", " ").split()) + " EUR"
 
     def collect_fund_sizes(self, page, fund_names):
         """Open each fund details page and capture Fondo dydis value."""
@@ -189,7 +190,11 @@ class SwedBankPerformanceScraper(BaseScraper):
         if results:
             fund_sizes = self.collect_fund_sizes(page, [item["Fund name"] for item in results])
             for item in results:
-                item["Fondo dydis value"] = fund_sizes.get(item["Fund name"])
+                day, size = fund_sizes.get(item["Fund name"]) or ("", None)
+                if size and day != item["Date"]:
+                    print(f"    {item['Fund name']}: fondo dydis yra {day} dienos, o GAV – {item['Date']}; turtas neįrašomas")
+                    size = None
+                item["Fondo dydis value"] = size
 
             df = pd.DataFrame(results)
             df["GAV"] = pd.to_numeric(

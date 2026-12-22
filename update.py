@@ -275,12 +275,34 @@ def record_corrections(items: list) -> None:
             w.writerow([ts, it["date"], it["fund"], it["old"], it["new"], it["source"]])
 
 
+ASSET_REVISIONS = ROOT / "data" / "asset_revisions.csv"
+
+
+def record_asset_revisions(items: list) -> None:
+    """Valdytojo vėliau pakeistos grynųjų aktyvų sumos (mūsų reikšmė lieka pirmoji). Ta pati pora neįrašoma antrą kartą."""
+    import csv
+    cols = ["ts", "date", "fund", "kept", "manager_new"]
+    seen, new = set(), not ASSET_REVISIONS.exists()
+    if not new:
+        with open(ASSET_REVISIONS, newline="", encoding="utf-8") as fh:
+            seen = {(r["date"], r["fund"], r["manager_new"]) for r in csv.DictReader(fh)}
+    items = [it for it in items if (it["date"], it["fund"], str(it["new"])) not in seen]
+    if not items:
+        return
+    with open(ASSET_REVISIONS, "a", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        if new:
+            w.writerow(cols)
+        ts = datetime.now(TZ).strftime("%Y-%m-%d %H:%M")
+        w.writerows([ts, it["date"], it["fund"], it["old"], it["new"]] for it in items)
+
+
 def commit_rows(provider: str, new_rows: list, existing: dict, expected: date, log: list) -> int:
     """Patikrina eilutes ir įrašo. Grąžina nauja/pakeista eilučių skaičių."""
     known = {fund for (_, fund), r in existing.items() if r["provider"] == provider}
     today = today_vilnius()
     earliest = (expected - timedelta(days=10)).isoformat()
-    accepted = []
+    accepted, revised = [], []
     stale = stale_batch([r for r in new_rows if r.get("fund") in known], existing, log)
     for row in new_rows:
         fund, day = row["fund"], row["date"]
@@ -307,13 +329,23 @@ def commit_rows(provider: str, new_rows: list, existing: dict, expected: date, l
                 log.append(f"  ! {fund} {day}: pokytis {change:.1%} per didelis (buvo {last['unit_value']}, dabar {unit}) – praleista")
                 continue
         old = existing.get((day, fund))
+        # Jau įrašytas turtas neperrašomas (taisyklė 6); valdytojo vėliau pakeista suma – į data/asset_revisions.csv
+        # (2026-12-22 Swedbank ryte pakeitė 12-18 turtą, ir savininko atsisiųsti skaičiai nebesutapo su svetaine).
+        assets = clean_assets(row.get("net_assets"))
+        if assets and old and old.get("net_assets"):
+            if abs(float(assets) - float(old["net_assets"])) >= 0.01:
+                revised.append({"date": day, "fund": fund, "old": old["net_assets"], "new": assets})
+            assets = old["net_assets"]
         merged = {
             "date": day, "provider": provider, "fund": fund, "unit_value": unit,
-            "net_assets": clean_assets(row.get("net_assets")) or (old or {}).get("net_assets") or None,
+            "net_assets": assets or (old or {}).get("net_assets") or None,
             "benchmark_index": row.get("benchmark_index") or (old or {}).get("benchmark_index") or None,
         }
         accepted.append(merged)
     changed = store.upsert(accepted)
+    record_asset_revisions(revised)
+    if revised:
+        log.append(f"  {provider}: valdytojas pakeitė jau įrašytą turtą ({len(revised)} fondų) – neperrašyta, žr. data/asset_revisions.csv")
     for row in accepted:
         existing[(row["date"], row["fund"])] = {k: ("" if v is None else str(v)) for k, v in row.items()}
     return changed
@@ -461,6 +493,8 @@ def run_group(providers: list, fetchers: dict) -> int:
     attempted = False
     for provider in providers:
         missing = missing_funds(existing, provider, expected)
+        if not missing and provider == "SWEDBANK":   # vertė yra, bet puslapis dar rodė ankstesnės dienos turtą – bandoma vėl
+            missing = sorted(f for (d, f), r in existing.items() if d == expected.isoformat() and r["provider"] == provider and not r.get("net_assets"))
         if not missing:
             log.append(f"{provider}: jau atnaujinta iki {expected}")
             continue
