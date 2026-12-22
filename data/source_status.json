@@ -50,18 +50,10 @@
   "since": "2026-12-22"
  },
  "idx.EURUSD": {
-  "err": "2026-12-22",
-  "kind": "network",
-  "msg": "HTTPError: HTTP Error 504: Gateway Time-out",
-  "ok": "2026-12-22",
-  "since": "2026-12-22"
+  "ok": "2026-12-22"
  },
  "idx.EUR_GOV7Y": {
-  "err": "2026-12-22",
-  "kind": "network",
-  "msg": "HTTPError: HTTP Error 504: Gateway Time-out",
-  "ok": "2026-12-22",
-  "since": "2026-12-22"
+  "ok": "2026-12-22"
  },
  "idx.MSCI_ACWI": {
   "ok": "2026-12-22"
@@ -70,11 +62,7 @@
   "ok": "2026-12-22"
  },
  "idx.SP500": {
-  "err": "2026-12-22",
-  "kind": "other",
-  "msg": "RuntimeError: nėra ECB EUR/USD kurso",
-  "ok": "2026-12-22",
-  "since": "2026-12-22"
+  "ok": "2026-12-22"
  },
  "idx.SP500_PR": {
   "detail": "CNBC",
