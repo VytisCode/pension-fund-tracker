@@ -16,7 +16,6 @@
   <div class="top-actions" id="actions">
     <button class="btn" type="button" id="btnShare"></button>
     <button class="btn" type="button" id="btnXlsx"></button>
-    <span class="xlday"><button class="btn" type="button" id="btnXlsxDay"></button><input type="date" id="xlDate" class="small-in" style="width:auto"></span>
     <span class="xlday xltpl"><button class="btn" type="button" id="btnXlsxTpl"></button><input type="date" id="xlFrom" class="small-in" style="width:auto"><input type="date" id="xlTo" class="small-in" style="width:auto"></span>
     <span class="note" id="xlTplNote" aria-live="polite"></span>
     <button class="btn" type="button" id="btnPrint"></button>
@@ -144,13 +143,13 @@
   <footer id="foot"></footer>
 </div>
 <div id="pop" role="tooltip"></div>
-<script src="data.js?v=d67746ae"></script>
+<script src="data.js?v=1dd9f8da"></script>
 <script src="data_idx.js?v=2e84011c"></script>
 <script src="data_fee.js?v=0e639ac4"></script>
 <script src="data_cpi.js?v=e2447155"></script>
 <script src="events.js?v=37e94529"></script>
 <script src="common.js?v=2d7064ac"></script>
-<script>var PLX = {"c": "LT", "pl": "II", "page": "baltic_lt"};</script><script src="perf.js?v=60f9867c"></script>
+<script>var PLX = {"c": "LT", "pl": "II", "page": "baltic_lt"};</script><script src="perf.js?v=f3ecf63a"></script>
 <script>/* Rinkos įžvalgoms reikalingi bendri pavadinimai (Kelio į pensiją puslapyje jie – journey.js) */
 var JDATA = { generated: DATA.generated }, MGRS = ['SEB', 'SWEDBANK', 'ARTEA', 'LUMINOR', 'ALLIANZ', 'GOINDEX'], MLABEL = { ALLIANZ: 'Allianz', ARTEA: 'Artea', GOINDEX: 'Goindex', LUMINOR: 'Luminor', SEB: 'SEB', SWEDBANK: 'Swedbank' };
 var LAST = Math.max(...DATA.groups.flatMap(g => g.funds.map(f => f.d[f.d.length - 1]))), yearOf = d => new Date(d * DAY).getUTCFullYear(), dots = d => iso(d).replace(/-/g, '.');
