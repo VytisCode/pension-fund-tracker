@@ -36,10 +36,18 @@
   "ok": "2026-12-22"
  },
  "eonia": {
-  "ok": "2026-12-22"
+  "err": "2026-12-22",
+  "kind": "network",
+  "msg": "TimeoutError: The read operation timed out",
+  "ok": "2026-12-22",
+  "since": "2026-12-22"
  },
  "estr": {
-  "ok": "2026-12-22"
+  "err": "2026-12-22",
+  "kind": "network",
+  "msg": "TimeoutError: The read operation timed out",
+  "ok": "2026-12-22",
+  "since": "2026-12-22"
  },
  "idx.EURUSD": {
   "ok": "2026-12-22"
