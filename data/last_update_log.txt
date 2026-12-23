@@ -1,10 +1,4 @@
-CSV 1295 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
-SEB SEB pensija 18+: istorijos CSV 5778 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
-SEB SEB pensija 50+: istorijos CSV 1746 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
-SEB SEB pensija 58+: istorijos CSV 1731 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
-
-Vilnius: 2026-12-22 16:16, laukiama diena: 2026-12-21
-SEB: gauta 8 eil., nauja/pakeista 0; dar trūksta: 8 fondų
+ gauta 8 eil., nauja/pakeista 0; dar trūksta: 8 fondų
 SWEDBANK: jau atnaujinta iki 2026-12-21
 LUMINOR: jau atnaujinta iki 2026-12-21
 GOINDEX: jau atnaujinta iki 2026-12-21
@@ -233,4 +227,15 @@ GOINDEX: jau atnaujinta iki 2026-12-22
 III pakopa – Vilnius: 2026-12-23 14:16, laukiama diena: 2026-12-22
 ARTEA: gauta 23203 eil., nauja/pakeista 5; viskas iki 2026-12-22
 GOINDEX: jau atnaujinta iki 2026-12-22
+
+Vilnius: 2026-12-23 14:46, laukiama diena: 2026-12-22
+SEB: jau atnaujinta iki 2026-12-22
+SWEDBANK: jau atnaujinta iki 2026-12-22
+LUMINOR: gauta 8 eil., nauja/pakeista 8; viskas iki 2026-12-22
+GOINDEX: jau atnaujinta iki 2026-12-22
+
+III pakopa – Vilnius: 2026-12-23 14:46, laukiama diena: 2026-12-22
+SEB: jau atnaujinta iki 2026-12-22
+SWEDBANK: jau atnaujinta iki 2026-12-22
+LUMINOR: gauta 5 eil., nauja/pakeista 5; viskas iki 2026-12-22
 
