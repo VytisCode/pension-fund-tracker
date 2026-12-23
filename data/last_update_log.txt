@@ -1,4 +1,6 @@
-praleista
+sta
+  ! Artea pensija 2003-2009: netinkama data 2026-12-07 – praleista
+  ! Artea pensija 2003-2009: netinkama data 2026-12-08 – praleista
   ! Artea pensija 2003-2009: netinkama data 2026-12-09 – praleista
   ! Artea pensija 2003-2009: netinkama data 2026-12-10 – praleista
   ! Artea pensija 1961-1967: netinkama data 2026-12-04 – praleista
@@ -169,7 +171,7 @@ Swedbank Pensijos fondas 18+: fondo dydis – Page.wait_for_url: Timeout 30000ms
 waiting for na
 Swedbank: fondo dydis nuskaitytas 6 iš 6
 
-Vilnius: 2026-12-23 13:46, laukiama diena: 2026-12-22
+Vilnius: 2026-12-23 13:58, laukiama diena: 2026-12-22
   ! Artea pensija 2003-2009: netinkama data 2026-12-04 – praleista
   ! Artea pensija 2003-2009: netinkama data 2026-12-07 – praleista
   ! Artea pensija 2003-2009: netinkama data 2026-12-08 – praleista
@@ -222,18 +224,17 @@ ARTEA: gauta 96 eil., nauja/pakeista 0; dar trūksta: 8 fondų
 ALLIANZ: gauta 40 eil., nauja/pakeista 8; viskas iki 2026-12-22
 GOINDEX: jau atnaujinta iki 2026-12-22
 
-III pakopa – Vilnius: 2026-12-23 13:46, laukiama diena: 2026-12-22
+III pakopa – Vilnius: 2026-12-23 13:59, laukiama diena: 2026-12-22
 ARTEA: gauta 23198 eil., nauja/pakeista 0; dar trūksta: Artea Stabilus 58+, Artea Subalansuotas 47+, Artea Ambicingas Active 16+, Artea Ambicingas 16+, Artea Ambicingas Index 16+
 GOINDEX: jau atnaujinta iki 2026-12-22
 
-Vilnius: 2026-12-23 13:46, laukiama diena: 2026-12-22
-  ! 2026-12-22: visų 8 fondų vertės lygiai tokios pat kaip ankstesnę dieną – tikėtina, kad valdytojas dar neatnaujino; neįrašoma
-SEB: gauta 8 eil., nauja/pakeista 0; dar trūksta: 8 fondų
+Vilnius: 2026-12-23 13:59, laukiama diena: 2026-12-22
+SEB: gauta 8 eil., nauja/pakeista 8; viskas iki 2026-12-22
 SWEDBANK: jau atnaujinta iki 2026-12-22
 LUMINOR: kitas bandymas vėliau (tarpas 75 min.)
 GOINDEX: jau atnaujinta iki 2026-12-22
 
-III pakopa – Vilnius: 2026-12-23 13:47, laukiama diena: 2026-12-22
+III pakopa – Vilnius: 2026-12-23 14:00, laukiama diena: 2026-12-22
 SEB: gauta 4 eil., nauja/pakeista 4; viskas iki 2026-12-22
 SWEDBANK: jau atnaujinta iki 2026-12-22
 LUMINOR: kitas bandymas vėliau (tarpas 75 min.)
