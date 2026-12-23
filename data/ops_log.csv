@@ -1309,3 +1309,6 @@ ts,src,ev,dd,n,msg
 2026-12-23T12:12,nav.SEB,new,2026-12-22,8,
 2026-12-23T12:12,p3.SEB,new,2026-12-22,4,
 2026-12-23T12:12,idx.EUR_GOV7Y,fail,,,network: HTTPError: HTTP Error 504: Gateway Time-out
+2026-12-23T12:23,nav.ARTEA,new,2026-12-22,8,
+2026-12-23T12:23,p3.ARTEA,new,2026-12-22,5,
+2026-12-23T12:23,idx.EUR_GOV7Y,ok,,,vėl veikia
