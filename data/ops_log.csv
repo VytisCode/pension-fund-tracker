@@ -1323,3 +1323,5 @@ ts,src,ev,dd,n,msg
 2026-12-24T15:22,idx.SP500,fail,,,other: RuntimeError: nėra ECB EUR/USD kurso
 2026-12-24T15:53,idx.EURUSD,ok,,,vėl veikia
 2026-12-24T15:53,idx.SP500,ok,,,vėl veikia
+2026-12-24T16:51,idx.MSCI_ACWI,fail,,,blocked: HTTPError: HTTP Error 403: Forbidden
+2026-12-24T16:51,idx.MSCI_WORLD,fail,,,blocked: HTTPError: HTTP Error 403: Forbidden
