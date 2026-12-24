@@ -45,21 +45,17 @@
   "ok": "2026-12-24"
  },
  "idx.EUR_GOV7Y": {
-  "ok": "2026-12-24"
+  "err": "2026-12-24",
+  "kind": "network",
+  "msg": "TimeoutError: The read operation timed out",
+  "ok": "2026-12-24",
+  "since": "2026-12-24"
  },
  "idx.MSCI_ACWI": {
-  "err": "2026-12-24",
-  "kind": "blocked",
-  "msg": "HTTPError: HTTP Error 403: Forbidden",
-  "ok": "2026-12-24",
-  "since": "2026-12-24"
+  "ok": "2026-12-24"
  },
  "idx.MSCI_WORLD": {
-  "err": "2026-12-24",
-  "kind": "blocked",
-  "msg": "HTTPError: HTTP Error 403: Forbidden",
-  "ok": "2026-12-24",
-  "since": "2026-12-24"
+  "ok": "2026-12-24"
  },
  "idx.SP500": {
   "ok": "2026-12-24"

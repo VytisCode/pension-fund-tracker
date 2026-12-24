@@ -1325,3 +1325,6 @@ ts,src,ev,dd,n,msg
 2026-12-24T15:53,idx.SP500,ok,,,vėl veikia
 2026-12-24T16:51,idx.MSCI_ACWI,fail,,,blocked: HTTPError: HTTP Error 403: Forbidden
 2026-12-24T16:51,idx.MSCI_WORLD,fail,,,blocked: HTTPError: HTTP Error 403: Forbidden
+2026-12-24T17:44,idx.EUR_GOV7Y,fail,,,network: TimeoutError: The read operation timed out
+2026-12-24T17:44,idx.MSCI_ACWI,ok,,,vėl veikia
+2026-12-24T17:44,idx.MSCI_WORLD,ok,,,vėl veikia
