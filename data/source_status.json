@@ -45,11 +45,7 @@
   "ok": "2026-12-25"
  },
  "idx.EUR_GOV7Y": {
-  "err": "2026-12-25",
-  "kind": "network",
-  "msg": "TimeoutError: The read operation timed out",
-  "ok": "2026-12-25",
-  "since": "2026-12-25"
+  "ok": "2026-12-25"
  },
  "idx.MSCI_ACWI": {
   "ok": "2026-12-25"
