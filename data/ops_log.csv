@@ -1337,3 +1337,5 @@ ts,src,ev,dd,n,msg
 2026-12-25T12:52,idx.EUR_GOV7Y,ok,,,vėl veikia
 2026-12-25T14:23,idx.EURUSD,fail,,,network: TimeoutError: The read operation timed out
 2026-12-25T14:23,idx.SP500,fail,,,other: RuntimeError: nėra ECB EUR/USD kurso
+2026-12-25T14:53,idx.EURUSD,ok,,,vėl veikia
+2026-12-25T14:53,idx.SP500,ok,,,vėl veikia
