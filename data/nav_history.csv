@@ -497,6 +497,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-18,ALLIANZ,Allianz D1 gimusiems 2003-2009 m.,1.1589,2262809.8,
 2026-12-21,ALLIANZ,Allianz D1 gimusiems 2003-2009 m.,1.1682,2279233.55,
 2026-12-22,ALLIANZ,Allianz D1 gimusiems 2003-2009 m.,1.1694,2279592.9,
+2026-12-23,ALLIANZ,Allianz D1 gimusiems 2003-2009 m.,1.1767,2293820.32,
 2019-01-02,ALLIANZ,Allianz S turto išsaugojimo,1.0,,
 2019-01-03,ALLIANZ,Allianz S turto išsaugojimo,1.0,,
 2019-01-04,ALLIANZ,Allianz S turto išsaugojimo,1.0,,
@@ -2504,6 +2505,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-18,ALLIANZ,Allianz S turto išsaugojimo,1.1774,31649979.07,
 2026-12-21,ALLIANZ,Allianz S turto išsaugojimo,1.1786,31655160.62,
 2026-12-22,ALLIANZ,Allianz S turto išsaugojimo,1.1782,31620401.69,
+2026-12-23,ALLIANZ,Allianz S turto išsaugojimo,1.1787,31635307.17,
 2019-01-02,ALLIANZ,Allianz X1 gimusiems 1961-1967 m.,1.0,,
 2019-01-03,ALLIANZ,Allianz X1 gimusiems 1961-1967 m.,1.0,,
 2019-01-04,ALLIANZ,Allianz X1 gimusiems 1961-1967 m.,1.0,,
@@ -4511,6 +4513,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-18,ALLIANZ,Allianz X1 gimusiems 1961-1967 m.,1.4326,146217942.6,
 2026-12-21,ALLIANZ,Allianz X1 gimusiems 1961-1967 m.,1.4368,146475710.51,
 2026-12-22,ALLIANZ,Allianz X1 gimusiems 1961-1967 m.,1.4367,146255970.52,
+2026-12-23,ALLIANZ,Allianz X1 gimusiems 1961-1967 m.,1.4382,146311871.84,
 2019-01-02,ALLIANZ,Allianz X2 gimusiems 1968-1974 m.,1.0,,
 2019-01-03,ALLIANZ,Allianz X2 gimusiems 1968-1974 m.,1.0,,
 2019-01-04,ALLIANZ,Allianz X2 gimusiems 1968-1974 m.,1.0,,
@@ -6518,6 +6521,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-18,ALLIANZ,Allianz X2 gimusiems 1968-1974 m.,1.9297,166575783.38,
 2026-12-21,ALLIANZ,Allianz X2 gimusiems 1968-1974 m.,1.9424,167671406.02,
 2026-12-22,ALLIANZ,Allianz X2 gimusiems 1968-1974 m.,1.9426,167654097.02,
+2026-12-23,ALLIANZ,Allianz X2 gimusiems 1968-1974 m.,1.949,168203783.48,
 2019-01-02,ALLIANZ,Allianz X3 gimusiems 1975-1981 m.,1.0,,
 2019-01-03,ALLIANZ,Allianz X3 gimusiems 1975-1981 m.,1.0,,
 2019-01-04,ALLIANZ,Allianz X3 gimusiems 1975-1981 m.,1.0,,
@@ -8525,6 +8529,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-18,ALLIANZ,Allianz X3 gimusiems 1975-1981 m.,2.2043,171923440.75,
 2026-12-21,ALLIANZ,Allianz X3 gimusiems 1975-1981 m.,2.2271,173696713.1,
 2026-12-22,ALLIANZ,Allianz X3 gimusiems 1975-1981 m.,2.228,173753311.89,
+2026-12-23,ALLIANZ,Allianz X3 gimusiems 1975-1981 m.,2.2412,174785011.91,
 2019-01-02,ALLIANZ,Allianz Y1 gimusiems 1982-1988 m.,1.0,,
 2019-01-03,ALLIANZ,Allianz Y1 gimusiems 1982-1988 m.,1.0,,
 2019-01-04,ALLIANZ,Allianz Y1 gimusiems 1982-1988 m.,1.0,,
@@ -10532,6 +10537,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-18,ALLIANZ,Allianz Y1 gimusiems 1982-1988 m.,2.2329,140331097.29,
 2026-12-21,ALLIANZ,Allianz Y1 gimusiems 1982-1988 m.,2.253,141575232.89,
 2026-12-22,ALLIANZ,Allianz Y1 gimusiems 1982-1988 m.,2.2548,141714279.68,
+2026-12-23,ALLIANZ,Allianz Y1 gimusiems 1982-1988 m.,2.269,142629735.19,
 2019-01-02,ALLIANZ,Allianz Y2 gimusiems 1989-1995 m.,1.0,,
 2019-01-03,ALLIANZ,Allianz Y2 gimusiems 1989-1995 m.,1.0,,
 2019-01-04,ALLIANZ,Allianz Y2 gimusiems 1989-1995 m.,1.0,,
@@ -12539,6 +12545,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-18,ALLIANZ,Allianz Y2 gimusiems 1989-1995 m.,2.2186,75352003.64,
 2026-12-21,ALLIANZ,Allianz Y2 gimusiems 1989-1995 m.,2.2373,75975437.91,
 2026-12-22,ALLIANZ,Allianz Y2 gimusiems 1989-1995 m.,2.2396,76053913.48,
+2026-12-23,ALLIANZ,Allianz Y2 gimusiems 1989-1995 m.,2.2531,76501250.89,
 2019-01-02,ALLIANZ,Allianz Y3 gimusiems 1996-2002 m.,1.0,,
 2019-01-03,ALLIANZ,Allianz Y3 gimusiems 1996-2002 m.,1.0,,
 2019-01-04,ALLIANZ,Allianz Y3 gimusiems 1996-2002 m.,1.0,,
@@ -14546,6 +14553,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-18,ALLIANZ,Allianz Y3 gimusiems 1996-2002 m.,2.2178,30699125.39,
 2026-12-21,ALLIANZ,Allianz Y3 gimusiems 1996-2002 m.,2.237,30963102.79,
 2026-12-22,ALLIANZ,Allianz Y3 gimusiems 1996-2002 m.,2.2385,30976598.81,
+2026-12-23,ALLIANZ,Allianz Y3 gimusiems 1996-2002 m.,2.2522,31161736.67,
 2019-01-02,ARTEA,Artea pensija 1961-1967,1,0,
 2019-01-03,ARTEA,Artea pensija 1961-1967,1,0,
 2019-01-04,ARTEA,Artea pensija 1961-1967,1,0,
@@ -30423,6 +30431,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-18,GOINDEX,Goindex pensija 1961-1967,1.2779,9578840.15,
 2026-12-21,GOINDEX,Goindex pensija 1961-1967,1.2784,9582160.54,
 2026-12-22,GOINDEX,Goindex pensija 1961-1967,1.2768,9571517.44,
+2026-12-23,GOINDEX,Goindex pensija 1961-1967,1.2784,9579126.59,
 2022-08-22,GOINDEX,Goindex pensija 1968-1974,1.0,,1.0
 2022-08-23,GOINDEX,Goindex pensija 1968-1974,1.0,,1.0
 2022-08-24,GOINDEX,Goindex pensija 1968-1974,1.0,,1.0
@@ -31515,6 +31524,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-18,GOINDEX,Goindex pensija 1968-1974,1.6044,33211441.21,
 2026-12-21,GOINDEX,Goindex pensija 1968-1974,1.6111,33350161.77,
 2026-12-22,GOINDEX,Goindex pensija 1968-1974,1.6069,33263649.88,
+2026-12-23,GOINDEX,Goindex pensija 1968-1974,1.6173,33462935.21,
 2022-08-22,GOINDEX,Goindex pensija 1975-1981,1.0,,1.0
 2022-08-23,GOINDEX,Goindex pensija 1975-1981,1.0,,1.0
 2022-08-24,GOINDEX,Goindex pensija 1975-1981,1.0,,1.0
@@ -32607,6 +32617,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-18,GOINDEX,Goindex pensija 1975-1981,1.6258,51297180.13,
 2026-12-21,GOINDEX,Goindex pensija 1975-1981,1.6332,51529603.64,
 2026-12-22,GOINDEX,Goindex pensija 1975-1981,1.6284,51417146.99,
+2026-12-23,GOINDEX,Goindex pensija 1975-1981,1.64,51780063.34,
 2022-08-22,GOINDEX,Goindex pensija 1982-1988,1.0,,1.0
 2022-08-23,GOINDEX,Goindex pensija 1982-1988,1.0,,1.0
 2022-08-24,GOINDEX,Goindex pensija 1982-1988,1.0,,1.0
@@ -33699,6 +33710,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-18,GOINDEX,Goindex pensija 1982-1988,1.6334,54782408.57,
 2026-12-21,GOINDEX,Goindex pensija 1982-1988,1.6406,55064349.62,
 2026-12-22,GOINDEX,Goindex pensija 1982-1988,1.6357,54998987.43,
+2026-12-23,GOINDEX,Goindex pensija 1982-1988,1.6474,55398065.87,
 2022-08-22,GOINDEX,Goindex pensija 1989-1995,1.0,,1.0
 2022-08-23,GOINDEX,Goindex pensija 1989-1995,1.0,,1.0
 2022-08-24,GOINDEX,Goindex pensija 1989-1995,1.0,,1.0
@@ -34791,6 +34803,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-18,GOINDEX,Goindex pensija 1989-1995,1.6242,42633377.25,
 2026-12-21,GOINDEX,Goindex pensija 1989-1995,1.6315,42822583.9,
 2026-12-22,GOINDEX,Goindex pensija 1989-1995,1.6266,42693810.76,
+2026-12-23,GOINDEX,Goindex pensija 1989-1995,1.6382,43011200.36,
 2022-08-22,GOINDEX,Goindex pensija 1996-2002,1.0,,1.0
 2022-08-23,GOINDEX,Goindex pensija 1996-2002,1.0,,1.0
 2022-08-24,GOINDEX,Goindex pensija 1996-2002,1.0,,1.0
@@ -35883,6 +35896,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-18,GOINDEX,Goindex pensija 1996-2002,1.6279,23942288.19,
 2026-12-21,GOINDEX,Goindex pensija 1996-2002,1.6352,24044431.81,
 2026-12-22,GOINDEX,Goindex pensija 1996-2002,1.6303,23970109.74,
+2026-12-23,GOINDEX,Goindex pensija 1996-2002,1.6419,24140432.36,
 2025-01-02,GOINDEX,Goindex pensija 2003-2009,1.0,1093916,1.0
 2025-01-03,GOINDEX,Goindex pensija 2003-2009,1.0,1095326,1.0072
 2025-01-06,GOINDEX,Goindex pensija 2003-2009,1.0022,1097778,1.0032
@@ -36381,6 +36395,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-18,GOINDEX,Goindex pensija 2003-2009,1.2376,4785146.49,
 2026-12-21,GOINDEX,Goindex pensija 2003-2009,1.2431,4807217.34,
 2026-12-22,GOINDEX,Goindex pensija 2003-2009,1.2393,4791916.63,
+2026-12-23,GOINDEX,Goindex pensija 2003-2009,1.2481,4823723.42,
 2022-08-22,GOINDEX,Goindex pensijų turto išsaugojimo fondas,1.0,,1.0
 2022-08-23,GOINDEX,Goindex pensijų turto išsaugojimo fondas,1.0,,1.0
 2022-08-24,GOINDEX,Goindex pensijų turto išsaugojimo fondas,1.0,,1.0
@@ -37473,6 +37488,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-18,GOINDEX,Goindex pensijų turto išsaugojimo fondas,1.0971,1495213.62,
 2026-12-21,GOINDEX,Goindex pensijų turto išsaugojimo fondas,1.0964,1474855.87,
 2026-12-22,GOINDEX,Goindex pensijų turto išsaugojimo fondas,1.0956,1473882.42,
+2026-12-23,GOINDEX,Goindex pensijų turto išsaugojimo fondas,1.0952,1473345.52,
 2019-01-02,LUMINOR,Luminor 1961-1967 tikslinės grupės pensijų fondas,1.0,,
 2019-01-03,LUMINOR,Luminor 1961-1967 tikslinės grupės pensijų fondas,1.0,,
 2019-01-04,LUMINOR,Luminor 1961-1967 tikslinės grupės pensijų fondas,1.0,,
@@ -54096,6 +54112,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-18,SEB,SEB pensija 1961-1967,1.5653,237986796,167.3079
 2026-12-21,SEB,SEB pensija 1961-1967,1.567,237936450,167.4807
 2026-12-22,SEB,SEB pensija 1961-1967,1.564,237358983,167.1475
+2026-12-23,SEB,SEB pensija 1961-1967,1.5661,237613352,167.424
 2018-12-31,SEB,SEB pensija 1968-1974,1.0,,100.0
 2019-01-01,SEB,SEB pensija 1968-1974,1.0,,100.0
 2019-01-02,SEB,SEB pensija 1968-1974,1.0,,100.0
@@ -56177,6 +56194,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-18,SEB,SEB pensija 1968-1974,2.0725,329671432,231.3156
 2026-12-21,SEB,SEB pensija 1968-1974,2.0787,330655851,232.0561
 2026-12-22,SEB,SEB pensija 1968-1974,2.0743,330192751,231.4175
+2026-12-23,SEB,SEB pensija 1968-1974,2.0806,331171438,232.5672
 2018-12-31,SEB,SEB pensija 1975-1981,1.0,,100.0
 2019-01-01,SEB,SEB pensija 1975-1981,1.0,,100.0
 2019-01-02,SEB,SEB pensija 1975-1981,1.0,,100.0
@@ -58258,6 +58276,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-18,SEB,SEB pensija 1975-1981,2.4087,403295141,284.6306
 2026-12-21,SEB,SEB pensija 1975-1981,2.4198,405221628,286.105
 2026-12-22,SEB,SEB pensija 1975-1981,2.4136,403946682,284.9316
+2026-12-23,SEB,SEB pensija 1975-1981,2.4249,405841677,287.2373
 2018-12-31,SEB,SEB pensija 1982-1988,1.0,,100.0
 2019-01-01,SEB,SEB pensija 1982-1988,1.0,,100.0
 2019-01-02,SEB,SEB pensija 1982-1988,1.0,,100.0
@@ -60339,6 +60358,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-18,SEB,SEB pensija 1982-1988,2.3799,315499305,278.537
 2026-12-21,SEB,SEB pensija 1982-1988,2.3911,316976572,280.0555
 2026-12-22,SEB,SEB pensija 1982-1988,2.3847,316098986,278.8445
+2026-12-23,SEB,SEB pensija 1982-1988,2.3964,317665694,281.2234
 2018-12-31,SEB,SEB pensija 1989-1995,1.0,,100.0
 2019-01-01,SEB,SEB pensija 1989-1995,1.0,,100.0
 2019-01-02,SEB,SEB pensija 1989-1995,1.0,,100.0
@@ -62420,6 +62440,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-18,SEB,SEB pensija 1989-1995,2.377,127319704,278.537
 2026-12-21,SEB,SEB pensija 1989-1995,2.3889,127952557,280.0555
 2026-12-22,SEB,SEB pensija 1989-1995,2.3833,127684522,278.8445
+2026-12-23,SEB,SEB pensija 1989-1995,2.3949,128311161,281.2234
 2018-12-31,SEB,SEB pensija 1996-2002,1.0,,100.0
 2019-01-01,SEB,SEB pensija 1996-2002,1.0,,100.0
 2019-01-02,SEB,SEB pensija 1996-2002,1.0,,100.0
@@ -64501,6 +64522,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-18,SEB,SEB pensija 1996-2002,2.3976,40085424,278.537
 2026-12-21,SEB,SEB pensija 1996-2002,2.4092,40280188,280.0555
 2026-12-22,SEB,SEB pensija 1996-2002,2.4029,40172801,278.8445
+2026-12-23,SEB,SEB pensija 1996-2002,2.4149,40369145,281.2234
 2024-12-31,SEB,SEB pensija 2003-2009,1.0,,100.0
 2025-01-01,SEB,SEB pensija 2003-2009,1.0,,100.0
 2025-01-02,SEB,SEB pensija 2003-2009,1.0,620803,100.0
@@ -65016,6 +65038,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-18,SEB,SEB pensija 2003-2009,1.2007,3427353,124.9044
 2026-12-21,SEB,SEB pensija 2003-2009,1.2063,3475160,125.5853
 2026-12-22,SEB,SEB pensija 2003-2009,1.2019,3439478,125.0422
+2026-12-23,SEB,SEB pensija 2003-2009,1.2095,3461784,126.109
 2018-12-21,SEB,SEB turto išsaugojimo fondas,1.0,,
 2018-12-24,SEB,SEB turto išsaugojimo fondas,1.0,,
 2018-12-25,SEB,SEB turto išsaugojimo fondas,1.0,,
@@ -67103,6 +67126,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-18,SEB,SEB turto išsaugojimo fondas,1.2211,56884352,119.7863
 2026-12-21,SEB,SEB turto išsaugojimo fondas,1.2216,56952429,119.7863
 2026-12-22,SEB,SEB turto išsaugojimo fondas,1.2195,56820901,119.5389
+2026-12-23,SEB,SEB turto išsaugojimo fondas,1.2204,56847574,119.5585
 2018-12-31,SWEDBANK,Swedbank pensija 1961-1967,0.98,,
 2019-01-02,SWEDBANK,Swedbank pensija 1961-1967,0.9812,,
 2019-01-03,SWEDBANK,Swedbank pensija 1961-1967,0.9727,,
