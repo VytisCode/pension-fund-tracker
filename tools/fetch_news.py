@@ -57,6 +57,8 @@ BFQ = {"LT": ["pensijų kaupimo įstatymas OR \"pensijų kaupimo\" Seimas", "III
               "pensijų fondų valdymo mokesčiai OR atskaitymai", "pensijų fondų grąža OR \"pensijų fondai\" uždirbo"],
        "LV": ["\"2. līmeņa\" pensiju OR \"pensiju 2. līmeņa\" iemaksas", "pensiju plānu ienesīgums OR pensiju pārvaldītāji"],
        "EE": ["pensionireform Riigikogu OR \"teise samba\" seadus", "\"teise samba\" raha väljavõtmine OR \"II sambast\" lahkumine", "Tuleva pension OR pensionifondide tootlus"]}
+LT_MORE = ["\"pensijų fondų\" OR \"pensijų kaupimo\" OR \"pensijų kaupimą\" OR \"pensijų pakopos\" OR \"pensijų pakopą\"",   # kitos linksnių formos
+           "\"II pakopos\" OR \"antros pakopos\" OR \"pensijų anuitetas\" OR \"pensijų anuitetai\" OR LIPFA"]
 # straipsnis laikomas susijusiu su pensijų sistema, jei antraštėje ar apraše yra šių žodžių
 KEY = re.compile(r"pensij\w* (fond|kaup|pakop|reform|anuitet|sistem|sutaup|santaup)|\b(ii|iii|antr\w*|treči\w*) pakop|pensijų kaup|pensijų fond|pensijų reform"
                  r"|pensiju (plān|fond|līmen|reform|uzkrāj|sistēm)|\b[23]\. (pensiju )?līme|otr\w* pensiju līme|pensiju [23]\. līme"
@@ -240,7 +242,7 @@ def merge(rows, budget=0):
 def daily():
     rows = []
     for c, (hl, qs) in GN.items():
-        for q in qs:
+        for q in qs + (LT_MORE if c == "LT" else []):       # LT – tos pačios užklausos kaip 2025–2026 m. istorijos savaitėmis (probe_news_weekly.py), kad grafike laikotarpiai būtų palyginami
             try:
                 rows += gn(c, q, " when:30d")
             except Exception as e:
@@ -290,7 +292,10 @@ def backfill(start):
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    if "--enrich" in sys.argv:
+    if "--merge-file" in sys.argv:           # papildyti archyvą iš tools/probe_news_weekly.py rezultato (tik nauji straipsniai)
+        with open(sys.argv[sys.argv.index("--merge-file") + 1], encoding="utf-8") as fh:
+            merge(list(csv.DictReader(fh)))
+    elif "--enrich" in sys.argv:
         o = load(); enrich(o, int(sys.argv[sys.argv.index("--enrich") + 1])); save(o)
     elif "--backfill" in sys.argv:
         backfill(sys.argv[sys.argv.index("--backfill") + 1] if len(sys.argv) > sys.argv.index("--backfill") + 1 else "2019-01")
