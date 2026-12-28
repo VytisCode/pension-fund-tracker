@@ -1,4 +1,4 @@
-var TR3V = {"lv": "2c720ff4", "et": "34e2c6ad"};
+var TR3V = {"lv": "9644caef", "et": "691fe675"};
 /* Bendras kodas visiems puslapiams: kalba, tema, antraštė, pagalbinės funkcijos, linijinė diagrama. */
 const DAY = 86400000;
 const hEsc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -2088,6 +2088,7 @@ function pngSub(el) {
   return t.length > 260 ? t.slice(0, 257) + '…' : t;
 }
 function pngStamp(el) {
+  if (el._stamp) return [T().siteTitle, el._stamp].join(' · ');   // kortelė su savo šaltiniu (ne vieneto verčių diena)
   const card = el.closest('.card, section') || el.parentElement, sl = card && [...card.querySelectorAll('p.srcl')].map(n => n.textContent.replace(/\s+/g, ' ').trim()).find(Boolean);
   const src = sl ? sl.replace(/ · Metodika.*$|· Methodology.*$/, '').trim() : '';
   return [T().siteTitle, src || (typeof FRESH !== 'undefined' ? T().dataUntil + ' ' + iso(FRESH.top) : '')].filter(Boolean).join(' · ');

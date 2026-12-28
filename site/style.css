@@ -1513,3 +1513,14 @@ body[data-ptab="cm"] #periodbar, body[data-ptab="cm"] #chips { display: none !im
 [data-design="v2"] .ow3src .ow3warn { margin: 10px 0 0; padding: 8px 12px; border-radius: 6px; background: #fbefd9; color: #6b4a12; }
 @media (max-width: 700px) { [data-design="v2"] .ow3src dl { grid-template-columns: 1fr; } }
 [data-design="v2"] .ow3t tr.ow3tot td { font-weight: 600; border-top: 2px solid var(--line, #d9cdb8); }
+
+/* „Kiek rašoma apie pensijas?“ (news.js nvDraw, savininkas 2026-12-28): temų spalvos patikrintos daltonizmui (šviesi ir tamsi tema) */
+:root { --nv1: #2b8de0; --nv2: #e0742c; --nv3: #14a596; --nv4: #8a43c4; --nv5: #9a9088; --nvp: #3f8f5f; --nvn: #c0483a; }
+:root[data-theme="dark"] { --nv2: #e76624; --nv3: #14b3ad; --nv4: #a050d6; --nv5: #8f8478; --nvp: #57ad78; --nvn: #dd6a5b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --nv2: #e76624; --nv3: #14b3ad; --nv4: #a050d6; --nv5: #8f8478; --nvp: #57ad78; --nvn: #dd6a5b; } }
+.nvc { width: 100%; min-width: 0; } .nvc svg { display: block; max-width: 100%; height: auto; }
+.nvleg { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.nvleg .chip { opacity: 1; } .nvleg.one .chip[aria-pressed="false"] { opacity: .5; } .nvleg .chip i { background: var(--c) !important; margin: 0; }
+.nvctl { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .nvctl .note { margin: 0; }
+.hgc[data-k=nc0] .ecctl { display: block; } .hgc[data-k=nc0].open .hgv, .hgc[data-k=nc0] .hgv { max-width: none; }
+.hgc[data-k=nc0] .nwwave { max-height: 420px; overflow-y: auto; margin-top: 10px; }

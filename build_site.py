@@ -1519,7 +1519,8 @@ def build_market() -> None:
     if (ROOT / "data" / "news.csv").exists():
         with (ROOT / "data" / "news.csv").open(encoding="utf-8") as fh:
             news = [[r["date"], r["country"], r["source"], r["title"], r["summary"], r.get("article_url") if (r.get("article_url") or "").startswith("http") else r["url"],
-                     ";".join(dict.fromkeys(filter(None, r["topics"].split(";") + fetch_news.topics(r["title"] + " " + r["summary"]).split(";")))), news_tags.actors(r["title"], r["summary"], r["country"], r["source"])] for r in csv.DictReader(fh)]
+                     ";".join(dict.fromkeys(filter(None, r["topics"].split(";") + fetch_news.topics(r["title"] + " " + r["summary"]).split(";")))), news_tags.actors(r["title"], r["summary"], r["country"], r["source"]),
+                     news_tags.main_topic(r["title"], r["summary"])] for r in csv.DictReader(fh)]   # [8] – viena pagrindinė tema (kortelė „Kiek rašoma apie pensijas?“)
     news.sort(key=lambda r: r[0], reverse=True)
     seimas = []                         # Seimo darbotvarkių pensijų klausimai (tools/fetch_seimas.py)
     if (ROOT / "data" / "seimas.csv").exists():

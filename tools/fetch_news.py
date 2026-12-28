@@ -32,7 +32,7 @@ import json
 
 UA = "Mozilla/5.0 (pension-fund-tracker; public pension news monitor)"
 BUA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"  # straipsnių puslapiams
-args = [a for a in sys.argv[1:] if not a.startswith("--")]
+args = [a for p, a in zip(sys.argv, sys.argv[1:]) if not a.startswith("--") and not p.startswith("--")]   # „--parinktis reikšmė“ – ne aplankas
 OUT = Path(args[0]) if args else Path(__file__).resolve().parent.parent / "data"
 TODAY = date.today().isoformat()
 FIELDS = ["id", "date", "country", "lang", "source", "title", "summary", "url", "topics", "via", "first_seen", "article_url"]

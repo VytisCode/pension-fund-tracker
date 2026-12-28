@@ -92,3 +92,25 @@ def actors(title, summary, country, source=""):
 def table():
     """Svetainei: [[id, grupė, šalis, LT, EN], …]"""
     return [[a[0], a[1], a[2], a[4], a[5]] for a in ACTORS]
+
+
+# --- Pagrindinė tema ir tonas kortelei „Kiek rašoma apie pensijas?“ (savininkas 2026-12-28) ---------------------------------
+# Kiekvienas straipsnis skaičiuojamas VIENĄ kartą: tema imama iš antraštės, o jei ten jos nėra – iš aprašo; nerasta – „other“.
+# Tvarka svarbi: siauresnės temos (anuitetai, grąža, valstybės paskata) tikrinamos prieš plačią „reform“.
+_MAIN = [
+    ("payout", r"anuitet|annuit|izmaks\w* pensij|väljamakse"),
+    ("returns", r"(?<!% )\bgrąž(a|os|ą|ų|oje|omis)\b|\bfond(ai|ų|as)\b (\w+ ){0,3}(uždirb|prarad|rezultat|apžvalg|vertė|turtas suma)|uždirb\w* (\w+ ){0,3}fond|kaupimo rezultat|kaupimo skaič|kaupiančiojo lėšas|fondų vert|rekordin\w* (metai|grąž)"
+                r"|kaip\w* (\w+ ){0,4}fondams sek|milijardai uždirbti|ienesīg|peļņ|zaudēj|tootlus|kasum|kahjum|\b(fund|pension)\w* (\w+ ){0,3}(return|yield|loss|earn)"),
+    ("policy", r"paskat|valstybės (įmok|param|parem|dal)|naikin|valsts (iemaks|daļ)|incentive|state (contribution|support)|riigi (panus|osa)|seim[aąeou]|vyriausyb|valdantie|\bministr|premjer|politik(as|ai|ams|ų|us|ui)\b|saeim|valdīb|riigikogu|valitsus|government|parliament|minister"),
+    ("reform", r"reform|pasitrauk|trauk(iasi|tis|ėsi)|atsitrauk|išeinan|išėju\w* iš|išėj(o|ę|im\w*) iš|išėjim(as|o|ų|ai)\b(?! į)|atsiim|atsiėm|išsiim|išsiėm|atgau|atgav|susigrąžin|nutrauk|sustabdė kaup|grįž\w* (į|kaupti)|grįžtanč|išsilakst|išimt\w* (pinig|lėš)"
+               r"|pali(ko|kę|kt)\b|masin\w* bėg|apsispręs|pakeitim|nauja (\w+ )?tvarka|lankst|taisykl|\blang(as|o|ą)\b|vieno prašymo|galima rinktis|pakop\w* (\w+ ){0,2}(lėš|pinig)|fond(ų|o) (\w+ )?(lėš|pinig)|pinig\w* iš (\w+ ){0,3}(fond|pakop)|panikuoj|lahku|väljavõt|izstā|izņem|withdraw|opt.?out|\bleav|\bexit"),
+]
+MAIN_RX = [(k, re.compile(rx, re.I)) for k, rx in _MAIN]
+
+
+def main_topic(title, summary):
+    for tx in (title, summary):
+        for k, rx in MAIN_RX:
+            if rx.search(tx):
+                return k
+    return "other"

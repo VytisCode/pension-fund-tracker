@@ -2087,6 +2087,7 @@ function pngSub(el) {
   return t.length > 260 ? t.slice(0, 257) + '…' : t;
 }
 function pngStamp(el) {
+  if (el._stamp) return [T().siteTitle, el._stamp].join(' · ');   // kortelė su savo šaltiniu (ne vieneto verčių diena)
   const card = el.closest('.card, section') || el.parentElement, sl = card && [...card.querySelectorAll('p.srcl')].map(n => n.textContent.replace(/\s+/g, ' ').trim()).find(Boolean);
   const src = sl ? sl.replace(/ · Metodika.*$|· Methodology.*$/, '').trim() : '';
   return [T().siteTitle, src || (typeof FRESH !== 'undefined' ? T().dataUntil + ' ' + iso(FRESH.top) : '')].filter(Boolean).join(' · ');

@@ -27,7 +27,7 @@ addStrings({ nw: {
   wave: (tp, d0, d1, w, n) => `“${tp}”: ${d0} – ${d1} · ${w} wk. · ${n} articles`, peak: (d, n) => `Peak: week of ${d} (${n})`, close: 'Close', hit: 'Click – articles of that period', hitNone: 'No articles near this point – click closer to a coloured mark.', week: (tp, d, n) => `“${tp}”: week of ${d} · ${n} articles`, seWeek: (d0, d1, n) => `Seimas agenda ${d0} – ${d1} · ${n} items`,
   acT: 'Who speaks', acL: 'Institutions, parties, organisations, commentators and managers mentioned in headlines or descriptions, by period. Click a row to see their statements over time and judge for yourself whether the position changed. Highlighted – words like “proposes”, “criticises”, “supports”, “against”. Positions are not assessed automatically.',
   grp: { '': 'All', inst: 'Institutions', party: 'Parties', org: 'Organisations', person: 'Commentators', mgr: 'Managers' },
-  stT: 'Tone of statements', stL: 'Counted without AI: positive words (earned, grew, supports, recommends…) minus negative words (lost, criticises, against, risk…) in the headline and description of articles that mention the actor; the whole history of the country is used. This is the tone of articles, not a confirmed position – “Show” opens the articles to check. Each article in the list shows ▲/▼ and the words that decided it.',
+  stT: 'Tone of statements', stL: 'Counted without AI: positive words (earned, supports, recommends, successful…) minus negative words (lost, criticises, warns, risk…) in the headline and description of articles that mention the actor; the whole history of the country is used. This is the tone of articles, not a confirmed position – “Show” opens the articles to check. Each article in the list shows ▲/▼ and the words that decided it.',
   st: { pos: (a, k, n) => `${a}: in ${k} of ${n} articles with a tone it is positive – usually encourages and defends.`, neg: (a, k, n) => `${a}: in ${k} of ${n} articles with a tone it is negative – usually critical.`,
     vs: (a, x, b, y) => `${a} and ${b} speak in opposite tones: ${x} vs ${y} points out of 100 (100 – only positive).`,
     chg: (a, y0, p0, n0, y1, p1, n1) => `${a}: tone changed – in ${y0} mostly ${p0 ? 'positive' : 'negative'} (${n0} art.), in ${y1} mostly ${p1 ? 'positive' : 'negative'} (${n1} art.). Check whether the position changed.` },
@@ -58,7 +58,7 @@ addStrings({ nw: {
   wave: (tp, d0, d1, w, n) => `„${tp}“: ${d0} – ${d1} · ${w} sav. · ${n} straipsn.`, peak: (d, n) => `Pikas: savaitė nuo ${d} (${n})`, close: 'Uždaryti', hit: 'Spauskite – to laikotarpio straipsniai', hitNone: 'Šalia šios vietos straipsnių nėra – spauskite arčiau spalvoto brūkšnelio.', week: (tp, d, n) => `„${tp}“: savaitė nuo ${d} · ${n} straipsn.`, seWeek: (d0, d1, n) => `Seimo darbotvarkė ${d0} – ${d1} · ${n} klausim.`,
   acT: 'Kas kalba', acL: 'Institucijos, partijos, organizacijos, komentatoriai ir valdytojai, paminėti antraštėje ar apraše, pagal laikotarpius. Paspaudus eilutę matyti jų pasisakymai laiko tvarka – galite patys įvertinti, ar pozicija keitėsi. Paryškinti žodžiai kaip „siūlo“, „kritikuoja“, „pritaria“, „prieš“. Pozicijos automatiškai nevertinamos.',
   grp: { '': 'Visi', inst: 'Institucijos', party: 'Partijos', org: 'Organizacijos', person: 'Komentatoriai', mgr: 'Valdytojai' },
-  stT: 'Pasisakymų tonas', stL: 'Skaičiuojama be AI: teigiami žodžiai (uždirbo, augo, pritaria, rekomenduoja…) minus neigiami (prarado, kritikuoja, prieš, rizika…) straipsnių, kuriuose minimas veikėjas, antraštėje ir apraše; imama visa šalies istorija. Tai straipsnių tonas, o ne patvirtinta pozicija – „Rodyti“ atidaro straipsnius patikrinti. Kiekvienas sąrašo straipsnis pažymėtas ▲/▼ ir žodžiais, kurie lėmė toną.',
+  stT: 'Pasisakymų tonas', stL: 'Skaičiuojama be AI: teigiami žodžiai (uždirbo, pritaria, rekomenduoja, sėkmingas…) minus neigiami (prarado, kritikuoja, perspėja, rizika…) straipsnių, kuriuose minimas veikėjas, antraštėje ir apraše; imama visa šalies istorija. Tai straipsnių tonas, o ne patvirtinta pozicija – „Rodyti“ atidaro straipsnius patikrinti. Kiekvienas sąrašo straipsnis pažymėtas ▲/▼ ir žodžiais, kurie lėmė toną.',
   st: { pos: (a, k, n) => `${a}: ${k} iš ${n} straipsnių su tonu – teigiami, dažniausiai skatina ir gina.`, neg: (a, k, n) => `${a}: ${k} iš ${n} straipsnių su tonu – neigiami, dažniausiai kritikuoja.`,
     vs: (a, x, b, y) => `${a} ir ${b} kalba priešingu tonu: ${x} prieš ${y} balų iš 100 (100 – tik teigiami).`,
     chg: (a, y0, p0, n0, y1, p1, n1) => `${a}: tonas pasikeitė – ${y0} m. vyravo ${p0 ? 'teigiamas' : 'neigiamas'} (${n0} str.), ${y1} m. – ${p1 ? 'teigiamas' : 'neigiamas'} (${n1} str.). Verta patikrinti, ar keitėsi pozicija.` },
@@ -168,8 +168,12 @@ function nwInsights() {
 /* Tonas be AI (savininkas 2026-10-21: „kortelės, kurios parodytų, kad LIPFA visada skatina ir gina, valdžia turi priešingą
    nuomonę, Sodra nesilaiko anksčiau išsakytos pozicijos“): antraštėje ir apraše suskaičiuojami teigiami ir neigiami žodžiai.
    Tai straipsnio tonas, kai veikėjas paminėtas, – ne patvirtinta veikėjo pozicija; kortelės veda į straipsnius patikrinti. */
-const NW_POS = /(?<!\p{L})(uždirb|augo|auga|augim|išaug|rekord|naudinga|naudingi|naudos|pelning|apsimok|verta|sėkming|pritar|palaik|rekomend|teigiam|privalum|pasitikėj|gina|gynė|skatin|pieaug|peļņ|ienesīg|atbalst|kasv|kasum|toeta)\p{L}*/giu;   // žodžio pradžia: „nepritaria“ nepateks į teigiamus
-const NW_NEG = /(?<!\p{L})(prarad|nuostol|krito|kritim|sumaž|mažėj|kritik|kritiz|nepritar|prieš|atmet|smerk|žal[aąoi]|rizik|abejo|neapsimok|brang|nusivyl|problem|trūkum|nesąžin|apgaul|spąst|panaikin|apmokestin|nenaud|blog|grėsm|skaud|nepasitikėj|zaudēj|iebilst|noraid|slikt|kahjum|kukk|vastu|halb)\p{L}*/giu;
+const nwRx = (lt, x) => new RegExp(`(?<!\\p{L})(?:${lt}|${x})\\p{L}*`, 'giu');   // žodžio pradžia: „nepritaria“ nepateks į teigiamus; „prieš apsisprendžiant“ (laikas) nebėra neigiamas
+/* 2026-12-28 sąrašas pertvarkytas ir patikrintas su rankiniu vertinimu (senasis atpažino tik 8 iš 25 neigiamų straipsnių) */
+const NW_POS = nwRx('uždirb(?:o|ta)(?!\\p{L})|prieaug|padidin|didės|teigiam|rekordin\\p{L}* (?:grąž|metai|rezult)|naudinga|pelning|sėkming|pritaria|palaik|rekomend|privalum|pasitikėjimas auga|gina(?!\\p{L})|skatina(?!\\p{L})|patraukl|lankstesn|lankstum|daugiau (?:pasirinkimo|galimyb|laisv)|gera žinia|grįžta|grįžtanč|naujų (?:\\p{L}+ ){0,5}sutar|dviženkl|paneig|didžiaus\\p{L}* grąž|milijard\\p{L}* (?:eurų )?grąž|grąž\\p{L}* (?:\\p{L}+ ){0,4}(?:siek|virš)|atslūg',
+  'pieaug|peļņ|ienesīg|atbalst|kasv|kasum|toeta');
+const NW_NEG = nwRx('prarad|prarast|nuostol|kri(?:to|nta|tus|tim)|krenta|smuk|kritik|kritiz|nepritar|žal(?:a|os|ą|ing)|rizik|abejo|neapsimok|nusivyl|nuvilian|problem|trūkum|nesąžin|apgaul|apgavi|spąst|grėsm|skaud|nepasitikėj|smūg|griau|griū|katastrof|pavoj|sukči|nerim|nemalon|prast(?!ov)|niūr|įspėj|perspėj|strig|string|sunaikin|išnyk|nukent|piktin|klaid|netek|išbandym|ne iš gerosios|skandal|panik|pasisavin|nepasitiki|smogia|smogti|praranda|glumin|negailesting|nuvilt|nemato prasmės|(?:turt|vert)\\p{L}* (?:\\p{L}+ ){0,5}sumaž|bėg(?:a|imas|imą)(?!\\p{L})|ištaš|nykst|dingo|lošim|kaina –|kainuo(?:s|ti)|nusibo|žlug|blog|gąsdin|baim',
+  'zaudēj|iebilst|noraid|slikt|kahjum|kukk|vastu|halb');
 function nwTone(r) {
   const tx = `${r[3]} ${r[4]}`, p = tx.match(NW_POS) || [], n = tx.match(NW_NEG) || [];
   return { v: Math.sign(p.length - n.length), p, n };
@@ -216,24 +220,141 @@ const NC = {
     lv: ['Cik daudz raksta par pensijām?', 'Par ko raksta visbiežāk?', 'Kurš runā visbiežāk?', 'Kad Seims apspriež pensiju jautājumus?', 'Kuri izdevumi raksta visvairāk?'],
     et: ['Kui palju kirjutatakse pensionidest?', 'Millest kirjutatakse kõige rohkem?', 'Kes räägib kõige sagedamini?', 'Millal arutab Seim pensioniküsimusi?', 'Millised väljaanded kirjutavad kõige rohkem?'] },
   ey: { lt: 'Naujienos', en: 'News', lv: 'Ziņas', et: 'Uudised' },
-  d30: { lt: (a, b) => `straipsnių per 30 d. · ankstesnes 30 d. – ${b}`, en: (a, b) => `articles in 30 days · previous 30 days – ${b}`, lv: (a, b) => `raksti 30 dienās · iepriekšējās 30 dienās – ${b}`, et: (a, b) => `artiklit 30 päevaga · eelmised 30 päeva – ${b}` },
   nx: { lt: 'artimiausias klausimas', en: 'next item', lv: 'nākamais jautājums', et: 'järgmine küsimus' }, ls: { lt: 'paskutinis klausimas', en: 'latest item', lv: 'pēdējais jautājums', et: 'viimane küsimus' },
-  wk: { lt: 'sav. nuo', en: 'week of', lv: 'nedēļa no', et: 'nädal alates' },
   art: { lt: 'straipsnių pasirinktame laikotarpyje', en: 'articles in the selected period', lv: 'raksti izvēlētajā periodā', et: 'artiklit valitud perioodis' },
   i: { lt: 'Skaičiuojami tik mūsų automatiškai surinkti straipsniai (Google News ir leidinių bei organizacijų RSS), ne visa žiniasklaida. Temos ir veikėjai nustatomi pagal raktinius žodžius, be AI.',
     en: 'Only articles we collect automatically (Google News and outlets’ and organisations’ RSS) are counted, not all media. Topics and actors are detected by keywords, without AI.' },
   iS: { lt: 'Seimo darbotvarkių klausimai apie pensijas ir pensijų kaupimą (LRS atviri duomenys; Sodros biudžeto ir GPM klausimai neįtraukti); juostos – klausimų skaičius per mėnesį.', en: 'Seimas agenda items on pensions and pension savings (Seimas open data; Sodra budget and income-tax items excluded); bars – items per month.' },
 };
 const ncT = k => NC[k][ulang] || NC[k].en;
+/* ---------- „Kiek rašoma apie pensijas?“ (savininkas 2026-12-28): vienas vaizdas viešumui stebėti šalia vidinių išėjimų iš fondų –
+   stulpeliai pagal pasirinktą pjūvį (savaitės / mėnesiai / ketvirčiai / metai), spalva – pagrindinė tema (NEWS[8], news_tags.main_topic,
+   kiekvienas straipsnis vieną kartą), apačioje toje pačioje laiko ašyje – straipsnių tonas (nwTone). Vidinių skaičių svetainėje nėra –
+   jiems paliktas tuščias stulpelis Excel faile (nvXl), kur formulė suskaičiuoja ryšį. ---------- */
+const NV_K = ['reform', 'returns', 'payout', 'policy', 'other'];
+const NV_COL = { reform: 'var(--nv1)', returns: 'var(--nv2)', payout: 'var(--nv3)', policy: 'var(--nv4)', other: 'var(--nv5)' };
+const NV_OPEN = '2026-01-01', NV_LAW = '2025-06-26', NV_WEEKLY = '2025-01-06';   // LT: langas atsidarė; Seimas priėmė; nuo kada archyvas surinktas kiekvienai savaitei
+const NV = { g: 'm', p: 'ref', t: '', sel: null };
+try { Object.assign(NV, JSON.parse(localStorage.getItem('nwVol') || '{}'), { t: '', sel: null }); } catch (e) {}
+const NVT = {
+  t: { lt: { reform: 'Reforma, išėjimai', returns: 'Grąža, rezultatai', payout: 'Anuitetai', policy: 'Valstybės paskata, politika', other: 'Kita' },
+    en: { reform: 'Reform, exits', returns: 'Returns, results', payout: 'Annuities', policy: 'State incentive, politics', other: 'Other' },
+    lv: { reform: 'Reforma, izstāšanās', returns: 'Ienesīgums, rezultāti', payout: 'Anuitātes', policy: 'Valsts atbalsts, politika', other: 'Cits' },
+    et: { reform: 'Reform, lahkumised', returns: 'Tootlus, tulemused', payout: 'Annuiteedid', policy: 'Riigi toetus, poliitika', other: 'Muu' } },
+  g: { lt: { w: 'Savaitės', m: 'Mėnesiai', q: 'Ketvirčiai', y: 'Metai' }, en: { w: 'Weeks', m: 'Months', q: 'Quarters', y: 'Years' }, lv: { w: 'Nedēļas', m: 'Mēneši', q: 'Ceturkšņi', y: 'Gadi' }, et: { w: 'Nädalad', m: 'Kuud', q: 'Kvartalid', y: 'Aastad' } },
+  p: { lt: { ref: 'Nuo reformos (2026-01)', law: 'Nuo 2025 m. (su svarstymu)', all: 'Visa istorija', y1: '12 mėn.' }, en: { ref: 'Since the reform (2026-01)', law: 'Since 2025 (incl. debate)', all: 'All history', y1: '12 months' },
+    lv: { ref: 'Kopš reformas (2026-01)', law: 'Kopš 2025. gada', all: 'Visa vēsture', y1: '12 mēneši' }, et: { ref: 'Alates reformist (2026-01)', law: 'Alates 2025. aastast', all: 'Kogu ajalugu', y1: '12 kuud' } },
+  art: { lt: 'Straipsnių skaičius', en: 'Number of articles', lv: 'Rakstu skaits', et: 'Artiklite arv' },
+  tone: { lt: 'Straipsnių tonas', en: 'Tone of articles', lv: 'Rakstu tonis', et: 'Artiklite toon' },
+  pos: { lt: 'teigiamas', en: 'positive', lv: 'pozitīvs', et: 'positiivne' }, neg: { lt: 'neigiamas', en: 'negative', lv: 'negatīvs', et: 'negatiivne' }, neu: { lt: 'neutralus', en: 'neutral', lv: 'neitrāls', et: 'neutraalne' },
+  open: { lt: 'Atsidaro išėjimo langas', en: 'Exit window opens', lv: 'Atveras izstāšanās logs', et: 'Lahkumisaken avaneb' }, law: { lt: 'Seimas priima reformą', en: 'Seimas adopts the reform', lv: 'Seims pieņem reformu', et: 'Seim võtab reformi vastu' },
+  dl: { lt: 'prašymų terminas', en: 'application deadline', lv: 'pieteikumu termiņš', et: 'avalduste tähtaeg' },
+  cur: { lt: 'dar nesibaigė', en: 'not finished yet', lv: 'vēl nav beidzies', et: 'pole veel lõppenud' },
+  few: { lt: 'iki 2025 m. rinkta rečiau', en: 'before 2025 collected less densely', lv: 'līdz 2025. g. vākts retāk', et: 'enne 2025 kogutud hõredamalt' },
+  back: { lt: 'iki 2026-10-21 surinkta atgaline data – dalies straipsnių trūksta', en: 'before 2026-10-21 collected retrospectively – some articles are missing', lv: 'līdz 2026-10-21 vākts ar atpakaļejošu datumu – daļas rakstu trūkst', et: 'enne 2026-10-21 kogutud tagantjärele – osa artikleid puudub' },
+  src: { lt: 'Automatiškai surinkti žiniasklaidos straipsniai iki', en: 'Automatically collected media articles up to', lv: 'Automātiski savākti mediju raksti līdz', et: 'Automaatselt kogutud meediaartiklid kuni' },
+  hint: { lt: 'Spauskite stulpelį – pamatysite jo straipsnius; spauskite temą – liks tik ji.', en: 'Click a column to see its articles; click a topic to show only that topic.', lv: 'Noklikšķiniet uz stabiņa, lai redzētu rakstus; uz tēmas – lai rādītu tikai to.', et: 'Klõpsake tulbal, et näha artikleid; teemal, et näidata ainult seda.' },
+  sub: { lt: (b, n, m, t, k) => `straipsnių per 30 d. (ankstesnes 30 d. – ${b}) · neigiamo tono ${n} (buvo ${m}) · daugiausia apie: ${t} (${k})`, en: (b, n, m, t, k) => `articles in 30 days (previous 30 days – ${b}) · negative tone ${n} (was ${m}) · mostly about: ${t} (${k})`,
+    lv: (b, n, m, t, k) => `raksti 30 dienās (iepriekšējās 30 dienās – ${b}) · negatīvs tonis ${n} (bija ${m}) · visvairāk par: ${t} (${k})`, et: (b, n, m, t, k) => `artiklit 30 päevaga (eelmised 30 päeva – ${b}) · negatiivne toon ${n} (oli ${m}) · kõige rohkem: ${t} (${k})` },
+  i: { lt: `Skaičiuojami tik mūsų automatiškai surinkti straipsniai (Google News paieška ir leidinių bei organizacijų RSS), ne visa žiniasklaida; ta pati žinia keliuose leidiniuose skaičiuojama kelis kartus. Kiekvienas straipsnis turi vieną pagrindinę temą: ji nustatoma pagal antraštės raktažodžius, o jei jų nėra – pagal aprašą. Tonas – teigiami minus neigiami žodžiai antraštėje ir apraše, be AI: tai apytikslis straipsnio tonas, ne nuomonė apie fondus. Patikra 2026-12-28 (80 anksčiau nematytų straipsnių, vertino Claude): iš 14 pažymėtų neigiamais 12 buvo neigiami, bet iš 19 neigiamų atpažinta tik 12 – neigiamų greičiausiai yra daugiau nei rodoma, todėl žiūrėkite kaitą, ne tikslų skaičių. Kasdien straipsniai renkami nuo 2026-10-21; ankstesni surinkti atgaline data, todėl dalies jų trūksta: kartojant tokį surinkimą spalio–gruodžio mėn., rasta apie du trečdalius žinomų straipsnių. Grafikas rodo, kada ir apie ką rašoma, bet neįrodo, kad straipsniai lėmė išėjimus.`,
+    en: `Only articles we collect automatically (Google News search and RSS of outlets and organisations) are counted, not all media; the same story in several outlets counts several times. Each article has one main topic, taken from headline keywords or, if there are none, from the description. Tone is positive minus negative words in the headline and description, without AI: an approximate tone of the article, not an opinion about the funds. Check on 2026-12-28 (80 previously unseen articles, judged by Claude): 12 of 14 flagged negative were negative, but only 12 of 19 negative ones were found, so there are probably more negative articles than shown – watch the change, not the exact number. Articles are collected daily since 2026-10-21; earlier ones were collected retrospectively, so some are missing: repeating such a collection for October–December found about two thirds of the known articles. The chart shows when and what is written about; it does not prove that articles caused exits.` },
+};
+const nvT = k => NVT[k][ulang] || NVT[k].en;
+const nvPd = t => new Date(t * DAY), nvD = (y, m) => Math.round(Date.UTC(y, m, 1) / DAY);
+function nvStart(d, g) { if (g === 'w') return nwWeekDay(nwWeek(d)); const x = nvPd(d), y = x.getUTCFullYear(), m = x.getUTCMonth(); return g === 'y' ? nvD(y, 0) : g === 'q' ? nvD(y, m - m % 3) : nvD(y, m); }
+function nvNext(d, g) { if (g === 'w') return d + 7; const x = nvPd(d), y = x.getUTCFullYear(), m = x.getUTCMonth(); return g === 'y' ? nvD(y + 1, 0) : nvD(y, m + (g === 'q' ? 3 : 1)); }
+const nvLab = (d, g) => { const s = iso(d); return g === 'y' ? s.slice(0, 4) : g === 'q' ? `${s.slice(0, 4)} ${['I', 'II', 'III', 'IV'][Math.floor((+s.slice(5, 7) - 1) / 3)]}` : g === 'm' ? s.slice(0, 7) : `${s} – ${iso(d + 6)}`; };
+function nvData() {                                             // stulpeliai: { d0, d1, rows, by: {tema: n}, pos, neg, cur }
+  const lt = NWS.c === 'LT', now = nwNow(), all = NEWS.filter(r => r[1] === NWS.c), first = all.length ? dayOf(all[all.length - 1][0]) : now;
+  const p = lt ? (NV.p === 'y1' ? 'ref' : NV.p) : (NV.p === 'all' ? 'all' : 'y1');
+  const from = p === 'ref' ? dayOf(NV_OPEN) : p === 'law' ? dayOf('2025-01-01') : p === 'y1' ? now - 364 : first, out = [], ix = {};
+  for (let d = nvStart(from, NV.g); d <= now; d = nvNext(d, NV.g)) { const b = { d0: d, d1: nvNext(d, NV.g) - 1, rows: [], by: {}, pos: 0, neg: 0 }; b.cur = b.d1 > now; ix[d] = b; out.push(b); }
+  all.forEach(r => { const d = dayOf(r[0]); if (d < from) return; const b = ix[nvStart(d, NV.g)]; if (!b) return; b.by[r[8]] = (b.by[r[8]] || 0) + 1;   // legendai – visos temos
+    if (NV.t && r[8] !== NV.t) return; b.rows.push(r); const v = nwTone(r).v; if (v > 0) b.pos++; else if (v < 0) b.neg++; });
+  return { p, from, bins: out, now, lt };
+}
+const nvSeg = (k, opts, cur) => `<div class="seg" role="group">${opts.map(([v, l]) => `<button type="button" data-nv="${k}" data-v="${v}" aria-pressed="${v === cur}">${hEsc(l)}</button>`).join('')}</div>`;
+function nvCard(cR, now, ey, q) {
+  const in30 = (a, b) => cR.filter(r => { const d = dayOf(r[0]); return d > now - a && d <= now - b; }), A = in30(30, -1), B = in30(60, 30);
+  const neg = rs => rs.length ? `${Math.round(rs.filter(r => nwTone(r).v < 0).length / rs.length * 100)}${pctSfx()}` : '–';
+  const top = NV_K.filter(k => k !== 'other').map(k => [k, A.filter(r => r[8] === k).length]).sort((a, b) => b[1] - a[1])[0];
+  return ecCard({ k: 'nc0', sz: 'f', ic: 'calendar-ltr', ey, q, big: String(A.length), sub: hEsc(nvT('sub')(B.length, neg(A), neg(B), nvT('t')[top[0]], top[1])), info: nvT('i'), xf: 'nvXl',
+    vis: '<div class="nvleg" id="nvLeg"></div><div id="nvC" class="nvc"></div>', ctl: '<div id="nvCtl" class="nvctl"></div><div id="nvL"></div>' });
+}
+function nvDraw() {
+  const el = document.getElementById('nvC'); if (!el) return;
+  const D = nvData(), B = D.bins, box = el.parentNode, tot = {}; B.forEach(b => NV_K.forEach(k => { tot[k] = (tot[k] || 0) + (b.by[k] || 0); }));
+  document.getElementById('nvLeg').innerHTML = NV_K.map(k => `<button type="button" class="chip" data-nv="t" data-v="${k}" aria-pressed="${NV.t === k}"><i style="--c:${NV_COL[k]}"></i>${hEsc(nvT('t')[k])} <b>${tot[k]}</b></button>`).join('');
+  document.getElementById('nvLeg').classList.toggle('one', !!NV.t);
+  document.getElementById('nvCtl').innerHTML = nvSeg('g', Object.entries(nvT('g')), NV.g) + nvSeg('p', (D.lt ? ['ref', 'law', 'all'] : ['y1', 'all']).map(k => [k, nvT('p')[k]]), D.p) + `<span class="note">${hEsc(nvT('hint'))}${el.clientWidth < 620 ? ' ' + hEsc(nvT('back')) + '.' : ''}</span>`;
+  const W = Math.max(300, el.clientWidth || 640), m = { l: 34, r: 10, t: 34 }, H1 = 210, gap = 40, H2 = 92, n = B.length, bw = (W - m.l - m.r) / n, X = i => m.l + i * bw, pad = Math.min(bw * .18, 8), w = Math.max(1, bw - 2 * pad);
+  const hi = Math.max(1, ...B.map(b => b.rows.length)), tk = niceTicks(0, hi, 4).filter(v => Number.isInteger(v)), top = Math.max(hi, ...tk), Y = v => m.t + (1 - v / top) * H1;
+  const th = Math.max(1, ...B.map(b => Math.max(b.pos, b.neg))), z = m.t + H1 + gap + 14 + H2 / 2, S = v => v / th * (H2 / 2 - 12), H = z + H2 / 2 + 24, base = m.t + H1;
+  const at = d => { const i = B.findIndex(b => d >= b.d0 && d <= b.d1); return i < 0 ? null : X(i) + (d - B[i].d0) / (B[i].d1 - B[i].d0 + 1) * bw; };
+  const tx = (x, y, s, o = '') => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="11" fill="var(--text-3)" ${o}>${hEsc(s)}</text>`;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${hEsc(ncT('q')[0])}">`;
+  if (D.lt && D.p === 'all') { const x = at(dayOf(NV_WEEKLY)); if (x) s += `<rect x="${m.l}" y="${m.t}" width="${x - m.l}" height="${H1}" fill="var(--hover)"/>` + tx(m.l + 6, m.t + 13, nvT('few')); }
+  s += tx(m.l, 11, nvT('art') + (NV.t ? ` · ${nvT('t')[NV.t]}` : ''), 'font-weight="600"');
+  if (W >= 620) s += tx(W - m.r, 11, nvT('back'), 'text-anchor="end"');
+  tk.forEach(v => { s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/>` + tx(m.l - 6, Y(v) + 4, String(v), 'text-anchor="end"'); });
+  if (D.lt) {
+    const dl = NV.g === 'w' || NV.g === 'm' ? ['2026-03-31', '2026-06-30', '2026-09-30', '2026-12-31', '2027-03-31', '2027-06-30', '2027-09-30', '2027-12-31'].map(dayOf) : [];   // prašymų terminai kas ketvirtį (LRT, Sodra)
+    let shown = 0; dl.forEach(d => { let x = at(d); if (x == null) return; if (NV.g === 'm') x = X(B.findIndex(b => d >= b.d0 && d <= b.d1) + 1); s += `<line x1="${x}" x2="${x}" y1="${m.t}" y2="${base}" stroke="var(--text-3)" stroke-dasharray="2 4"/>`;
+      if (x > m.l + 60) s += tx(x - 3, m.t - 6, (shown++ || W < 620 ? '' : nvT('dl') + ' ') + iso(d).slice(5), 'text-anchor="end"'); });
+    if (D.p !== 'ref') [[NV_LAW, 'law'], [NV_OPEN, 'open']].forEach(([d, k], i) => { const x = at(dayOf(d)); if (x == null) return; const L = x > W * .6;
+      s += `<line x1="${x}" x2="${x}" y1="${m.t - 4}" y2="${base}" stroke="var(--text)" stroke-width="1.2"/>` + `<text x="${x + (L ? -4 : 4)}" y="${m.t + 12 + (i ? 14 : 0)}" font-size="11" font-weight="600" fill="var(--text)" text-anchor="${L ? 'end' : 'start'}" paint-order="stroke" stroke="var(--card)" stroke-width="3">${hEsc(nvT(k))}</text>`; });
+  }
+  const lab = b => NV.g === 'w' ? iso(b.d0).slice(5) : NV.g === 'm' ? `${T().monShort[+iso(b.d0).slice(5, 7) - 1]}` : nvLab(b.d0, NV.g);
+  let last = -1e9;
+  B.forEach((b, i) => {
+    let y = 0; const x = X(i) + pad, on = NV.sel === b.d0, op = b.cur ? .55 : 1;
+    if (on) s += `<rect x="${X(i)}" y="${m.t}" width="${bw}" height="${H - 24 - m.t}" fill="var(--hover)"/>`;
+    NV_K.forEach(k => { if (NV.t && NV.t !== k) return; const v = b.by[k] || 0; if (!v) return; const y1 = Y(y + v), h = Y(y) - y1; s += `<rect x="${x.toFixed(2)}" y="${y1.toFixed(2)}" width="${w.toFixed(2)}" height="${Math.max(1, h - (h > 4 ? 1.5 : 0)).toFixed(2)}" fill="${NV_COL[k]}" opacity="${op}"/>`; y += v; });
+    if (y && bw >= 15) s += `<text x="${x + w / 2}" y="${Y(y) - 4}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text)" paint-order="stroke" stroke="var(--card)" stroke-width="3">${y}</text>`;
+    if (b.pos) s += `<rect x="${x.toFixed(2)}" y="${(z - S(b.pos)).toFixed(2)}" width="${w.toFixed(2)}" height="${S(b.pos).toFixed(2)}" fill="var(--nvp)" opacity="${op}"/>` + (bw >= 18 ? `<text x="${x + w / 2}" y="${z - S(b.pos) - 3}" text-anchor="middle" font-size="10" fill="var(--text-2)">${b.pos}</text>` : '');
+    if (b.neg) s += `<rect x="${x.toFixed(2)}" y="${z.toFixed(2)}" width="${w.toFixed(2)}" height="${S(b.neg).toFixed(2)}" fill="var(--nvn)" opacity="${op}"/>` + (bw >= 18 ? `<text x="${x + w / 2}" y="${z + S(b.neg) + 10}" text-anchor="middle" font-size="10" fill="var(--text-2)">${b.neg}</text>` : '');
+    const l = lab(b), lw = l.length * 6.2 + 8; if (X(i) + bw / 2 - last >= lw) { last = X(i) + bw / 2; s += tx(last, base + 15, l, 'text-anchor="middle"'); }
+    const yr = x => iso(NV.g === 'w' ? x.d1 : x.d0).slice(0, 4); if (NV.g !== 'y' && NV.g !== 'q' && (!i || yr(b) !== yr(B[i - 1]))) s += tx(X(i) + 2, base + 29, yr(b), 'font-weight="600"');
+    s += `<rect class="nvhit" data-nvb="${b.d0}" x="${X(i)}" y="${m.t}" width="${bw}" height="${H - 24 - m.t}" fill="transparent" style="cursor:pointer"><title>${hEsc(`${nvLab(b.d0, NV.g)}${b.cur ? ` (${nvT('cur')})` : ''}: ${b.rows.length}\n${NV_K.filter(k => (!NV.t || NV.t === k) && b.by[k]).map(k => `${nvT('t')[k]}: ${b.by[k]}`).join('\n')}\n${nvT('tone')}: ▲ ${b.pos} · ▼ ${b.neg} · ${nvT('neu')} ${b.rows.length - b.pos - b.neg}`)}</title></rect>`;
+  });
+  s += `<line x1="${m.l}" x2="${W - m.r}" y1="${base}" y2="${base}" stroke="var(--axis)"/><line x1="${m.l}" x2="${W - m.r}" y1="${z}" y2="${z}" stroke="var(--axis)"/>`
+    + tx(m.l, z - H2 / 2 - 5, `${nvT('tone')}: ▲ ${nvT('pos')}, ▼ ${nvT('neg')}`, 'font-weight="600"') + tx(m.l - 8, z - 14, '▲', 'text-anchor="end"') + tx(m.l - 8, z + 22, '▼', 'text-anchor="end"');
+  el.innerHTML = s + '</svg>';
+  box._legend = NV_K.filter(k => !NV.t || NV.t === k).map(k => ({ l: nvT('t')[k], c: NV_COL[k], v: String(tot[k]) })); box._stamp = `${nvT('src')} ${iso(D.now)}`; box._pngCtx = `${nvT('g')[NV.g]} · ${nvLab(B[0].d0, 'm')} – ${iso(D.now)}`;
+  const L = document.getElementById('nvL'), b = NV.sel != null && B.find(x => x.d0 === NV.sel);
+  L.innerHTML = b ? `<div class="nwwave"><div class="hd"><b>${hEsc(nvLab(b.d0, NV.g))}</b> · ${b.rows.length} <button type="button" class="btn" data-nv="sel" data-v="">${T().nw.close}</button></div>${b.rows.map(r => nwCard(r, 1)).join('')}</div>` : '';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-nv]'), c = !b && e.target.closest('[data-nvb]'); if (!b && !c) return;
+  if (c) NV.sel = NV.sel === +c.dataset.nvb ? null : +c.dataset.nvb;
+  else { const k = b.dataset.nv, v = b.dataset.v; if (k === 't') NV.t = NV.t === v ? '' : v; else if (k === 'sel') NV.sel = null; else { NV[k] = v; NV.sel = null; try { localStorage.setItem('nwVol', JSON.stringify({ g: NV.g, p: NV.p })); } catch (x) {} } }
+  nvDraw();
+});
+let nvRt; addEventListener('resize', () => { clearTimeout(nvRt); nvRt = setTimeout(nvDraw, 200); });
+/* Excel: „Suvestinė“ – formulės (COUNTIFS) iš lapo „Straipsniai“, mėlynas tuščias stulpelis vidiniams išėjimams ir koreliacija su jais */
+async function nvXl() {
+  const L = lang === 'lt', D = nvData(), t = nvT('t'), rs = NEWS.filter(r => r[1] === NWS.c && dayOf(r[0]) >= D.from), wb = XL.book(), A = L ? 'Straipsniai' : 'Articles', N = Math.max(5, rs.length + 4), dt = d => ({ v: d + 25569, z: 'yyyy-mm-dd' });
+  const cols = [L ? 'Laikotarpis' : 'Period', L ? 'Nuo' : 'From', L ? 'Iki' : 'To', L ? 'Straipsnių' : 'Articles', ...NV_K.map(k => t[k]), L ? 'Teigiamas tonas' : 'Positive tone', L ? 'Neigiamas tonas' : 'Negative tone', L ? 'Neigiamų dalis' : 'Negative share', L ? 'Vidiniai išėjimai (įrašykite)' : 'Internal exits (fill in)'];
+  const r0 = 8, B = D.bins, r1 = r0 + B.length - 1, all = NV.t, rng = c => `'${A}'!$${c}$5:$${c}$${N}`, per = r => `${rng('A')},">="&$B${r},${rng('A')},"<="&$C${r}`;
+  NV.t = ''; const F = nvData().bins; NV.t = all;                // Excel – visada visos temos
+  const rows = [[{ v: ncT('q')[0], s: 'title' }], [{ v: nvT('i'), s: 'note' }],
+    [{ v: L ? 'Mėlyname stulpelyje įrašykite savo išėjimų skaičių – 5 eilutėje atsiras koreliacija (nuo −1 iki 1) su kiekvienu stulpeliu. Prasminga nuo ~12 laikotarpių; koreliacija neįrodo priežasties. Paskutinis laikotarpis gali būti nepilnas.' : 'Enter your exit numbers in the blue column – row 5 will show the correlation (−1 to 1) with each column. Meaningful from ~12 periods; correlation does not prove causation. The last period may be incomplete.', s: 'note' }], [],
+    [{ v: L ? 'Koreliacija su išėjimais' : 'Correlation with exits', s: 'b' }, null, null, ...Array.from({ length: 9 }, (_, i) => ({ f: `IF(COUNT($M$${r0}:$M$${r1})<3,"–",IFERROR(CORREL(${xlCol(i + 3)}$${r0}:${xlCol(i + 3)}$${r1},$M$${r0}:$M$${r1}),"–"))`, v: '–', z: '0.00', s: 'res' }))], [],
+    cols.map(h => ({ v: h, s: 'hdr' })),
+    ...F.map((b, i) => { const r = r0 + i; return [nvLab(b.d0, NV.g) + (b.cur ? ` (${nvT('cur')})` : ''), dt(b.d0), dt(b.d1), { f: `COUNTIFS(${per(r)})`, v: b.rows.length }, ...NV_K.map((k, j) => ({ f: `COUNTIFS(${per(r)},${rng('E')},${xlCol(j + 4)}$7)`, v: b.by[k] || 0 })),
+      { f: `COUNTIFS(${per(r)},${rng('F')},1)`, v: b.pos }, { f: `COUNTIFS(${per(r)},${rng('F')},-1)`, v: b.neg }, { f: `IF(D${r}=0,"",K${r}/D${r})`, v: b.rows.length ? b.neg / b.rows.length : '', z: '0%' }, { v: ' ', s: 'in' }]; })];
+  rows.slice(7).forEach(r => { r[12] = { v: '', s: 'in' }; });
+  XL.sheet(wb, L ? 'Suvestinė' : 'Summary', rows, { cols: [28, 12, 12, 11, 13, 13, 12, 14, 9, 11, 11, 11, 16], freeze: { r: 7, c: 1 } });
+  XL.sheet(wb, A, [[{ v: A, s: 'title' }], [{ v: T().nw.note, s: 'note' }], [], (L ? ['Data', 'Leidinys', 'Antraštė', 'Aprašas', 'Pagrindinė tema', 'Tonas (1 / 0 / −1)', 'Toną lėmę žodžiai', 'Nuoroda'] : ['Date', 'Outlet', 'Headline', 'Description', 'Main topic', 'Tone (1 / 0 / −1)', 'Words behind the tone', 'Link']).map(h => ({ v: h, s: 'hdr' })),
+    ...rs.map(r => { const tn = nwTone(r); return [dt(dayOf(r[0])), r[2], r[3], r[4], t[r[8]], tn.v, [...tn.p.map(x => '+' + x), ...tn.n.map(x => '−' + x)].join(', '), { v: r[5], l: r[5] }]; })], { cols: [12, 18, 70, 70, 26, 10, 30, 40], freeze: { r: 4 } });
+  await XL.save(wb, `${L ? 'kiek-rasoma-apie-pensijas' : 'pension-coverage'}_${iso(D.now)}.xlsx`);
+}
+window.nvXl = nvXl;
 function nwCardsDraw() {
   const el = document.getElementById('nwCards'); if (!el) return;
   try {
-    const Q = ncT('q'), ey = ncT('ey'), I = ncT('i'), now = nwNow(), out = [];
-    const cR = NEWS.filter(r => r[1] === NWS.c), dd = r => dayOf(r[0]);
-    const a = cR.filter(r => dd(r) > now - 30).length, b = cR.filter(r => dd(r) > now - 60 && dd(r) <= now - 30).length;
-    const wk = []; for (let k = 7; k >= 0; k--) { const e = now - k * 7, s0 = e - 6; wk.push({ s0, n: cR.filter(r => dd(r) >= s0 && dd(r) <= e).length }); }
-    out.push(ecCard({ k: 'nc0', sz: 'w', img: 'sec2-news.jpg', ic: 'calendar-ltr', ey, q: Q[0], big: String(a), sub: ncT('d30')(a, b), info: I,
-      vis: ecBars(wk.slice().reverse().map(x => [`${ncT('wk')} ${iso(x.s0).slice(5)}`, 'rgba(255,255,255,.8)', x.n, String(x.n)])) }));
+    const Q = ncT('q'), ey = ncT('ey'), I = ncT('i'), now = nwNow(), out = [], cR = NEWS.filter(r => r[1] === NWS.c);
+    out.push(nvCard(cR, now, ey, Q[0]));
     const rows = nwRows(), cnt = (f) => { const m = new Map(); rows.forEach(r => f(r).forEach(x => x && m.set(x, (m.get(x) || 0) + 1))); return [...m.entries()].sort((x, y) => y[1] - x[1]); };
     const tp = cnt(r => r[6].split(';'));
     if (tp.length) out.push(ecCard({ k: 'nc1', sz: 'w', ic: 'chart-multiple', ey, q: Q[1], big: hEsc(nwTopic(tp[0][0])), cls: 'sm', sub: `${tp[0][1]} ${ncT('art')} (${rows.length})`, info: I,
@@ -250,7 +371,7 @@ function nwCardsDraw() {
     } else { const so = cnt(r => [r[2]]);
       if (so.length) out.push(ecCard({ k: 'nc3', sz: 'w', ic: 'book-coins', ey, q: Q[4], big: hEsc(so[0][0]), cls: 'sm', sub: `${so[0][1]} ${ncT('art')}`, info: I,
         vis: ecBars(so.slice(0, 6).map(([x, n]) => [x, 'var(--s2)', n, String(n)])) })); }
-    el.className = 'hg jg'; el.style.margin = '0 0 16px'; el.innerHTML = out.join('');
+    el.className = 'hg jg'; el.style.margin = '0 0 16px'; el.innerHTML = out.join(''); nvDraw();
   } catch (e) { console.warn(e); el.innerHTML = ''; }
 }
 function nwDraw() { nwCardsDraw(); nwInsCard(); nwTimeline(); nwActors(); nwSeimas(); nwList(); }
