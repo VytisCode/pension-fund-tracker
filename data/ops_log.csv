@@ -1356,3 +1356,5 @@ ts,src,ev,dd,n,msg
 2026-12-28T12:58,p3.LUMINOR,new,2026-12-23,5,
 2026-12-28T13:44,nav.ARTEA,new,2026-12-23,8,
 2026-12-28T13:44,p3.ARTEA,new,2026-12-23,5,
+2026-12-28T14:52,idx.MSCI_ACWI,fail,,,blocked: HTTPError: HTTP Error 403: Forbidden
+2026-12-28T14:52,idx.MSCI_WORLD,fail,,,blocked: HTTPError: HTTP Error 403: Forbidden
