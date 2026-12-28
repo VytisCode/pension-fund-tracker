@@ -1522,5 +1522,6 @@ body[data-ptab="cm"] #periodbar, body[data-ptab="cm"] #chips { display: none !im
 .nvleg { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .nvleg .chip { opacity: 1; } .nvleg.one .chip[aria-pressed="false"] { opacity: .5; } .nvleg .chip i { background: var(--c) !important; margin: 0; }
 .nvctl { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .nvctl .note { margin: 0; }
+.nvdy { margin-top: 12px; font-size: 14px; } .nvdy ul { margin: 6px 0; padding-left: 18px; } .nvdy li { margin: 4px 0; } .nvdy .note { margin: 0; }
 .hgc[data-k=nc0] .ecctl { display: block; } .hgc[data-k=nc0].open .hgv, .hgc[data-k=nc0] .hgv { max-width: none; }
 .hgc[data-k=nc0] .nwwave { max-height: 420px; overflow-y: auto; margin-top: 10px; }

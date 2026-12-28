@@ -86,6 +86,9 @@ SOURCES = [
          url="https://www.sodra.lt/pensijos/papildomai-kaupiama-pensija/pagrindine-informacija", src_lt="Sodra, įstatymai", src_en="Sodra, laws",
          pages=["journey"], mode="manual", f_lt="kartą per metus (gruodį – kitiems metams)", f_en="yearly (December, for next year)",
          how_lt="Kai paskelbiama kitų metų valstybės skatinamoji įmoka – pranešti Claude.", how_en="When next year’s state incentive is published, tell Claude."),
+    dict(id="exits", lt="II pakopos pasitraukimai per ketvirčio „langą“", en="Pillar II exits per quarterly window", url="https://lipfa.lt/category/naujienos/",
+         src_lt="LIPFA pranešimai", src_en="LIPFA announcements", pages=["index"], mode="manual", f_lt="kas ketvirtį (apie 15 d. po ketvirčio)", f_en="quarterly (about day 15 after the quarter)",
+         how_lt="Paprašyti Claude įrašyti naujausio ketvirčio LIPFA skaičių į data/lt_exits.csv (nutraukę kaupimą bendrąja tvarka, su šaltinio sakiniu).", how_en="Ask Claude to add the latest LIPFA quarter to data/lt_exits.csv (exits through the window, with the source sentence)."),
     dict(id="ann", lt="Sodros anuitetų koeficientai", en="Sodra annuity factors", url="https://www.sodra.lt/skaiciuokles/pensiju-anuitetu-skaiciuokle",
          src_lt="Sodros anuitetų skaičiuoklė", src_en="Sodra annuity calculator", pages=["journey"], mode="manual", f_lt="kartą per metus (sausį)", f_en="yearly (January)",
          how_lt="Sodros skaičiuoklėje įvesti gimimo datą prieš 65 m., šiandienos prašymo datą ir 20 000 000 € sumą; atsiųsti Claude rezultatus.", how_en="In the Sodra calculator enter a birth date 65 years ago, today as the request date and 20,000,000 €; send the results to Claude."),
@@ -294,6 +297,9 @@ def inventory(src: list, top_day: int, today: date | None = None) -> list:
                 d = _d(_last_row(J / "sodra_dates.csv", "date")); last = dn(d); nxt = dn(d + timedelta(days=365))   # po grafiko – įvertis (journey.sodra_dates)
             elif k == "rates":
                 y = int(_last_row(J / "state_incentive.csv", "year")); last = dn(date(y, 1, 1)); fmt = "y"; nxt = dn(date(y, 12, 31))
+            elif k == "exits":
+                q = _last_row(ROOT / "data" / "lt_exits.csv", "quarter"); e = _qend_after(date(int(q[:4]) - (q[-1] == "1"), (int(q[-1]) * 3 - 3) or 12, 28), 0)
+                last = dn(e); nxt = dn(_qend_after(e, 25))
             elif k == "ann":
                 import journey
                 c = journey.ANNUITY["calc"]["date"]; last = dn(_d(c)); nxt = dn(date(_d(c).year + 1, 1, 31))

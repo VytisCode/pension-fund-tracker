@@ -146,7 +146,7 @@ def stale_section(today: str) -> list:
         iso = lambda n: str(datetime(1970, 1, 1).date() + timedelta(days=n))
         late += [{"lt": s["lt"], "last": iso(s["last"]) if s["last"] is not None else "–", "due": iso(s["next"]), "auto": False, "url": s["url"]}
                  for s in sources_list.inventory(build_site.sources(), d0)
-                 if s["id"] in ("pf", "lbr", "fee2", "fee3", "attrs", "future", "bx_rates") and s["next"] is not None and d0 > s["next"]]
+                 if s["id"] in ("pf", "lbr", "fee2", "fee3", "attrs", "future", "bx_rates", "exits") and s["next"] is not None and d0 > s["next"]]
     except Exception as e:  # noqa: BLE001
         late.append({"lt": "Šaltinių sąrašo patikra", "last": "–", "due": today, "auto": True, "url": repr(e)})
     if not late:

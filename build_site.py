@@ -1526,9 +1526,15 @@ def build_market() -> None:
     if (ROOT / "data" / "seimas.csv").exists():
         with (ROOT / "data" / "seimas.csv").open(encoding="utf-8") as fh:
             seimas = [[r["date"], r["title"], r["stage"], r["project"], r["category"], r["doc_url"], r["speakers"]] for r in csv.DictReader(fh)]
+    exits = []                          # LT II pakopos pasitraukimai per „langą“ pagal ketvirtį (vieši LIPFA skaičiai, data/lt_exits.csv, pildoma ranka)
+    if (ROOT / "data" / "lt_exits.csv").exists():
+        num = lambda s: float(s) if s else None
+        with (ROOT / "data" / "lt_exits.csv").open(encoding="utf-8") as fh:
+            exits = [[r["quarter"], num(r["window_k"]), int(r["approx"] or 0), num(r["illness_k"]), num(r["near_k"]), num(r["quarter25_k"]), r["quote"], r["url"]] for r in csv.DictReader(fh)]
     (DOCS / "data_news.js").write_text("const NEWS=" + json.dumps(news, ensure_ascii=False, separators=(",", ":")) + ";\nconst NEWS_ACT="
                                         + json.dumps(news_tags.table(), ensure_ascii=False, separators=(",", ":")) + ";\nconst SEIMAS="
-                                        + json.dumps(seimas, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+                                        + json.dumps(seimas, ensure_ascii=False, separators=(",", ":")) + ";\nconst EXITS="
+                                        + json.dumps(exits, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     text = (DOCS / "index.html").read_text(encoding="utf-8")
     for n in ("data_mkt.js", "mkt.js", "data_earn.js", "earn.js", "data_news.js", "news.js", "mycards.js", "home.js"):
         text = text.replace(f'src="{n}"', f'src="{n}?v={hashlib.md5((DOCS / n).read_bytes()).hexdigest()[:8]}"')
