@@ -2,6 +2,8 @@
 """Ankstesnių ketvirčių LB II pakopos IRR failai (2019 m. → dabar): bandomi tiesioginiai lb.lt adresai ir interneto archyvas
 (web.archive.org). Radiniai -> probe_out/irr/ (šaka probe-results), paskui ranka į imports/lb_archive/. Nieko nekeičia data/."""
 import json
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 import re
 import urllib.parse
 import urllib.request
@@ -25,25 +27,30 @@ def save(name, body):
     return False
 
 
-codes = {}
+def one(n):
+    try:
+        save(n, get(F.B + n, 20))
+        return "yra"
+    except Exception as ex:
+        return getattr(ex, "code", type(ex).__name__)
+
+
+names = ["IRR_2026_09_30.xlsx"]
 for d in F.qends("20181231", "20261231"):
     y, m, dd = d[:4], d[4:6], d[6:]
     stems = [f"{p}{s}{q}" for p in ("IRR", "irr") for s in ("_", "-") for q in (f"{y}-{m}-{dd}", f"{y}_{m}_{dd}", d)] + [f"{d}_irr", f"{d}_IRR", f"{d}_irr_galutinis"]
     for st in stems:
-        for x in ("", "_1", "_"):
+        for x in ("", "_1"):
             for e in (".xlsx",) + ((".xls",) if x == "" else ()):
-                try:
-                    save(st + x + e, get(F.B + st + x + e, 30))
-                except Exception as ex:
-                    c = getattr(ex, "code", type(ex).__name__)
-                    codes[c] = codes.get(c, 0) + 1
-print("atsakymai be failo:", codes, flush=True)
+                names.append(st + x + e)
+with ThreadPoolExecutor(6) as ex:
+    print("atsakymai:", Counter(ex.map(one, dict.fromkeys(names))), flush=True)
 seen = set()
 for pat in ("lb.lt/uploads/documents/*", "lb.lt/*"):
     u = "https://web.archive.org/cdx/search/cdx?" + urllib.parse.urlencode(
         {"url": pat, "output": "json", "filter": "urlkey:.*irr.*", "collapse": "digest", "limit": "3000"})
     try:
-        rows = json.loads(get(u, 280) or b"[]")[1:]
+        rows = json.loads(get(u, 150) or b"[]")[1:]
     except Exception as ex:
         print("CDX", pat, ex, flush=True)
         continue

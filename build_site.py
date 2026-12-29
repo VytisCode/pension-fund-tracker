@@ -74,6 +74,17 @@ def build_i18n() -> str:
     return "var TR3V = " + json.dumps(hv) + ";\n"
 
 
+def build_irr() -> None:
+    """II pakopos fondų IRR istorija (irr.py, LB metodika) → docs/data_irr.js; kraunama tik atidarius skirtuką „IRR“ (site/irr.js)."""
+    try:
+        import irr
+        js = "const IRRD=" + json.dumps(irr.payload(), ensure_ascii=False, separators=(",", ":")) + ";\n"
+    except Exception as e:                  # papildomas skirtukas – klaida neturi sustabdyti svetainės; lieka ankstesnis failas
+        print("irr: nepavyko:", repr(e)); return
+    (DOCS / "data_irr.js").write_text(js, encoding="utf-8")
+    print(f"docs/data_irr.js: {len(js) / 1024:.0f} KB")
+
+
 def main() -> None:
     funds = {}
     import navdays                                      # tik tikros GAV skelbimo dienos (be švenčių kopijų)
@@ -149,7 +160,7 @@ def main() -> None:
     except Exception as e:
         print("ee_mof: nepavyko:", e); fw = {}
     (DOCS / "data_flow.js").write_text("const FLOW=" + json.dumps(fw, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
-    assets = ("perf.js", "insights.js", "bm.js", "cm.js", "feecalc.js", "flows.js", "events.js", "style.css", "common.js", "methodology.js", "data.js", "data_idx.js", "data_fee.js", "data_cpi.js", "data_flow.js")
+    assets = ("perf.js", "insights.js", "bm.js", "irr.js", "cm.js", "feecalc.js", "flows.js", "events.js", "style.css", "common.js", "methodology.js", "data.js", "data_idx.js", "data_fee.js", "data_cpi.js", "data_flow.js")
     for name in ("index.html", "overview.html", "performance.html", "apie.html") + assets[:-5] + ("favicon.svg",):
         shutil.copyfile(SITE / name, DOCS / name)
     # Excel rašytuvas (site/xl.js) – pridedamas prie common.js, kad veiktų visuose puslapiuose be papildomo failo
@@ -166,6 +177,7 @@ def main() -> None:
             text = text.replace('src="data_src.js"', f'src="data_src.js?v={hashlib.md5((DOCS / "data_src.js").read_bytes()).hexdigest()[:8]}"')
         (DOCS / page).write_text(text, encoding="utf-8")
     print(f"docs/data.js: {len(data_js) / 1024:.0f} KB, grupių: {len(groups)}, fondų: {sum(len(g['funds']) for g in groups)}")
+    build_irr()
     build_market()
     build_pillar3(ver)
     build_perf3(ver)

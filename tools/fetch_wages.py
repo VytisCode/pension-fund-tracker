@@ -98,6 +98,42 @@ def update_min_wage():
             w.writeheader(); w.writerows(rows)
 
 
+QOUT = OUT.parent / "wages_q.csv"
+
+
+def update_quarterly():
+    """Ketvirčių vidutinis bruto DU (visa šalis, be individualių įmonių – tokį naudoja LB IRR skaičiavime) -> wages_q.csv; tik nauji ketvirčiai."""
+    import csv
+    data = {}
+    for o in re.findall(r"<g:Obs>(.*?)</g:Obs>", get(BASE + "data/S3R0050_M3060322"), re.S):
+        kv = dict(re.findall(r'<g:Value id="([^"]+)" value="([^"]*)"', o)); v = re.search(r'ObsValue value="([^"]+)"', o)
+        if (v and v.group(1) != "NaN" and kv.get("savivaldybesRegdb") == "00" and kv.get("Lytis") == "0" and kv.get("darboM3060321") == "bruto"
+                and kv.get("MATVNT") == "eur" and kv.get("Ekon_sektoriusM3061118") == "0ex" and re.fullmatch(r"20\d\dK[1-4]", kv.get("LAIKOTARPIS", ""))):
+            data[kv["LAIKOTARPIS"]] = float(v.group(1))
+    with QOUT.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    have = {r["quarter"]: float(r["gross"]) for r in rows}
+    print("VDA ketvirčių DU:", dict(sorted(data.items())[-3:]))
+    n = len(rows)
+    for q, g in sorted(data.items()):
+        last = max(have)
+        if q <= last:
+            if q in have and abs(have[q] - g) > 0.5:
+                print(f"  {q}: faile {have[q]}, VDA {g} – skiriasi (neperrašoma)")
+            continue
+        nxt = f"{int(last[:4]) + 1}K1" if last[5] == "4" else f"{last[:5]}{int(last[5]) + 1}"
+        if q != nxt or not 0.9 < g / have[last] < 1.15:
+            print(f"  {q}: praleidžiama (ne kitas ketvirtis arba neįtikėtinas pokytis)")
+            continue
+        have[q] = g
+        rows.append({"quarter": q, "gross": f"{g:g}", "source": rows[-1]["source"]})
+        print(f"  pridėta {q}: {g}")
+    if len(rows) > n:
+        with QOUT.open("w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=["quarter", "gross", "source"], lineterminator="\n")
+            w.writeheader(); w.writerows(rows)
+
+
 def probe():
     text = get(BASE + "dataflow/")
     print(f"dataflow: {len(text)} simbolių; pradžia: {text[:300]!r}")
@@ -120,3 +156,7 @@ if __name__ == "__main__":
             update_min_wage()
         except Exception as e:                       # MMA – papildoma patikra, nestabdo atlyginimų
             print("MMA (VDA) nepavyko:", e)
+        try:
+            update_quarterly()                       # ketvirčių DU – IRR skirtukui (irr.py)
+        except Exception as e:
+            print("Ketvirčių DU (VDA) nepavyko:", e)
