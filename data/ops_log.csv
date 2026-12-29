@@ -1360,3 +1360,11 @@ ts,src,ev,dd,n,msg
 2026-12-28T14:52,idx.MSCI_WORLD,fail,,,blocked: HTTPError: HTTP Error 403: Forbidden
 2026-12-28T15:24,idx.MSCI_ACWI,ok,,,vėl veikia
 2026-12-28T15:24,idx.MSCI_WORLD,ok,,,vėl veikia
+2026-12-29T11:46,estr,new,2026-12-28,1,
+2026-12-29T11:46,idx.EUR_GOV7Y,new,2026-12-28,1,
+2026-12-29T11:46,idx.MSCI_ACWI,new,2026-12-28,1,
+2026-12-29T11:46,idx.MSCI_WORLD,new,2026-12-28,1,
+2026-12-29T11:46,nav.SWEDBANK,new,2026-12-28,8,
+2026-12-29T11:46,p3.SWEDBANK,new,2026-12-28,6,
+2026-12-29T11:46,nav.SEB,fail,,,format: skaitytuvas negavo duomenų (kodas 1)
+2026-12-29T11:46,nav.seb_bench,fail,,,network: SEB SEB pensija 1961-1967 klaida: Page.goto: Timeout 90000ms exceeded. (išėjimo kodas 0)
