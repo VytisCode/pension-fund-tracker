@@ -79,21 +79,13 @@
   "ok": "2026-12-29"
  },
  "nav.SEB": {
-  "err": "2026-12-29",
-  "kind": "format",
-  "msg": "skaitytuvas negavo duomenų (kodas 1)",
-  "ok": "2026-12-28",
-  "since": "2026-12-29"
+  "ok": "2026-12-29"
  },
  "nav.SWEDBANK": {
   "ok": "2026-12-29"
  },
  "nav.seb_bench": {
-  "err": "2026-12-29",
-  "kind": "network",
-  "msg": "SEB SEB pensija 1961-1967 klaida: Page.goto: Timeout 90000ms exceeded. (išėjimo kodas 0)",
-  "ok": "2026-12-28",
-  "since": "2026-12-29"
+  "ok": "2026-12-29"
  },
  "proxy": {
   "ok": "2026-12-29"

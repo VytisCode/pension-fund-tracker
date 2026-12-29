@@ -1,4 +1,12 @@
-Artea pensija 2003-2009: netinkama data 2026-12-15 – praleista
+208 eil., nauja/pakeista 5; viskas iki 2026-12-23
+GOINDEX: jau atnaujinta iki 2026-12-23
+
+Vilnius: 2026-12-29 13:46, laukiama diena: 2026-12-28
+  ! Artea pensija 2003-2009: netinkama data 2026-12-09 – praleista
+  ! Artea pensija 2003-2009: netinkama data 2026-12-10 – praleista
+  ! Artea pensija 2003-2009: netinkama data 2026-12-11 – praleista
+  ! Artea pensija 2003-2009: netinkama data 2026-12-14 – praleista
+  ! Artea pensija 2003-2009: netinkama data 2026-12-15 – praleista
   ! Artea pensija 2003-2009: netinkama data 2026-12-16 – praleista
   ! Artea pensija 2003-2009: netinkama data 2026-12-17 – praleista
   ! Artea pensija 1961-1967: netinkama data 2026-12-09 – praleista
@@ -242,23 +250,19 @@ Call log:
 SWEDBANK: jau atnaujinta iki 2026-12-28
 LUMINOR: jau atnaujinta iki 2026-12-28
 
-Vilnius: 2026-12-29 16:46, laukiama diena: 2026-12-28
-  ! SEB: skaitytuvas nesukūrė failo (kodas 1). Pabaiga:
-Starting browser (headless=True)...
-Opening: https://e.seb.lt/web/ipank.p?sesskey=&act=VPFOND&filterCode=P&lang=lit&frnam=X&unetmenuhigh=
-Error scraping seb_pensions: Page.goto: Timeout 90000ms exceeded.
-Call log:
-  - navigating to "https://e.seb.lt/web/ipank.p?sesskey=&act=VPFOND&filterCode=P&lang=lit&frnam=X&unetmenuhigh=", waiting until "domcontentloaded"
-SEB: gauta 0 eil., nauja/pakeista 0; dar trūksta: 8 fondų
+Vilnius: 2026-12-29 17:03, laukiama diena: 2026-12-28
+SEB: gauta 8 eil., nauja/pakeista 8; viskas iki 2026-12-28
 SWEDBANK: jau atnaujinta iki 2026-12-28
 LUMINOR: jau atnaujinta iki 2026-12-28
 GOINDEX: jau atnaujinta iki 2026-12-28
 
-III pakopa – Vilnius: 2026-12-29 16:47, laukiama diena: 2026-12-28
-SEB: klaida – Page.goto: Timeout 90000ms exceeded.
-Call log:
-  - navigating to "https://e.seb.lt/web/ipank.p?sesskey=&act=VPFOND&filterCode=P&lang=lit&frnam=X&unetmenuhigh=", waiting until "domcontentloaded"
-
+III pakopa – Vilnius: 2026-12-29 17:04, laukiama diena: 2026-12-28
+SEB: gauta 12 eil., nauja/pakeista 12; viskas iki 2026-12-28
 SWEDBANK: jau atnaujinta iki 2026-12-28
 LUMINOR: jau atnaujinta iki 2026-12-28
+SEB: fondų puslapių nuorodos rastos 0: –
+SEB SEB index. Klimato ateitis: istorijos CSV 1301 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
+SEB SEB pensija 18+: istorijos CSV 5784 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
+SEB SEB pensija 50+: istorijos CSV 1752 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
+SEB SEB pensija 58+: istorijos CSV 1737 eil., tušti laukai (indeksas, aktyvai) papildyti 0 d.
 
