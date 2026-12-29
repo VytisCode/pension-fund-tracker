@@ -9,8 +9,10 @@ fondų vieneto vertes. Jei ne – siunčia vieną savininko suformuluotą sakin�
 Kada laiškas NESIUNČIAMAS (kad nebūtų netikrų pavojaus signalų):
   * savaitgalis ar LT šventė (update.is_business_day), dar ne 16:30, šiandien jau tikrinta;
   * mūsų duomenyse (nav_history / pillar3_history, per navdays.read) visi SEB fondai jau turi laukiamą dieną;
-  * SEB puslapio nepavyko nuskaityti arba rasta per mažai fondų – tada tai MŪSŲ problema, ne SEB:
-    nieko nesiunčiama, paleidimas baigiasi klaida, kitas suplanuotas paleidimas bando dar kartą.
+  * SEB puslapio nepavyko nuskaityti (bandoma 2 kartus) arba rasta per mažai fondų – nežinome, ar SEB paskelbė:
+    kolegoms nieko nesiunčiama, bet TIK savininkui (RECIPIENT_EMAIL) – vienas laiškas „patikrinkite ranka“
+    (savininkas 2026-12-29, po 12-29, kai e.seb.lt visą dieną neatsidarė GitHub serveriams). Paleidimas baigiasi
+    sėkmingai, todėl tą dieną kiti paleidimai laiško nebekartoja.
 „Pasenusi diena“ (2026-11-17 atvejis: rodoma nauja data, bet visų pakopos fondų vertės lygiai tokios pat kaip
 ankstesnę dieną) taip pat laikoma nepaskelbta.
 
@@ -28,6 +30,7 @@ import os
 import re
 import smtplib
 import sys
+import time
 from datetime import date, datetime
 from email.mime.text import MIMEText
 from email.utils import formatdate
@@ -181,20 +184,39 @@ def recipients() -> tuple:
     return [a.strip() for a in os.getenv("RECIPIENT_EMAIL", "").split(",") if a.strip()], True
 
 
+def unreadable() -> int:
+    """Puslapis neatsidarė – laiškas tik savininkui (ne kolegoms), kad patikrintų ranka."""
+    to = [a.strip() for a in os.getenv("RECIPIENT_EMAIL", "").split(",") if a.strip()]
+    if not (to and os.getenv("GMAIL_USER") and os.getenv("GMAIL_PASSWORD")):
+        print("Gmail nustatymų nėra – savininkui neparašyta.")
+        return 1
+    send("SEB 16:30: puslapio patikrinti nepavyko",
+         "Sveiki,\n\n16:30 SEB fondų puslapio (e.seb.lt) atidaryti nepavyko, todėl nežinome, ar SEB duomenys paskelbti. "
+         "Kolegoms laiškas nesiųstas. Patikrinkite ranka.", to)
+    print("Puslapis neatsidarė – parašyta tik savininkui.")
+    return 0
+
+
 def run() -> int:
     need, why = precheck()
     print(why)
     if not need:
         return 0
     expected = u.expected_date(now().date()).isoformat()
-    try:
-        page = read_page()
-    except Exception as e:  # noqa: BLE001 – mūsų nesėkmė ≠ SEB nepaskelbė
-        print(f"SEB puslapio nuskaityti nepavyko ({e!r}) – laiškas nesiunčiamas.")
-        return 1
-    if len(page) < MIN_FUNDS:
-        print(f"SEB puslapyje rasta tik {len(page)} fondų iš {len(PILLAR)} – laiškas nesiunčiamas.")
-        return 1
+    page, err = {}, ""
+    for attempt in (1, 2):
+        try:
+            page = read_page()
+            err = "" if len(page) >= MIN_FUNDS else f"rasta tik {len(page)} fondų iš {len(PILLAR)}"
+        except Exception as e:  # noqa: BLE001 – mūsų nesėkmė ≠ SEB nepaskelbė
+            err = repr(e)
+        if not err:
+            break
+        print(f"SEB puslapio nuskaityti nepavyko ({err}), bandymas {attempt}.")
+        if attempt == 1:
+            time.sleep(60)
+    if err:
+        return unreadable()
     res = assess(page, history(), expected)
     if not res["late"] and not res["stale"]:
         print(f"SEB puslapyje visi fondai turi {expected} vertes – laiško nereikia.")
