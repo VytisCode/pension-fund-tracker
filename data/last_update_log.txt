@@ -1,4 +1,16 @@
-tea pensija 2003-2009: netinkama data 2026-12-09 – praleista
+! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-12-11 – praleista
+ARTEA: gauta 96 eil., nauja/pakeista 0; dar trūksta: 8 fondų
+ALLIANZ: jau atnaujinta iki 2026-12-23
+GOINDEX: jau atnaujinta iki 2026-12-23
+
+III pakopa – Vilnius: 2026-12-28 14:16, laukiama diena: 2026-12-23
+ARTEA: gauta 23203 eil., nauja/pakeista 0; dar trūksta: Artea Stabilus 58+, Artea Subalansuotas 47+, Artea Ambicingas Active 16+, Artea Ambicingas 16+, Artea Ambicingas Index 16+
+GOINDEX: gauta 2 eil., nauja/pakeista 2; viskas iki 2026-12-23
+
+Vilnius: 2026-12-28 14:46, laukiama diena: 2026-12-23
+  ! Artea pensija 2003-2009: netinkama data 2026-12-07 – praleista
+  ! Artea pensija 2003-2009: netinkama data 2026-12-08 – praleista
+  ! Artea pensija 2003-2009: netinkama data 2026-12-09 – praleista
   ! Artea pensija 2003-2009: netinkama data 2026-12-10 – praleista
   ! Artea pensija 2003-2009: netinkama data 2026-12-11 – praleista
   ! Artea pensija 1961-1967: netinkama data 2026-12-07 – praleista
@@ -145,8 +157,7 @@ III pakopa – Vilnius: 2026-12-28 15:37, laukiama diena: 2026-12-23
 ARTEA: gauta 23208 eil., nauja/pakeista 5; viskas iki 2026-12-23
 GOINDEX: jau atnaujinta iki 2026-12-23
 
-Vilnius: 2026-12-29 13:16, laukiama diena: 2026-12-28
-  ! Artea pensija 2003-2009: netinkama data 2026-12-08 – praleista
+Vilnius: 2026-12-29 13:46, laukiama diena: 2026-12-28
   ! Artea pensija 2003-2009: netinkama data 2026-12-09 – praleista
   ! Artea pensija 2003-2009: netinkama data 2026-12-10 – praleista
   ! Artea pensija 2003-2009: netinkama data 2026-12-11 – praleista
@@ -154,7 +165,6 @@ Vilnius: 2026-12-29 13:16, laukiama diena: 2026-12-28
   ! Artea pensija 2003-2009: netinkama data 2026-12-15 – praleista
   ! Artea pensija 2003-2009: netinkama data 2026-12-16 – praleista
   ! Artea pensija 2003-2009: netinkama data 2026-12-17 – praleista
-  ! Artea pensija 1961-1967: netinkama data 2026-12-08 – praleista
   ! Artea pensija 1961-1967: netinkama data 2026-12-09 – praleista
   ! Artea pensija 1961-1967: netinkama data 2026-12-10 – praleista
   ! Artea pensija 1961-1967: netinkama data 2026-12-11 – praleista
@@ -162,7 +172,6 @@ Vilnius: 2026-12-29 13:16, laukiama diena: 2026-12-28
   ! Artea pensija 1961-1967: netinkama data 2026-12-15 – praleista
   ! Artea pensija 1961-1967: netinkama data 2026-12-16 – praleista
   ! Artea pensija 1961-1967: netinkama data 2026-12-17 – praleista
-  ! Artea pensija 1968-1974: netinkama data 2026-12-08 – praleista
   ! Artea pensija 1968-1974: netinkama data 2026-12-09 – praleista
   ! Artea pensija 1968-1974: netinkama data 2026-12-10 – praleista
   ! Artea pensija 1968-1974: netinkama data 2026-12-11 – praleista
@@ -170,7 +179,6 @@ Vilnius: 2026-12-29 13:16, laukiama diena: 2026-12-28
   ! Artea pensija 1968-1974: netinkama data 2026-12-15 – praleista
   ! Artea pensija 1968-1974: netinkama data 2026-12-16 – praleista
   ! Artea pensija 1968-1974: netinkama data 2026-12-17 – praleista
-  ! Artea pensija 1975-1981: netinkama data 2026-12-08 – praleista
   ! Artea pensija 1975-1981: netinkama data 2026-12-09 – praleista
   ! Artea pensija 1975-1981: netinkama data 2026-12-10 – praleista
   ! Artea pensija 1975-1981: netinkama data 2026-12-11 – praleista
@@ -178,7 +186,6 @@ Vilnius: 2026-12-29 13:16, laukiama diena: 2026-12-28
   ! Artea pensija 1975-1981: netinkama data 2026-12-15 – praleista
   ! Artea pensija 1975-1981: netinkama data 2026-12-16 – praleista
   ! Artea pensija 1975-1981: netinkama data 2026-12-17 – praleista
-  ! Artea pensija 1982-1988: netinkama data 2026-12-08 – praleista
   ! Artea pensija 1982-1988: netinkama data 2026-12-09 – praleista
   ! Artea pensija 1982-1988: netinkama data 2026-12-10 – praleista
   ! Artea pensija 1982-1988: netinkama data 2026-12-11 – praleista
@@ -186,7 +193,6 @@ Vilnius: 2026-12-29 13:16, laukiama diena: 2026-12-28
   ! Artea pensija 1982-1988: netinkama data 2026-12-15 – praleista
   ! Artea pensija 1982-1988: netinkama data 2026-12-16 – praleista
   ! Artea pensija 1982-1988: netinkama data 2026-12-17 – praleista
-  ! Artea pensija 1989-1995: netinkama data 2026-12-08 – praleista
   ! Artea pensija 1989-1995: netinkama data 2026-12-09 – praleista
   ! Artea pensija 1989-1995: netinkama data 2026-12-10 – praleista
   ! Artea pensija 1989-1995: netinkama data 2026-12-11 – praleista
@@ -194,7 +200,6 @@ Vilnius: 2026-12-29 13:16, laukiama diena: 2026-12-28
   ! Artea pensija 1989-1995: netinkama data 2026-12-15 – praleista
   ! Artea pensija 1989-1995: netinkama data 2026-12-16 – praleista
   ! Artea pensija 1989-1995: netinkama data 2026-12-17 – praleista
-  ! Artea pensija 1996-2002: netinkama data 2026-12-08 – praleista
   ! Artea pensija 1996-2002: netinkama data 2026-12-09 – praleista
   ! Artea pensija 1996-2002: netinkama data 2026-12-10 – praleista
   ! Artea pensija 1996-2002: netinkama data 2026-12-11 – praleista
@@ -202,7 +207,6 @@ Vilnius: 2026-12-29 13:16, laukiama diena: 2026-12-28
   ! Artea pensija 1996-2002: netinkama data 2026-12-15 – praleista
   ! Artea pensija 1996-2002: netinkama data 2026-12-16 – praleista
   ! Artea pensija 1996-2002: netinkama data 2026-12-17 – praleista
-  ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-12-08 – praleista
   ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-12-09 – praleista
   ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-12-10 – praleista
   ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-12-11 – praleista
@@ -210,15 +214,15 @@ Vilnius: 2026-12-29 13:16, laukiama diena: 2026-12-28
   ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-12-15 – praleista
   ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-12-16 – praleista
   ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-12-17 – praleista
-ARTEA: gauta 96 eil., nauja/pakeista 0; dar trūksta: 8 fondų
+ARTEA: gauta 96 eil., nauja/pakeista 8; viskas iki 2026-12-28
 ALLIANZ: gauta 16 eil., nauja/pakeista 0; dar trūksta: 8 fondų
-GOINDEX: gauta 8 eil., nauja/pakeista 3; dar trūksta: 8 fondų
+GOINDEX: gauta 8 eil., nauja/pakeista 8; viskas iki 2026-12-28
 
-III pakopa – Vilnius: 2026-12-29 13:16, laukiama diena: 2026-12-28
-ARTEA: gauta 23208 eil., nauja/pakeista 0; dar trūksta: Artea Stabilus 58+, Artea Subalansuotas 47+, Artea Ambicingas Active 16+, Artea Ambicingas 16+, Artea Ambicingas Index 16+
-GOINDEX: gauta 2 eil., nauja/pakeista 0; dar trūksta: Goindex subalansuotas, Goindex pasaulio akcijų
+III pakopa – Vilnius: 2026-12-29 13:47, laukiama diena: 2026-12-28
+ARTEA: gauta 23213 eil., nauja/pakeista 5; viskas iki 2026-12-28
+GOINDEX: gauta 2 eil., nauja/pakeista 2; viskas iki 2026-12-28
 
-Vilnius: 2026-12-29 13:16, laukiama diena: 2026-12-28
+Vilnius: 2026-12-29 13:47, laukiama diena: 2026-12-28
   ! SEB: skaitytuvas nesukūrė failo (kodas 1). Pabaiga:
 Starting browser (headless=True)...
 Opening: https://e.seb.lt/web/ipank.p?sesskey=&act=VPFOND&filterCode=P&lang=lit&frnam=X&unetmenuhigh=
@@ -228,9 +232,9 @@ Call log:
 SEB: gauta 0 eil., nauja/pakeista 0; dar trūksta: 8 fondų
 SWEDBANK: gauta 8 eil., nauja/pakeista 8; viskas iki 2026-12-28
 LUMINOR: gauta 8 eil., nauja/pakeista 0; dar trūksta: 8 fondų
-GOINDEX: gauta 8 eil., nauja/pakeista 3; dar trūksta: 8 fondų
+GOINDEX: jau atnaujinta iki 2026-12-28
 
-III pakopa – Vilnius: 2026-12-29 13:19, laukiama diena: 2026-12-28
+III pakopa – Vilnius: 2026-12-29 13:50, laukiama diena: 2026-12-28
 SEB: klaida – Page.goto: Timeout 90000ms exceeded.
 Call log:
   - navigating to "https://e.seb.lt/web/ipank.p?sesskey=&act=VPFOND&filterCode=P&lang=lit&frnam=X&unetmenuhigh=", waiting until "domcontentloaded"
@@ -240,9 +244,5 @@ LUMINOR: gauta 5 eil., nauja/pakeista 0; dar trūksta: Luminor ateitis 58+, Lumi
 Swedbank Pensijos fondas 18+: fondo dydis – Page.wait_for_url: Timeout 30000ms exceeded.
 =========================== logs ===========================
 waiting for na
-Swedbank Pensijos fondas 18+: fondo dydis – Page.go_back: net::ERR_HTTP2_PROTOCOL_ERROR
-Call log:
-  - waiting for navigation until "load"
-
-Swedbank: fondo dydis nenuskaitytas: Page.goto: Navigation to "https://www.swedbank.lt/private/pensions/pillar3/allFunds?language=LIT" is interrupted by another navigation to "chrome-erro
+Swedbank: fondo dydis nuskaitytas 6 iš 6
 
