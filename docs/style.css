@@ -1525,3 +1525,18 @@ body[data-ptab="cm"] #periodbar, body[data-ptab="cm"] #chips { display: none !im
 .nvdy { margin-top: 12px; font-size: 14px; } .nvdy ul { margin: 6px 0; padding-left: 18px; } .nvdy li { margin: 4px 0; } .nvdy .note { margin: 0; }
 .hgc[data-k=nc0] .ecctl { display: block; } .hgc[data-k=nc0].open .hgv, .hgc[data-k=nc0] .hgv { max-width: none; }
 .hgc[data-k=nc0] .nwwave { max-height: 420px; overflow-y: auto; margin-top: 10px; }
+/* IRR istorija (site/irr.js, savininkas 2026-12-29) */
+body[data-ptab="irr"] #periodbar, body[data-ptab="irr"] #chips { display: none !important; }   /* IRR turi savo laikotarpius */
+#irrBody .irsc { padding-left: 0; padding-right: 0; }
+#irrBody .irctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 10px; } #irrBody .irctl .btn.xls { margin-left: auto; }
+#irrBody .irctl .seg button { padding: 6px 10px; font-size: 12.5px; }
+#irrBody .irchk { margin: 0 0 10px; font-size: 13px; color: var(--dpos); font-weight: 600; }
+#irrBody .aumsum ol { margin: 8px 0; padding-left: 20px; } #irrBody .aumsum p { margin: 6px 0; }
+table.irt { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 13px; }
+table.irt th { font-size: 12px; font-weight: 600; color: var(--text-2); text-align: right; padding: 7px 9px; white-space: nowrap; border-bottom: 1px solid var(--line); vertical-align: bottom; }
+table.irt td { text-align: right; padding: 4px 9px; white-space: nowrap; border-bottom: 1px solid var(--grid); }
+table.irt .l { text-align: left; position: sticky; left: 0; background: var(--card); z-index: 1; }
+table.irt td.l small { color: var(--text-3); font-weight: 400; margin-left: 6px; font-size: 11px; }
+table.irt tr.irg td { background: color-mix(in srgb, var(--accent) 8%, var(--card)); font-weight: 600; padding-top: 7px; padding-bottom: 7px; border-bottom-color: var(--line); }
+table.irt tr.irs td.l { font-weight: 700; } table.irt td.na { color: var(--text-3); } table.irt td.irk { font-weight: 600; } table.irt td.irk small { color: var(--text-3); font-weight: 400; }
+table.irt.irold { max-width: 760px; }
