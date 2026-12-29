@@ -183,7 +183,7 @@ def guess(kinds=None):
     specs = [(k, local_latest(k), NAMES[k]) for k in ("lbr", "pf") if kinds is None or k in kinds]
     if kinds is None:
         specs += [(None, arch("3_pakopa_rezultatai_") or local_latest("lbr"), ["3_pakopa_rezultatai_{d}", "III_pakopa_rezultatai_{d}"]),
-                  (None, arch("IRR_") or "20260630", ["IRR_{y}-{m}-{dd}", "IRR_{d}"])]
+                  (None, arch("IRR_") or "20260630", ["IRR_{y}-{m}-{dd}", "IRR_{y}_{m}_{dd}", "IRR_{d}", "IRR-{y}-{m}-{dd}"])]   # 2026 m. II ketv. – brūkšneliai, III ketv. – pabraukimai
     for kind, have, pats in specs:
         for d in list(qends(have, today))[:4]:
             stems = [p.format(d=d, y=d[:4], m=d[4:6], dd=d[6:]) for p in pats]
@@ -207,7 +207,7 @@ DATED = [("fee2", B, "pf-ii-mokesciai-{iso}", ".xls"), ("fee3", FILES, "PF_III_m
          (None, FILES, "PF_lyginamieji_{iso}", ".xlsx")]
 DATED_SFX = ("", "_1", "_", "_2")
 DATED_DAYS = 10
-KNOWN = ["PF_lyginamieji_2026-01-21_1.xlsx", "IRR_2026-06-30.xlsx", "20181230_irr_galutinis.xlsx"]
+KNOWN = ["PF_lyginamieji_2026-01-21_1.xlsx", "IRR_2026-06-30.xlsx", "IRR_2026_09_30.xlsx", "20181230_irr_galutinis.xlsx"]
 
 
 def dated(state: dict):
