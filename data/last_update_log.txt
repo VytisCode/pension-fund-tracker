@@ -1,6 +1,4 @@
-rtea pensijų turto išsaugojimo fondas: netinkama data 2026-12-08 – praleista
-  ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-12-09 – praleista
-  ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-12-10 – praleista
+inkama data 2026-12-10 – praleista
   ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-12-11 – praleista
 ARTEA: gauta 96 eil., nauja/pakeista 0; dar trūksta: 8 fondų
 ALLIANZ: jau atnaujinta iki 2026-12-23
@@ -224,4 +222,29 @@ Call log:
 
 SWEDBANK: jau atnaujinta iki 2026-12-28
 LUMINOR: kitas bandymas vėliau (tarpas 75 min.)
+
+Vilnius: 2026-12-29 14:46, laukiama diena: 2026-12-28
+ARTEA: jau atnaujinta iki 2026-12-28
+ALLIANZ: gauta 16 eil., nauja/pakeista 0; dar trūksta: 8 fondų
+GOINDEX: jau atnaujinta iki 2026-12-28
+
+Vilnius: 2026-12-29 14:46, laukiama diena: 2026-12-28
+  ! SEB: skaitytuvas nesukūrė failo (kodas 1). Pabaiga:
+Starting browser (headless=True)...
+Opening: https://e.seb.lt/web/ipank.p?sesskey=&act=VPFOND&filterCode=P&lang=lit&frnam=X&unetmenuhigh=
+Error scraping seb_pensions: Page.goto: Timeout 90000ms exceeded.
+Call log:
+  - navigating to "https://e.seb.lt/web/ipank.p?sesskey=&act=VPFOND&filterCode=P&lang=lit&frnam=X&unetmenuhigh=", waiting until "domcontentloaded"
+SEB: gauta 0 eil., nauja/pakeista 0; dar trūksta: 8 fondų
+SWEDBANK: jau atnaujinta iki 2026-12-28
+LUMINOR: kitas bandymas vėliau (tarpas 75 min.)
+GOINDEX: jau atnaujinta iki 2026-12-28
+
+III pakopa – Vilnius: 2026-12-29 14:48, laukiama diena: 2026-12-28
+SEB: klaida – Page.goto: net::ERR_TIMED_OUT at https://e.seb.lt/web/ipank.p?sesskey=&act=VPFOND&filterCode=P&lang=lit&frnam=X&unetmenuhigh=
+Call log:
+  - navigating to "https://e.seb.lt/web/ipank.p?sesskey=&act=VPFOND&filterCode=P&lang=lit&frnam=X&unetmenuhigh=", waiting until "domcontentloaded"
+
+SWEDBANK: jau atnaujinta iki 2026-12-28
+LUMINOR: gauta 5 eil., nauja/pakeista 5; viskas iki 2026-12-28
 

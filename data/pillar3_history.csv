@@ -30233,6 +30233,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-21,LUMINOR,Luminor ateitis 16–50,0.8564,30470976,
 2026-12-22,LUMINOR,Luminor ateitis 16–50,0.852,30338560,
 2026-12-23,LUMINOR,Luminor ateitis 16–50,0.858,30591361,
+2026-12-28,LUMINOR,Luminor ateitis 16–50,0.8635,30866622,
 2004-10-26,LUMINOR,Luminor ateitis 50–58,0.28962002,,
 2004-10-27,LUMINOR,Luminor ateitis 50–58,0.28927247,,
 2004-10-28,LUMINOR,Luminor ateitis 50–58,0.28927247,,
@@ -35800,6 +35801,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-21,LUMINOR,Luminor ateitis 50–58,0.6953,68785955,
 2026-12-22,LUMINOR,Luminor ateitis 50–58,0.6933,68601114,
 2026-12-23,LUMINOR,Luminor ateitis 50–58,0.6953,68829417,
+2026-12-28,LUMINOR,Luminor ateitis 50–58,0.6975,69126910,
 2013-10-07,LUMINOR,Luminor ateitis 58+,0.28962002,,
 2013-10-08,LUMINOR,Luminor ateitis 58+,0.28962002,,
 2013-10-09,LUMINOR,Luminor ateitis 58+,0.28962002,,
@@ -39124,6 +39126,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-21,LUMINOR,Luminor ateitis 58+,0.3033,9038538,
 2026-12-22,LUMINOR,Luminor ateitis 58+,0.3031,9027887,
 2026-12-23,LUMINOR,Luminor ateitis 58+,0.3029,9027375,
+2026-12-28,LUMINOR,Luminor ateitis 58+,0.3029,9041692,
 2026-01-21,LUMINOR,Luminor ateitis akcijų index,1.0,,
 2026-01-22,LUMINOR,Luminor ateitis akcijų index,1.0,,
 2026-01-23,LUMINOR,Luminor ateitis akcijų index,0.9992,,
@@ -39358,6 +39361,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-21,LUMINOR,Luminor ateitis akcijų index,1.1465,2337965,
 2026-12-22,LUMINOR,Luminor ateitis akcijų index,1.1423,2337820,
 2026-12-23,LUMINOR,Luminor ateitis akcijų index,1.1504,2357144,
+2026-12-28,LUMINOR,Luminor ateitis akcijų index,1.1579,2404257,
 2021-05-24,LUMINOR,Luminor tvari ateitis index,1.0,,
 2021-05-25,LUMINOR,Luminor tvari ateitis index,1.0,,
 2021-05-26,LUMINOR,Luminor tvari ateitis index,1.0,,
@@ -40765,6 +40769,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-21,LUMINOR,Luminor tvari ateitis index,1.5568,8938977,
 2026-12-22,LUMINOR,Luminor tvari ateitis index,1.5452,8875738,
 2026-12-23,LUMINOR,Luminor tvari ateitis index,1.5562,9010666,
+2026-12-28,LUMINOR,Luminor tvari ateitis index,1.5702,9120258,
 2022-01-03,SEB,SEB index. Klimato ateitis,1.0,,100.0
 2022-01-04,SEB,SEB index. Klimato ateitis,0.9955,,99.6498
 2022-01-05,SEB,SEB index. Klimato ateitis,0.991,,97.787
