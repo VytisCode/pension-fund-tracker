@@ -1,26 +1,4 @@
-6-12-10 – praleista
-  ! Artea pensijų turto išsaugojimo fondas: netinkama data 2026-12-11 – praleista
-ARTEA: gauta 96 eil., nauja/pakeista 0; dar trūksta: 8 fondų
-ALLIANZ: jau atnaujinta iki 2026-12-23
-GOINDEX: jau atnaujinta iki 2026-12-23
-
-III pakopa – Vilnius: 2026-12-28 15:16, laukiama diena: 2026-12-23
-ARTEA: gauta 23203 eil., nauja/pakeista 0; dar trūksta: Artea Stabilus 58+, Artea Subalansuotas 47+, Artea Ambicingas Active 16+, Artea Ambicingas 16+, Artea Ambicingas Index 16+
-GOINDEX: jau atnaujinta iki 2026-12-23
-
-Vilnius: 2026-12-28 15:37, laukiama diena: 2026-12-23
-  ! Artea pensija 2003-2009: netinkama data 2026-12-08 – praleista
-  ! Artea pensija 2003-2009: netinkama data 2026-12-09 – praleista
-  ! Artea pensija 2003-2009: netinkama data 2026-12-10 – praleista
-  ! Artea pensija 2003-2009: netinkama data 2026-12-11 – praleista
-  ! Artea pensija 1961-1967: netinkama data 2026-12-08 – praleista
-  ! Artea pensija 1961-1967: netinkama data 2026-12-09 – praleista
-  ! Artea pensija 1961-1967: netinkama data 2026-12-10 – praleista
-  ! Artea pensija 1961-1967: netinkama data 2026-12-11 – praleista
-  ! Artea pensija 1968-1974: netinkama data 2026-12-08 – praleista
-  ! Artea pensija 1968-1974: netinkama data 2026-12-09 – praleista
-  ! Artea pensija 1968-1974: netinkama data 2026-12-10 – praleista
-  ! Artea pensija 1968-1974: netinkama data 2026-12-11 – praleista
+ ! Artea pensija 1968-1974: netinkama data 2026-12-11 – praleista
   ! Artea pensija 1975-1981: netinkama data 2026-12-08 – praleista
   ! Artea pensija 1975-1981: netinkama data 2026-12-09 – praleista
   ! Artea pensija 1975-1981: netinkama data 2026-12-10 – praleista
@@ -247,4 +225,29 @@ Call log:
 
 SWEDBANK: jau atnaujinta iki 2026-12-28
 LUMINOR: gauta 5 eil., nauja/pakeista 5; viskas iki 2026-12-28
+
+Vilnius: 2026-12-29 15:27, laukiama diena: 2026-12-28
+ARTEA: jau atnaujinta iki 2026-12-28
+ALLIANZ: gauta 16 eil., nauja/pakeista 0; dar trūksta: 8 fondų
+GOINDEX: jau atnaujinta iki 2026-12-28
+
+Vilnius: 2026-12-29 15:27, laukiama diena: 2026-12-28
+  ! SEB: skaitytuvas nesukūrė failo (kodas 1). Pabaiga:
+Starting browser (headless=True)...
+Opening: https://e.seb.lt/web/ipank.p?sesskey=&act=VPFOND&filterCode=P&lang=lit&frnam=X&unetmenuhigh=
+Error scraping seb_pensions: Page.goto: Timeout 90000ms exceeded.
+Call log:
+  - navigating to "https://e.seb.lt/web/ipank.p?sesskey=&act=VPFOND&filterCode=P&lang=lit&frnam=X&unetmenuhigh=", waiting until "domcontentloaded"
+SEB: gauta 0 eil., nauja/pakeista 0; dar trūksta: 8 fondų
+SWEDBANK: jau atnaujinta iki 2026-12-28
+LUMINOR: gauta 8 eil., nauja/pakeista 8; viskas iki 2026-12-28
+GOINDEX: jau atnaujinta iki 2026-12-28
+
+III pakopa – Vilnius: 2026-12-29 15:29, laukiama diena: 2026-12-28
+SEB: klaida – Page.goto: Timeout 90000ms exceeded.
+Call log:
+  - navigating to "https://e.seb.lt/web/ipank.p?sesskey=&act=VPFOND&filterCode=P&lang=lit&frnam=X&unetmenuhigh=", waiting until "domcontentloaded"
+
+SWEDBANK: jau atnaujinta iki 2026-12-28
+LUMINOR: jau atnaujinta iki 2026-12-28
 
