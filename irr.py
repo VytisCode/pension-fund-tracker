@@ -28,6 +28,7 @@ LB_PROV = {"LMN": "LUMINOR", "INV": "ARTEA", "SBN": "SEB", "SWD": "SWEDBANK", "A
 LB_GRP = {"03/09": "2003-2009", "96/02": "1996-2002", "89/95": "1989-1995", "82/88": "1982-1988", "75/81": "1975-1981",
           "68/74": "1968-1974", "61/67": "1961-1967", "TIPF": "turto"}
 GROUPS = list(LB_GRP.values())
+LB_GRP_OLD = {"54/60": "1954-1960"}                          # veikė iki 2025 m.; vieneto verčių neturime – rodomi tik LB skaičiai
 START = date(2019, 1, 1)
 # LB skaičiavime ši įmoka pervesta kitą dieną nei Sodros grafike (nustatyta iš LB failo: vienintelis pakeitimas, su kuriuo visų 48 fondų
 # IRR sutampa ±0,001 p. p.); imports/journey/sodra_dates.csv nekeičiama
@@ -42,7 +43,8 @@ def _csv(p):
 
 # ---------- LB failai ----------
 def lb_files() -> list:
-    """Gyvenimo ciklo fondų IRR failai: [(data, kelias)] – data iš pirmos eilutės, ne iš vardo."""
+    """Gyvenimo ciklo fondų IRR failai: [(data, kelias)] – data iš failo vardo (2021-03-31 failo viduje LB
+    paliko 2020-03-31), jei varde jos nėra – iš pirmos eilutės."""
     import openpyxl
     out = {}
     for p in sorted(ARCH.glob("*IRR*.xls*")) + sorted(ARCH.glob("*irr*.xls*")):
@@ -50,7 +52,10 @@ def lb_files() -> list:
             continue
         ws = openpyxl.load_workbook(p, data_only=True).worksheets[0]
         d = ws["B1"].value
-        if isinstance(d, datetime):
+        m = re.search(r"(20\d\d)[-_]?(\d\d)[-_]?(\d\d)", p.name)
+        if m:
+            out[date(*map(int, m.groups()))] = p
+        elif isinstance(d, datetime):
             out[d.date()] = p
     return sorted(out.items())
 
@@ -72,8 +77,8 @@ def read_lb(path: Path) -> dict:
                 avg[g] = r[11]
             elif any(isinstance(x, str) and x.startswith("Visų pensijų fondų svertinis") for x in r):
                 avg["all"] = next(x for x in reversed(r) if isinstance(x, (int, float)))
-            elif code[:3] in LB_PROV and code[4:] in LB_GRP and isinstance(r[11], (int, float)):
-                rows[(LB_PROV[code[:3]], LB_GRP[code[4:]])] = {"name": " ".join(r[2].split()), "per": r[3], "risky": r[4], "nav": r[5], "n": r[6],
+            elif code[:3] in LB_PROV and code[4:] in {**LB_GRP, **LB_GRP_OLD} and isinstance(r[11], (int, float)):
+                rows[(LB_PROV[code[:3]], {**LB_GRP, **LB_GRP_OLD}[code[4:]])] = {"name": " ".join(r[2].split()), "per": r[3], "risky": r[4], "nav": r[5], "n": r[6],
                                                                 "val": r[8], "paid": r[9], "irr": r[11]}
         res[k] = {"rows": rows, "avg": avg}
     return res
@@ -248,30 +253,31 @@ def read_old() -> dict:
 
 
 def check() -> int:
-    S, LN, bad = series(), lb_nav(), 0
-    for d, p in lb_files():
+    """Visi LB failai prieš mūsų skaičius. Klaida (1) – tik jei naujausio failo skirtumas > 0,02 p. p.: senesniuose failuose LB naudojo kiek kitas
+    įmokų sumas (2020-12…2021-12, 2023-12…2024-06), o Allianz turto išsaugojimo fondo IRR 2022-12…2025-06 failuose nesutampa su pačių LB grąžomis."""
+    S, LN, files, bad = series(), lb_nav(), lb_files(), 0
+    n = ok = 0
+    for d, p in files:
         F, L = flows(d), read_lb(p)
         for k, key in (("max", "a"), ("min", "a2")):
-            df, dv = [], []
-            for kk, r in L[k]["rows"].items():
-                c = calc(S[kk], F, d, key)
-                if c is None:
-                    continue
-                df.append((abs(c[0] - r["irr"]) * 100, kk, c[0] * 100, r["irr"] * 100))
-                dv.append(abs(c[1] / r["val"] - 1) * 100)
-            w = max(df)
-            bad += w[0] > 0.02
+            C = {kk: c for kk in L[k]["rows"] if kk in S and (c := calc(S[kk], F, d, key))}
+            df = sorted(((c[0] - L[k]["rows"][kk]["irr"]) * 100, kk) for kk, c in C.items())
+            if not df:
+                continue
+            w = max(df, key=lambda x: abs(x[0]))
+            n, ok = n + len(df), ok + sum(abs(x) < 0.05 for x, _ in df)
+            avg = []
             for g, lb in L[k]["avg"].items():
-                m = wavg([(calc(S[kk], F, d, key)[0], LN.get((*kk, d))) for kk in L[k]["rows"] if g in (kk[1], "all") and calc(S[kk], F, d, key)])
-                if m is None or abs(m - lb) > 0.0002:
-                    bad += 1
-                    print(f"  svertinis vidurkis {g}: mūsų {m}, LB {lb}")
-            tot = {round(r["paid"], 2) for r in L[k]["rows"].values()}
-            print(f"{d} {k}: fondų {len(df)}, |skirtumas| vid. {sum(x[0] for x in df) / len(df):.3f}, didž. {w[0]:.3f} p. p. {w[1]} ({w[2]:.2f} / LB {w[3]:.2f}); "
-                  f"sukaupta skiriasi iki {max(dv):.2f} %; LB įmokos {sorted(tot)}, mūsų {sum(x[key] for x in F):.2f}")
-    return bad
+                if g != "1954-1960" and not (g == "all" and "1954-1960" in L[k]["avg"]):
+                    m = wavg([(c[0], LN.get((*kk, d))) for kk, c in C.items() if g in (kk[1], "all")])
+                    avg.append(abs(m - lb) * 100 if m is not None else 9)
+            print(f"{d} {k}: fondų {len(df)}, vid. {sum(abs(x) for x, _ in df) / len(df):.3f}, didž. {w[0]:+.3f} p. p. {w[1]}; vidurkiai iki {max(avg):.3f} p. p.; "
+                  f"LB įmokos {sorted({round(r['paid'], 2) for kk, r in L[k]['rows'].items() if kk in S})}, mūsų {sum(x[key] for x in F):.2f}")
+            bad = abs(w[0]) > 0.02 or max(avg) > 0.02 if (d, p) == files[-1] and k == "max" else bad or (d == files[-1][0] and abs(w[0]) > 0.02)
+    print(f"Iš viso {n} palyginimų, {ok} ({ok / n:.1%}) skiriasi mažiau nei 0,05 p. p.")
+    return int(bad)
 
 
 if __name__ == "__main__":
     if "check" in sys.argv:
-        sys.exit(1 if check() else 0)
+        sys.exit(check())
