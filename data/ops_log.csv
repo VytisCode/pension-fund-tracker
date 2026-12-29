@@ -1376,7 +1376,7 @@ ts,src,ev,dd,n,msg
 2026-12-29T13:06,p3.LUMINOR,new,2026-12-28,5,
 2026-12-29T13:48,nav.LUMINOR,new,2026-12-28,8,
 2026-12-29T14:35,nav.ALLIANZ,new,2026-12-28,8,
-2026-12-29T15:16,nav.SEB,new,2026-12-28,8,
-2026-12-29T15:16,p3.SEB,new,2026-12-28,12,
-2026-12-29T15:16,nav.SEB,ok,,,vėl veikia
-2026-12-29T15:16,nav.seb_bench,ok,,,vėl veikia
+2026-12-29T15:31,nav.SEB,new,2026-12-28,8,
+2026-12-29T15:31,p3.SEB,new,2026-12-28,12,
+2026-12-29T15:31,nav.SEB,ok,,,vėl veikia
+2026-12-29T15:31,nav.seb_bench,ok,,,vėl veikia
