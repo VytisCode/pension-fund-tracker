@@ -4,6 +4,7 @@ SEB pension funds scraper.
 Extracts II pillar fund data from a static table.
 Table columns: fund name, 1d%, 1m%, 1y%, date (DD.MM), unit value, currency
 """
+import os
 import re
 import sys
 from pathlib import Path
@@ -29,6 +30,19 @@ class SEBPensionsScraper(BaseScraper):
 
     def __init__(self):
         super().__init__("seb_pensions")
+
+    def setup_browser(self):
+        """Jei e.seb.lt tiesiogiai neatsako – per proxy (seb_net)."""
+        import seb_net
+        px = seb_net.proxy()
+        if px:
+            os.environ["PLAYWRIGHT_PROXY_SERVER"] = px["server"]
+            os.environ["PLAYWRIGHT_PROXY_USERNAME"] = px.get("username", "")
+            os.environ["PLAYWRIGHT_PROXY_PASSWORD"] = px.get("password", "")
+        out = super().setup_browser()
+        if px:
+            seb_net.save_traffic(self.page)
+        return out
 
     def get_url(self) -> str:
         return self.URL

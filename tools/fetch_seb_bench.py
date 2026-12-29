@@ -104,7 +104,7 @@ def plan(fund, web, have) -> tuple:
 
 def main(probe=False):
     have = store.load()
-    pw, browser, page = pillar3.browser_page()
+    pw, browser, page = pillar3.seb_page()
     report, upd, corr = {}, [], []
     try:
         ln = []

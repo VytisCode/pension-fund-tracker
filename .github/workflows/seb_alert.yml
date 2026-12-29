@@ -79,6 +79,9 @@ jobs:
           GMAIL_PASSWORD: ${{ secrets.GMAIL_PASSWORD }}
           RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
           SEB_ALERT_TO: ${{ secrets.SEB_ALERT_TO }}
+          LUMINOR_PROXY_SERVER: ${{ secrets.LUMINOR_PROXY_SERVER }}
+          LUMINOR_PROXY_USERNAME: ${{ secrets.LUMINOR_PROXY_USERNAME }}
+          LUMINOR_PROXY_PASSWORD: ${{ secrets.LUMINOR_PROXY_PASSWORD }}
         run: |
           python -u tools/seb_alert.py wait
           set +e

@@ -90,7 +90,7 @@ def precheck(today: date = None) -> tuple:
 def read_page() -> dict:
     """SEB sąrašas: {fondas: (data, vieneto vertė)}. Ta pati logika kaip pillar3.fetch_seb."""
     import pillar3
-    pw, browser, page = pillar3.browser_page()
+    pw, browser, page = pillar3.seb_page()
     try:
         page.goto(fund_links.SEB_II, wait_until="domcontentloaded", timeout=90000)
         page.wait_for_timeout(3000)

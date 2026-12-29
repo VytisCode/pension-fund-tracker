@@ -164,11 +164,22 @@ def fetch_goindex() -> list:
     return rows
 
 
-def browser_page():
+def browser_page(proxy=None):
     from playwright.sync_api import sync_playwright
     pw = sync_playwright().start()
-    browser = pw.chromium.launch(headless=True, args=["--no-sandbox", "--disable-blink-features=AutomationControlled"])
+    browser = pw.chromium.launch(headless=True, args=["--no-sandbox", "--disable-blink-features=AutomationControlled"],
+                                 **({"proxy": proxy} if proxy else {}))
     page = browser.new_context(user_agent=UA, locale="lt-LT").new_page()
+    return pw, browser, page
+
+
+def seb_page():
+    """Naršyklė e.seb.lt puslapiams: tiesiogiai, o jei SEB neatsako – per proxy (seb_net)."""
+    import seb_net
+    px = seb_net.proxy()
+    pw, browser, page = browser_page(px)
+    if px:
+        seb_net.save_traffic(page)
     return pw, browser, page
 
 
@@ -274,7 +285,7 @@ def fetch_seb_history(page, links: dict) -> list:
 
 
 def fetch_seb() -> list:
-    pw, browser, page = browser_page()
+    pw, browser, page = seb_page()
     try:
         page.goto(fund_links.SEB_II,
                   wait_until="domcontentloaded", timeout=90000)

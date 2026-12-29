@@ -75,7 +75,7 @@ class BaseScraper(ABC):
         proxy_settings = self._get_proxy_settings()
         if proxy_settings:
             print(
-                f"Starting browser (headless={headless_mode}) with proxy={proxy_settings['server']}"
+                f"Starting browser (headless={headless_mode}) with proxy"
             )
         else:
             print(f"Starting browser (headless={headless_mode})...")

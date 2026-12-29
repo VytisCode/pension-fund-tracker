@@ -56,3 +56,18 @@ if srv:
 else:
     log("proxy nenustatytas")
 (OUT / "seb_access.txt").write_text("\n".join(lines), encoding="utf-8")
+
+# Visas kelias, kaip rinkime ir 16:30 patikroje (tik skaitymas)
+sys.path.insert(0, str(ROOT / "tools"))
+import pillar3  # noqa: E402
+import seb_alert  # noqa: E402
+import fetch_seb_bench  # noqa: E402
+for name, fn in (("16:30 patikra", lambda: seb_alert.read_page()),
+                 ("III pakopa", lambda: [(r["date"], r["fund"], r["unit_value"]) for r in pillar3.fetch_seb()][-4:])):
+    try:
+        log(name, fn())
+    except Exception as e:  # noqa: BLE001
+        log(name, "KLAIDA", type(e).__name__)
+r = subprocess.run([sys.executable, "sources/seb_pensions.py"], cwd=ROOT, capture_output=True, text=True, timeout=400)
+log("II pakopa rc", r.returncode, r.stdout[-900:])
+(OUT / "seb_access.txt").write_text("\n".join(lines), encoding="utf-8")
