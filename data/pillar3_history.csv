@@ -42071,6 +42071,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-24,SEB,SEB index. Klimato ateitis,1.4879,29381691,167.6581
 2026-12-25,SEB,SEB index. Klimato ateitis,1.4879,29381691,167.6581
 2026-12-28,SEB,SEB index. Klimato ateitis,1.4986,29686549,168.2543
+2026-12-29,SEB,SEB index. Klimato ateitis,1.5036,29816909,168.3984
 2004-10-27,SEB,SEB pensija 18+,0.2896,,
 2004-10-28,SEB,SEB pensija 18+,0.2896,,
 2004-10-29,SEB,SEB pensija 18+,0.2896,,
@@ -47855,6 +47856,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-24,SEB,SEB pensija 18+,1.1901,113933703,113.0079
 2026-12-25,SEB,SEB pensija 18+,1.1901,113933703,113.0079
 2026-12-28,SEB,SEB pensija 18+,1.1975,114745866,113.4245
+2026-12-29,SEB,SEB pensija 18+,1.2012,115223320,113.4715
 2020-04-10,SEB,SEB pensija 50+,1.0,,100.0
 2020-04-13,SEB,SEB pensija 50+,1.0,,100.0
 2020-04-14,SEB,SEB pensija 50+,1.0,,100.0
@@ -49607,6 +49609,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-24,SEB,SEB pensija 50+,1.5933,14967448,173.4745
 2026-12-25,SEB,SEB pensija 50+,1.5933,14967448,173.4745
 2026-12-28,SEB,SEB pensija 50+,1.5994,15085132,173.8454
+2026-12-29,SEB,SEB pensija 50+,1.602,15131864,173.8482
 2004-10-27,SEB,SEB pensija 58+,0.2896,,
 2004-10-28,SEB,SEB pensija 58+,0.2896,,
 2004-10-29,SEB,SEB pensija 58+,0.2896,,
@@ -55391,6 +55394,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-24,SEB,SEB pensija 58+,0.4434,12643671,37.2803
 2026-12-25,SEB,SEB pensija 58+,0.4434,12643671,37.2803
 2026-12-28,SEB,SEB pensija 58+,0.4437,12682493,37.3029
+2026-12-29,SEB,SEB pensija 58+,0.4436,12716095,37.2813
 2022-04-07,SWEDBANK,Swedbank Pensijos fondas 18+,1.0,,
 2022-04-08,SWEDBANK,Swedbank Pensijos fondas 18+,1.0,,
 2022-04-11,SWEDBANK,Swedbank Pensijos fondas 18+,1.0,,
@@ -56578,6 +56582,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-22,SWEDBANK,Swedbank Pensijos fondas 18+,1.5042,70727281.64,
 2026-12-23,SWEDBANK,Swedbank Pensijos fondas 18+,1.5174,71385275.86,
 2026-12-28,SWEDBANK,Swedbank Pensijos fondas 18+,1.5263,71835971.2,
+2026-12-29,SWEDBANK,Swedbank Pensijos fondas 18+,1.5272,72088841.76,
 2019-12-02,SWEDBANK,Swedbank Pensijos fondas 18+ (apriboto nutraukimo),1.0,,
 2019-12-03,SWEDBANK,Swedbank Pensijos fondas 18+ (apriboto nutraukimo),0.9991,,
 2019-12-04,SWEDBANK,Swedbank Pensijos fondas 18+ (apriboto nutraukimo),0.9989,,
@@ -58355,6 +58360,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-22,SWEDBANK,Swedbank Pensijos fondas 18+ (apriboto nutraukimo),1.8994,26859683.54,
 2026-12-23,SWEDBANK,Swedbank Pensijos fondas 18+ (apriboto nutraukimo),1.9161,27097965.11,
 2026-12-28,SWEDBANK,Swedbank Pensijos fondas 18+ (apriboto nutraukimo),1.9269,27255520.94,
+2026-12-29,SWEDBANK,Swedbank Pensijos fondas 18+ (apriboto nutraukimo),1.928,27282465.7,
 2022-04-07,SWEDBANK,Swedbank Pensijos fondas 50+,1.0,,
 2022-04-08,SWEDBANK,Swedbank Pensijos fondas 50+,1.0,,
 2022-04-11,SWEDBANK,Swedbank Pensijos fondas 50+,1.0,,
@@ -59542,6 +59548,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-22,SWEDBANK,Swedbank Pensijos fondas 50+,1.2537,28812628.54,
 2026-12-23,SWEDBANK,Swedbank Pensijos fondas 50+,1.2588,28953514.85,
 2026-12-28,SWEDBANK,Swedbank Pensijos fondas 50+,1.2625,29094034.28,
+2026-12-29,SWEDBANK,Swedbank Pensijos fondas 50+,1.2626,29218156.68,
 2019-12-02,SWEDBANK,Swedbank Pensijos fondas 50+ (apriboto nutraukimo),1.0,,
 2019-12-03,SWEDBANK,Swedbank Pensijos fondas 50+ (apriboto nutraukimo),0.9976,,
 2019-12-04,SWEDBANK,Swedbank Pensijos fondas 50+ (apriboto nutraukimo),0.9951,,
@@ -61319,6 +61326,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-22,SWEDBANK,Swedbank Pensijos fondas 50+ (apriboto nutraukimo),1.3291,6981823.82,
 2026-12-23,SWEDBANK,Swedbank Pensijos fondas 50+ (apriboto nutraukimo),1.3336,7008431.53,
 2026-12-28,SWEDBANK,Swedbank Pensijos fondas 50+ (apriboto nutraukimo),1.3392,7042586.38,
+2026-12-29,SWEDBANK,Swedbank Pensijos fondas 50+ (apriboto nutraukimo),1.3401,7054501.89,
 2022-04-07,SWEDBANK,Swedbank Pensijos fondas 60+,1.0,,
 2022-04-08,SWEDBANK,Swedbank Pensijos fondas 60+,1.0,,
 2022-04-11,SWEDBANK,Swedbank Pensijos fondas 60+,1.0,,
@@ -62506,6 +62514,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-22,SWEDBANK,Swedbank Pensijos fondas 60+,1.144,5719549.84,
 2026-12-23,SWEDBANK,Swedbank Pensijos fondas 60+,1.1454,5768288,
 2026-12-28,SWEDBANK,Swedbank Pensijos fondas 60+,1.1479,5790114.22,
+2026-12-29,SWEDBANK,Swedbank Pensijos fondas 60+,1.1479,5808090.02,
 2019-12-02,SWEDBANK,Swedbank Pensijos fondas 60+ (apriboto nutraukimo),1.0,,
 2019-12-03,SWEDBANK,Swedbank Pensijos fondas 60+ (apriboto nutraukimo),0.9933,,
 2019-12-04,SWEDBANK,Swedbank Pensijos fondas 60+ (apriboto nutraukimo),0.9851,,
@@ -64283,3 +64292,4 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-22,SWEDBANK,Swedbank Pensijos fondas 60+ (apriboto nutraukimo),1.0983,1316828.13,
 2026-12-23,SWEDBANK,Swedbank Pensijos fondas 60+ (apriboto nutraukimo),1.0997,1318482.47,
 2026-12-28,SWEDBANK,Swedbank Pensijos fondas 60+ (apriboto nutraukimo),1.1021,1318506.53,
+2026-12-29,SWEDBANK,Swedbank Pensijos fondas 60+ (apriboto nutraukimo),1.1018,1319279.27,
