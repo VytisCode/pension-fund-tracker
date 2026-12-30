@@ -1,14 +1,4 @@
-ma diena: 2026-12-28
-  ! SEB: skaitytuvas nesukūrė failo (kodas 1). Pabaiga:
-Starting browser (headless=True)...
-Opening: https://e.seb.lt/web/ipank.p?sesskey=&act=VPFOND&filterCode=P&lang=lit&frnam=X&unetmenuhigh=
-Error scraping seb_pensions: Page.goto: Timeout 90000ms exceeded.
-Call log:
-  - navigating to "https://e.seb.lt/web/ipank.p?sesskey=&act=VPFOND&filterCode=P&lang=lit&frnam=X&unetmenuhigh=", waiting until "domcontentloaded"
-SEB: gauta 0 eil., nauja/pakeista 0; dar trūksta: 8 fondų
-SWEDBANK: jau atnaujinta iki 2026-12-28
-LUMINOR: jau atnaujinta iki 2026-12-28
-GOINDEX: jau atnaujinta iki 2026-12-28
+nta iki 2026-12-28
 
 III pakopa – Vilnius: 2026-12-29 15:51, laukiama diena: 2026-12-28
 SEB: klaida – Page.goto: Timeout 90000ms exceeded.
@@ -247,4 +237,20 @@ GOINDEX: gauta 8 eil., nauja/pakeista 8; viskas iki 2026-12-29
 III pakopa – Vilnius: 2026-12-30 14:18, laukiama diena: 2026-12-29
 ARTEA: jau atnaujinta iki 2026-12-29
 GOINDEX: gauta 2 eil., nauja/pakeista 2; viskas iki 2026-12-29
+
+Vilnius: 2026-12-30 14:46, laukiama diena: 2026-12-29
+ARTEA: jau atnaujinta iki 2026-12-29
+ALLIANZ: gauta 24 eil., nauja/pakeista 8; viskas iki 2026-12-29
+GOINDEX: jau atnaujinta iki 2026-12-29
+
+Vilnius: 2026-12-30 14:46, laukiama diena: 2026-12-29
+SEB: jau atnaujinta iki 2026-12-29
+SWEDBANK: jau atnaujinta iki 2026-12-29
+LUMINOR: gauta 8 eil., nauja/pakeista 8; viskas iki 2026-12-29
+GOINDEX: jau atnaujinta iki 2026-12-29
+
+III pakopa – Vilnius: 2026-12-30 14:46, laukiama diena: 2026-12-29
+SEB: jau atnaujinta iki 2026-12-29
+SWEDBANK: jau atnaujinta iki 2026-12-29
+LUMINOR: gauta 5 eil., nauja/pakeista 5; viskas iki 2026-12-29
 

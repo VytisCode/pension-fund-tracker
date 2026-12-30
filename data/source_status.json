@@ -48,18 +48,10 @@
   "ok": "2026-12-30"
  },
  "idx.MSCI_ACWI": {
-  "err": "2026-12-30",
-  "kind": "blocked",
-  "msg": "HTTPError: HTTP Error 403: Forbidden",
-  "ok": "2026-12-30",
-  "since": "2026-12-30"
+  "ok": "2026-12-30"
  },
  "idx.MSCI_WORLD": {
-  "err": "2026-12-30",
-  "kind": "blocked",
-  "msg": "HTTPError: HTTP Error 403: Forbidden",
-  "ok": "2026-12-30",
-  "since": "2026-12-30"
+  "ok": "2026-12-30"
  },
  "idx.SP500": {
   "ok": "2026-12-30"
