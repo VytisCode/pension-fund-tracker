@@ -5781,6 +5781,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-23,ARTEA,Artea Ambicingas 16+,1.2903,165587375.55,
 2026-12-28,ARTEA,Artea Ambicingas 16+,1.2978,166762116.98,
 2026-12-29,ARTEA,Artea Ambicingas 16+,1.3017,167191957.29,
+2026-12-30,ARTEA,Artea Ambicingas 16+,1.3062,168170182.64,
 2004-12-20,ARTEA,Artea Ambicingas Active 16+,0.28962002,,
 2004-12-21,ARTEA,Artea Ambicingas Active 16+,0.28962002,,
 2004-12-22,ARTEA,Artea Ambicingas Active 16+,0.28962002,,
@@ -24312,6 +24313,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-23,GOINDEX,Goindex pasaulio akcijų,1.619,43012816.67,
 2026-12-28,GOINDEX,Goindex pasaulio akcijų,1.6295,43583424.57,
 2026-12-29,GOINDEX,Goindex pasaulio akcijų,1.6343999999999999,44037080.49,
+2026-12-30,GOINDEX,Goindex pasaulio akcijų,1.6434,44932036.95,
 2022-08-22,GOINDEX,Goindex subalansuotas,1.0,,1.0
 2022-08-23,GOINDEX,Goindex subalansuotas,1.0,,0.9977
 2022-08-24,GOINDEX,Goindex subalansuotas,1.0,,0.9979
@@ -25407,6 +25409,7 @@ date,provider,fund,unit_value,net_assets,benchmark_index
 2026-12-23,GOINDEX,Goindex subalansuotas,1.4009,5524045.07,
 2026-12-28,GOINDEX,Goindex subalansuotas,1.4074,5570982.89,
 2026-12-29,GOINDEX,Goindex subalansuotas,1.4101,5647954.65,
+2026-12-30,GOINDEX,Goindex subalansuotas,1.4151,5835357.28,
 2007-10-01,LUMINOR,Luminor ateitis 16–50,0.28962002,,
 2007-10-02,LUMINOR,Luminor ateitis 16–50,0.28962002,,
 2007-10-03,LUMINOR,Luminor ateitis 16–50,0.28962002,,
