@@ -1419,3 +1419,5 @@ ts,src,ev,dd,n,msg
 2026-12-31T13:56,p3.SEB,new,2026-12-30,4,
 2026-12-31T16:51,idx.MSCI_ACWI,fail,,,blocked: HTTPError: HTTP Error 403: Forbidden
 2026-12-31T16:51,idx.MSCI_WORLD,fail,,,blocked: HTTPError: HTTP Error 403: Forbidden
+2026-12-31T18:41,idx.MSCI_ACWI,ok,,,vėl veikia
+2026-12-31T18:41,idx.MSCI_WORLD,ok,,,vėl veikia
