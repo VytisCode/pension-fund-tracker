@@ -1421,3 +1421,7 @@ ts,src,ev,dd,n,msg
 2026-12-31T16:51,idx.MSCI_WORLD,fail,,,blocked: HTTPError: HTTP Error 403: Forbidden
 2026-12-31T18:41,idx.MSCI_ACWI,ok,,,vėl veikia
 2026-12-31T18:41,idx.MSCI_WORLD,ok,,,vėl veikia
+2027-01-01T11:34,idx.MSCI_ACWI,new,2026-12-31,1,
+2027-01-01T11:34,idx.MSCI_WORLD,new,2026-12-31,1,
+2027-01-01T11:34,idx.SP500,new,2026-12-31,1,
+2027-01-01T11:34,cpi,fail,,,network: URLError: <urlopen error [Errno -2] Name or service not known>
