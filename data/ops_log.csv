@@ -1425,3 +1425,7 @@ ts,src,ev,dd,n,msg
 2027-01-01T11:34,idx.MSCI_WORLD,new,2026-12-31,1,
 2027-01-01T11:34,idx.SP500,new,2026-12-31,1,
 2027-01-01T11:34,cpi,fail,,,network: URLError: <urlopen error [Errno -2] Name or service not known>
+2027-01-02T12:01,idx.MSCI_ACWI,new,2027-01-01,1,
+2027-01-02T12:01,idx.MSCI_WORLD,new,2027-01-01,1,
+2027-01-02T12:01,cpi,fail,,,network: URLError: <urlopen error [Errno -2] Name or service not known>
+2027-01-02T12:01,mkt,fail,,,format: nepavyko: SOLEUSOV: JSONDecodeError Expecting value: line 1 column 1 (char 0); SOLEUSRC: JSONDecodeError Expecting value: line 1 column 1 (char 0); SOLEUHYC: JSONDecodeError Expecting value: l

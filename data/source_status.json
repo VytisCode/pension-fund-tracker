@@ -1,74 +1,78 @@
 {
  "bx.ee_mof": {
-  "ok": "2027-01-01"
+  "ok": "2027-01-02"
  },
  "bx.ee_rep": {
-  "ok": "2027-01-01"
+  "ok": "2027-01-02"
  },
  "bx.hicp": {
-  "ok": "2027-01-01"
+  "ok": "2027-01-02"
  },
  "bx.lv_lb": {
-  "ok": "2027-01-01"
+  "ok": "2027-01-02"
  },
  "bx.lv_plans": {
-  "ok": "2027-01-01"
+  "ok": "2027-01-02"
  },
  "bx.lv_rep": {
-  "ok": "2027-01-01"
+  "ok": "2027-01-02"
  },
  "bx.macro": {
-  "ok": "2027-01-01"
+  "ok": "2027-01-02"
  },
  "bx.main": {
-  "ok": "2027-01-01"
+  "ok": "2027-01-02"
  },
  "bx.oecd": {
-  "ok": "2027-01-01"
+  "ok": "2027-01-02"
  },
  "bx.vsaa": {
-  "ok": "2027-01-01"
+  "ok": "2027-01-02"
  },
  "bx.vsaa_m": {
-  "ok": "2027-01-01"
+  "ok": "2027-01-02"
  },
  "cpi": {
-  "err": "2027-01-01",
+  "err": "2027-01-02",
   "kind": "network",
   "msg": "URLError: <urlopen error [Errno -2] Name or service not known>",
   "ok": "2026-12-31",
   "since": "2027-01-01"
  },
  "eonia": {
-  "ok": "2027-01-01"
+  "ok": "2027-01-02"
  },
  "estr": {
-  "ok": "2027-01-01"
+  "ok": "2027-01-02"
  },
  "idx.EURUSD": {
-  "ok": "2027-01-01"
+  "ok": "2027-01-02"
  },
  "idx.EUR_GOV7Y": {
-  "ok": "2027-01-01"
+  "ok": "2027-01-02"
  },
  "idx.MSCI_ACWI": {
-  "ok": "2027-01-01"
+  "ok": "2027-01-02"
  },
  "idx.MSCI_WORLD": {
-  "ok": "2027-01-01"
+  "ok": "2027-01-02"
  },
  "idx.SP500": {
-  "ok": "2027-01-01"
+  "ok": "2027-01-02"
  },
  "idx.SP500_PR": {
   "detail": "CNBC",
-  "ok": "2027-01-01"
+  "ok": "2027-01-02"
  },
  "lb": {
-  "ok": "2027-01-01"
+  "ok": "2027-01-02"
  },
  "mkt": {
-  "ok": "2027-01-01"
+  "err": "2027-01-02",
+  "kind": "format",
+  "msg": "nepavyko: SOLEUSOV: JSONDecodeError Expecting value: line 1 column 1 (char 0); SOLEUSRC: JSONDecodeError Expecting value: line 1 column 1 (char 0); SOLEUHYC: JSONDecodeError Expecting value: line 1 column 1 (char 0); SOLEBLS: JSONDecodeError Expecting value: line 1 column 1 (char 0); SESGGMN: JSONDecodeError Expecting value: line 1 column 1 (char 0); SCTBGMN: JSONDecodeError Expecting value: line 1 column 1 (char 0) (išėjimo kodas 0)",
+  "ok": "2027-01-01",
+  "since": "2027-01-02"
  },
  "nav.ALLIANZ": {
   "ok": "2026-12-31"
@@ -95,10 +99,10 @@
   "ok": "2026-12-31"
  },
  "seimas": {
-  "ok": "2027-01-01"
+  "ok": "2027-01-02"
  },
  "site": {
   "detail": "48 puslapiai",
-  "ok": "2027-01-01"
+  "ok": "2027-01-02"
  }
 }
